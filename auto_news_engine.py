@@ -163,8 +163,20 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     for idx, p in enumerate(phrases):
         raw_mp3 = f"{OUT_DIR}/{sid}_seg_{idx}.mp3"
         trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
-        c = edge_tts.Communicate(p["hi"], voice_name, rate="+12%")
-        await c.save(raw_mp3)
+        saved = False
+        last_err = None
+        for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "en-IN-NeerjaNeural"):
+            try:
+                c = edge_tts.Communicate(p["hi"], v_try, rate="+12%")
+                await c.save(raw_mp3)
+                if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
+                    saved = True
+                    break
+            except Exception as exc:
+                last_err = exc
+                await asyncio.sleep(0.8)
+        if not saved:
+            raise last_err or RuntimeError("edge-tts failed for all fallback voices")
 
         subprocess.run([
             FFMPEG, "-y", "-i", raw_mp3,

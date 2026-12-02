@@ -21,13 +21,13 @@ ALL_TEMPLATES = [
 # 5 daily pillars; template rotates across all 15 templates day-by-day!
 FEEDS = [
     ("WORLD NEWS", "http://feeds.bbci.co.uk/news/world/rss.xml", "hi-IN-MadhurNeural", "editorial"),
-    ("AI & TECH",  "https://techcrunch.com/category/artificial-intelligence/feed/", "hi-IN-SwaraNeural", "science"),
+    ("AI & TECH",  "https://www.wired.com/feed/tag/ai/latest/rss", "hi-IN-SwaraNeural", "science"),
     ("SCIENCE",    "https://www.sciencedaily.com/rss/all.xml", "hi-IN-MadhurNeural", "science"),
     ("ECONOMY",    "http://feeds.bbci.co.uk/news/business/rss.xml", "hi-IN-SwaraNeural", "psychology"),
     ("TECH & CS",  "https://feeds.arstechnica.com/arstechnica/technology-lab", "hi-IN-MadhurNeural", "editorial"),
 ]
 
-SLOT_OFFSETS_HOURS = [0.0, 4.0, 15.0, 19.5, 22.5]
+SLOT_OFFSETS_HOURS = [0.0, 0.0, 0.0, 0.0, 0.0]
 
 def log(msg):
     ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
