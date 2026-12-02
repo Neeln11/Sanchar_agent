@@ -1,0 +1,532 @@
+import argparse
+import asyncio
+from datetime import datetime
+import json
+import math
+import os
+import re
+import subprocess
+import wave
+import cv2
+import edge_tts
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FFMPEG = os.path.join(BASE_DIR, "ffmpeg.exe") if os.path.exists(os.path.join(BASE_DIR, "ffmpeg.exe")) else "ffmpeg"
+BGM_DIR = os.path.join(BASE_DIR, "Viral_Clips", "Source", "bgm")
+OUT_DIR = os.path.join(BASE_DIR, "Viral_Clips", "Auto_Daily_Shorts")
+THUMB_DIR = os.path.join(BASE_DIR, "Viral_Clips", "Thumbnails")
+
+os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(THUMB_DIR, exist_ok=True)
+
+W, H, FPS = 1080, 1920, 30
+SR = 44100
+
+TEMPLATES = {
+    "CYBER_GRID": {
+        "bg": (10, 18, 34), "grid": (20, 36, 68), "accent": (56, 189, 248),
+        "pill": (30, 64, 175), "card": (16, 26, 48), "text": "#FFFFFF", "sub": "#CBD5E1",
+        "bg_style": "grid", "banner_y": 70, "banner_col": (0, 0, 0)
+    },
+    "EDITORIAL_CARDS": {
+        "bg": (14, 28, 24), "grid": (24, 52, 44), "accent": (16, 185, 129),
+        "pill": (16, 100, 72), "card": (18, 38, 32), "text": "#F8FAFC", "sub": "#A7F3D0",
+        "bg_style": "dots", "banner_y": 110, "banner_col": (10, 48, 36)
+    },
+    "NEON_WAVE": {
+        "bg": (18, 12, 34), "grid": (38, 24, 68), "accent": (192, 132, 252),
+        "pill": (109, 40, 217), "card": (28, 18, 52), "text": "#FFFFFF", "sub": "#E9D5FF",
+        "bg_style": "waves", "banner_y": 75, "banner_col": (45, 16, 85)
+    },
+    "NEWSROOM_TICKER": {
+        "bg": (22, 12, 16), "grid": (46, 20, 28), "accent": (239, 68, 68),
+        "pill": (185, 28, 28), "card": (34, 18, 24), "text": "#FFFFFF", "sub": "#FECACA",
+        "bg_style": "stripes", "banner_y": 80, "banner_col": (140, 20, 20)
+    },
+    "MINIMAL_DARK": {
+        "bg": (15, 15, 18), "grid": (34, 34, 40), "accent": (245, 158, 11),
+        "pill": (180, 83, 9), "card": (26, 26, 32), "text": "#FAFAFA", "sub": "#FDE68A",
+        "bg_style": "hex", "banner_y": 90, "banner_col": (24, 24, 28)
+    },
+    "AURORA_BLUE": {
+        "bg": (8, 20, 36), "grid": (18, 48, 78), "accent": (34, 211, 238),
+        "pill": (14, 116, 144), "card": (12, 32, 54), "text": "#F0F9FF", "sub": "#BAE6FD",
+        "bg_style": "aurora", "banner_y": 72, "banner_col": (8, 47, 73)
+    },
+    "SOLAR_AMBER": {
+        "bg": (26, 16, 10), "grid": (56, 34, 18), "accent": (251, 146, 60),
+        "pill": (194, 65, 12), "card": (40, 24, 14), "text": "#FFFBEB", "sub": "#FED7AA",
+        "bg_style": "rings", "banner_y": 100, "banner_col": (67, 20, 7)
+    },
+    "MATRIX_MINT": {
+        "bg": (8, 22, 14), "grid": (16, 54, 34), "accent": (74, 222, 128),
+        "pill": (21, 128, 61), "card": (12, 34, 22), "text": "#F0FDF4", "sub": "#BBF7D0",
+        "bg_style": "rain", "banner_y": 75, "banner_col": (5, 46, 22)
+    },
+    "COBALT_SLATE": {
+        "bg": (15, 23, 42), "grid": (30, 41, 59), "accent": (96, 165, 250),
+        "pill": (29, 78, 216), "card": (24, 34, 58), "text": "#F8FAFC", "sub": "#BFDBFE",
+        "bg_style": "cross", "banner_y": 85, "banner_col": (23, 37, 84)
+    },
+    "ROSE_QUARTZ": {
+        "bg": (28, 12, 24), "grid": (58, 24, 48), "accent": (244, 114, 182),
+        "pill": (190, 24, 93), "card": (44, 18, 38), "text": "#FDF2F8", "sub": "#FBCFE8",
+        "bg_style": "diamonds", "banner_y": 95, "banner_col": (80, 7, 36)
+    },
+    "VOLT_LIME": {
+        "bg": (16, 20, 12), "grid": (34, 44, 24), "accent": (163, 230, 53),
+        "pill": (77, 124, 15), "card": (26, 32, 18), "text": "#F7FEE7", "sub": "#D9F99D",
+        "bg_style": "bars", "banner_y": 70, "banner_col": (26, 46, 5)
+    },
+    "OCEAN_DEPTH": {
+        "bg": (6, 24, 38), "grid": (14, 52, 78), "accent": (45, 212, 191),
+        "pill": (15, 118, 110), "card": (10, 38, 58), "text": "#F0FDFA", "sub": "#99F6E4",
+        "bg_style": "bubbles", "banner_y": 105, "banner_col": (17, 94, 89)
+    },
+    "COPPER_TECH": {
+        "bg": (24, 18, 16), "grid": (52, 38, 32), "accent": (251, 191, 36),
+        "pill": (180, 83, 9), "card": (38, 28, 24), "text": "#FFFBEB", "sub": "#FDE68A",
+        "bg_style": "circuit", "banner_y": 80, "banner_col": (69, 26, 3)
+    },
+    "FROST_INDIGO": {
+        "bg": (12, 12, 36), "grid": (28, 28, 72), "accent": (129, 140, 248),
+        "pill": (67, 56, 202), "card": (22, 22, 58), "text": "#EEF2FF", "sub": "#C7D2FE",
+        "bg_style": "stars", "banner_y": 88, "banner_col": (30, 27, 75)
+    },
+    "CRIMSON_PULSE": {
+        "bg": (20, 10, 12), "grid": (48, 18, 24), "accent": (248, 113, 113),
+        "pill": (153, 27, 27), "card": (34, 16, 20), "text": "#FEF2F2", "sub": "#FECACA",
+        "bg_style": "radar", "banner_y": 78, "banner_col": (69, 10, 10)
+    },
+}
+
+def pick_font(candidates):
+    for p in candidates:
+        if os.path.exists(p):
+            return p
+    return None
+
+FONT_IMP = pick_font([
+    "C:/Windows/Fonts/impact.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+])
+FONT_ARB = pick_font([
+    "C:/Windows/Fonts/arialbd.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+])
+FONT_AR = pick_font([
+    "C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+])
+
+def load_fonts():
+    return {
+        "huge":  ImageFont.truetype(FONT_IMP, 110),
+        "title": ImageFont.truetype(FONT_IMP, 72),
+        "h2":    ImageFont.truetype(FONT_ARB, 46),
+        "h3":    ImageFont.truetype(FONT_ARB, 36),
+        "body":  ImageFont.truetype(FONT_ARB, 31),
+        "small": ImageFont.truetype(FONT_AR,  26),
+        "tag":   ImageFont.truetype(FONT_ARB, 28),
+    }
+
+F = load_fonts()
+
+def ease_out_cubic(x):
+    x = max(0.0, min(1.0, x))
+    return 1.0 - (1.0 - x) ** 3
+
+def get_audio_duration(path):
+    p = subprocess.run([FFMPEG, "-i", path], stderr=subprocess.PIPE, text=True)
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", p.stderr)
+    if m:
+        return int(m.group(1))*3600 + int(m.group(2))*60 + float(m.group(3))
+    return 3.0
+
+def format_ass_time(sec):
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = sec % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_path, out_voice_wav):
+    temp_files = []
+    phrase_timings = []
+    concat_txt = f"{OUT_DIR}/{sid}_vconcat.txt"
+    t_cursor = 0.0
+
+    for idx, p in enumerate(phrases):
+        raw_mp3 = f"{OUT_DIR}/{sid}_seg_{idx}.mp3"
+        trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
+        c = edge_tts.Communicate(p["hi"], voice_name, rate="+12%")
+        await c.save(raw_mp3)
+
+        subprocess.run([
+            FFMPEG, "-y", "-i", raw_mp3,
+            "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.08:start_threshold=-45dB,areverse",
+            "-ar", str(SR), "-ac", "1", trim_wav
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        dur = get_audio_duration(trim_wav)
+        if dur < 0.4:
+            subprocess.run([FFMPEG, "-y", "-i", raw_mp3, "-ar", str(SR), "-ac", "1", trim_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            dur = get_audio_duration(trim_wav)
+
+        phrase_timings.append({"start": t_cursor, "end": t_cursor + dur, "dur": dur, "en": p["en"], "scene": p["scene"]})
+        t_cursor += dur
+        temp_files.append((raw_mp3, trim_wav))
+
+    with open(concat_txt, "w", encoding="utf-8") as cf:
+        for _, tw in temp_files:
+            cf.write(f"file '{os.path.abspath(tw).replace(chr(92), '/')}'\n")
+
+    subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    for rm, tw in temp_files:
+        for f in (rm, tw):
+            if os.path.exists(f): os.remove(f)
+    if os.path.exists(concat_txt): os.remove(concat_txt)
+
+    header = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial Black,58,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,8,4,2,85,85,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    events = []
+    for pt in phrase_timings:
+        words = pt["en"].upper().split()
+        chunks = [words[i:i+2] for i in range(0, len(words), 2)]
+        weights = [sum(len(w) + 2 for w in ch) for ch in chunks]
+        total_w = max(1, sum(weights))
+        cur = pt["start"]
+        for c_i, ch in enumerate(chunks):
+            c_dur = pt["dur"] * (weights[c_i] / total_w)
+            s_t, e_t = cur, min(pt["end"], cur + c_dur)
+            cur = e_t
+            styled = [r"{\c&H0000FFFF}" + w + r"{\c&H00FFFFFF}" if wi == len(ch) - 1 else w for wi, w in enumerate(ch)]
+            events.append(f"Dialogue: 0,{format_ass_time(s_t)},{format_ass_time(e_t)},Default,,0,0,0,,{' '.join(styled)}")
+
+    with open(ass_path, "w", encoding="utf-8") as f:
+        f.write(header + "\n".join(events))
+
+    scene_starts = {}
+    for pt in phrase_timings:
+        if pt["scene"] not in scene_starts:
+            scene_starts[pt["scene"]] = pt["start"]
+
+    return t_cursor, scene_starts
+
+def build_sfx_track(total_dur, transition_times, out_wav):
+    n_samples = int(total_dur * SR) + SR
+    audio = np.zeros(n_samples, dtype=np.float32)
+    for tt in transition_times:
+        if tt <= 0.05: continue
+        idx0 = int(tt * SR)
+        dur_w = 0.28
+        nw = int(dur_w * SR)
+        if idx0 + nw < n_samples:
+            tw = np.linspace(0, dur_w, nw)
+            env = np.sin(np.pi * tw / dur_w) ** 1.5
+            audio[idx0:idx0+nw] += (0.20 * np.sin(2 * np.pi * (140 + 420 * (tw / dur_w)) * tw) * env +
+                                    0.18 * np.sin(2 * np.pi * 660 * tw) * np.exp(-28 * tw))
+    audio = np.clip(audio[:int(total_dur * SR)], -0.95, 0.95)
+    with wave.open(out_wav, "w") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
+        wf.writeframes((audio * 32767).astype(np.int16).tobytes())
+
+def draw_template_background(d, t_global, th):
+    style = th["bg_style"]
+    if style == "grid":
+        oy = int((t_global * 38) % 90)
+        ox = int((t_global * 18) % 90)
+        for gx in range(-90 + ox, W + 90, 90):
+            d.line([(gx, 0), (gx, H)], fill=th["grid"], width=1)
+        for gy in range(-90 + oy, H + 90, 90):
+            d.line([(0, gy), (W, gy)], fill=th["grid"], width=1)
+    elif style == "dots":
+        oy = int((t_global * 28) % 80)
+        for gx in range(40, W, 80):
+            for gy in range(-80 + oy, H + 80, 80):
+                d.ellipse([gx - 3, gy - 3, gx + 3, gy + 3], fill=th["grid"])
+    elif style == "waves":
+        for row in range(6):
+            y_base = 280 + row * 280
+            pts = [(x, y_base + int(45 * math.sin(x * 0.008 + t_global * 1.4 + row))) for x in range(0, W + 40, 40)]
+            d.line(pts, fill=th["grid"], width=3)
+    elif style == "stripes":
+        shift = int((t_global * 45) % 140)
+        for k in range(-H, W + H, 140):
+            d.line([(k + shift, 0), (k + shift - 400, H)], fill=th["grid"], width=2)
+    elif style == "hex":
+        oy = int((t_global * 22) % 120)
+        for cx in range(90, W, 180):
+            for cy in range(-120 + oy, H + 120, 120):
+                pts = [(cx + 45 * math.cos(math.radians(a * 60)), cy + 45 * math.sin(math.radians(a * 60))) for a in range(6)]
+                d.polygon(pts, outline=th["grid"], width=2)
+    elif style == "aurora":
+        for k in range(4):
+            y_off = int(120 * math.sin(t_global * 0.8 + k))
+            d.arc([-200, 300 + k * 280 + y_off, W + 200, 1100 + k * 280 + y_off], 190, 350, fill=th["grid"], width=12)
+    elif style == "rings":
+        cx, cy = W // 2, H // 2
+        for k in range(6):
+            r = int(((t_global * 60 + k * 140) % 840) + 60)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=th["grid"], width=3)
+    elif style == "rain":
+        for k in range(18):
+            rx = 30 + k * 60
+            ry = int((t_global * (180 + (k % 5) * 40) + k * 130) % (H + 200)) - 150
+            d.line([(rx, ry), (rx, ry + 95)], fill=th["grid"], width=3)
+    elif style == "cross":
+        oy = int((t_global * 25) % 100)
+        for gx in range(60, W, 120):
+            for gy in range(-100 + oy, H + 100, 100):
+                d.line([(gx - 12, gy), (gx + 12, gy)], fill=th["grid"], width=2)
+                d.line([(gx, gy - 12), (gx, gy + 12)], fill=th["grid"], width=2)
+    elif style == "diamonds":
+        oy = int((t_global * 30) % 140)
+        for cx in range(70, W, 140):
+            for cy in range(-140 + oy, H + 140, 140):
+                d.polygon([(cx, cy - 35), (cx + 35, cy), (cx, cy + 35), (cx - 35, cy)], outline=th["grid"], width=2)
+    elif style == "bars":
+        for k in range(12):
+            bx = 45 + k * 88
+            bh = int(180 + 130 * math.sin(t_global * 2.5 + k * 0.7))
+            d.rectangle([bx, H - bh, bx + 38, H], fill=th["grid"])
+    elif style == "bubbles":
+        for k in range(10):
+            bx = 80 + k * 100
+            by = int(H - ((t_global * (55 + (k % 4) * 18) + k * 190) % (H + 120)))
+            br = 20 + (k % 4) * 12
+            d.ellipse([bx - br, by - br, bx + br, by + br], outline=th["grid"], width=3)
+    elif style == "circuit":
+        for k in range(7):
+            cy = 220 + k * 240
+            dx = int((t_global * 50 + k * 90) % W)
+            d.line([(0, cy), (dx, cy), (dx + 60, cy + 60), (W, cy + 60)], fill=th["grid"], width=3)
+    elif style == "stars":
+        for k in range(28):
+            sx = (k * 173 + 50) % W
+            sy = int((k * 293 + t_global * (15 + (k % 3) * 12)) % H)
+            r = 2 + (k % 3)
+            d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=th["grid"])
+    elif style == "radar":
+        cx, cy = W // 2, 720
+        for r in (180, 340, 500):
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=th["grid"], width=2)
+        ang = math.radians((t_global * 45) % 360)
+        d.line([(cx, cy), (cx + int(500 * math.cos(ang)), cy + int(500 * math.sin(ang)))], fill=th["grid"], width=4)
+
+    for i in range(5):
+        px = int((200 * i + 100 + 50 * math.sin(t_global * 0.7 + i)) % W)
+        py = int((340 * i + 180 - t_global * (22 + 5 * i)) % H)
+        r = 5 + (i % 3) * 3
+        d.ellipse([px - r, py - r, px + r, py + r], fill=th["accent"])
+
+def draw_scene_frame(t_global, scene_starts, spec):
+    tpl_name = spec.get("template", "CYBER_GRID")
+    th = TEMPLATES.get(tpl_name, TEMPLATES["CYBER_GRID"])
+    img = Image.new("RGB", (W, H), th["bg"])
+    d = ImageDraw.Draw(img)
+    draw_template_background(d, t_global, th)
+
+    active = 0
+    for sc in sorted(scene_starts.keys()):
+        if t_global >= scene_starts[sc]:
+            active = sc
+    lt = t_global - scene_starts.get(active, 0.0)
+    sc_cfg = spec["scenes"][min(active, len(spec["scenes"]) - 1)]
+
+    # Top pill + Date Badge (alternate left/right or stacked depending on template)
+    date_lbl = spec.get("date_label") or datetime.now().strftime("%b %d, %Y").upper()
+    if tpl_name in ("EDITORIAL_CARDS", "MINIMAL_DARK"):
+        d.rounded_rectangle([140, 215, 440, 275], radius=16, fill=(20, 28, 48), outline=(250, 204, 21), width=2)
+        d.text((290, 245), date_lbl[:16], font=F["tag"], fill="#FDE047", anchor="mm")
+        d.rounded_rectangle([460, 215, 940, 275], radius=16, fill=th["pill"], outline=(255, 255, 255), width=2)
+        d.text((700, 245), sc_cfg["pill"][:24], font=F["tag"], fill="#FFFFFF", anchor="mm")
+    else:
+        d.rounded_rectangle([140, 215, 620, 275], radius=30, fill=th["pill"], outline=(255, 255, 255), width=2)
+        d.text((380, 245), sc_cfg["pill"][:24], font=F["tag"], fill="#FFFFFF", anchor="mm")
+        d.rounded_rectangle([640, 215, 940, 275], radius=30, fill=(20, 28, 48), outline=(250, 204, 21), width=2)
+        d.text((790, 245), date_lbl[:16], font=F["tag"], fill="#FDE047", anchor="mm")
+
+    d.text((540, 345), sc_cfg["heading"][:34], font=F["h2"], fill=th["text"], anchor="mm")
+
+    stype = sc_cfg["type"]
+    gold = (250, 204, 21)
+
+    if stype == "HEADLINE_CARD":
+        cx, cy = 540, 680
+        p = ease_out_cubic(lt / 1.0)
+        for rad, spd in [(220, 30), (165, -45)]:
+            r = int(rad * p)
+            for k in range(8):
+                a = k * 45 + t_global * spd
+                d.arc([cx - r, cy - r, cx + r, cy + r], a, a + 24, fill=th["accent"], width=7)
+        d.ellipse([cx - 115, cy - 115, cx + 115, cy + 115], fill=th["pill"], outline=gold, width=6)
+        d.text((cx, cy), sc_cfg["center_stat"][:10], font=F["title"], fill="#FDE047", anchor="mm")
+        d.rounded_rectangle([120, 960, 960, 1180], radius=24, fill=th["card"], outline=th["accent"], width=4)
+        d.text((540, 1035), sc_cfg["sub_line_1"][:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
+        d.text((540, 1110), sc_cfg["sub_line_2"][:38], font=F["body"], fill=th["sub"], anchor="mm")
+
+    elif stype == "BAR_CHART":
+        bars = sc_cfg["bars"][:3]
+        for i, b in enumerate(bars):
+            y0 = 460 + i * 240
+            prog = ease_out_cubic((lt - i * 0.9) / 1.1)
+            d.text((140, y0), b["label"][:32], font=F["h3"], fill="#E2E8F0", anchor="lm")
+            d.rounded_rectangle([140, y0 + 35, 940, y0 + 120], radius=16, fill=th["card"])
+            if prog > 0:
+                bw = max(40, int(780 * float(b["ratio"]) * prog))
+                col = tuple(b.get("color", list(th["accent"])))
+                d.rounded_rectangle([140, y0 + 35, 140 + bw, y0 + 120], radius=16, fill=col)
+                if prog > 0.6:
+                    vtxt = b["value_text"][:14]
+                    if bw > 460:
+                        d.text((140 + bw - 20, y0 + 78), vtxt, font=F["h3"], fill="#0F172A", anchor="rm")
+                    else:
+                        d.text((160 + bw, y0 + 78), vtxt, font=F["h3"], fill="#FFFFFF", anchor="lm")
+
+    elif stype == "TIMELINE":
+        steps = sc_cfg["steps"][:3]
+        for i, st in enumerate(steps):
+            y0 = 430 + i * 255
+            p = ease_out_cubic((lt - i * 0.6) / 0.7)
+            if p > 0:
+                col = tuple(st.get("color", list(th["accent"])))
+                d.rounded_rectangle([140, y0, 940, y0 + 175], radius=24, fill=th["card"], outline=col, width=5)
+                d.text((540, y0 + 55), st["title"][:30], font=F["h3"], fill=col, anchor="mm")
+                d.text((540, y0 + 118), st["desc"][:36], font=F["body"], fill="#FFFFFF", anchor="mm")
+                if i < len(steps) - 1:
+                    d.line([(540, y0 + 180), (540, y0 + 245)], fill="#FFFFFF", width=5)
+
+    elif stype == "COMPARISON":
+        left, right = sc_cfg["left"], sc_cfg["right"]
+        d.rounded_rectangle([90, 440, 510, 1080], radius=26, fill=(40, 22, 30), outline=(239, 68, 68), width=5)
+        d.text((300, 525), left["title"][:16], font=F["h2"], fill="#FCA5A5", anchor="mm")
+        for idx, pt in enumerate(left["points"][:3]):
+            d.text((300, 650 + idx * 110), pt[:20], font=F["body"], fill="#E2E8F0", anchor="mm")
+
+        d.rounded_rectangle([570, 440, 990, 1080], radius=26, fill=(14, 46, 38), outline=(16, 185, 129), width=6)
+        d.text((780, 525), right["title"][:16], font=F["h2"], fill="#34D399", anchor="mm")
+        for idx, pt in enumerate(right["points"][:3]):
+            d.text((780, 650 + idx * 110), pt[:20], font=F["body"], fill="#ECFDF5", anchor="mm")
+
+    elif stype == "DONUT_STAT":
+        cx, cy = 540, 720
+        pct = float(sc_cfg.get("percent", 85))
+        prog = ease_out_cubic(lt / 2.4)
+        d.ellipse([cx - 240, cy - 240, cx + 240, cy + 240], fill=th["card"], outline=th["grid"], width=24)
+        d.arc([cx - 240, cy - 240, cx + 240, cy + 240], -90, -90 + int(360 * (pct / 100.0) * prog), fill=th["accent"], width=24)
+        d.text((cx, cy - 20), f"{int(pct * prog)}%", font=F["huge"], fill="#FDE047", anchor="mm")
+        d.text((cx, cy + 90), sc_cfg.get("sub_label", "GLOBAL IMPACT")[:22], font=F["h3"], fill="#FFFFFF", anchor="mm")
+        d.rounded_rectangle([140, 1050, 940, 1200], radius=22, fill=th["card"], outline=th["accent"], width=4)
+        d.text((540, 1125), sc_cfg.get("bottom_text", "VERIFIED SHIFT IN 2026")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "LINE_CURVE":
+        ox, oy, gw, gh = 150, 1080, 780, 580
+        d.line([(ox, oy - gh), (ox, oy), (ox + gw, oy)], fill="#94A3B8", width=5)
+        for gy in range(oy - gh, oy, 145):
+            d.line([(ox, gy), (ox + gw, gy)], fill=th["grid"], width=2)
+        prog = ease_out_cubic(lt / 3.0)
+        steps = max(2, int(50 * prog))
+        pts = [(int(ox + (s / 49.0) * gw), int(oy - ((s / 49.0) ** 1.8) * (gh - 50))) for s in range(steps)]
+        if len(pts) >= 2:
+            d.line(pts, fill=th["accent"], width=12)
+            ex, ey = pts[-1]
+            d.ellipse([ex - 16, ey - 16, ex + 16, ey + 16], fill=gold, outline="#FFFFFF", width=4)
+        d.rounded_rectangle([160, 1140, 920, 1240], radius=20, fill=th["card"], outline=gold, width=3)
+        d.text((540, 1190), sc_cfg.get("bottom_text", "RAPID GROWTH TRAJECTORY")[:34], font=F["h3"], fill="#FDE047", anchor="mm")
+
+    return cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
+
+async def build_episode(spec_path):
+    with open(spec_path, "r", encoding="utf-8") as f:
+        spec = json.load(f)
+
+    sid = spec["id"]
+    tpl_name = spec.get("template", "CYBER_GRID")
+    th = TEMPLATES.get(tpl_name, TEMPLATES["CYBER_GRID"])
+
+    voice_wav  = f"{OUT_DIR}/{sid}_voice.wav"
+    sfx_wav    = f"{OUT_DIR}/{sid}_sfx.wav"
+    ass_path   = f"{OUT_DIR}/{sid}_subs.ass"
+    silent_mp4 = f"{OUT_DIR}/{sid}_silent.mp4"
+    final_mp4  = f"{OUT_DIR}/{sid}.mp4"
+
+    dur, scene_starts = await generate_hindi_voice_and_english_subs(
+        sid, spec.get("voice", "hi-IN-MadhurNeural"), spec["phrases"], ass_path, voice_wav
+    )
+    transitions = [scene_starts[k] for k in sorted(scene_starts.keys()) if k > 0]
+    build_sfx_track(dur, transitions, sfx_wav)
+
+    total_frames = int(math.ceil(dur * FPS))
+    proc = subprocess.Popen([
+        FFMPEG, "-y", "-f", "rawvideo", "-vcodec", "rawvideo",
+        "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+        silent_mp4
+    ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    for f_i in range(total_frames):
+        t_cur = f_i / FPS
+        frame_bgr = draw_scene_frame(t_cur, scene_starts, spec)
+        for tt in transitions:
+            dt = t_cur - tt
+            if 0.0 <= dt < 0.12:
+                frame_bgr = np.clip(frame_bgr.astype(np.float32) + (1.0 - dt / 0.12) * 45.0, 0, 255).astype(np.uint8)
+        proc.stdin.write(frame_bgr.tobytes())
+    proc.stdin.close()
+    proc.wait()
+
+    clean_ass = ass_path.replace("\\", "/").replace(":", "\\:")
+    banner = spec["hook_banner"].replace("'", "")[:38]
+    bgm_wav = os.path.join(BGM_DIR, f"{spec.get('bgm', 'editorial')}.wav")
+    by = th["banner_y"]
+    br, bg, bb = th["banner_col"]
+    b_hex = f"0x{br:02x}{bg:02x}{bb:02x}@0.90"
+
+    ff_font = (FONT_IMP or "").replace("\\", "/").replace(":", "\\:")
+    font_arg = f"fontfile='{ff_font}':" if ff_font else ""
+    v_filter = (
+        f"[0:v]drawbox=x=50:y={by}:w=980:h=105:color={b_hex}:t=fill:enable='between(t,0,2.8)',"
+        f"drawtext={font_arg}text='{banner}':fontsize=44:fontcolor=#FFD700:x=(w-text_w)/2:y={by+28}:enable='between(t,0,2.8)',"
+        f"ass='{clean_ass}'[v]"
+    )
+    a_filter = (
+        f"[1:a]volume=1.40[vo];[2:a]volume=0.18[bg];[3:a]volume=0.45[sx];"
+        f"[vo][bg][sx]amix=inputs=3:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.0:LRA=9[a]"
+    )
+
+    subprocess.run([
+        FFMPEG, "-y", "-i", silent_mp4, "-i", voice_wav, "-stream_loop", "-1", "-i", bgm_wav, "-i", sfx_wav,
+        "-filter_complex", f"{v_filter};{a_filter}",
+        "-map", "[v]", "-map", "[a]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", "30", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", final_mp4
+    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    for tmp in [silent_mp4, voice_wav, sfx_wav, ass_path]:
+        if os.path.exists(tmp): os.remove(tmp)
+
+    print(f"GENERATED_VIDEO: {final_mp4} ({dur:.2f}s) [Template: {tpl_name}]")
+    return final_mp4
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--spec", required=True, help="Path to episode JSON spec")
+    args = parser.parse_args()
+    asyncio.run(build_episode(args.spec))

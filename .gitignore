@@ -1,0 +1,29 @@
+# Secrets & credentials (NEVER commit to GitHub)
+client_secrets.json
+youtube_token.json
+meta_config.json
+
+# Binaries & generated media
+ffmpeg.exe
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.jpg
+*.png
+*.ass
+Viral_Clips/Auto_Daily_Shorts/
+Viral_Clips/Animated_Shorts/
+Viral_Clips/Tech_AI_Shorts/
+Viral_Clips/Source/
+Viral_Clips/Thumbnails/
+Viral_Clips/Metadata/*.log
+Viral_Clips/Metadata/ep_*.json
+Viral_Clips/Metadata/daily_episode_test.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
