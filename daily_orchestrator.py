@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -148,30 +149,75 @@ def fetch_candidates(rss_url, category, voice, bgm):
         for item in root.findall(".//item")[:12]:
             t_el = item.find("title")
             d_el = item.find("description")
+            l_el = item.find("link")
             title = (t_el.text or "").strip() if t_el is not None else ""
+            title = re.sub(r"\s+-\s+[^-]{2,30}$", "", title).strip()
             desc = re.sub(r"<[^>]+>", "", (d_el.text or "")).strip() if d_el is not None else ""
-            desc = re.sub(r"\s+", " ", desc)[:220]
+            desc = re.sub(r"\s+", " ", desc)[:400]
+            link = (l_el.text or "").strip() if l_el is not None else ""
             if title:
                 items.append({
                     "category": category, "title": title, "summary": desc,
-                    "voice": voice, "bgm": bgm
+                    "link": link, "voice": voice, "bgm": bgm
                 })
     except Exception as e:
         log(f"RSS fetch warning ({rss_url}): {e}")
     return items
 
+def fetch_full_article_text(url, fallback_summary):
+    if not url or "news.google.com" in url or "x.com/" in url:
+        return fallback_summary
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            html_txt = resp.read().decode("utf-8", errors="ignore")
+        paras = re.findall(r"<p[^>]*>(.*?)</p>", html_txt, flags=re.IGNORECASE | re.DOTALL)
+        cleaned = []
+        for p in paras:
+            txt = re.sub(r"<[^>]+>", "", p)
+            txt = re.sub(r"\s+", " ", txt).strip()
+            if len(txt) >= 55 and not any(bad in txt.lower() for bad in ("cookie", "subscribe", "sign up", "privacy policy", "copyright")):
+                cleaned.append(txt)
+            if sum(len(c) for c in cleaned) > 1600:
+                break
+        if len(cleaned) >= 2:
+            return " ".join(cleaned)[:1800]
+    except Exception:
+        pass
+    return fallback_summary
+
+def translate_en_to_hi(text):
+    clean = re.sub(r"\s+", " ", text or "").strip()
+    if not clean:
+        return ""
+    try:
+        q = urllib.parse.quote(clean[:450])
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        hi = "".join(seg[0] for seg in data[0] if seg and seg[0])
+        return hi.strip() or clean
+    except Exception:
+        return clean
+
 def score_story(item, used_set):
-    title_l = item["title"].lower()
-    if item["title"] in used_set:
+    title = item["title"]
+    title_l = title.lower()
+    if title in used_set:
         return -999
     score = 0
     for kw, pts in VIRAL_KEYWORDS.items():
         if kw in title_l:
             score += pts
-    if 32 <= len(item["title"]) <= 88:
+    if 32 <= len(title) <= 95:
+        score += 4
+    if len(item["summary"]) >= 90:
         score += 3
-    if len(item["summary"]) >= 60:
-        score += 2
+    if title.endswith("...") or title.endswith("1.") or len(title) > 140:
+        score -= 10
+    if item.get("link") and "x.com" not in item["link"] and "news.google.com" not in item["link"]:
+        score += 4
     return score
 
 def pick_best_news(feeds, fallback_cat, fallback_title, used_set):
@@ -184,10 +230,12 @@ def pick_best_news(feeds, fallback_cat, fallback_title, used_set):
             "category": fallback_cat,
             "title": fallback_title,
             "summary": "Major global developments and technology shifts today.",
+            "link": "",
             "voice": "hi-IN-SwaraNeural",
             "bgm": "editorial",
         }
     best = max(pool, key=lambda x: score_story(x, used_set))
+    best["full_text"] = fetch_full_article_text(best.get("link", ""), best["summary"])
     used_set.add(best["title"])
     return best
 
@@ -199,62 +247,87 @@ def pick_free_ai_tool(used_set, day_num):
             return tool
     return FREE_AI_TOOLS_CATALOG[day_num % len(FREE_AI_TOOLS_CATALOG)]
 
-def build_news_scenes(slot_idx, category, title, date_str):
+def extract_story_details(title, full_text):
+    raw = re.sub(r"\s+", " ", (full_text or title)).strip()
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", raw) if len(s.strip()) >= 30 and not s.strip().endswith("...")]
+    if not sents:
+        sents = [title]
+    # Extract real capitalized terms / numbers from the story for accurate cards
+    nums = re.findall(r"(?:\$?\d[\d,\.]*\s*(?:%|billion|million|trillion|x|X|hours|years|km|GB|TB|Rs)?)", raw)
+    nums = [n.strip() for n in nums if len(n.strip()) >= 2][:2]
+    words = re.findall(r"\b[A-Z][A-Za-z0-9\-]{2,14}\b", f"{title} {raw}")
+    seen_w = []
+    for w in words:
+        if w.upper() not in ("THE", "AND", "FOR", "WITH", "THAT", "THIS", "FROM", "WHAT", "TODAY") and w.upper() not in [x.upper() for x in seen_w]:
+            seen_w.append(w.upper())
+        if len(seen_w) >= 4:
+            break
+    while len(seen_w) < 4:
+        seen_w.append(["GLOBAL", "IMPACT", "2026", "UPDATE"][len(seen_w)])
+    return sents[:4], seen_w[:4], nums
+
+def build_news_scenes(slot_idx, category, title, sents, entities, nums, date_str):
     short = "".join(ch for ch in title if ord(ch) < 128).strip()[:36].upper() or f"{category} UPDATE"
+    key_stat = nums[0].upper() if nums else "BREAKING"
+    s1 = sents[0][:34] if len(sents) > 0 else short[:34]
+    s2 = sents[1][:34] if len(sents) > 1 else f"Key {category.lower()} shift"
+    s3 = sents[2][:34] if len(sents) > 2 else f"Updated {date_str}"
+
     s_spec = {
-        "type": "SPEC_TABLE", "pill": f"{category} BRIEF", "heading": "KEY BREAKDOWN",
-        "watermark": f"0{slot_idx+1}", "hero": short[:22],
+        "type": "SPEC_TABLE", "pill": f"{category} BRIEF", "heading": short[:32],
+        "watermark": f"0{slot_idx+1}", "hero": entities[0][:18],
         "rows": [
-            {"k": "CATEGORY", "v": category},
-            {"k": "IMPACT", "v": "HIGH GLOBAL SHIFT"},
+            {"k": "KEY FACT", "v": key_stat[:24]},
+            {"k": "FOCUS", "v": f"{entities[0]} & {entities[1]}"[:24]},
             {"k": "DATE", "v": date_str}
         ],
-        "badge": "VERIFIED 2026"
+        "badge": f"{category} 2026"[:22]
     }
-    s_grid = {
-        "type": "GRID_2X2", "pill": "4 CORE PILLARS", "heading": "WHAT CHANGES NOW",
-        "cards": [
-            {"title": "SPEED", "sub": "faster execution"},
-            {"title": "SCALE", "sub": "global adoption"},
-            {"title": "COST", "sub": "market impact"},
-            {"title": "FUTURE", "sub": date_str}
+    s_time = {
+        "type": "TIMELINE", "pill": "FULL STORY", "heading": "COMPLETE BREAKDOWN",
+        "steps": [
+            {"title": "1. WHAT HAPPENED", "desc": s1, "color": [250, 204, 21]},
+            {"title": "2. KEY DETAIL", "desc": s2, "color": [56, 189, 248]},
+            {"title": "3. REAL IMPACT", "desc": s3, "color": [16, 185, 129]},
         ]
     }
-    s_bar = {
-        "type": "BAR_CHART", "pill": "IMPACT SCORE", "heading": "WHAT CHANGED TODAY",
-        "bars": [
-            {"label": "BEFORE", "value_text": "BASELINE", "ratio": 0.35, "color": [100, 116, 139]},
-            {"label": "NEW SHIFT", "value_text": "HIGH IMPACT", "ratio": 0.90, "color": [250, 204, 21]}
+    s_grid = {
+        "type": "GRID_2X2", "pill": "KEY HIGHLIGHTS", "heading": "4 THINGS TO KNOW",
+        "cards": [
+            {"title": entities[0][:14], "sub": "main focus"},
+            {"title": entities[1][:14], "sub": "key player"},
+            {"title": entities[2][:14], "sub": key_stat[:18]},
+            {"title": entities[3][:14], "sub": date_str}
         ]
     }
     s_wave = {
-        "type": "WAVEFORM_STAT", "pill": "AUDIO SUMMARY", "heading": f"{category} SIGNAL",
-        "stat_badge": "TOP TRENDING", "bottom_text": short[:34]
+        "type": "WAVEFORM_STAT", "pill": "KEY TAKEAWAY", "heading": short[:30],
+        "stat_badge": key_stat[:18], "bottom_text": s2[:34]
     }
-    s_donut = {
-        "type": "DONUT_STAT", "pill": "GLOBAL RELEVANCE", "heading": "INDUSTRY SHIFT SCORE",
-        "percent": 85 + (slot_idx * 4), "sub_label": f"{category} IMPACT",
-        "bottom_text": f"TRENDING WORLDWIDE • {date_str}"
+    s_head = {
+        "type": "HEADLINE_CARD", "pill": category, "heading": short[:32],
+        "center_stat": key_stat[:10], "sub_line_1": s1[:34], "sub_line_2": s3[:38]
     }
-    s_time = {
-        "type": "TIMELINE", "pill": "FULL BREAKDOWN", "heading": "HOW IT HAPPENED",
-        "steps": [
-            {"title": "1. THE TRIGGER", "desc": short[:32], "color": [250, 204, 21]},
-            {"title": "2. WHY IT MATTERS", "desc": f"Direct impact on {category}", "color": [56, 189, 248]},
-            {"title": "3. WHAT NEXT", "desc": f"Key shift in {date_str}", "color": [16, 185, 129]},
-        ]
-    }
-    if slot_idx == 0:
-        return [s_spec, s_time, s_grid, s_bar, s_wave]
-    return [s_spec, s_time, s_donut, s_wave, s_grid]
+    return [s_spec, s_time, s_grid, s_wave, s_head]
 
 def build_news_episode(slot_idx, story, template, date_str, date_compact):
     cat = story["category"]
-    clean_title = "".join(ch for ch in story["title"] if ord(ch) < 128).strip()[:64] or f"Top {cat} Update"
-    summary = story["summary"] or clean_title
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", summary) if len(s.strip()) > 12]
-    part1 = sentences[0][:150] if len(sentences) >= 1 else summary[:140]
-    part2 = sentences[1][:150] if len(sentences) >= 2 else f"Experts note this {cat.lower()} update is trending across X and global media."
+    clean_title = "".join(ch for ch in story["title"] if ord(ch) < 128).strip()[:80] or f"Top {cat} Update"
+    full_text = story.get("full_text") or story["summary"] or clean_title
+    sents, entities, nums = extract_story_details(clean_title, full_text)
+
+    en_0 = f"Today {date_str} {cat} update: {clean_title}."
+    en_1 = sents[0][:220]
+    en_2 = sents[1][:220] if len(sents) > 1 else f"This development around {entities[0]} and {entities[1]} is gaining major attention."
+    en_3 = sents[2][:220] if len(sents) > 2 else f"Because of this shift, {cat.lower()} experts expect big changes ahead."
+    en_4 = sents[3][:200] if len(sents) > 3 else f"Key takeaway for {date_str}: stay updated on {entities[0]} and subscribe to The Fact Engine."
+
+    hi_0 = translate_en_to_hi(en_0)
+    hi_1 = translate_en_to_hi(en_1)
+    hi_2 = translate_en_to_hi(en_2)
+    hi_3 = translate_en_to_hi(en_3)
+    hi_4 = translate_en_to_hi(en_4)
+
     ep_id = f"DAILY_{date_compact}_{slot_idx+1:02d}_{cat.replace(' ', '_').replace('&', 'AND')}"
     return {
         "id": ep_id,
@@ -264,20 +337,15 @@ def build_news_episode(slot_idx, story, template, date_str, date_compact):
         "voice": story["voice"],
         "bgm": story["bgm"],
         "phrases": [
-            {"hi": f"आज {date_str} की बड़ी {cat} खबर जो एक्स और ग्लोबल मीडिया पर ट्रेंड कर रही है: {clean_title}!",
-             "en": f"Today {date_str} {cat} breaking update: {clean_title}!", "scene": 0},
-            {"hi": f"आइए इसे पूरा विस्तार से समझते हैं। सबसे पहले, असल में हुआ क्या है: {part1}",
-             "en": f"Let's break it down in full detail: {part1[:110]}", "scene": 1},
-            {"hi": f"दूसरा अहम पहलू यह है: {part2}",
-             "en": f"Second key point: {part2[:110]}", "scene": 1},
-            {"hi": "इसका सीधा असर आम लोगों, इंडस्ट्री, जॉब्स और आने वाली टेक्नोलॉजी पर पड़ने वाला है।",
-             "en": "This directly impacts people, jobs, and upcoming technology!", "scene": 2},
-            {"hi": "अगर आप समय रहते इस बदलाव को समझ लें, तो आप भीड़ से काफी आगे रह सकते हैं।",
-             "en": "Understanding this shift early keeps you ahead of the curve!", "scene": 3},
-            {"hi": "ऐसी ही पूरी डिटेल वाली खबरें और रोज एक फ्री एआई टूल जानने के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
-             "en": "Subscribe to The Fact Engine for detailed news & free AI tools!", "scene": 4}
+            {"hi": hi_0, "en": en_0[:120], "scene": 0},
+            {"hi": hi_1, "en": en_1[:120], "scene": 1},
+            {"hi": hi_2, "en": en_2[:120], "scene": 1},
+            {"hi": hi_3, "en": en_3[:120], "scene": 2},
+            {"hi": hi_4, "en": en_4[:120], "scene": 3},
+            {"hi": "ऐसी ही पूरी जानकारी वाली खबरें और रोज एक फ्री एआई टूल हिंदी में पाने के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
+             "en": "Subscribe to The Fact Engine for full news & free AI tools!", "scene": 4}
         ],
-        "scenes": build_news_scenes(slot_idx, cat, clean_title, date_str)
+        "scenes": build_news_scenes(slot_idx, cat, clean_title, sents, entities, nums, date_str)
     }
 
 def build_ai_tool_episode(tool, date_str, date_compact):
