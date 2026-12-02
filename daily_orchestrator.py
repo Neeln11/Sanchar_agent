@@ -21,6 +21,8 @@ ALL_TEMPLATES = [
     "VOLT_LIME", "OCEAN_DEPTH", "COPPER_TECH", "FROST_INDIGO", "CRIMSON_PULSE"
 ]
 
+ANIM_MODES = ["SLIDE_LEFT", "ZOOM_IN", "SLIDE_UP", "SPLIT_WIPE", "DROP_BOUNCE", "PULSE_FLASH"]
+
 # News Pillar 1 & 2 RSS sources (including X/Twitter trending updates via Google News X index)
 NEWS_PILLAR_1_FEEDS = [
     ("WORLD NEWS", "http://feeds.bbci.co.uk/news/world/rss.xml", "hi-IN-SwaraNeural", "editorial"),
@@ -318,7 +320,26 @@ def build_news_scenes(slot_idx, category, title, sents, entities, nums, date_str
         "type": "HEADLINE_CARD", "pill": category, "heading": short[:32],
         "center_stat": key_stat[:10], "sub_line_1": s1[:34], "sub_line_2": s3[:38]
     }
-    return [s_spec, s_time, s_grid, s_wave, s_head]
+    s_steps = {
+        "type": "STEP_CARDS", "pill": "KEY POINTS", "heading": "3 THINGS THAT MATTER",
+        "items": [
+            {"title": entities[0][:24], "desc": s1[:32]},
+            {"title": entities[1][:24], "desc": s2[:32]},
+            {"title": "TAKEAWAY", "desc": s3[:32]},
+        ]
+    }
+    s_gauge = {
+        "type": "RADIAL_GAUGE", "pill": category, "heading": "TREND SIGNAL",
+        "percent": 82 + (slot_idx * 7) % 15, "center_val": key_stat[:10], "bottom_text": s1[:34]
+    }
+    day_seed = datetime.datetime.now().timetuple().tm_yday + slot_idx
+    combos = [
+        [s_spec, s_time, s_grid, s_wave, s_head],
+        [s_head, s_steps, s_gauge, s_grid, s_wave],
+        [s_steps, s_spec, s_wave, s_time, s_gauge],
+        [s_gauge, s_grid, s_steps, s_spec, s_head],
+    ]
+    return combos[day_seed % len(combos)]
 
 def build_news_episode(slot_idx, story, template, date_str, date_compact):
     cat = story["category"]
@@ -436,10 +457,17 @@ def run_cycle(plan_only=False):
     if tpl_1 == "UNMACHINE_GOLD":
         tpl_1 = ALL_TEMPLATES[(day_num * 3 + 2) % len(ALL_TEMPLATES)]
 
+    ep1 = build_news_episode(0, story_1, tpl_1, date_str, date_compact)
+    ep2 = build_news_episode(1, story_2, tpl_2, date_str, date_compact)
+    ep3 = build_ai_tool_episode(ai_tool, date_str, date_compact)
+    ep1["anim_mode"] = ANIM_MODES[(day_num * 3 + 0) % len(ANIM_MODES)]
+    ep2["anim_mode"] = ANIM_MODES[(day_num * 3 + 1) % len(ANIM_MODES)]
+    ep3["anim_mode"] = ANIM_MODES[(day_num * 3 + 2) % len(ANIM_MODES)]
+
     episodes = [
-        (build_news_episode(0, story_1, tpl_1, date_str, date_compact), story_1["category"], story_1["title"], story_1["summary"]),
-        (build_news_episode(1, story_2, tpl_2, date_str, date_compact), story_2["category"], story_2["title"], story_2["summary"]),
-        (build_ai_tool_episode(ai_tool, date_str, date_compact), "FREE AI TOOLS", f"Free AI Tool: {ai_tool['tool']} ({ai_tool['cost']})", ai_tool["en_body"]),
+        (ep1, story_1["category"], story_1["title"], story_1["summary"]),
+        (ep2, story_2["category"], story_2["title"], story_2["summary"]),
+        (ep3, "FREE AI TOOLS", f"Free AI Tool: {ai_tool['tool']} ({ai_tool['cost']})", ai_tool["en_body"]),
     ]
 
     if plan_only:

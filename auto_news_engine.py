@@ -516,6 +516,37 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.rounded_rectangle([120, 1055, 960, 1200], radius=20, fill=th["card"], outline=th["grid"], width=3)
         d.text((540, 1128), sc_cfg.get("bottom_text", "VERIFIED DAILY BRIEF")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
 
+    elif stype == "STEP_CARDS":
+        bar_prog = ease_out_cubic(lt / 1.5)
+        d.rounded_rectangle([120, 415, 960, 435], radius=10, fill=th["card"])
+        d.rounded_rectangle([120, 415, int(120 + 840 * bar_prog), 435], radius=10, fill=gold)
+        items = sc_cfg.get("items", [])[:3]
+        for idx, it in enumerate(items):
+            p = ease_out_cubic((lt - idx * 0.45) / 0.55)
+            if p > 0:
+                x_off = int((1.0 - p) * 240)
+                ry = 485 + idx * 235
+                d.rounded_rectangle([110 + x_off, ry, 970 + x_off, ry + 185], radius=22, fill=th["card"], outline=th["accent"] if idx != 0 else gold, width=4)
+                d.rounded_rectangle([140 + x_off, ry + 45, 235 + x_off, ry + 140], radius=16, fill=gold if idx == 0 else th["pill"])
+                d.text((188 + x_off, ry + 92), f"0{idx+1}", font=F["h2"], fill="#0D0D0D" if (idx == 0 or tpl_name == "UNMACHINE_GOLD") else "#FFFFFF", anchor="mm")
+                d.text((265 + x_off, ry + 68), str(it.get("title", ""))[:26], font=F["h3"], fill="#FFFFFF", anchor="lm")
+                d.text((265 + x_off, ry + 125), str(it.get("desc", ""))[:32], font=F["body"], fill=th["sub"], anchor="lm")
+
+    elif stype == "RADIAL_GAUGE":
+        cx, cy, rad = 540, 820, 290
+        pct = float(sc_cfg.get("percent", 88))
+        prog = ease_out_cubic(lt / 2.0)
+        d.arc([cx - rad, cy - rad, cx + rad, cy + rad], 180, 360, fill=th["grid"], width=34)
+        sweep = int(180 * (pct / 100.0) * prog)
+        d.arc([cx - rad, cy - rad, cx + rad, cy + rad], 180, 180 + sweep, fill=gold, width=34)
+        ang = math.radians(180 + sweep)
+        nx, ny = int(cx + (rad - 55) * math.cos(ang)), int(cy + (rad - 55) * math.sin(ang))
+        d.line([(cx, cy), (nx, ny)], fill="#FFFFFF", width=8)
+        d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=gold, outline="#FFFFFF", width=4)
+        d.text((cx, cy - 110), sc_cfg.get("center_val", f"{int(pct * prog)}%")[:10], font=F["huge"], fill="#FFFFFF", anchor="mm")
+        d.rounded_rectangle([130, 960, 950, 1130], radius=22, fill=th["card"], outline=gold, width=4)
+        d.text((540, 1045), sc_cfg.get("bottom_text", "KEY SHIFT IN 2026")[:34], font=F["h3"], fill="#FDE047", anchor="mm")
+
     # Bottom-left watermark + Bottom-right original animated EngineCore mascot
     d.text((85, 1690), "@thefact-engine", font=F["small"], fill="#9CA3AF", anchor="lm")
     mx, my = 920, 1650 + int(6 * math.sin(t_global * 3.0))
@@ -563,13 +594,44 @@ async def build_episode(spec_path):
         silent_mp4
     ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    anim_mode = spec.get("anim_mode", "SLIDE_LEFT")
     for f_i in range(total_frames):
         t_cur = f_i / FPS
         frame_bgr = draw_scene_frame(t_cur, scene_starts, spec)
-        for tt in transitions:
-            dt = t_cur - tt
-            if 0.0 <= dt < 0.12:
-                frame_bgr = np.clip(frame_bgr.astype(np.float32) + (1.0 - dt / 0.12) * 45.0, 0, 255).astype(np.uint8)
+        active_sc = 0
+        for sc in sorted(scene_starts.keys()):
+            if t_cur >= scene_starts[sc]:
+                active_sc = sc
+        dt = t_cur - scene_starts.get(active_sc, 0.0)
+        if 0.0 <= dt < 0.36:
+            p = ease_out_cubic(dt / 0.36)
+            if anim_mode == "SLIDE_LEFT":
+                dx = int((1.0 - p) * 280)
+                M = np.float32([[1, 0, dx], [0, 1, 0]])
+                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
+            elif anim_mode == "SLIDE_UP":
+                dy = int((1.0 - p) * 240)
+                M = np.float32([[1, 0, 0], [0, 1, dy]])
+                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
+            elif anim_mode == "ZOOM_IN":
+                sc_f = 0.86 + 0.14 * p
+                nw, nh = int(W * sc_f), int(H * sc_f)
+                rz = cv2.resize(frame_bgr, (nw, nh))
+                canvas = np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
+                x0, y0 = (W - nw) // 2, (H - nh) // 2
+                canvas[y0:y0 + nh, x0:x0 + nw] = rz
+                frame_bgr = canvas
+            elif anim_mode == "SPLIT_WIPE":
+                half = int((W // 2) * p)
+                canvas = np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
+                canvas[:, W // 2 - half:W // 2 + half] = frame_bgr[:, W // 2 - half:W // 2 + half]
+                frame_bgr = canvas
+            elif anim_mode == "DROP_BOUNCE":
+                dy = int(-(1.0 - p) * 200)
+                M = np.float32([[1, 0, 0], [0, 1, dy]])
+                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
+            elif anim_mode == "PULSE_FLASH":
+                frame_bgr = np.clip(frame_bgr.astype(np.float32) + (1.0 - p) * 48.0, 0, 255).astype(np.uint8)
         proc.stdin.write(frame_bgr.tobytes())
     proc.stdin.close()
     proc.wait()
