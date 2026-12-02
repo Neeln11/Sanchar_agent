@@ -332,12 +332,24 @@ def build_news_scenes(slot_idx, category, title, sents, entities, nums, date_str
         "type": "RADIAL_GAUGE", "pill": category, "heading": "TREND SIGNAL",
         "percent": 82 + (slot_idx * 7) % 15, "center_val": key_stat[:10], "bottom_text": s1[:34]
     }
+    s_vbars = {
+        "type": "VERTICAL_BARS", "pill": f"{category} COMPARISON", "heading": short[:30],
+        "cols": [
+            {"label": "PREVIOUS", "val": "OLD PACE", "ratio": 0.38, "color": [226, 232, 240]},
+            {"label": entities[0][:12], "val": key_stat[:12], "ratio": 0.88, "color": [250, 204, 21]}
+        ],
+        "bottom_text": s2[:34]
+    }
+    s_curve = {
+        "type": "LINE_CURVE", "pill": "TREND CURVE", "heading": f"{entities[0][:18]} MOMENTUM",
+        "x_labels": ["BEFORE", "SHIFT", date_str[:6]], "bottom_text": s3[:34]
+    }
     day_seed = datetime.datetime.now().timetuple().tm_yday + slot_idx
     combos = [
-        [s_spec, s_time, s_grid, s_wave, s_head],
-        [s_head, s_steps, s_gauge, s_grid, s_wave],
-        [s_steps, s_spec, s_wave, s_time, s_gauge],
-        [s_gauge, s_grid, s_steps, s_spec, s_head],
+        [s_spec, s_time, s_vbars, s_grid, s_wave],
+        [s_head, s_steps, s_curve, s_vbars, s_grid],
+        [s_steps, s_spec, s_vbars, s_time, s_gauge],
+        [s_vbars, s_grid, s_steps, s_curve, s_head],
     ]
     return combos[day_seed % len(combos)]
 
@@ -429,11 +441,12 @@ def build_ai_tool_episode(tool, date_str, date_compact):
                 "stat_badge": tool["cost"][:18], "bottom_text": tool["where"][:34]
             },
             {
-                "type": "BAR_CHART", "pill": "MONTHLY SAVINGS", "heading": "PAID VS FREE TOOL",
-                "bars": [
-                    {"label": tool["replaces"][:28], "value_text": "PAID PLAN", "ratio": 0.90, "color": [239, 68, 68]},
-                    {"label": tname[:28], "value_text": "RS 0 FREE!", "ratio": 0.25, "color": [250, 204, 21]}
-                ]
+                "type": "VERTICAL_BARS", "pill": "MONTHLY SAVINGS", "heading": "PAID VS FREE TOOL",
+                "cols": [
+                    {"label": "PAID AI", "val": "RS 1,999/MO", "ratio": 0.90, "color": [226, 232, 240]},
+                    {"label": tname[:12], "val": "RS 0 FREE!", "ratio": 0.22, "color": [250, 204, 21]}
+                ],
+                "bottom_text": f"TRY FREE AT {tool['where'][:20]}"
             }
         ]
     }

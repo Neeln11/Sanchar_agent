@@ -406,19 +406,42 @@ def draw_scene_frame(t_global, scene_starts, spec):
         bars = sc_cfg["bars"][:3]
         for i, b in enumerate(bars):
             y0 = 460 + i * 240
-            prog = ease_out_cubic((lt - i * 0.9) / 1.1)
-            d.text((140, y0), b["label"][:32], font=F["h3"], fill="#E2E8F0", anchor="lm")
-            d.rounded_rectangle([140, y0 + 35, 940, y0 + 120], radius=16, fill=th["card"])
+            prog = ease_out_cubic((lt - i * 0.65) / 0.9)
+            d.text((140, y0), b["label"][:30], font=F["h3"], fill="#E2E8F0", anchor="lm")
+            d.rounded_rectangle([140, y0 + 35, 940, y0 + 120], radius=16, fill=th["card"], outline=th["grid"], width=2)
             if prog > 0:
-                bw = max(40, int(780 * float(b["ratio"]) * prog))
+                bw = max(50, int(780 * float(b["ratio"]) * prog))
                 col = tuple(b.get("color", list(th["accent"])))
                 d.rounded_rectangle([140, y0 + 35, 140 + bw, y0 + 120], radius=16, fill=col)
-                if prog > 0.6:
-                    vtxt = b["value_text"][:14]
-                    if bw > 460:
-                        d.text((140 + bw - 20, y0 + 78), vtxt, font=F["h3"], fill="#0F172A", anchor="rm")
+                if prog > 0.55:
+                    vtxt = b["value_text"][:16]
+                    if bw > 440:
+                        d.text((140 + bw - 22, y0 + 78), vtxt, font=F["h3"], fill="#0D0D0D", anchor="rm")
                     else:
                         d.text((160 + bw, y0 + 78), vtxt, font=F["h3"], fill="#FFFFFF", anchor="lm")
+
+    elif stype == "VERTICAL_BARS":
+        cols = sc_cfg.get("cols", [])[:3]
+        base_y, max_h = 1040, 480
+        for gy in range(base_y - max_h, base_y, 120):
+            d.line([(130, gy), (950, gy)], fill=th["grid"], width=2)
+        d.line([(120, base_y), (960, base_y)], fill="#94A3B8", width=4)
+        n = max(1, len(cols))
+        bw = 180 if n == 2 else 145
+        spacing = 320 if n == 2 else 250
+        start_cx = 540 - ((n - 1) * spacing) // 2
+        for i, c in enumerate(cols):
+            cx = start_cx + i * spacing
+            p = ease_out_cubic((lt - i * 0.35) / 0.85)
+            h = max(24, int(max_h * float(c.get("ratio", 0.7)) * p))
+            col = tuple(c.get("color", [250, 204, 21] if i == n - 1 else [226, 232, 240]))
+            d.rounded_rectangle([cx - bw // 2, base_y - h, cx + bw // 2, base_y], radius=16, fill=col)
+            if p > 0.5:
+                d.text((cx, base_y - h - 38), str(c.get("val", ""))[:14], font=F["h3"], fill="#FACC15" if i == n - 1 else "#FFFFFF", anchor="mm")
+            d.text((cx, base_y + 42), str(c.get("label", ""))[:14], font=F["tag"], fill="#CBD5E1", anchor="mm")
+        if sc_cfg.get("bottom_text"):
+            d.rounded_rectangle([140, 1135, 940, 1225], radius=18, fill=th["card"], outline=gold, width=3)
+            d.text((540, 1180), sc_cfg["bottom_text"][:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
 
     elif stype == "TIMELINE":
         steps = sc_cfg["steps"][:3]
@@ -457,19 +480,22 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.text((540, 1125), sc_cfg.get("bottom_text", "VERIFIED SHIFT IN 2026")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
 
     elif stype == "LINE_CURVE":
-        ox, oy, gw, gh = 150, 1080, 780, 580
+        ox, oy, gw, gh = 150, 1020, 780, 500
         d.line([(ox, oy - gh), (ox, oy), (ox + gw, oy)], fill="#94A3B8", width=5)
-        for gy in range(oy - gh, oy, 145):
+        for gy in range(oy - gh, oy, 125):
             d.line([(ox, gy), (ox + gw, gy)], fill=th["grid"], width=2)
-        prog = ease_out_cubic(lt / 3.0)
+        prog = ease_out_cubic(lt / 2.4)
         steps = max(2, int(50 * prog))
-        pts = [(int(ox + (s / 49.0) * gw), int(oy - ((s / 49.0) ** 1.8) * (gh - 50))) for s in range(steps)]
+        pts = [(int(ox + (s / 49.0) * gw), int(oy - ((s / 49.0) ** 1.7) * (gh - 50))) for s in range(steps)]
         if len(pts) >= 2:
-            d.line(pts, fill=th["accent"], width=12)
+            d.line(pts, fill=gold, width=12)
             ex, ey = pts[-1]
             d.ellipse([ex - 16, ey - 16, ex + 16, ey + 16], fill=gold, outline="#FFFFFF", width=4)
-        d.rounded_rectangle([160, 1140, 920, 1240], radius=20, fill=th["card"], outline=gold, width=3)
-        d.text((540, 1190), sc_cfg.get("bottom_text", "RAPID GROWTH TRAJECTORY")[:34], font=F["h3"], fill="#FDE047", anchor="mm")
+        x_labels = sc_cfg.get("x_labels", ["START", "MID", "NOW"])[:3]
+        for xi, xl in enumerate(x_labels):
+            d.text((ox + int(xi * gw / 2), oy + 42), str(xl)[:12], font=F["small"], fill="#9CA3AF", anchor="mm")
+        d.rounded_rectangle([160, 1115, 920, 1215], radius=20, fill=th["card"], outline=gold, width=3)
+        d.text((540, 1165), sc_cfg.get("bottom_text", "RAPID GROWTH TRAJECTORY")[:34], font=F["h3"], fill="#FDE047", anchor="mm")
 
     elif stype == "SPEC_TABLE":
         num_wm = sc_cfg.get("watermark", f"{active + 1:02d}")[:3]
