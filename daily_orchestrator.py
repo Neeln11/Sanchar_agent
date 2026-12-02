@@ -19,14 +19,16 @@ ALL_TEMPLATES = [
     "VOLT_LIME", "OCEAN_DEPTH", "COPPER_TECH", "FROST_INDIGO", "CRIMSON_PULSE"
 ]
 
-# News Pillar 1 & 2 RSS sources for the Smart Content Brain
+# News Pillar 1 & 2 RSS sources (including X/Twitter trending updates via Google News X index)
 NEWS_PILLAR_1_FEEDS = [
     ("WORLD NEWS", "http://feeds.bbci.co.uk/news/world/rss.xml", "hi-IN-SwaraNeural", "editorial"),
+    ("X TRENDING", "https://news.google.com/rss/search?q=site:x.com+OR+%22on+X%22+world+news+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "hi-IN-SwaraNeural", "editorial"),
     ("SCIENCE",    "https://www.sciencedaily.com/rss/all.xml", "hi-IN-SwaraNeural", "science"),
 ]
 
 NEWS_PILLAR_2_FEEDS = [
     ("AI & TECH",  "https://www.wired.com/feed/tag/ai/latest/rss", "hi-IN-SwaraNeural", "science"),
+    ("X AI BUZZ",  "https://news.google.com/rss/search?q=site:x.com+AI+tool+OR+model+launch+when:3d&hl=en-IN&gl=IN&ceid=IN:en", "hi-IN-SwaraNeural", "science"),
     ("ECONOMY",    "http://feeds.bbci.co.uk/news/business/rss.xml", "hi-IN-SwaraNeural", "psychology"),
     ("TECH & CS",  "https://feeds.arstechnica.com/arstechnica/technology-lab", "hi-IN-SwaraNeural", "editorial"),
 ]
@@ -234,14 +236,25 @@ def build_news_scenes(slot_idx, category, title, date_str):
         "percent": 85 + (slot_idx * 4), "sub_label": f"{category} IMPACT",
         "bottom_text": f"TRENDING WORLDWIDE • {date_str}"
     }
+    s_time = {
+        "type": "TIMELINE", "pill": "FULL BREAKDOWN", "heading": "HOW IT HAPPENED",
+        "steps": [
+            {"title": "1. THE TRIGGER", "desc": short[:32], "color": [250, 204, 21]},
+            {"title": "2. WHY IT MATTERS", "desc": f"Direct impact on {category}", "color": [56, 189, 248]},
+            {"title": "3. WHAT NEXT", "desc": f"Key shift in {date_str}", "color": [16, 185, 129]},
+        ]
+    }
     if slot_idx == 0:
-        return [s_spec, s_grid, s_bar, s_wave]
-    return [s_spec, s_donut, s_wave, s_grid]
+        return [s_spec, s_time, s_grid, s_bar, s_wave]
+    return [s_spec, s_time, s_donut, s_wave, s_grid]
 
 def build_news_episode(slot_idx, story, template, date_str, date_compact):
     cat = story["category"]
     clean_title = "".join(ch for ch in story["title"] if ord(ch) < 128).strip()[:64] or f"Top {cat} Update"
-    summary = story["summary"]
+    summary = story["summary"] or clean_title
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", summary) if len(s.strip()) > 12]
+    part1 = sentences[0][:150] if len(sentences) >= 1 else summary[:140]
+    part2 = sentences[1][:150] if len(sentences) >= 2 else f"Experts note this {cat.lower()} update is trending across X and global media."
     ep_id = f"DAILY_{date_compact}_{slot_idx+1:02d}_{cat.replace(' ', '_').replace('&', 'AND')}"
     return {
         "id": ep_id,
@@ -251,14 +264,18 @@ def build_news_episode(slot_idx, story, template, date_str, date_compact):
         "voice": story["voice"],
         "bgm": story["bgm"],
         "phrases": [
-            {"hi": f"आज {date_str} की बड़ी {cat} खबर: {clean_title}!",
-             "en": f"Today {date_str} {cat} news: {clean_title}!", "scene": 0},
-            {"hi": "दुनिया भर के एक्सपर्ट्स इस बड़े बदलाव पर नजर रखे हुए हैं क्योंकि इसका असर सीधा आम लोगों और मार्केट पर पड़ेगा।",
-             "en": "Experts worldwide are watching this major shift closely!", "scene": 1},
-            {"hi": f"मुख्य बात यह है: {summary[:140] if summary else clean_title}।",
-             "en": f"Key takeaway: {summary[:110] if summary else clean_title}.", "scene": 2},
-            {"hi": "रोजाना दो बड़ी खबरें और एक फ्री एआई टूल जानने के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
-             "en": "Subscribe to The Fact Engine for daily news & free AI tools!", "scene": 3}
+            {"hi": f"आज {date_str} की बड़ी {cat} खबर जो एक्स और ग्लोबल मीडिया पर ट्रेंड कर रही है: {clean_title}!",
+             "en": f"Today {date_str} {cat} breaking update: {clean_title}!", "scene": 0},
+            {"hi": f"आइए इसे पूरा विस्तार से समझते हैं। सबसे पहले, असल में हुआ क्या है: {part1}",
+             "en": f"Let's break it down in full detail: {part1[:110]}", "scene": 1},
+            {"hi": f"दूसरा अहम पहलू यह है: {part2}",
+             "en": f"Second key point: {part2[:110]}", "scene": 1},
+            {"hi": "इसका सीधा असर आम लोगों, इंडस्ट्री, जॉब्स और आने वाली टेक्नोलॉजी पर पड़ने वाला है।",
+             "en": "This directly impacts people, jobs, and upcoming technology!", "scene": 2},
+            {"hi": "अगर आप समय रहते इस बदलाव को समझ लें, तो आप भीड़ से काफी आगे रह सकते हैं।",
+             "en": "Understanding this shift early keeps you ahead of the curve!", "scene": 3},
+            {"hi": "ऐसी ही पूरी डिटेल वाली खबरें और रोज एक फ्री एआई टूल जानने के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
+             "en": "Subscribe to The Fact Engine for detailed news & free AI tools!", "scene": 4}
         ],
         "scenes": build_news_scenes(slot_idx, cat, clean_title, date_str)
     }
@@ -275,11 +292,15 @@ def build_ai_tool_episode(tool, date_str, date_compact):
         "bgm": "science",
         "phrases": [
             {"hi": tool["hi_hook"], "en": tool["en_hook"], "scene": 0},
-            {"hi": tool["hi_body"], "en": tool["en_body"], "scene": 1},
-            {"hi": f"इसे आप सीधे {tool['where']} पर बिना किसी सब्सक्रिप्शन के फ्री इस्तेमाल कर सकते हैं।",
-             "en": f"Try it free at {tool['where']} with zero fees!", "scene": 2},
-            {"hi": "रोजाना एक नया फ्री एआई टूल और बड़ी खबरें हिंदी में पाने के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
-             "en": "Subscribe to The Fact Engine for daily free AI tools!", "scene": 3}
+            {"hi": f"चलिए स्टेप बाय स्टेप समझते हैं कि {tname} काम कैसे करता है और इसे फ्री में कैसे इस्तेमाल करें।",
+             "en": f"Let's see step-by-step how {tname} works for free!", "scene": 1},
+            {"hi": f"स्टेप वन: अपने ब्राउजर में {tool['where']} खोलें और अपने गूगल या फ्री अकाउंट से साइन इन करें।",
+             "en": f"Step 1: Open {tool['where']} and sign in free.", "scene": 1},
+            {"hi": tool["hi_body"], "en": tool["en_body"], "scene": 2},
+            {"hi": "स्टूडेंट्स, डेवलपर्स, क्रिएटर्स और ऑफिस वर्क के लिए यह टूल हर महीने हजारों रुपये बचा सकता है।",
+             "en": "Students, creators & devs can save thousands every month!", "scene": 3},
+            {"hi": "ऐसे ही रोज एक नया फ्री एआई टूल और बड़ी खबरें डिटेल में पाने के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
+             "en": "Subscribe to The Fact Engine for daily free AI tools!", "scene": 4}
         ],
         "scenes": [
             {
@@ -291,6 +312,14 @@ def build_ai_tool_episode(tool, date_str, date_compact):
                     {"k": "WHERE", "v": tool["where"][:24]}
                 ],
                 "badge": tool["badge"][:22]
+            },
+            {
+                "type": "TIMELINE", "pill": "STEP BY STEP", "heading": f"HOW TO USE {tname[:18]}",
+                "steps": [
+                    {"title": "STEP 1: OPEN LINK", "desc": tool["where"][:32], "color": [250, 204, 21]},
+                    {"title": "STEP 2: FREE LOGIN", "desc": "Zero credit card needed", "color": [56, 189, 248]},
+                    {"title": "STEP 3: RUN WORKFLOW", "desc": tool["badge"][:32], "color": [16, 185, 129]},
+                ]
             },
             {
                 "type": "GRID_2X2", "pill": "KEY FEATURES", "heading": f"WHY {tname[:18]}",
