@@ -1,5 +1,6 @@
 import argparse
 import datetime
+import html
 import json
 import os
 import re
@@ -171,12 +172,13 @@ def fetch_full_article_text(url, fallback_summary):
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=12) as resp:
             html_txt = resp.read().decode("utf-8", errors="ignore")
+        html_txt = re.sub(r"<(header|nav|footer|script|style|aside)[^>]*>.*?</\1>", " ", html_txt, flags=re.IGNORECASE | re.DOTALL)
         paras = re.findall(r"<p[^>]*>(.*?)</p>", html_txt, flags=re.IGNORECASE | re.DOTALL)
         cleaned = []
         for p in paras:
-            txt = re.sub(r"<[^>]+>", "", p)
+            txt = html.unescape(re.sub(r"<[^>]+>", "", p))
             txt = re.sub(r"\s+", " ", txt).strip()
-            if len(txt) >= 55 and not any(bad in txt.lower() for bad in ("cookie", "subscribe", "sign up", "privacy policy", "copyright")):
+            if len(txt) >= 55 and not any(bad in txt.lower() for bad in ("cookie", "subscribe", "sign up", "privacy policy", "copyright", "skip to content", "bbc homepage", "your account")):
                 cleaned.append(txt)
             if sum(len(c) for c in cleaned) > 1600:
                 break
