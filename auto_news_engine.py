@@ -573,6 +573,180 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.rounded_rectangle([130, 960, 950, 1130], radius=22, fill=th["card"], outline=gold, width=4)
         d.text((540, 1045), sc_cfg.get("bottom_text", "KEY SHIFT IN 2026")[:34], font=F["h3"], fill="#FDE047", anchor="mm")
 
+    elif stype == "AREA_CHART":
+        ox, oy, gw, gh = 140, 1010, 800, 480
+        for gy in range(oy - gh, oy, 120):
+            d.line([(ox, gy), (ox + gw, gy)], fill=th["grid"], width=2)
+        prog = ease_out_cubic(lt / 2.2)
+        steps = max(2, int(45 * prog))
+        pts = [(int(ox + (s / 44.0) * gw), int(oy - ((s / 44.0) ** 1.5) * (gh - 60))) for s in range(steps)]
+        if len(pts) >= 2:
+            poly = [(ox, oy)] + pts + [(pts[-1][0], oy)]
+            d.polygon(poly, fill=th["card"])
+            d.line(pts, fill=gold, width=10)
+            ex, ey = pts[-1]
+            d.ellipse([ex - 14, ey - 14, ex + 14, ey + 14], fill="#FFFFFF", outline=gold, width=4)
+        d.line([(ox, oy), (ox + gw, oy)], fill="#94A3B8", width=4)
+        d.rounded_rectangle([150, 1090, 930, 1190], radius=18, fill=th["card"], outline=gold, width=3)
+        d.text((540, 1140), sc_cfg.get("bottom_text", "EXPONENTIAL SHIFT")[:34], font=F["h3"], fill="#FACC15", anchor="mm")
+
+    elif stype == "MULTI_LINE":
+        ox, oy, gw, gh = 140, 1000, 800, 480
+        for gy in range(oy - gh, oy, 120):
+            d.line([(ox, gy), (ox + gw, gy)], fill=th["grid"], width=2)
+        d.line([(ox, oy - gh), (ox, oy), (ox + gw, oy)], fill="#94A3B8", width=4)
+        prog = ease_out_cubic(lt / 2.2)
+        steps = max(2, int(40 * prog))
+        pts1 = [(int(ox + (s / 39.0) * gw), int(oy - (0.2 + 0.35 * (s / 39.0)) * gh)) for s in range(steps)]
+        pts2 = [(int(ox + (s / 39.0) * gw), int(oy - (0.1 + 0.82 * ((s / 39.0) ** 1.4)) * gh)) for s in range(steps)]
+        if len(pts1) >= 2:
+            d.line(pts1, fill=(148, 163, 184), width=8)
+            d.line(pts2, fill=gold, width=11)
+        d.rounded_rectangle([160, 1065, 510, 1130], radius=14, fill=th["card"], outline=(148, 163, 184), width=2)
+        d.text((335, 1098), sc_cfg.get("l1", "OLD WAY")[:16], font=F["tag"], fill="#CBD5E1", anchor="mm")
+        d.rounded_rectangle([570, 1065, 920, 1130], radius=14, fill=gold)
+        d.text((745, 1098), sc_cfg.get("l2", "NEW SHIFT")[:16], font=F["tag"], fill="#0D0D0D", anchor="mm")
+
+    elif stype == "SCATTER_PLOT":
+        ox, oy, gw, gh = 150, 1010, 780, 500
+        d.line([(ox, oy - gh // 2), (ox + gw, oy - gh // 2)], fill=th["grid"], width=3)
+        d.line([(ox + gw // 2, oy - gh), (ox + gw // 2, oy)], fill=th["grid"], width=3)
+        d.rectangle([ox, oy - gh, ox + gw, oy], outline="#94A3B8", width=3)
+        dots = sc_cfg.get("dots", [("A", 0.25, 0.3), ("B", 0.45, 0.55), ("C", 0.82, 0.85)])[:4]
+        for i, (lbl, rx, ry) in enumerate(dots):
+            p = ease_out_cubic((lt - i * 0.35) / 0.6)
+            if p > 0:
+                px, py = int(ox + rx * gw), int(oy - ry * gh)
+                r = int((22 + i * 6) * p)
+                col = gold if i == len(dots) - 1 else th["accent"]
+                d.ellipse([px - r, py - r, px + r, py + r], fill=col, outline="#FFFFFF", width=3)
+                d.text((px, py - r - 24), str(lbl)[:14], font=F["small"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "FUNNEL_CHART":
+        stages = sc_cfg.get("stages", [("AWARENESS", "100%"), ("ADOPTION", "65%"), ("DAILY USE", "40%")])[:3]
+        widths = [760, 560, 380]
+        for i, (lbl, val) in enumerate(stages):
+            p = ease_out_cubic((lt - i * 0.4) / 0.6)
+            if p > 0:
+                w_cur = int(widths[i] * p)
+                y0 = 490 + i * 210
+                col = gold if i == 2 else (th["accent"] if i == 1 else th["pill"])
+                d.rounded_rectangle([540 - w_cur // 2, y0, 540 + w_cur // 2, y0 + 150], radius=22, fill=col, outline="#FFFFFF", width=3)
+                tc = "#0D0D0D" if (i == 2 or (i == 0 and tpl_name == "UNMACHINE_GOLD")) else "#FFFFFF"
+                d.text((540, y0 + 52), str(lbl)[:22], font=F["h3"], fill=tc, anchor="mm")
+                d.text((540, y0 + 106), str(val)[:18], font=F["body"], fill=tc, anchor="mm")
+
+    elif stype == "PIE_SPLIT":
+        cx, cy, rad = 540, 710, 230
+        pct = float(sc_cfg.get("percent", 72))
+        prog = ease_out_cubic(lt / 1.8)
+        ang = int(360 * (pct / 100.0) * prog)
+        d.pieslice([cx - rad, cy - rad, cx + rad, cy + rad], 0, 360, fill=th["card"], outline="#FFFFFF", width=4)
+        if ang > 0:
+            d.pieslice([cx - rad, cy - rad, cx + rad, cy + rad], -90, -90 + ang, fill=gold, outline="#FFFFFF", width=4)
+        d.text((cx, cy + 290), sc_cfg.get("label", f"{int(pct)}% MAJORITY")[:28], font=F["h2"], fill="#FACC15", anchor="mm")
+        d.rounded_rectangle([140, 1075, 940, 1185], radius=18, fill=th["card"], outline=th["grid"], width=3)
+        d.text((540, 1130), sc_cfg.get("bottom_text", "KEY RATIO IN 2026")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "STACKED_BAR":
+        segs = sc_cfg.get("segs", [("CORE", 0.55), ("GROWTH", 0.30), ("OTHER", 0.15)])[:3]
+        cols = [gold, th["accent"], (148, 163, 184)]
+        prog = ease_out_cubic(lt / 1.5)
+        x_cur = 120
+        total_w = 840
+        for i, (lbl, ratio) in enumerate(segs):
+            sw = int(total_w * float(ratio) * prog)
+            if sw > 10:
+                d.rounded_rectangle([x_cur, 610, x_cur + sw - 6, 760], radius=14, fill=cols[i])
+            ry = 850 + i * 115
+            d.rounded_rectangle([140, ry, 940, ry + 85], radius=16, fill=th["card"], outline=cols[i], width=3)
+            d.text((180, ry + 42), str(lbl)[:22], font=F["h3"], fill="#FFFFFF", anchor="lm")
+            d.text((900, ry + 42), f"{int(float(ratio) * 100)}%", font=F["h3"], fill=gold if i == 0 else "#CBD5E1", anchor="rm")
+
+    elif stype == "STAT_TRIO":
+        stats = sc_cfg.get("stats", [("01", "FAST"), ("02", "FREE"), ("03", "2026")])[:3]
+        for i, (big, sub) in enumerate(stats):
+            p = ease_out_cubic((lt - i * 0.3) / 0.5)
+            if p > 0:
+                x0 = 90 + i * 310
+                d.rounded_rectangle([x0, 560, x0 + 280, 960], radius=24, fill=th["card"], outline=gold if i == 1 else th["accent"], width=4)
+                d.text((x0 + 140, 710), str(big)[:8], font=F["title"], fill=gold if i == 1 else "#FFFFFF", anchor="mm")
+                d.text((x0 + 140, 845), str(sub)[:14], font=F["h3"], fill="#CBD5E1", anchor="mm")
+
+    elif stype == "PROS_CONS":
+        pros = sc_cfg.get("pros", ["FASTER", "FREE", "GLOBAL"])[:3]
+        cons = sc_cfg.get("cons", ["COMPLEX", "NEW", "CHANGING"])[:3]
+        d.rounded_rectangle([90, 460, 515, 1110], radius=24, fill=(14, 42, 32), outline=(16, 185, 129), width=4)
+        d.text((302, 535), "PROS", font=F["h2"], fill="#34D399", anchor="mm")
+        d.rounded_rectangle([565, 460, 990, 1110], radius=24, fill=(44, 20, 24), outline=(239, 68, 68), width=4)
+        d.text((777, 535), "CHALLENGES", font=F["h2"], fill="#FCA5A5", anchor="mm")
+        for i in range(3):
+            p = ease_out_cubic((lt - i * 0.35) / 0.5)
+            if p > 0:
+                d.text((302, 665 + i * 125), f"+ {pros[i][:16]}", font=F["body"], fill="#FFFFFF", anchor="mm")
+                d.text((777, 665 + i * 125), f"- {cons[i][:16]}", font=F["body"], fill="#E2E8F0", anchor="mm")
+
+    elif stype == "QUOTE_CARD":
+        p = ease_out_cubic(lt / 0.8)
+        d.rounded_rectangle([100, 490, 980, 1080], radius=28, fill=th["card"], outline=gold, width=5)
+        d.text((165, 575), "\"", font=F["huge"], fill=gold, anchor="mm")
+        q1 = sc_cfg.get("line1", sc_cfg["heading"])[:30]
+        q2 = sc_cfg.get("line2", "KEY INSIGHT IN 2026")[:32]
+        if p > 0.2:
+            d.text((540, 730), q1, font=F["h2"], fill="#FFFFFF", anchor="mm")
+            d.text((540, 825), q2, font=F["h3"], fill=th["sub"], anchor="mm")
+        d.rounded_rectangle([320, 960, 760, 1030], radius=16, fill=gold)
+        d.text((540, 995), sc_cfg.get("source", "VERIFIED REPORT")[:22], font=F["tag"], fill="#0D0D0D", anchor="mm")
+
+    elif stype == "CHECKLIST_ANIM":
+        items = sc_cfg.get("items", ["VERIFIED", "FAST", "FREE", "2026 READY"])[:4]
+        for i, txt in enumerate(items):
+            p = ease_out_cubic((lt - i * 0.4) / 0.5)
+            ry = 470 + i * 165
+            d.rounded_rectangle([120, ry, 960, ry + 125], radius=20, fill=th["card"], outline=gold if p > 0.5 else th["grid"], width=3)
+            d.ellipse([160, ry + 32, 220, ry + 92], fill=gold if p > 0.5 else th["grid"])
+            if p > 0.5:
+                d.text((190, ry + 62), "OK", font=F["small"], fill="#0D0D0D", anchor="mm")
+            d.text((260, ry + 62), str(txt)[:28], font=F["h3"], fill="#FFFFFF", anchor="lm")
+
+    elif stype == "RANKING_LEADERBOARD":
+        ranks = sc_cfg.get("ranks", [("TOP PICK", 0.92), ("RUNNER UP", 0.70), ("BASELINE", 0.45)])[:3]
+        medals = [gold, (203, 213, 225), (217, 119, 6)]
+        for i, (lbl, ratio) in enumerate(ranks):
+            p = ease_out_cubic((lt - i * 0.4) / 0.7)
+            ry = 490 + i * 215
+            d.rounded_rectangle([110, ry, 970, ry + 165], radius=22, fill=th["card"], outline=medals[i], width=4)
+            d.ellipse([145, ry + 38, 235, ry + 128], fill=medals[i])
+            d.text((190, ry + 83), f"#{i+1}", font=F["h2"], fill="#0D0D0D", anchor="mm")
+            d.text((270, ry + 55), str(lbl)[:24], font=F["h3"], fill="#FFFFFF", anchor="lm")
+            bw = max(30, int(620 * float(ratio) * p))
+            d.rounded_rectangle([270, ry + 100, 270 + bw, ry + 132], radius=10, fill=medals[i])
+
+    elif stype == "MILESTONE_ROADMAP":
+        nodes = sc_cfg.get("nodes", ["BEFORE", "TODAY", "NEXT"])[:3]
+        d.line([(200, 740), (880, 740)], fill=th["grid"], width=10)
+        prog = ease_out_cubic(lt / 2.0)
+        d.line([(200, 740), (int(200 + 680 * prog), 740)], fill=gold, width=10)
+        for i, lbl in enumerate(nodes):
+            nx = 200 + i * 340
+            active_n = prog >= (i * 0.45)
+            d.ellipse([nx - 42, 740 - 42, nx + 42, 740 + 42], fill=gold if active_n else th["card"], outline="#FFFFFF", width=5)
+            d.text((nx, 740), f"0{i+1}", font=F["h3"], fill="#0D0D0D" if active_n else "#FFFFFF", anchor="mm")
+            d.text((nx, 855), str(lbl)[:14], font=F["h3"], fill="#FFFFFF", anchor="mm")
+        d.rounded_rectangle([150, 1000, 930, 1130], radius=20, fill=th["card"], outline=gold, width=3)
+        d.text((540, 1065), sc_cfg.get("bottom_text", "2026 TIMELINE")[:34], font=F["h3"], fill="#FACC15", anchor="mm")
+
+    elif stype == "COUNTER_FLIP":
+        cx, cy = 540, 710
+        prog = ease_out_cubic(lt / 1.8)
+        target = int(sc_cfg.get("target", 100))
+        suffix = sc_cfg.get("suffix", "%")
+        d.rounded_rectangle([160, 500, 920, 920], radius=34, fill=th["card"], outline=gold, width=6)
+        d.text((cx, cy - 35), f"{int(target * prog)}{suffix}", font=F["huge"], fill="#FACC15", anchor="mm")
+        d.text((cx, cy + 95), sc_cfg.get("sub_label", "VERIFIED METRIC")[:24], font=F["h2"], fill="#FFFFFF", anchor="mm")
+        d.rounded_rectangle([150, 1005, 930, 1125], radius=18, fill=th["card"], outline=th["accent"], width=3)
+        d.text((540, 1065), sc_cfg.get("bottom_text", "KEY 2026 MILESTONE")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
+
     # Bottom-left watermark + Bottom-right original animated EngineCore mascot
     d.text((85, 1690), "@thefact-engine", font=F["small"], fill="#9CA3AF", anchor="lm")
     mx, my = 920, 1650 + int(6 * math.sin(t_global * 3.0))
@@ -656,6 +830,25 @@ async def build_episode(spec_path):
                 dy = int(-(1.0 - p) * 200)
                 M = np.float32([[1, 0, 0], [0, 1, dy]])
                 frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
+            elif anim_mode == "SLIDE_RIGHT":
+                dx = int(-(1.0 - p) * 280)
+                M = np.float32([[1, 0, dx], [0, 1, 0]])
+                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
+            elif anim_mode == "SLIDE_DOWN":
+                dy = int(-(1.0 - p) * 240)
+                M = np.float32([[1, 0, 0], [0, 1, dy]])
+                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
+            elif anim_mode == "ZOOM_OUT":
+                sc_f = 1.14 - 0.14 * p
+                nw, nh = int(W * sc_f), int(H * sc_f)
+                rz = cv2.resize(frame_bgr, (nw, nh))
+                x0, y0 = (nw - W) // 2, (nh - H) // 2
+                frame_bgr = rz[y0:y0 + H, x0:x0 + W]
+            elif anim_mode == "IRIS_CIRCLE":
+                mask = np.zeros((H, W), dtype=np.uint8)
+                cv2.circle(mask, (W // 2, H // 2), max(10, int(1200 * p)), 255, -1)
+                bg_c = np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
+                frame_bgr = np.where(mask[:, :, None] == 255, frame_bgr, bg_c)
             elif anim_mode == "PULSE_FLASH":
                 frame_bgr = np.clip(frame_bgr.astype(np.float32) + (1.0 - p) * 48.0, 0, 255).astype(np.uint8)
         proc.stdin.write(frame_bgr.tobytes())

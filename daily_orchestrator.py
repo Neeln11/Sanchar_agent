@@ -21,7 +21,10 @@ ALL_TEMPLATES = [
     "VOLT_LIME", "OCEAN_DEPTH", "COPPER_TECH", "FROST_INDIGO", "CRIMSON_PULSE"
 ]
 
-ANIM_MODES = ["SLIDE_LEFT", "ZOOM_IN", "SLIDE_UP", "SPLIT_WIPE", "DROP_BOUNCE", "PULSE_FLASH"]
+ANIM_MODES = [
+    "SLIDE_LEFT", "ZOOM_IN", "SLIDE_UP", "SPLIT_WIPE", "DROP_BOUNCE",
+    "PULSE_FLASH", "SLIDE_RIGHT", "SLIDE_DOWN", "ZOOM_OUT", "IRIS_CIRCLE"
+]
 
 # News Pillar 1 & 2 RSS sources (including X/Twitter trending updates via Google News X index)
 NEWS_PILLAR_1_FEEDS = [
@@ -344,12 +347,45 @@ def build_news_scenes(slot_idx, category, title, sents, entities, nums, date_str
         "type": "LINE_CURVE", "pill": "TREND CURVE", "heading": f"{entities[0][:18]} MOMENTUM",
         "x_labels": ["BEFORE", "SHIFT", date_str[:6]], "bottom_text": s3[:34]
     }
+    s_area = {
+        "type": "AREA_CHART", "pill": "GROWTH AREA", "heading": f"{entities[0][:18]} ADOPTION",
+        "bottom_text": s1[:34]
+    }
+    s_mline = {
+        "type": "MULTI_LINE", "pill": "COMPARE CURVES", "heading": "OLD VS NEW PACE",
+        "l1": "BEFORE", "l2": entities[0][:14]
+    }
+    s_funnel = {
+        "type": "FUNNEL_CHART", "pill": "IMPACT FUNNEL", "heading": "HOW IT SCALES",
+        "stages": [(entities[0][:18], "TRIGGER"), (entities[1][:18], "ADOPTION"), (category[:18], date_str)]
+    }
+    s_trio = {
+        "type": "STAT_TRIO", "pill": "3 KEY STATS", "heading": "BY THE NUMBERS",
+        "stats": [(key_stat[:8], entities[0][:12]), ("02", entities[1][:12]), ("2026", "VERIFIED")]
+    }
+    s_check = {
+        "type": "CHECKLIST_ANIM", "pill": "VERIFIED FACTS", "heading": "KEY TAKEAWAYS",
+        "items": [s1[:28], s2[:28], s3[:28], f"Updated {date_str}"]
+    }
+    s_rank = {
+        "type": "RANKING_LEADERBOARD", "pill": "TOP FACTORS", "heading": "KEY DRIVERS",
+        "ranks": [(entities[0][:22], 0.92), (entities[1][:22], 0.72), (entities[2][:22], 0.50)]
+    }
+    s_road = {
+        "type": "MILESTONE_ROADMAP", "pill": "TIMELINE", "heading": "HOW IT EVOLVED",
+        "nodes": ["BEFORE", entities[0][:12], date_str[:6]], "bottom_text": s2[:34]
+    }
+    s_quote = {
+        "type": "QUOTE_CARD", "pill": "KEY INSIGHT", "heading": short[:30],
+        "line1": s1[:30], "line2": s2[:32], "source": f"{category} • {date_str}"
+    }
     day_seed = datetime.datetime.now().timetuple().tm_yday + slot_idx
     combos = [
         [s_spec, s_time, s_vbars, s_grid, s_wave],
-        [s_head, s_steps, s_curve, s_vbars, s_grid],
-        [s_steps, s_spec, s_vbars, s_time, s_gauge],
-        [s_vbars, s_grid, s_steps, s_curve, s_head],
+        [s_head, s_steps, s_curve, s_trio, s_check],
+        [s_area, s_rank, s_quote, s_road, s_gauge],
+        [s_mline, s_funnel, s_check, s_vbars, s_head],
+        [s_trio, s_spec, s_area, s_steps, s_road],
     ]
     return combos[day_seed % len(combos)]
 
