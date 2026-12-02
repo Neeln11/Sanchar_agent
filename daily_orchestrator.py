@@ -178,7 +178,7 @@ def fetch_full_article_text(url, fallback_summary):
         for p in paras:
             txt = html.unescape(re.sub(r"<[^>]+>", "", p))
             txt = re.sub(r"\s+", " ", txt).strip()
-            if len(txt) >= 55 and not any(bad in txt.lower() for bad in ("cookie", "subscribe", "sign up", "privacy policy", "copyright", "skip to content", "bbc homepage", "your account")):
+            if len(txt) >= 55 and not any(bad in txt.lower() for bad in ("cookie", "subscribe", "sign up", "privacy policy", "copyright", "skip to content", "bbc homepage", "your account", "enable javascript", "to play this video")):
                 cleaned.append(txt)
             if sum(len(c) for c in cleaned) > 1600:
                 break
