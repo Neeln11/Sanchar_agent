@@ -575,7 +575,7 @@ async def build_episode(spec_path):
     proc.wait()
 
     clean_ass = ass_path.replace("\\", "/").replace(":", "\\:")
-    banner = spec["hook_banner"].replace("'", "")[:38]
+    banner = spec["hook_banner"].replace("'", "").replace(":", " -")[:38]
     bgm_wav = os.path.join(BGM_DIR, f"{spec.get('bgm', 'editorial')}.wav")
     by = th["banner_y"]
     br, bg, bb = th["banner_col"]
