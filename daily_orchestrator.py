@@ -189,17 +189,25 @@ def fetch_full_article_text(url, fallback_summary):
     return fallback_summary
 
 def translate_en_to_hi(text):
-    clean = re.sub(r"\s+", " ", text or "").strip()
+    clean = re.sub(r"[\"'()\[\]]+", "", re.sub(r"\s+", " ", text or "")).strip()
     if not clean:
         return ""
     try:
-        q = urllib.parse.quote(clean[:450])
+        q = urllib.parse.quote(clean[:320])
         url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q={q}"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-        hi = "".join(seg[0] for seg in data[0] if seg and seg[0])
-        return hi.strip() or clean
+        hi = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+        for formal, natural in [
+            ("अर्थव्यवस्था", "बिज़नेस"),
+            ("कृत्रिम बुद्धिमत्ता", "एआई"),
+            ("मुख्य कार्यकारी अधिकारी", "सीईओ"),
+            ("प्रौद्योगिकी", "टेक्नोलॉजी"),
+            ("अद्यतन", "अपडेट"),
+        ]:
+            hi = hi.replace(formal, natural)
+        return hi or clean
     except Exception:
         return clean
 

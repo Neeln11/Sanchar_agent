@@ -170,9 +170,10 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
         saved = False
         last_err = None
+        speech_txt = re.sub(r"[\"'()\[\]]+", "", p["hi"]).strip()
         for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "en-IN-NeerjaNeural"):
             try:
-                c = edge_tts.Communicate(p["hi"], v_try, rate="+12%")
+                c = edge_tts.Communicate(speech_txt, v_try, rate="+4%")
                 await c.save(raw_mp3)
                 if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
                     saved = True
@@ -185,7 +186,7 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
 
         subprocess.run([
             FFMPEG, "-y", "-i", raw_mp3,
-            "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.08:start_threshold=-45dB,areverse",
+            "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.18:start_threshold=-45dB,areverse",
             "-ar", str(SR), "-ac", "1", trim_wav
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
