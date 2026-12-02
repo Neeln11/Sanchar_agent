@@ -100,6 +100,11 @@ TEMPLATES = {
         "pill": (153, 27, 27), "card": (34, 16, 20), "text": "#FEF2F2", "sub": "#FECACA",
         "bg_style": "radar", "banner_y": 78, "banner_col": (69, 10, 10)
     },
+    "UNMACHINE_GOLD": {
+        "bg": (13, 13, 13), "grid": (34, 34, 34), "accent": (250, 204, 21),
+        "pill": (250, 204, 21), "card": (22, 22, 22), "text": "#FFFFFF", "sub": "#9CA3AF",
+        "bg_style": "grid", "banner_y": 78, "banner_col": (20, 20, 20)
+    },
 }
 
 def pick_font(candidates):
@@ -371,11 +376,13 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.text((700, 245), sc_cfg["pill"][:24], font=F["tag"], fill="#FFFFFF", anchor="mm")
     else:
         d.rounded_rectangle([140, 215, 620, 275], radius=30, fill=th["pill"], outline=(255, 255, 255), width=2)
-        d.text((380, 245), sc_cfg["pill"][:24], font=F["tag"], fill="#FFFFFF", anchor="mm")
+        d.text((380, 245), sc_cfg["pill"][:24], font=F["tag"], fill="#0D0D0D" if tpl_name == "UNMACHINE_GOLD" else "#FFFFFF", anchor="mm")
         d.rounded_rectangle([640, 215, 940, 275], radius=30, fill=(20, 28, 48), outline=(250, 204, 21), width=2)
         d.text((790, 245), date_lbl[:16], font=F["tag"], fill="#FDE047", anchor="mm")
 
     d.text((540, 345), sc_cfg["heading"][:34], font=F["h2"], fill=th["text"], anchor="mm")
+    total_sc = max(1, len(spec["scenes"]))
+    d.text((940, 295), f"{active + 1:02d} / {total_sc:02d}", font=F["small"], fill="#FACC15", anchor="rm")
 
     stype = sc_cfg["type"]
     gold = (250, 204, 21)
@@ -462,6 +469,68 @@ def draw_scene_frame(t_global, scene_starts, spec):
             d.ellipse([ex - 16, ey - 16, ex + 16, ey + 16], fill=gold, outline="#FFFFFF", width=4)
         d.rounded_rectangle([160, 1140, 920, 1240], radius=20, fill=th["card"], outline=gold, width=3)
         d.text((540, 1190), sc_cfg.get("bottom_text", "RAPID GROWTH TRAJECTORY")[:34], font=F["h3"], fill="#FDE047", anchor="mm")
+
+    elif stype == "SPEC_TABLE":
+        num_wm = sc_cfg.get("watermark", f"{active + 1:02d}")[:3]
+        d.text((220, 520), num_wm, font=F["huge"], fill=th["grid"], anchor="mm")
+        d.text((540, 520), sc_cfg.get("hero", sc_cfg["heading"])[:22], font=F["title"], fill="#FFFFFF", anchor="mm")
+        d.line([(260, 585), (820, 585)], fill=gold, width=5)
+        rows = sc_cfg.get("rows", [])[:3]
+        for idx, row in enumerate(rows):
+            ry = 650 + idx * 145
+            p = ease_out_cubic((lt - idx * 0.35) / 0.5)
+            if p > 0:
+                d.rounded_rectangle([110, ry, 970, ry + 115], radius=18, fill=th["card"], outline=th["grid"], width=3)
+                d.text((150, ry + 58), str(row.get("k", ""))[:14], font=F["tag"], fill="#9CA3AF", anchor="lm")
+                d.text((935, ry + 58), str(row.get("v", ""))[:26], font=F["h3"], fill="#FFFFFF" if idx != 1 else "#FACC15", anchor="rm")
+        badge = sc_cfg.get("badge", "")
+        if badge:
+            d.rounded_rectangle([320, 1110, 760, 1185], radius=20, fill=gold)
+            d.text((540, 1148), badge[:22], font=F["h3"], fill="#0D0D0D", anchor="mm")
+
+    elif stype == "GRID_2X2":
+        cards = sc_cfg.get("cards", [])[:4]
+        coords = [(100, 460), (560, 460), (100, 790), (560, 790)]
+        for idx, card in enumerate(cards):
+            cx0, cy0 = coords[idx]
+            p = ease_out_cubic((lt - idx * 0.3) / 0.5)
+            if p > 0:
+                out_col = gold if idx == 0 else th["accent"]
+                d.rounded_rectangle([cx0, cy0, cx0 + 420, cy0 + 280], radius=22, fill=th["card"], outline=out_col, width=4)
+                d.text((cx0 + 210, cy0 + 95), str(card.get("title", ""))[:16], font=F["h2"], fill="#FFFFFF", anchor="mm")
+                d.text((cx0 + 210, cy0 + 185), str(card.get("sub", ""))[:24], font=F["small"], fill="#9CA3AF", anchor="mm")
+
+    elif stype == "WAVEFORM_STAT":
+        num_bars = 24
+        bar_w = 18
+        gap = 14
+        start_x = 540 - (num_bars * (bar_w + gap)) // 2
+        for bi in range(num_bars):
+            amp = 55 + 145 * abs(math.sin(t_global * 4.5 + bi * 0.55)) * abs(math.cos(bi * 0.28 + t_global * 1.4))
+            bx = start_x + bi * (bar_w + gap)
+            d.rounded_rectangle([bx, int(690 - amp), bx + bar_w, int(690 + amp)], radius=8, fill=gold)
+        stat_txt = sc_cfg.get("stat_badge", "LIVE 2026")[:18]
+        d.rounded_rectangle([310, 910, 770, 1005], radius=24, fill=gold)
+        d.text((540, 958), stat_txt, font=F["h2"], fill="#0D0D0D", anchor="mm")
+        d.rounded_rectangle([120, 1055, 960, 1200], radius=20, fill=th["card"], outline=th["grid"], width=3)
+        d.text((540, 1128), sc_cfg.get("bottom_text", "VERIFIED DAILY BRIEF")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    # Bottom-left watermark + Bottom-right original animated EngineCore mascot
+    d.text((85, 1690), "@thefact-engine", font=F["small"], fill="#9CA3AF", anchor="lm")
+    mx, my = 920, 1650 + int(6 * math.sin(t_global * 3.0))
+    d.ellipse([mx - 74, my - 74, mx + 74, my + 74], fill=(45, 38, 12))
+    d.rounded_rectangle([mx - 52, my - 48, mx + 52, my + 48], radius=20, fill=(18, 18, 18), outline=(255, 255, 255), width=5)
+    d.rounded_rectangle([mx - 42, my - 38, mx + 42, my + 38], radius=14, fill=(24, 24, 24), outline=gold, width=3)
+    d.line([(mx, my - 48), (mx, my - 66)], fill=(255, 255, 255), width=4)
+    d.ellipse([mx - 8, my - 74, mx + 8, my - 58], fill=gold, outline=(255, 255, 255), width=2)
+    blink = (int(t_global * 2.0) % 7) == 0
+    if blink:
+        d.arc([mx - 26, my - 12, mx - 6, my + 4], 180, 360, fill="#FFFFFF", width=4)
+        d.arc([mx + 6, my - 12, mx + 26, my + 4], 180, 360, fill="#FFFFFF", width=4)
+    else:
+        d.ellipse([mx - 24, my - 14, mx - 8, my + 6], fill="#FFFFFF")
+        d.ellipse([mx + 8, my - 14, mx + 24, my + 6], fill="#FFFFFF")
+    d.arc([mx - 14, my + 8, mx + 14, my + 26], 10, 170, fill=gold, width=4)
 
     return cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
 

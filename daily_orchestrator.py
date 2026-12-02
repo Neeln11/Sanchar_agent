@@ -13,7 +13,7 @@ HISTORY_FILE = os.path.join(META_DIR, "used_headlines.json")
 os.makedirs(META_DIR, exist_ok=True)
 
 ALL_TEMPLATES = [
-    "NEWSROOM_TICKER", "CYBER_GRID", "NEON_WAVE", "EDITORIAL_CARDS", "MINIMAL_DARK",
+    "UNMACHINE_GOLD", "NEWSROOM_TICKER", "CYBER_GRID", "NEON_WAVE", "EDITORIAL_CARDS", "MINIMAL_DARK",
     "AURORA_BLUE", "SOLAR_AMBER", "MATRIX_MINT", "COBALT_SLATE", "ROSE_QUARTZ",
     "VOLT_LIME", "OCEAN_DEPTH", "COPPER_TECH", "FROST_INDIGO", "CRIMSON_PULSE"
 ]
@@ -99,13 +99,36 @@ def build_varied_scenes(slot_idx, category, clean_title, date_str):
         "left": {"title": "BEFORE", "points": ["SLOWER PACE", "LIMITED REACH", "OLD SYSTEM"]},
         "right": {"title": "NOW", "points": ["GLOBAL SHIFT", "FAST IMPACT", date_str]}
     }
+    s_spec = {
+        "type": "SPEC_TABLE", "pill": f"{category} BRIEF", "heading": "KEY BREAKDOWN",
+        "watermark": f"0{slot_idx+1}", "hero": short[:22],
+        "rows": [
+            {"k": "CATEGORY", "v": category},
+            {"k": "IMPACT", "v": "HIGH GLOBAL SHIFT"},
+            {"k": "DATE", "v": date_str}
+        ],
+        "badge": "VERIFIED 2026"
+    }
+    s_grid = {
+        "type": "GRID_2X2", "pill": "4 CORE PILLARS", "heading": "WHAT CHANGES NOW",
+        "cards": [
+            {"title": "SPEED", "sub": "faster execution"},
+            {"title": "SCALE", "sub": "global adoption"},
+            {"title": "COST", "sub": "lower barrier"},
+            {"title": "FUTURE", "sub": date_str}
+        ]
+    }
+    s_wave = {
+        "type": "WAVEFORM_STAT", "pill": "AUDIO SUMMARY", "heading": f"{category} SIGNAL",
+        "stat_badge": "TOP TRENDING", "bottom_text": short[:34]
+    }
 
     layouts = [
-        [s_head, s_time, s_bar, s_comp],
-        [s_head, s_donut, s_curve, s_time],
-        [s_time, s_curve, s_bar, s_donut],
-        [s_head, s_comp, s_donut, s_bar],
-        [s_time, s_donut, s_curve, s_comp],
+        [s_spec, s_grid, s_bar, s_wave],
+        [s_head, s_wave, s_spec, s_curve],
+        [s_grid, s_donut, s_spec, s_time],
+        [s_spec, s_comp, s_wave, s_bar],
+        [s_head, s_grid, s_wave, s_comp],
     ]
     return layouts[slot_idx % len(layouts)]
 
