@@ -334,7 +334,7 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
             prefix_hi = "पांचवीं और आखिरी बड़ी खबर, "
         else:
             prefix_hi = f"नंबर {i+1}, "
-        outro_hi = " इनमें से कौन-सी खबर सबसे बड़ी लगी, 1 से 5 में कमेंट करें और द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
+        outro_hi = " इनमें से कौन-सी खबर सबसे बढ़िया लगी, 1 से 5 में कमेंट करें, और द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
         phrases.append({
             "hi": f"{prefix_hi}{hi_t}{outro_hi}",
             "en": f"#{i+1}: {smart_trim_sentence(full_t, 105)}",
