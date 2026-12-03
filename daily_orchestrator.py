@@ -18,8 +18,12 @@ os.makedirs(META_DIR, exist_ok=True)
 ALL_TEMPLATES = [
     "UNMACHINE_GOLD", "NEWSROOM_TICKER", "CYBER_GRID", "NEON_WAVE", "EDITORIAL_CARDS", "MINIMAL_DARK",
     "AURORA_BLUE", "SOLAR_AMBER", "MATRIX_MINT", "COBALT_SLATE", "ROSE_QUARTZ",
-    "VOLT_LIME", "OCEAN_DEPTH", "COPPER_TECH", "FROST_INDIGO", "CRIMSON_PULSE"
+    "VOLT_LIME", "OCEAN_DEPTH", "COPPER_TECH", "FROST_INDIGO", "CRIMSON_PULSE",
+    "HEX_MESH", "DNA_HELIX", "SCANLINES", "ORBIT_SPARKS", "TRIANGLE_NET",
+    "PULSE_GRID", "METEOR_STREAKS", "EQ_SPECTRUM"
 ]
+
+FLOW_STYLES = ["TOP_BAR", "DUAL_BEAM", "CORNER_RIBBON", "PULSE_BORDER", "DOT_TRACKER"]
 
 ANIM_MODES = [
     "SLIDE_LEFT", "ZOOM_IN", "SLIDE_UP", "SPLIT_WIPE", "DROP_BOUNCE",
@@ -471,6 +475,8 @@ def run_cycle(plan_only=False):
     ep2 = build_top5_news_episode(1, "INDIA_TOP5_1", "INDIA NEWS", nat_5_a, tpls[1], anims[1], date_str, date_compact)
     ep3 = build_top5_news_episode(2, "INDIA_TOP5_2", "INDIA BIZ & TECH", nat_5_b, tpls[2], anims[2], date_str, date_compact)
     ep4 = build_ai_tool_episode(ai_tool, anims[3], date_str, date_compact)
+    for fi, epx in enumerate((ep1, ep2, ep3, ep4)):
+        epx["flow_style"] = FLOW_STYLES[(day_num + fi) % len(FLOW_STYLES)]
 
     episodes = [
         (ep1, "INTERNATIONAL", f"Top 5 World News Today ({date_str})", " | ".join(s["title"][:45] for s in intl_5)),

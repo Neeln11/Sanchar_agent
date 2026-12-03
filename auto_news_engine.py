@@ -105,6 +105,46 @@ TEMPLATES = {
         "pill": (250, 204, 21), "card": (22, 22, 22), "text": "#FFFFFF", "sub": "#9CA3AF",
         "bg_style": "grid", "banner_y": 78, "banner_col": (20, 20, 20)
     },
+    "HEX_MESH": {
+        "bg": (10, 18, 28), "grid": (26, 48, 72), "accent": (56, 189, 248),
+        "pill": (3, 105, 161), "card": (16, 28, 44), "text": "#F0F9FF", "sub": "#BAE6FD",
+        "bg_style": "hex", "banner_y": 78, "banner_col": (12, 42, 68)
+    },
+    "DNA_HELIX": {
+        "bg": (16, 12, 30), "grid": (46, 32, 82), "accent": (167, 139, 250),
+        "pill": (109, 40, 217), "card": (26, 20, 48), "text": "#F5F3FF", "sub": "#DDD6FE",
+        "bg_style": "helix", "banner_y": 78, "banner_col": (46, 16, 101)
+    },
+    "SCANLINES": {
+        "bg": (10, 20, 16), "grid": (24, 54, 42), "accent": (52, 211, 153),
+        "pill": (4, 120, 87), "card": (14, 34, 26), "text": "#ECFDF5", "sub": "#A7F3D0",
+        "bg_style": "scan", "banner_y": 78, "banner_col": (6, 78, 59)
+    },
+    "ORBIT_SPARKS": {
+        "bg": (22, 14, 10), "grid": (58, 36, 22), "accent": (251, 146, 60),
+        "pill": (194, 65, 12), "card": (36, 22, 16), "text": "#FFF7ED", "sub": "#FED7AA",
+        "bg_style": "orbit", "banner_y": 78, "banner_col": (124, 45, 18)
+    },
+    "TRIANGLE_NET": {
+        "bg": (14, 18, 24), "grid": (36, 46, 62), "accent": (96, 165, 250),
+        "pill": (29, 78, 216), "card": (22, 28, 38), "text": "#EFF6FF", "sub": "#BFDBFE",
+        "bg_style": "mesh", "banner_y": 78, "banner_col": (30, 58, 138)
+    },
+    "PULSE_GRID": {
+        "bg": (18, 12, 20), "grid": (52, 28, 58), "accent": (244, 114, 182),
+        "pill": (190, 24, 93), "card": (32, 18, 36), "text": "#FDF2F8", "sub": "#FBCFE8",
+        "bg_style": "pulse_grid", "banner_y": 78, "banner_col": (131, 24, 67)
+    },
+    "METEOR_STREAKS": {
+        "bg": (8, 12, 24), "grid": (24, 36, 68), "accent": (250, 204, 21),
+        "pill": (30, 64, 175), "card": (14, 22, 42), "text": "#FFFFFF", "sub": "#CBD5E1",
+        "bg_style": "meteors", "banner_y": 78, "banner_col": (23, 37, 84)
+    },
+    "EQ_SPECTRUM": {
+        "bg": (14, 20, 12), "grid": (34, 52, 28), "accent": (163, 230, 53),
+        "pill": (77, 124, 15), "card": (22, 32, 18), "text": "#F7FEE7", "sub": "#D9F99D",
+        "bg_style": "spectrum", "banner_y": 78, "banner_col": (54, 83, 20)
+    },
 }
 
 def pick_font(candidates):
@@ -376,6 +416,56 @@ def draw_template_background(d, t_global, th):
             d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=th["grid"], width=2)
         ang = math.radians((t_global * 45) % 360)
         d.line([(cx, cy), (cx + int(500 * math.cos(ang)), cy + int(500 * math.sin(ang)))], fill=th["grid"], width=4)
+    elif style == "hex":
+        oy = int((t_global * 25) % 120)
+        for hx in range(90, W, 180):
+            for hy in range(-120 + oy, H + 120, 120):
+                pts = [(hx + int(48 * math.cos(math.radians(60 * k))), hy + int(48 * math.sin(math.radians(60 * k)))) for k in range(6)]
+                d.polygon(pts, outline=th["grid"], width=2)
+    elif style == "helix":
+        for k in range(26):
+            y = int((k * 75 + t_global * 45) % H)
+            x1 = int(W // 2 + 280 * math.sin(t_global * 2.2 + k * 0.45))
+            x2 = int(W // 2 - 280 * math.sin(t_global * 2.2 + k * 0.45))
+            d.line([(x1, y), (x2, y)], fill=th["grid"], width=2)
+            d.ellipse([x1 - 7, y - 7, x1 + 7, y + 7], fill=th["grid"])
+            d.ellipse([x2 - 7, y - 7, x2 + 7, y + 7], fill=th["grid"])
+    elif style == "scan":
+        sy = int((t_global * 180) % H)
+        for gy in range(0, H, 60):
+            d.line([(0, gy), (W, gy)], fill=th["grid"], width=1)
+        d.rectangle([0, max(0, sy - 14), W, min(H, sy + 14)], fill=th["grid"])
+    elif style == "orbit":
+        cx, cy = W // 2, 740
+        for rx, ry in [(340, 140), (460, 220)]:
+            d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=th["grid"], width=2)
+            ang = t_global * (1.2 if rx == 340 else -0.8)
+            nx, ny = int(cx + rx * math.cos(ang)), int(cy + ry * math.sin(ang))
+            d.ellipse([nx - 10, ny - 10, nx + 10, ny + 10], fill=th["accent"])
+    elif style == "mesh":
+        pts = [(int((k * 230 + 90 + 40 * math.sin(t_global + k)) % W), int((k * 310 + 120 + 40 * math.cos(t_global + k)) % H)) for k in range(10)]
+        for i in range(len(pts) - 1):
+            d.line([pts[i], pts[i + 1]], fill=th["grid"], width=2)
+            d.ellipse([pts[i][0] - 6, pts[i][1] - 6, pts[i][0] + 6, pts[i][1] + 6], fill=th["grid"])
+    elif style == "pulse_grid":
+        for gx in range(90, W, 160):
+            d.line([(gx, 0), (gx, H)], fill=th["grid"], width=2)
+        for gy in range(120, H, 160):
+            d.line([(0, gy), (W, gy)], fill=th["grid"], width=2)
+        pr = 8 + int(6 * abs(math.sin(t_global * 3.0)))
+        for gx in range(90, W, 320):
+            for gy in range(120, H, 320):
+                d.ellipse([gx - pr, gy - pr, gx + pr, gy + pr], fill=th["grid"])
+    elif style == "meteors":
+        for k in range(12):
+            mx0 = int((k * 160 + t_global * (210 + (k % 3) * 60)) % (W + 300)) - 150
+            my0 = int((k * 240 + t_global * (260 + (k % 4) * 50)) % (H + 300)) - 150
+            d.line([(mx0, my0), (mx0 + 75, my0 + 95)], fill=th["grid"], width=4)
+    elif style == "spectrum":
+        for k in range(18):
+            bx = 30 + k * 58
+            bh = int(120 + 110 * abs(math.sin(t_global * 3.2 + k * 0.5)))
+            d.rounded_rectangle([bx, H - bh, bx + 32, H], radius=8, fill=th["grid"])
 
     for i in range(5):
         px = int((200 * i + 100 + 50 * math.sin(t_global * 0.7 + i)) % W)
@@ -778,16 +868,22 @@ def draw_scene_frame(t_global, scene_starts, spec):
 
     # Bottom-left watermark + Bottom-right original animated EngineCore mascot
     d.text((85, 1690), "@thefact-engine", font=F["small"], fill="#9CA3AF", anchor="lm")
-    mx, my = 920, 1650 + int(6 * math.sin(t_global * 3.0))
-    d.ellipse([mx - 74, my - 74, mx + 74, my + 74], fill=(45, 38, 12))
+    mx = 920 + int(5 * math.cos(t_global * 2.2))
+    my = 1650 + int(8 * math.sin(t_global * 3.0))
+    aura_r = 72 + int(6 * abs(math.sin(t_global * 2.8)))
+    d.ellipse([mx - aura_r, my - aura_r, mx + aura_r, my + aura_r], fill=(45, 38, 12))
     d.rounded_rectangle([mx - 52, my - 48, mx + 52, my + 48], radius=20, fill=(18, 18, 18), outline=(255, 255, 255), width=5)
     d.rounded_rectangle([mx - 42, my - 38, mx + 42, my + 38], radius=14, fill=(24, 24, 24), outline=gold, width=3)
     d.line([(mx, my - 48), (mx, my - 66)], fill=(255, 255, 255), width=4)
-    d.ellipse([mx - 8, my - 74, mx + 8, my - 58], fill=gold, outline=(255, 255, 255), width=2)
-    blink = (int(t_global * 2.0) % 7) == 0
-    if blink:
+    ant_r = 8 + (2 if (int(t_global * 4) % 2 == 0) else 0)
+    d.ellipse([mx - ant_r, my - 66 - ant_r, mx + ant_r, my - 66 + ant_r], fill=gold, outline=(255, 255, 255), width=2)
+    expr = int(t_global * 1.5) % 9
+    if expr in (0, 1):
         d.arc([mx - 26, my - 12, mx - 6, my + 4], 180, 360, fill="#FFFFFF", width=4)
         d.arc([mx + 6, my - 12, mx + 26, my + 4], 180, 360, fill="#FFFFFF", width=4)
+    elif expr == 5:
+        d.ellipse([mx - 26, my - 16, mx - 6, my + 8], fill=gold)
+        d.ellipse([mx + 6, my - 16, mx + 26, my + 8], fill=gold)
     else:
         d.ellipse([mx - 24, my - 14, mx - 8, my + 6], fill="#FFFFFF")
         d.ellipse([mx + 8, my - 14, mx + 24, my + 6], fill="#FFFFFF")
@@ -824,6 +920,7 @@ async def build_episode(spec_path):
     ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     anim_mode = spec.get("anim_mode", "SLIDE_LEFT")
+    flow_style = spec.get("flow_style", "TOP_BAR")
     prev_scene_idx = -1
     prev_frame_bgr = None
     last_frame_bgr = None
@@ -831,10 +928,30 @@ async def build_episode(spec_path):
     for f_i in range(total_frames):
         t_cur = f_i / FPS
         raw_bgr = draw_scene_frame(t_cur, scene_starts, spec)
-        # Continuous top progress flow bar
-        prog_w = max(8, int(W * min(1.0, t_cur / max(0.1, dur))))
-        cv2.rectangle(raw_bgr, (0, 0), (W, 10), (32, 32, 32), -1)
-        cv2.rectangle(raw_bgr, (0, 0), (prog_w, 10), (21, 204, 250), -1)
+        # Continuous flow animations (5 rotating styles)
+        ratio = min(1.0, t_cur / max(0.1, dur))
+        prog_w = max(8, int(W * ratio))
+        if flow_style == "DUAL_BEAM":
+            cv2.rectangle(raw_bgr, (0, 0), (W, 10), (32, 32, 32), -1)
+            cv2.rectangle(raw_bgr, (0, 0), (prog_w, 10), (21, 204, 250), -1)
+            cv2.rectangle(raw_bgr, (W - prog_w, H - 10), (W, H), (21, 204, 250), -1)
+        elif flow_style == "CORNER_RIBBON":
+            cv2.rectangle(raw_bgr, (0, 0), (prog_w, 10), (21, 204, 250), -1)
+            cv2.circle(raw_bgr, (prog_w, 10), 10, (255, 255, 255), -1)
+        elif flow_style == "PULSE_BORDER":
+            glow = int(120 + 110 * abs(math.sin(t_cur * 2.5)))
+            cv2.rectangle(raw_bgr, (8, 8), (W - 8, H - 8), (20, glow, 220), 4)
+            cv2.rectangle(raw_bgr, (0, 0), (prog_w, 10), (21, 204, 250), -1)
+        elif flow_style == "DOT_TRACKER":
+            cv2.line(raw_bgr, (140, 22), (940, 22), (55, 55, 55), 4)
+            cv2.line(raw_bgr, (140, 22), (int(140 + 800 * ratio), 22), (21, 204, 250), 5)
+            for ni in range(5):
+                nx = 140 + ni * 200
+                col = (21, 204, 250) if ratio >= (ni / 4.2) else (80, 80, 80)
+                cv2.circle(raw_bgr, (nx, 22), 10, col, -1)
+        else:
+            cv2.rectangle(raw_bgr, (0, 0), (W, 10), (32, 32, 32), -1)
+            cv2.rectangle(raw_bgr, (0, 0), (prog_w, 10), (21, 204, 250), -1)
 
         active_sc = 0
         for sc in sorted(scene_starts.keys()):
