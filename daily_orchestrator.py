@@ -306,10 +306,11 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
         short_h = clean_t[:32].upper()
         hi_t = translate_en_to_hi(clean_t)
         prefix_hi = f"नंबर {i+1}, " if i > 0 else f"आज {translate_en_to_hi(date_str)} की टॉप पांच खबरें। पहली बड़ी खबर, "
-        outro_hi = " रोजाना ऐसी ही टॉप न्यूज और फ्री एआई टूल के लिए, द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
+        outro_hi = " इनमें से कौन सी खबर सबसे बड़ी लगी, एक, दो, तीन, चार या पांच? कमेंट में नंबर लिखें और द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
+        en_sub = f"#{i+1}: {clean_t[:85]} | Comment 1-5!" if i == 4 else f"#{i+1}: {clean_t[:110]}"
         phrases.append({
             "hi": f"{prefix_hi}{hi_t}{outro_hi}",
-            "en": f"#{i+1}: {clean_t[:110]}",
+            "en": en_sub,
             "scene": i,
         })
 
@@ -319,7 +320,7 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
                 "type": "SPEC_TABLE", "pill": f"{cat_label} #1", "heading": short_h,
                 "watermark": "01", "hero": "TOP STORY #1",
                 "rows": [{"k": "CATEGORY", "v": cat_label[:22]}, {"k": "HEADLINE", "v": short_h[:24]}, {"k": "DATE", "v": date_str}],
-                "badge": "BREAKING 2026",
+                "badge": "WAIT FOR #5",
             })
         elif i == 1:
             scenes.append({
@@ -342,8 +343,8 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
             })
         else:
             scenes.append({
-                "type": "WAVEFORM_STAT", "pill": f"{cat_label} #5", "heading": "NEWS #5 & WRAP-UP",
-                "stat_badge": "5 / 5 DONE", "bottom_text": clean_t[:34],
+                "type": "WAVEFORM_STAT", "pill": f"{cat_label} #5", "heading": "WHICH ONE? COMMENT 1-5",
+                "stat_badge": "COMMENT #1 - #5", "bottom_text": clean_t[:34],
             })
 
     return {
@@ -351,7 +352,7 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
         "date_label": date_str,
         "template": template,
         "anim_mode": anim_mode,
-        "hook_banner": f"TOP 5 {cat_label[:22]} ({date_str[:6]})",
+        "hook_banner": f"5 BIG {cat_label[:16]} UPDATES!",
         "voice": "hi-IN-SwaraNeural",
         "bgm": "editorial" if slot_idx < 2 else "psychology",
         "phrases": phrases,
@@ -366,7 +367,7 @@ def build_ai_tool_episode(tool, anim_mode, date_str, date_compact):
         "date_label": date_str,
         "template": "UNMACHINE_GOLD",
         "anim_mode": anim_mode,
-        "hook_banner": f"FREE AI TOOL - {tname[:22]}",
+        "hook_banner": f"STOP PAYING - FREE {tname[:18]}",
         "voice": "hi-IN-SwaraNeural",
         "bgm": "science",
         "phrases": [
@@ -378,8 +379,8 @@ def build_ai_tool_episode(tool, anim_mode, date_str, date_compact):
             {"hi": tool["hi_body"], "en": tool["en_body"], "scene": 2},
             {"hi": "स्टूडेंट्स, डेवलपर्स और क्रिएटर्स के लिए यह टूल हर महीने हजारों रुपये बचा सकता है।",
              "en": "Saves students, creators & devs thousands monthly!", "scene": 3},
-            {"hi": "ऐसे ही रोज टॉप खबरें और एक नया फ्री एआई टूल पाने के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
-             "en": "Subscribe to The Fact Engine for daily free AI tools!", "scene": 4},
+            {"hi": "इस टूल का डायरेक्ट लिंक चाहिए तो कमेंट में एआई लिखें, और द फैक्ट इंजन को सब्सक्राइब करें!",
+             "en": "Comment 'AI' for the link & Subscribe!", "scene": 4},
         ],
         "scenes": [
             {
