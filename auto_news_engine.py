@@ -866,6 +866,165 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.rounded_rectangle([150, 1005, 930, 1125], radius=18, fill=th["card"], outline=th["accent"], width=3)
         d.text((540, 1065), sc_cfg.get("bottom_text", "KEY 2026 MILESTONE")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
 
+    elif stype == "RADAR_WEB":
+        cx, cy, rad = 540, 740, 260
+        for ring in (0.4, 0.7, 1.0):
+            pts = [(cx + int(rad * ring * math.cos(math.radians(72 * k - 90))), cy + int(rad * ring * math.sin(math.radians(72 * k - 90)))) for k in range(5)]
+            d.polygon(pts, outline=th["grid"], width=2)
+        vals = sc_cfg.get("vals", [0.85, 0.75, 0.92, 0.68, 0.88])[:5]
+        prog = ease_out_cubic(lt / 1.6)
+        vpts = [(cx + int(rad * float(vals[k]) * prog * math.cos(math.radians(72 * k - 90))), cy + int(rad * float(vals[k]) * prog * math.sin(math.radians(72 * k - 90)))) for k in range(5)]
+        d.polygon(vpts, fill=th["card"], outline=gold, width=5)
+        lbls = sc_cfg.get("labels", ["SPEED", "SCALE", "COST", "TECH", "IMPACT"])[:5]
+        for k, lb in enumerate(lbls):
+            lx = cx + int((rad + 55) * math.cos(math.radians(72 * k - 90)))
+            ly = cy + int((rad + 45) * math.sin(math.radians(72 * k - 90)))
+            d.text((lx, ly), str(lb)[:10], font=F["small"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "BUBBLE_COMPARE":
+        bubbles = sc_cfg.get("bubbles", [("OLD", 95, 250), ("NOW", 145, 540), ("NEXT", 190, 810)])[:3]
+        for i, (lbl, r_max, cx) in enumerate(bubbles):
+            p = ease_out_cubic((lt - i * 0.3) / 0.7)
+            r = max(12, int(r_max * p))
+            cy = 740
+            col = gold if i == 2 else (th["accent"] if i == 1 else th["card"])
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col, outline="#FFFFFF", width=4)
+            d.text((cx, cy), str(lbl)[:10], font=F["h3"], fill="#0D0D0D" if i == 2 else "#FFFFFF", anchor="mm")
+
+    elif stype == "WATERFALL_CHART":
+        bars = sc_cfg.get("bars", [("BASE", 0.35, 0.0), ("GAIN", 0.45, 0.35), ("TOTAL", 0.80, 0.0)])[:3]
+        base_y, max_h = 1040, 500
+        d.line([(120, base_y), (960, base_y)], fill="#94A3B8", width=4)
+        for i, (lbl, h_r, off_r) in enumerate(bars):
+            p = ease_out_cubic((lt - i * 0.35) / 0.7)
+            cx = 240 + i * 300
+            y_bot = base_y - int(max_h * float(off_r))
+            y_top = y_bot - max(20, int(max_h * float(h_r) * p))
+            col = gold if i == 2 else ((16, 185, 129) if i == 1 else (148, 163, 184))
+            d.rounded_rectangle([cx - 85, y_top, cx + 85, y_bot], radius=14, fill=col)
+            d.text((cx, base_y + 42), str(lbl)[:12], font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "CANDLE_TREND":
+        ox, oy, gw, gh = 140, 1020, 800, 480
+        d.line([(ox, oy), (ox + gw, oy)], fill="#94A3B8", width=4)
+        candles = [(0.15, 0.35), (0.30, 0.50), (0.42, 0.40), (0.38, 0.72), (0.65, 0.92)]
+        for i, (lo, hi) in enumerate(candles):
+            p = ease_out_cubic((lt - i * 0.25) / 0.5)
+            cx = ox + 90 + i * 155
+            y1 = oy - int(max(lo, hi) * gh * p)
+            y2 = oy - int(min(lo, hi) * gh * p)
+            col = gold if hi >= lo else (239, 68, 68)
+            d.line([(cx, y1 - 35), (cx, y2 + 35)], fill=col, width=5)
+            d.rounded_rectangle([cx - 34, y1, cx + 34, max(y1 + 20, y2)], radius=8, fill=col)
+        d.rounded_rectangle([160, 1090, 920, 1185], radius=18, fill=th["card"], outline=gold, width=3)
+        d.text((540, 1138), sc_cfg.get("bottom_text", "UPWARD MOMENTUM")[:34], font=F["h3"], fill="#FACC15", anchor="mm")
+
+    elif stype == "STEP_LINE_CHART":
+        ox, oy, gw, gh = 140, 1010, 800, 480
+        d.line([(ox, oy - gh), (ox, oy), (ox + gw, oy)], fill="#94A3B8", width=4)
+        pts = [(ox, oy - 70), (ox + 260, oy - 70), (ox + 260, oy - 220), (ox + 530, oy - 220), (ox + 530, oy - 410), (ox + 780, oy - 410)]
+        prog = ease_out_cubic(lt / 2.0)
+        n_pts = max(2, int(len(pts) * prog))
+        d.line(pts[:n_pts], fill=gold, width=10)
+        for px, py in pts[:n_pts]:
+            d.ellipse([px - 10, py - 10, px + 10, py + 10], fill="#FFFFFF", outline=gold, width=3)
+
+    elif stype == "LOLLIPOP_CHART":
+        items = sc_cfg.get("items", [("FACTOR A", 0.90), ("FACTOR B", 0.68), ("FACTOR C", 0.48)])[:3]
+        for i, (lbl, ratio) in enumerate(items):
+            p = ease_out_cubic((lt - i * 0.35) / 0.7)
+            y = 540 + i * 210
+            d.text((140, y - 48), str(lbl)[:26], font=F["h3"], fill="#FFFFFF", anchor="lm")
+            ex = 140 + max(30, int(740 * float(ratio) * p))
+            d.line([(140, y + 18), (ex, y + 18)], fill=gold if i == 0 else th["accent"], width=12)
+            d.ellipse([ex - 28, y - 10, ex + 28, y + 46], fill=gold if i == 0 else th["accent"], outline="#FFFFFF", width=4)
+
+    elif stype == "RING_GAUGES_3":
+        rings = sc_cfg.get("rings", [("SPEED", 92), ("COST", 100), ("IMPACT", 86)])[:3]
+        prog = ease_out_cubic(lt / 1.8)
+        for i, (lbl, pct) in enumerate(rings):
+            cx, cy, r = 210 + i * 330, 740, 115
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=th["grid"], width=18)
+            d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + int(360 * (float(pct) / 100.0) * prog), fill=gold if i == 1 else th["accent"], width=18)
+            d.text((cx, cy), f"{int(pct * prog)}%", font=F["h2"], fill="#FFFFFF", anchor="mm")
+            d.text((cx, cy + 165), str(lbl)[:12], font=F["h3"], fill=gold, anchor="mm")
+
+    elif stype == "ALERT_BREAKING":
+        pulse = 4 + int(4 * abs(math.sin(t_global * 5.0)))
+        d.rounded_rectangle([100, 490, 980, 1080], radius=28, fill=th["card"], outline=(239, 68, 68), width=pulse)
+        d.rounded_rectangle([320, 455, 760, 525], radius=18, fill=(239, 68, 68))
+        d.text((540, 490), "BREAKING UPDATE", font=F["h3"], fill="#FFFFFF", anchor="mm")
+        d.text((540, 720), sc_cfg.get("line1", sc_cfg["heading"])[:28], font=F["h2"], fill="#FFFFFF", anchor="mm")
+        d.text((540, 845), sc_cfg.get("line2", "MAJOR DEVELOPMENT")[:32], font=F["h3"], fill=gold, anchor="mm")
+
+    elif stype == "NUMBER_SPOTLIGHT":
+        p = ease_out_cubic(lt / 0.8)
+        d.text((540, 620), sc_cfg.get("big", "2026")[:8], font=F["huge"], fill=gold, anchor="mm")
+        uw = int(520 * p)
+        d.line([(540 - uw // 2, 715), (540 + uw // 2, 715)], fill="#FFFFFF", width=6)
+        d.rounded_rectangle([120, 800, 960, 1080], radius=24, fill=th["card"], outline=th["grid"], width=3)
+        d.text((540, 900), sc_cfg.get("line1", sc_cfg["heading"])[:30], font=F["h2"], fill="#FFFFFF", anchor="mm")
+        d.text((540, 985), sc_cfg.get("line2", "KEY HIGHLIGHT")[:34], font=F["body"], fill=th["sub"], anchor="mm")
+
+    elif stype == "VERSUS_BADGE":
+        d.rounded_rectangle([90, 490, 490, 1020], radius=24, fill=th["card"], outline="#94A3B8", width=4)
+        d.text((290, 620), sc_cfg.get("left_title", "BEFORE")[:14], font=F["h2"], fill="#CBD5E1", anchor="mm")
+        d.text((290, 770), sc_cfg.get("left_sub", "OLD SYSTEM")[:18], font=F["h3"], fill="#94A3B8", anchor="mm")
+        d.rounded_rectangle([590, 490, 990, 1020], radius=24, fill=th["card"], outline=gold, width=5)
+        d.text((790, 620), sc_cfg.get("right_title", "NOW")[:14], font=F["h2"], fill=gold, anchor="mm")
+        d.text((790, 770), sc_cfg.get("right_sub", "NEW SHIFT")[:18], font=F["h3"], fill="#FFFFFF", anchor="mm")
+        d.ellipse([485, 695, 595, 805], fill=gold, outline="#FFFFFF", width=4)
+        d.text((540, 750), "VS", font=F["h2"], fill="#0D0D0D", anchor="mm")
+
+    elif stype == "KEY_WORD_HIGHLIGHT":
+        p = ease_out_cubic(lt / 1.0)
+        d.rounded_rectangle([110, 520, 970, 1040], radius=26, fill=th["card"], outline=th["grid"], width=3)
+        hw = max(40, int(720 * p))
+        d.rounded_rectangle([180, 675, 180 + hw, 775], radius=14, fill=gold)
+        d.text((540, 610), sc_cfg.get("top_line", "KEY POINT")[:28], font=F["h3"], fill="#CBD5E1", anchor="mm")
+        d.text((540, 725), sc_cfg.get("highlight", sc_cfg["heading"])[:22], font=F["h2"], fill="#0D0D0D", anchor="mm")
+        d.text((540, 885), sc_cfg.get("sub", "VERIFIED UPDATE")[:32], font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "THREE_PILLARS":
+        pillars = sc_cfg.get("pillars", [("01", "WHAT"), ("02", "WHY"), ("03", "NEXT")])[:3]
+        for i, (num, lbl) in enumerate(pillars):
+            p = ease_out_cubic((lt - i * 0.3) / 0.6)
+            x0 = 95 + i * 310
+            y_top = int(1050 - 540 * p)
+            d.rounded_rectangle([x0, y_top, x0 + 270, 1070], radius=22, fill=th["card"], outline=gold if i == 1 else th["accent"], width=4)
+            d.text((x0 + 135, y_top + 95), str(num)[:4], font=F["title"], fill=gold, anchor="mm")
+            d.text((x0 + 135, y_top + 230), str(lbl)[:14], font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "FLOW_ARROWS":
+        steps = sc_cfg.get("steps", ["STEP 1", "STEP 2", "RESULT"])[:3]
+        for i, st in enumerate(steps):
+            p = ease_out_cubic((lt - i * 0.35) / 0.5)
+            ry = 480 + i * 225
+            if p > 0:
+                d.rounded_rectangle([180, ry, 900, ry + 140], radius=20, fill=gold if i == 2 else th["card"], outline="#FFFFFF", width=3)
+                d.text((540, ry + 70), str(st)[:26], font=F["h2"], fill="#0D0D0D" if i == 2 else "#FFFFFF", anchor="mm")
+                if i < 2:
+                    d.line([(540, ry + 145), (540, ry + 215)], fill=gold, width=6)
+
+    elif stype == "FAQ_QA":
+        p1 = ease_out_cubic(lt / 0.6)
+        p2 = ease_out_cubic((lt - 0.6) / 0.7)
+        if p1 > 0:
+            d.rounded_rectangle([110, 480, 970, 720], radius=24, fill=th["card"], outline=th["accent"], width=4)
+            d.text((160, 545), "Q:", font=F["h2"], fill=gold, anchor="lm")
+            d.text((230, 545), sc_cfg.get("q", "WHY DOES THIS MATTER?")[:28], font=F["h3"], fill="#FFFFFF", anchor="lm")
+        if p2 > 0:
+            d.rounded_rectangle([110, 780, 970, 1070], radius=24, fill=th["card"], outline=gold, width=4)
+            d.text((160, 845), "A:", font=F["h2"], fill=(52, 211, 153), anchor="lm")
+            d.text((230, 845), sc_cfg.get("a", "DIRECT GLOBAL IMPACT")[:28], font=F["h3"], fill="#FFFFFF", anchor="lm")
+
+    elif stype == "CTA_SUMMARY":
+        d.rounded_rectangle([110, 490, 970, 1060], radius=28, fill=th["card"], outline=gold, width=5)
+        d.text((540, 620), sc_cfg.get("line1", "WHICH ONE WAS BEST?")[:28], font=F["h2"], fill="#FFFFFF", anchor="mm")
+        d.text((540, 735), sc_cfg.get("line2", "COMMENT 1 TO 5 BELOW")[:30], font=F["h3"], fill=gold, anchor="mm")
+        d.rounded_rectangle([260, 865, 820, 965], radius=24, fill=gold)
+        d.text((540, 915), "SUBSCRIBE • THE FACT ENGINE", font=F["h3"], fill="#0D0D0D", anchor="mm")
+
     # Bottom-left watermark + Bottom-right original animated EngineCore mascot
     d.text((85, 1690), "@thefact-engine", font=F["small"], fill="#9CA3AF", anchor="lm")
     mx = 920 + int(5 * math.cos(t_global * 2.2))
