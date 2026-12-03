@@ -891,6 +891,63 @@ async def build_episode(spec_path):
             elif anim_mode == "PULSE_FLASH":
                 blended = cv2.addWeighted(raw_bgr, p, base_bg, 1.0 - p, 0)
                 frame_bgr = np.clip(blended.astype(np.float32) + (1.0 - p) * 35.0, 0, 255).astype(np.uint8)
+            elif anim_mode == "CROSSFADE":
+                frame_bgr = cv2.addWeighted(raw_bgr, p, base_bg, 1.0 - p, 0)
+            elif anim_mode == "WIPE_LEFT":
+                wx = max(1, min(W - 1, int(W * p)))
+                frame_bgr = base_bg.copy()
+                frame_bgr[:, :wx] = raw_bgr[:, :wx]
+                cv2.line(frame_bgr, (wx, 0), (wx, H), (21, 204, 250), 5)
+            elif anim_mode == "WIPE_RIGHT":
+                wx = max(1, min(W - 1, int(W * (1.0 - p))))
+                frame_bgr = base_bg.copy()
+                frame_bgr[:, wx:] = raw_bgr[:, wx:]
+                cv2.line(frame_bgr, (wx, 0), (wx, H), (21, 204, 250), 5)
+            elif anim_mode == "WIPE_DOWN":
+                wy = max(1, min(H - 1, int(H * p)))
+                frame_bgr = base_bg.copy()
+                frame_bgr[:wy, :] = raw_bgr[:wy, :]
+                cv2.line(frame_bgr, (0, wy), (W, wy), (21, 204, 250), 5)
+            elif anim_mode == "WIPE_UP":
+                wy = max(1, min(H - 1, int(H * (1.0 - p))))
+                frame_bgr = base_bg.copy()
+                frame_bgr[wy:, :] = raw_bgr[wy:, :]
+                cv2.line(frame_bgr, (0, wy), (W, wy), (21, 204, 250), 5)
+            elif anim_mode == "DIAGONAL_WIPE":
+                yy, xx = np.ogrid[:H, :W]
+                thresh = p * (W + H)
+                frame_bgr = np.where((xx + yy * 0.6)[:, :, None] <= thresh, raw_bgr, base_bg)
+            elif anim_mode == "BLINDS_HORIZ":
+                frame_bgr = base_bg.copy()
+                bh = H // 8
+                sh = max(1, int(bh * p))
+                for b_i in range(8):
+                    y0 = b_i * bh
+                    frame_bgr[y0:min(H, y0 + sh), :] = raw_bgr[y0:min(H, y0 + sh), :]
+            elif anim_mode == "BLINDS_VERT":
+                frame_bgr = base_bg.copy()
+                bw = W // 6
+                sw = max(1, int(bw * p))
+                for b_i in range(6):
+                    x0 = b_i * bw
+                    frame_bgr[:, x0:min(W, x0 + sw)] = raw_bgr[:, x0:min(W, x0 + sw)]
+            elif anim_mode == "ROTATE_ZOOM":
+                ang = (1.0 - p) * -8.0
+                sc_f = 0.90 + 0.10 * p
+                M = cv2.getRotationMatrix2D((W // 2, H // 2), ang, sc_f)
+                rot = cv2.warpAffine(raw_bgr, M, (W, H), borderValue=th["bg"][::-1])
+                frame_bgr = cv2.addWeighted(rot, p, base_bg, 1.0 - p, 0)
+            elif anim_mode == "CARD_FLIP":
+                canvas = np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
+                if p < 0.5:
+                    nw = max(4, int(W * (1.0 - p * 2.0)))
+                    rz = cv2.resize(base_bg, (nw, H))
+                else:
+                    nw = max(4, int(W * ((p - 0.5) * 2.0)))
+                    rz = cv2.resize(raw_bgr, (nw, H))
+                x0 = (W - nw) // 2
+                canvas[:, x0:x0 + nw] = rz
+                frame_bgr = canvas
 
         last_frame_bgr = raw_bgr
         proc.stdin.write(frame_bgr.tobytes())
