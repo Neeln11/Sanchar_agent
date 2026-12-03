@@ -274,6 +274,7 @@ def pick_live_free_ai_tool(used_set, day_num):
             domain = m.group(1).replace("www.", "")[:24]
         desc_en = item["summary"] or item["title"]
         hi_desc = translate_en_to_hi(desc_en[:220])
+        hi_tname = translate_en_to_hi(tname.lower())
         return {
             "tool": tname,
             "replaces": "PAID AI TOOLS",
@@ -281,7 +282,7 @@ def pick_live_free_ai_tool(used_set, day_num):
             "where": domain,
             "badge": "NEW MARKET LAUNCH",
             "cards": [("LIVE LAUNCH", "trending in market"), ("FREE ACCESS", "no heavy paywall"), ("AI POWERED", "saves hours daily"), ("SOURCE", domain[:18])],
-            "hi_hook": f"मार्केट में एक नया फ्री एआई टूल {tname} तेजी से वायरल हो रहा है, आइए जानते हैं यह क्या करता है!",
+            "hi_hook": f"मार्केट में एक नया फ्री एआई टूल, {hi_tname}, तेजी से वायरल हो रहा है, आइए जानते हैं यह क्या करता है!",
             "en_hook": f"New free AI tool {tname} is trending in the market!",
             "hi_body": hi_desc,
             "en_body": desc_en[:120],
@@ -304,8 +305,8 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
         clean_t = "".join(ch for ch in st["title"] if ord(ch) < 128).strip()[:78]
         short_h = clean_t[:32].upper()
         hi_t = translate_en_to_hi(clean_t)
-        prefix_hi = f"नंबर {i+1}: " if i > 0 else f"आज {date_str} की टॉप पांच {cat_label} खबरें। पहली बड़ी खबर: "
-        outro_hi = " रोजाना ऐसी ही टॉप न्यूज और फ्री एआई टूल के लिए द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
+        prefix_hi = f"नंबर {i+1}, " if i > 0 else f"आज {translate_en_to_hi(date_str)} की टॉप पांच खबरें। पहली बड़ी खबर, "
+        outro_hi = " रोजाना ऐसी ही टॉप न्यूज और फ्री एआई टूल के लिए, द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
         phrases.append({
             "hi": f"{prefix_hi}{hi_t}{outro_hi}",
             "en": f"#{i+1}: {clean_t[:110]}",

@@ -159,10 +159,36 @@ def format_ass_time(sec):
     s = sec % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
+def clean_for_hindi_tts(text):
+    t = re.sub(r"[\"'()\[\]]+", "", text or "").strip()
+    replacements = [
+        (r"\bJAN\b", "जनवरी"), (r"\bFEB\b", "फरवरी"), (r"\bMAR\b", "मार्च"),
+        (r"\bAPR\b", "अप्रैल"), (r"\bMAY\b", "मई"), (r"\bJUN\b", "जून"),
+        (r"\bJUL\b", "जुलाई"), (r"\bAUG\b", "अगस्त"), (r"\bSEP\b", "सितंबर"),
+        (r"\bOCT\b", "अक्टूबर"), (r"\bNOV\b", "नवंबर"), (r"\bDEC\b", "दिसंबर"),
+        (r"\bAI\b", "एआई"), (r"\bLLM\b", "एलएलएम"), (r"\bSLM\b", "एसएलएम"),
+        (r"\bAPI\b", "एपीआई"), (r"\bGPU\b", "जीपीयू"), (r"\bPDF\b", "पीडीएफ"),
+        (r"\bVS CODE\b", "वीएस कोड"), (r"\bRS\b", "रुपये"),
+        (r"\.com\b", " डॉट कॉम"), (r"\.ai\b", " डॉट एआई"),
+        (r"\.google\b", " डॉट गूगल"), (r"\.org\b", " डॉट ओआरजी"),
+    ]
+    for pat, rep in replacements:
+        t = re.sub(pat, rep, t, flags=re.IGNORECASE)
+    t = t.replace(":", ", ").replace(" - ", ", ")
+    return re.sub(r"\s+", " ", t).strip()
+
 async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_path, out_voice_wav):
     temp_files = []
     phrase_timings = []
     concat_txt = f"{OUT_DIR}/{sid}_vconcat.txt"
+    pause_wav = f"{OUT_DIR}/{sid}_pause.wav"
+    pause_sec = 0.38
+    with wave.open(pause_wav, "w") as pw:
+        pw.setnchannels(1)
+        pw.setsampwidth(2)
+        pw.setframerate(SR)
+        pw.writeframes(np.zeros(int(SR * pause_sec), dtype=np.int16).tobytes())
+
     t_cursor = 0.0
 
     for idx, p in enumerate(phrases):
@@ -170,10 +196,10 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
         saved = False
         last_err = None
-        speech_txt = re.sub(r"[\"'()\[\]]+", "", p["hi"]).strip()
+        speech_txt = clean_for_hindi_tts(p["hi"])
         for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "en-IN-NeerjaNeural"):
             try:
-                c = edge_tts.Communicate(speech_txt, v_try, rate="+4%")
+                c = edge_tts.Communicate(speech_txt, v_try, rate="+0%")
                 await c.save(raw_mp3)
                 if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
                     saved = True
@@ -186,7 +212,7 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
 
         subprocess.run([
             FFMPEG, "-y", "-i", raw_mp3,
-            "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.18:start_threshold=-45dB,areverse",
+            "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_silence=0.22:start_threshold=-48dB,areverse",
             "-ar", str(SR), "-ac", "1", trim_wav
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -196,19 +222,22 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
             dur = get_audio_duration(trim_wav)
 
         phrase_timings.append({"start": t_cursor, "end": t_cursor + dur, "dur": dur, "en": p["en"], "scene": p["scene"]})
-        t_cursor += dur
+        t_cursor += dur + (pause_sec if idx < len(phrases) - 1 else 0.0)
         temp_files.append((raw_mp3, trim_wav))
 
     with open(concat_txt, "w", encoding="utf-8") as cf:
-        for _, tw in temp_files:
+        for i_tf, (_, tw) in enumerate(temp_files):
             cf.write(f"file '{os.path.abspath(tw).replace(chr(92), '/')}'\n")
+            if i_tf < len(temp_files) - 1:
+                cf.write(f"file '{os.path.abspath(pause_wav).replace(chr(92), '/')}'\n")
 
     subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     for rm, tw in temp_files:
         for f in (rm, tw):
             if os.path.exists(f): os.remove(f)
-    if os.path.exists(concat_txt): os.remove(concat_txt)
+    for f in (concat_txt, pause_wav):
+        if os.path.exists(f): os.remove(f)
 
     header = """[Script Info]
 ScriptType: v4.00+
