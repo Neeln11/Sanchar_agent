@@ -1,9 +1,6 @@
 name: The Fact Engine Daily 5PM IST
 
 on:
-  schedule:
-    # 11:30 UTC = 5:00 PM IST every day
-    - cron: "30 11 * * *"
   workflow_dispatch:
 
 permissions:
