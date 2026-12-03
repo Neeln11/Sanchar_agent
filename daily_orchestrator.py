@@ -190,6 +190,22 @@ def fetch_candidates(rss_url, category):
         log(f"RSS fetch warning ({rss_url}): {e}")
     return items
 
+def smart_trim_sentence(text, max_len=140):
+    t = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(t) <= max_len:
+        return t
+    sub = t[:max_len]
+    # Prefer ending at a full sentence
+    m = re.search(r"^(.{35,}[.!?])\s", sub + " ")
+    if m:
+        return m.group(1).strip()
+    # Otherwise cut at last whole word and drop dangling connector words
+    words = sub.rsplit(" ", 1)[0].split()
+    dangling = {"a", "an", "the", "to", "of", "in", "for", "and", "or", "with", "as", "by", "on", "at", "from", "that", "which"}
+    while len(words) > 4 and words[-1].lower().strip(",;:-") in dangling:
+        words.pop()
+    return " ".join(words).rstrip(",;:-")
+
 def translate_en_to_hi(text):
     clean = re.sub(r"[\"'()\[\]]+", "", re.sub(r"\s+", " ", text or "")).strip()
     if not clean:
@@ -272,8 +288,10 @@ def pick_live_free_ai_tool(used_set, day_num):
         m = re.search(r"https?://([^/]+)", item.get("link", ""))
         if m:
             domain = m.group(1).replace("www.", "")[:24]
-        desc_en = item["summary"] or item["title"]
-        hi_desc = translate_en_to_hi(desc_en[:220])
+        desc_en = smart_trim_sentence(item["summary"] or item["title"], 220)
+        if not desc_en.endswith((".", "!", "?")):
+            desc_en += "."
+        hi_desc = translate_en_to_hi(desc_en)
         hi_tname = translate_en_to_hi(tname.lower())
         return {
             "tool": tname,
@@ -285,7 +303,7 @@ def pick_live_free_ai_tool(used_set, day_num):
             "hi_hook": f"मार्केट में एक नया फ्री एआई टूल, {hi_tname}, तेजी से वायरल हो रहा है, आइए जानते हैं यह क्या करता है!",
             "en_hook": f"New free AI tool {tname} is trending in the market!",
             "hi_body": hi_desc,
-            "en_body": desc_en[:120],
+            "en_body": smart_trim_sentence(desc_en, 115),
         }
 
     # Fallback to curated catalog (never repeating until exhausted)
@@ -302,15 +320,24 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
     scenes = []
 
     for i, st in enumerate(stories[:5]):
-        clean_t = "".join(ch for ch in st["title"] if ord(ch) < 128).strip()[:78]
-        short_h = clean_t[:32].upper()
-        hi_t = translate_en_to_hi(clean_t)
-        prefix_hi = f"नंबर {i+1}, " if i > 0 else f"आज {translate_en_to_hi(date_str)} की टॉप पांच खबरें। पहली बड़ी खबर, "
-        outro_hi = " इनमें से कौन सी खबर सबसे बड़ी लगी, एक, दो, तीन, चार या पांच? कमेंट में नंबर लिखें और द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
-        en_sub = f"#{i+1}: {clean_t[:85]} | Comment 1-5!" if i == 4 else f"#{i+1}: {clean_t[:110]}"
+        full_t = smart_trim_sentence("".join(ch for ch in st["title"] if ord(ch) < 128).strip(), 160)
+        if not full_t.endswith((".", "!", "?")):
+            full_t += "."
+        clean_t = smart_trim_sentence(full_t, 68)
+        short_h = smart_trim_sentence(full_t, 30).upper()
+        hi_t = translate_en_to_hi(full_t)
+        if not hi_t.endswith(("।", ".", "!", "?")):
+            hi_t += "।"
+        if i == 0:
+            prefix_hi = f"आज {translate_en_to_hi(date_str)} की पांच बड़ी खबरें। पहली बड़ी खबर, "
+        elif i == 4:
+            prefix_hi = "पांचवीं और आखिरी बड़ी खबर, "
+        else:
+            prefix_hi = f"नंबर {i+1}, "
+        outro_hi = " इनमें से कौन-सी खबर सबसे बड़ी लगी, 1 से 5 में कमेंट करें और द फैक्ट इंजन को सब्सक्राइब करें!" if i == 4 else ""
         phrases.append({
             "hi": f"{prefix_hi}{hi_t}{outro_hi}",
-            "en": en_sub,
+            "en": f"#{i+1}: {smart_trim_sentence(full_t, 105)}",
             "scene": i,
         })
 
@@ -320,7 +347,7 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
                 "type": "SPEC_TABLE", "pill": f"{cat_label} #1", "heading": short_h,
                 "watermark": "01", "hero": "TOP STORY #1",
                 "rows": [{"k": "CATEGORY", "v": cat_label[:22]}, {"k": "HEADLINE", "v": short_h[:24]}, {"k": "DATE", "v": date_str}],
-                "badge": "WAIT FOR #5",
+                "badge": "BREAKING 2026",
             })
         elif i == 1:
             scenes.append({
@@ -343,8 +370,8 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
             })
         else:
             scenes.append({
-                "type": "WAVEFORM_STAT", "pill": f"{cat_label} #5", "heading": "WHICH ONE? COMMENT 1-5",
-                "stat_badge": "COMMENT #1 - #5", "bottom_text": clean_t[:34],
+                "type": "WAVEFORM_STAT", "pill": f"{cat_label} #5", "heading": "NEWS #5 & WRAP-UP",
+                "stat_badge": "5 / 5 DONE", "bottom_text": clean_t[:34],
             })
 
     return {
@@ -352,7 +379,7 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
         "date_label": date_str,
         "template": template,
         "anim_mode": anim_mode,
-        "hook_banner": f"5 BIG {cat_label[:16]} UPDATES!",
+        "hook_banner": f"TOP 5 {cat_label[:22]} ({date_str[:6]})",
         "voice": "hi-IN-SwaraNeural",
         "bgm": "editorial" if slot_idx < 2 else "psychology",
         "phrases": phrases,
@@ -367,7 +394,7 @@ def build_ai_tool_episode(tool, anim_mode, date_str, date_compact):
         "date_label": date_str,
         "template": "UNMACHINE_GOLD",
         "anim_mode": anim_mode,
-        "hook_banner": f"STOP PAYING - FREE {tname[:18]}",
+        "hook_banner": f"FREE AI TOOL - {tname[:22]}",
         "voice": "hi-IN-SwaraNeural",
         "bgm": "science",
         "phrases": [
@@ -379,8 +406,8 @@ def build_ai_tool_episode(tool, anim_mode, date_str, date_compact):
             {"hi": tool["hi_body"], "en": tool["en_body"], "scene": 2},
             {"hi": "स्टूडेंट्स, डेवलपर्स और क्रिएटर्स के लिए यह टूल हर महीने हजारों रुपये बचा सकता है।",
              "en": "Saves students, creators & devs thousands monthly!", "scene": 3},
-            {"hi": "इस टूल का डायरेक्ट लिंक चाहिए तो कमेंट में एआई लिखें, और द फैक्ट इंजन को सब्सक्राइब करें!",
-             "en": "Comment 'AI' for the link & Subscribe!", "scene": 4},
+            {"hi": "इस टूल का डायरेक्ट लिंक पाने के लिए कमेंट में AI लिखें, और रोज नए फ्री एआई टूल्स के लिए द फैक्ट इंजन को सब्सक्राइब करें!",
+             "en": "Comment 'AI' for the link & subscribe to The Fact Engine!", "scene": 4},
         ],
         "scenes": [
             {
