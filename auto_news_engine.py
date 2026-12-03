@@ -824,62 +824,75 @@ async def build_episode(spec_path):
     ], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     anim_mode = spec.get("anim_mode", "SLIDE_LEFT")
+    prev_scene_idx = -1
+    prev_frame_bgr = None
+    last_frame_bgr = None
+
     for f_i in range(total_frames):
         t_cur = f_i / FPS
-        frame_bgr = draw_scene_frame(t_cur, scene_starts, spec)
+        raw_bgr = draw_scene_frame(t_cur, scene_starts, spec)
+        # Continuous top progress flow bar
+        prog_w = max(8, int(W * min(1.0, t_cur / max(0.1, dur))))
+        cv2.rectangle(raw_bgr, (0, 0), (W, 10), (32, 32, 32), -1)
+        cv2.rectangle(raw_bgr, (0, 0), (prog_w, 10), (21, 204, 250), -1)
+
         active_sc = 0
         for sc in sorted(scene_starts.keys()):
             if t_cur >= scene_starts[sc]:
                 active_sc = sc
+        if prev_scene_idx != active_sc:
+            if prev_scene_idx != -1 and last_frame_bgr is not None:
+                prev_frame_bgr = last_frame_bgr.copy()
+            prev_scene_idx = active_sc
+
+        frame_bgr = raw_bgr
         dt = t_cur - scene_starts.get(active_sc, 0.0)
-        if 0.0 <= dt < 0.36:
-            p = ease_out_cubic(dt / 0.36)
-            if anim_mode == "SLIDE_LEFT":
-                dx = int((1.0 - p) * 280)
-                M = np.float32([[1, 0, dx], [0, 1, 0]])
-                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
-            elif anim_mode == "SLIDE_UP":
-                dy = int((1.0 - p) * 240)
-                M = np.float32([[1, 0, 0], [0, 1, dy]])
-                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
+        if 0.0 <= dt < 0.42:
+            p = ease_out_cubic(dt / 0.42)
+            base_bg = prev_frame_bgr if prev_frame_bgr is not None else np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
+            if anim_mode in ("SLIDE_LEFT", "SLIDE_RIGHT"):
+                shift = int((1.0 - p) * W) if anim_mode == "SLIDE_LEFT" else -int((1.0 - p) * W)
+                out_shift = shift - W if anim_mode == "SLIDE_LEFT" else shift + W
+                c_in = cv2.warpAffine(raw_bgr, np.float32([[1, 0, shift], [0, 1, 0]]), (W, H))
+                c_out = cv2.warpAffine(base_bg, np.float32([[1, 0, out_shift], [0, 1, 0]]), (W, H))
+                if anim_mode == "SLIDE_LEFT":
+                    frame_bgr = np.where(np.arange(W)[None, :, None] >= shift, c_in, c_out)
+                else:
+                    frame_bgr = np.where(np.arange(W)[None, :, None] <= W + shift, c_in, c_out)
+            elif anim_mode in ("SLIDE_UP", "SLIDE_DOWN", "DROP_BOUNCE"):
+                dy = int((1.0 - p) * 320) if anim_mode == "SLIDE_UP" else -int((1.0 - p) * 320)
+                c_in = cv2.warpAffine(raw_bgr, np.float32([[1, 0, 0], [0, 1, dy]]), (W, H), borderValue=th["bg"][::-1])
+                frame_bgr = cv2.addWeighted(c_in, p, base_bg, 1.0 - p, 0)
             elif anim_mode == "ZOOM_IN":
                 sc_f = 0.86 + 0.14 * p
                 nw, nh = int(W * sc_f), int(H * sc_f)
-                rz = cv2.resize(frame_bgr, (nw, nh))
-                canvas = np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
+                rz = cv2.resize(raw_bgr, (nw, nh))
+                canvas = base_bg.copy()
                 x0, y0 = (W - nw) // 2, (H - nh) // 2
-                canvas[y0:y0 + nh, x0:x0 + nw] = rz
+                canvas[y0:y0 + nh, x0:x0 + nw] = cv2.addWeighted(rz, p, canvas[y0:y0 + nh, x0:x0 + nw], 1.0 - p, 0)
                 frame_bgr = canvas
-            elif anim_mode == "SPLIT_WIPE":
-                half = int((W // 2) * p)
-                canvas = np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
-                canvas[:, W // 2 - half:W // 2 + half] = frame_bgr[:, W // 2 - half:W // 2 + half]
-                frame_bgr = canvas
-            elif anim_mode == "DROP_BOUNCE":
-                dy = int(-(1.0 - p) * 200)
-                M = np.float32([[1, 0, 0], [0, 1, dy]])
-                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
-            elif anim_mode == "SLIDE_RIGHT":
-                dx = int(-(1.0 - p) * 280)
-                M = np.float32([[1, 0, dx], [0, 1, 0]])
-                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
-            elif anim_mode == "SLIDE_DOWN":
-                dy = int(-(1.0 - p) * 240)
-                M = np.float32([[1, 0, 0], [0, 1, dy]])
-                frame_bgr = cv2.warpAffine(frame_bgr, M, (W, H), borderValue=th["bg"][::-1])
             elif anim_mode == "ZOOM_OUT":
                 sc_f = 1.14 - 0.14 * p
                 nw, nh = int(W * sc_f), int(H * sc_f)
-                rz = cv2.resize(frame_bgr, (nw, nh))
+                rz = cv2.resize(raw_bgr, (nw, nh))
                 x0, y0 = (nw - W) // 2, (nh - H) // 2
-                frame_bgr = rz[y0:y0 + H, x0:x0 + W]
+                frame_bgr = cv2.addWeighted(rz[y0:y0 + H, x0:x0 + W], p, base_bg, 1.0 - p, 0)
+            elif anim_mode == "SPLIT_WIPE":
+                half = int((W // 2) * p)
+                canvas = base_bg.copy()
+                canvas[:, W // 2 - half:W // 2 + half] = raw_bgr[:, W // 2 - half:W // 2 + half]
+                cv2.line(canvas, (W // 2 - half, 0), (W // 2 - half, H), (21, 204, 250), 4)
+                cv2.line(canvas, (W // 2 + half, 0), (W // 2 + half, H), (21, 204, 250), 4)
+                frame_bgr = canvas
             elif anim_mode == "IRIS_CIRCLE":
                 mask = np.zeros((H, W), dtype=np.uint8)
                 cv2.circle(mask, (W // 2, H // 2), max(10, int(1200 * p)), 255, -1)
-                bg_c = np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
-                frame_bgr = np.where(mask[:, :, None] == 255, frame_bgr, bg_c)
+                frame_bgr = np.where(mask[:, :, None] == 255, raw_bgr, base_bg)
             elif anim_mode == "PULSE_FLASH":
-                frame_bgr = np.clip(frame_bgr.astype(np.float32) + (1.0 - p) * 48.0, 0, 255).astype(np.uint8)
+                blended = cv2.addWeighted(raw_bgr, p, base_bg, 1.0 - p, 0)
+                frame_bgr = np.clip(blended.astype(np.float32) + (1.0 - p) * 35.0, 0, 255).astype(np.uint8)
+
+        last_frame_bgr = raw_bgr
         proc.stdin.write(frame_bgr.tobytes())
     proc.stdin.close()
     proc.wait()
