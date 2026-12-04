@@ -8,7 +8,11 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CLIENT_SECRETS_FILE = os.path.join(BASE_DIR, "client_secrets.json")
 TOKEN_FILE = os.path.join(BASE_DIR, "youtube_token.json")
@@ -140,8 +144,13 @@ def main():
         print(f"client_secrets.json present: {has_secret}")
         print(f"youtube_token.json present: {has_token}")
         if has_secret and has_token:
-            get_authenticated_service(allow_interactive=False)
-            print("STATUS: READY_FOR_AUTO_UPLOAD")
+            yt_svc = get_authenticated_service(allow_interactive=False)
+            granted = set((yt_svc._http.credentials.scopes or []))
+            missing = [s for s in SCOPES if s not in granted]
+            if missing:
+                print(f"STATUS: MISSING_SCOPES {missing}")
+            else:
+                print("STATUS: READY_FOR_AUTO_UPLOAD")
         else:
             print("STATUS: SETUP_NEEDED")
     elif args.reconcile_id:
