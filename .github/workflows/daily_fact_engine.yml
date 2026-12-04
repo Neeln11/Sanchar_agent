@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Render & run Quality Gate without uploading"
+        description: "Render & run Quality Gate without uploading (safe default: true)"
         required: false
         type: boolean
-        default: false
-      publish_offset_hours:
-        description: "Schedule publishAt N hours ahead (e.g. 0.25 for 4:45 PM -> 5:00 PM IST)"
+        default: true
+      publish_time_ist:
+        description: "Absolute daily target publish time in Asia/Kolkata (HH:MM)"
         required: false
         type: string
-        default: "0"
+        default: "17:00"
 
 concurrency:
   group: fact-engine-daily-pipeline
@@ -77,7 +77,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python daily_orchestrator.py --dry-run
           else
-            python daily_orchestrator.py --publish-offset-hours "${{ inputs.publish_offset_hours || '0' }}"
+            python daily_orchestrator.py --publish-time-ist "${{ inputs.publish_time_ist || '17:00' }}"
           fi
 
       - name: Upload Quality Reports & Rendered Artifacts (7-day retention)
@@ -95,7 +95,7 @@ jobs:
             Viral_Clips/Auto_Daily_Shorts/*.mp4
 
       - name: Save used_headlines.json & upload_state.json back to repo
-        if: ${{ !inputs.dry_run }}
+        if: ${{ always() && !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

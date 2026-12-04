@@ -47,6 +47,29 @@ def get_authenticated_service(allow_interactive=False):
 
     return build("youtube", "v3", credentials=creds)
 
+def find_existing_upload(ep_id, title_prefix=""):
+    """Reconcile against YouTube uploads playlist using marker [TFE_ID:<ep_id>] to prevent duplicate public videos."""
+    try:
+        youtube = get_authenticated_service(allow_interactive=False)
+        ch = youtube.channels().list(part="contentDetails", mine=True).execute()
+        items = ch.get("items", [])
+        if not items:
+            return None
+        uploads_pl = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        pl = youtube.playlistItems().list(part="snippet", playlistId=uploads_pl, maxResults=20).execute()
+        marker = f"[TFE_ID:{ep_id}]"
+        for it in pl.get("items", []):
+            sn = it.get("snippet", {})
+            vid = sn.get("resourceId", {}).get("videoId")
+            desc = sn.get("description", "")
+            ttl = sn.get("title", "")
+            if marker in desc or (title_prefix and ttl.startswith(title_prefix[:45])):
+                return vid
+    except Exception as exc:
+        print(f"RECONCILE_SKIPPED: {exc}", file=sys.stderr)
+    return None
+
+
 def upload_short(video_path, title, description, tags_csv, privacy="public", category_id="28", publish_at=None):
     if not os.path.exists(video_path):
         print(f"ERROR: Video file not found: {video_path}", file=sys.stderr)
@@ -99,6 +122,7 @@ def main():
     parser = argparse.ArgumentParser(description="YouTube Shorts Auto-Uploader for The Fact Engine")
     parser.add_argument("--auth", action="store_true", help="Run one-time interactive OAuth browser login")
     parser.add_argument("--check", action="store_true", help="Check whether YouTube credentials & token are ready")
+    parser.add_argument("--reconcile-id", type=str, default=None, help="Check if episode ID marker already exists in YouTube uploads")
     parser.add_argument("--upload", type=str, help="Path to MP4 file to upload")
     parser.add_argument("--title", type=str, default="Daily Tech & World Update #Shorts")
     parser.add_argument("--description", type=str, default="Daily animated update by The Fact Engine #Shorts")
@@ -120,6 +144,12 @@ def main():
             print("STATUS: READY_FOR_AUTO_UPLOAD")
         else:
             print("STATUS: SETUP_NEEDED")
+    elif args.reconcile_id:
+        vid = find_existing_upload(args.reconcile_id)
+        if vid:
+            print(f"RECONCILED_EXISTING: https://youtube.com/shorts/{vid}")
+        else:
+            print("RECONCILED_NONE")
     elif args.upload:
         upload_short(args.upload, args.title, args.description, args.tags, args.privacy, args.category, args.publish_at)
     else:

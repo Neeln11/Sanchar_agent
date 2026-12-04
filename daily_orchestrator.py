@@ -4,6 +4,9 @@ import json
 import os
 import subprocess
 import sys
+from zoneinfo import ZoneInfo
+
+IST_TZ = ZoneInfo("Asia/Kolkata")
 
 from analytics_tracker import record_published_metadata
 from content_brain import (
@@ -185,11 +188,46 @@ def build_episode_bundle(slot_idx, key, cat_label, stories, date_str, date_compa
         "scenes": scenes,
     }
 
-def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0):
-    now_ist = datetime.datetime.now()
+def resolve_publish_schedule(publish_time_ist="17:00", now_ist=None):
+    """Resolve absolute Asia/Kolkata target publish time (e.g. 17:00 IST -> 11:30 UTC) with late-publication policy."""
+    if not publish_time_ist or ":" not in str(publish_time_ist):
+        return {"mode": "immediate", "publish_at_utc": None, "target_ist": None, "late_delay_sec": 0.0}
+    hh, mm = [int(x) for x in str(publish_time_ist).strip().split(":")[:2]]
+    cur_ist = now_ist or datetime.datetime.now(IST_TZ)
+    if cur_ist.tzinfo is None:
+        cur_ist = cur_ist.replace(tzinfo=IST_TZ)
+    target_ist = cur_ist.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    if cur_ist >= target_ist - datetime.timedelta(minutes=2):
+        delay_sec = round(max(0.0, (cur_ist - target_ist).total_seconds()), 1)
+        return {"mode": "late_immediate", "publish_at_utc": None, "target_ist": target_ist.isoformat(), "late_delay_sec": delay_sec}
+    target_utc = target_ist.astimezone(datetime.timezone.utc)
+    return {"mode": "scheduled", "publish_at_utc": target_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), "target_ist": target_ist.isoformat(), "late_delay_sec": 0.0}
+
+
+def persist_durable_state(upload_state, used_set):
+    """Save upload_state & used_headlines locally and push immediately on GitHub Actions to survive runner termination."""
+    save_json_file(UPLOAD_STATE_FILE, upload_state)
+    save_json_file(HISTORY_FILE, sorted(list(used_set))[-1500:])
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        branch = os.environ.get("GITHUB_REF_NAME", "main")
+        subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "add", "-f", UPLOAD_STATE_FILE, HISTORY_FILE], cwd=BASE_DIR, check=False)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE_DIR)
+        if diff.returncode != 0:
+            subprocess.run(["git", "commit", "-m", "chore: durable per-slot upload state"], cwd=BASE_DIR, check=False)
+            rb = subprocess.run(["git", "pull", "--rebase", "origin", branch], cwd=BASE_DIR)
+            if rb.returncode != 0:
+                subprocess.run(["git", "rebase", "--abort"], cwd=BASE_DIR, check=False)
+                subprocess.run(["git", "pull", "--no-rebase", "-X", "ours", "origin", branch, "--no-edit"], cwd=BASE_DIR, check=False)
+            subprocess.run(["git", "push", "origin", branch], cwd=BASE_DIR, check=False)
+
+
+def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00"):
+    now_ist = datetime.datetime.now(IST_TZ)
     date_str = now_ist.strftime("%b %d, %Y").upper()
     date_compact = now_ist.strftime("%Y%m%d")
-    log(f"Starting V2 Pipeline (dry_run={dry_run}, plan_only={plan_only}) for {date_str}")
+    log(f"Starting V2 Pipeline (dry_run={dry_run}, plan_only={plan_only}, publish_time_ist={publish_time_ist}) for {date_str}")
 
     used_set = set(load_json_file(HISTORY_FILE, []))
     upload_state = load_json_file(UPLOAD_STATE_FILE, {})
@@ -259,19 +297,33 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0):
             f"{yt_title}\n\n"
             f"Verified Sources ({date_str}):\n{src_block}\n\n"
             f"Note: Original procedural animations with AI-assisted Hindi narration.\n"
-            f"#Shorts #TheFactEngine #{cat.replace(' ', '').replace('&', '')}"
+            f"#Shorts #TheFactEngine #{cat.replace(' ', '').replace('&', '')}\n"
+            f"[TFE_ID:{ep_id}]"
         )
 
         if yt_ready:
+            # Reconcile against YouTube in case runner terminated after upload before saving upload_state
+            rec = subprocess.run([sys.executable, os.path.join(BASE_DIR, "youtube_uploader.py"), "--reconcile-id", ep_id], capture_output=True, text=True)
+            if rec.returncode == 0 and "RECONCILED_EXISTING:" in rec.stdout:
+                vid_url = rec.stdout.split("RECONCILED_EXISTING:")[-1].strip().split()[0]
+                vid_id = vid_url.rstrip("/").split("/")[-1]
+                log(f"RECONCILED {ep_id} already on YouTube ({vid_id}). Skipping duplicate upload.")
+                upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str, "reconciled": True}
+                persist_durable_state(upload_state, used_set)
+                continue
+
+            sched = resolve_publish_schedule(publish_time_ist=publish_time_ist)
             cmd = [
                 sys.executable, os.path.join(BASE_DIR, "youtube_uploader.py"),
                 "--upload", mp4_path, "--title", yt_title, "--description", yt_desc,
                 "--tags", f"{cat},The Fact Engine,Hindi News,Shorts",
             ]
-            if publish_offset_hours > 0:
-                pub_utc = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=publish_offset_hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
-                cmd.extend(["--publish-at", pub_utc])
+            if sched["publish_at_utc"]:
+                cmd.extend(["--publish-at", sched["publish_at_utc"]])
+                log(f"Scheduled {ep_id} for {sched['target_ist']} ({sched['publish_at_utc']})")
             else:
+                if sched["mode"] == "late_immediate":
+                    log(f"LATE_PUBLICATION {ep_id}: past target {sched['target_ist']} by {sched['late_delay_sec']}s; publishing immediately.")
                 cmd.extend(["--privacy", "public"])
 
             up = subprocess.run(cmd, capture_output=True, text=True)
@@ -279,9 +331,11 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0):
             if up.returncode == 0 and "UPLOAD_SUCCESS:" in up.stdout:
                 vid_url = up.stdout.split("UPLOAD_SUCCESS:")[-1].strip().split()[0]
                 vid_id = vid_url.rstrip("/").split("/")[-1]
-                upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str}
-                save_json_file(UPLOAD_STATE_FILE, upload_state)
-                save_json_file(HISTORY_FILE, sorted(list(used_set))[-1500:])
+                upload_state[ep_id] = {
+                    "status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str,
+                    "publish_mode": sched["mode"], "publish_at_utc": sched["publish_at_utc"], "late_delay_sec": sched["late_delay_sec"],
+                }
+                persist_durable_state(upload_state, used_set)
                 hook_type = "question_curiosity" if "?" in spec["phrases"][0]["en"] else "fact_lead"
                 record_published_metadata(vid_id, cat, spec["template"], spec["anim_mode"], report["technical"]["duration"], spec["phrases"][0]["hi"][:60], spec["phrases"][-1]["hi"][:60], hook_type=hook_type)
             else:
@@ -304,6 +358,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="Render & run Quality Gate without uploading publicly")
     parser.add_argument("--plan-only", action="store_true", help="Preview selected stories without rendering")
-    parser.add_argument("--publish-offset-hours", type=float, default=0.0, help="Schedule publishAt N hours ahead (pre-generation support)")
+    parser.add_argument("--publish-offset-hours", type=float, default=0.0, help="Deprecated relative offset (use --publish-time-ist)")
+    parser.add_argument("--publish-time-ist", type=str, default="17:00", help="Absolute daily target publish time in Asia/Kolkata (HH:MM)")
     args = parser.parse_args()
-    run_cycle(dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours)
+    run_cycle(dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours, publish_time_ist=args.publish_time_ist)
