@@ -6,7 +6,13 @@ on:
       dry_run:
         description: "Render & run Quality Gate without uploading"
         required: false
-        default: "false"
+        type: boolean
+        default: false
+      publish_offset_hours:
+        description: "Schedule publishAt N hours ahead (e.g. 0.25 for 4:45 PM -> 5:00 PM IST)"
+        required: false
+        type: string
+        default: "0"
 
 concurrency:
   group: fact-engine-daily-pipeline
@@ -60,6 +66,7 @@ jobs:
         run: python generate_bgm.py
 
       - name: Verify YouTube auth
+        if: ${{ !inputs.dry_run }}
         run: python youtube_uploader.py --check
 
       - name: Run V2 Fact Engine Orchestrator & Quality Gate
@@ -67,10 +74,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
             python daily_orchestrator.py --dry-run
           else
-            python daily_orchestrator.py
+            python daily_orchestrator.py --publish-offset-hours "${{ inputs.publish_offset_hours || '0' }}"
           fi
 
       - name: Upload Quality Reports & Rendered Artifacts (7-day retention)
@@ -81,16 +88,18 @@ jobs:
           retention-days: 7
           path: |
             quality_reports.json
+            claim_verification.json
             Viral_Clips/Metadata/daily_run.log
+            Viral_Clips/Metadata/v2_episode_*.json
             Viral_Clips/Auto_Daily_Shorts/*.srt
             Viral_Clips/Auto_Daily_Shorts/*.mp4
 
       - name: Save used_headlines.json & upload_state.json back to repo
-        if: github.event.inputs.dry_run != 'true'
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f Viral_Clips/Metadata/used_headlines.json Viral_Clips/Metadata/upload_state.json quality_reports.json || true
+          git add -f Viral_Clips/Metadata/used_headlines.json Viral_Clips/Metadata/upload_state.json quality_reports.json claim_verification.json || true
           git diff --cached --quiet || git commit -m "chore: update pipeline state & quality reports"
-          git pull --rebase origin main || (git rebase --abort && git pull --no-rebase -X ours origin main --no-edit)
+          git pull --rebase origin "${{ github.ref_name }}" || (git rebase --abort && git pull --no-rebase -X ours origin "${{ github.ref_name }}" --no-edit)
           git push

@@ -280,7 +280,10 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0):
                 vid_url = up.stdout.split("UPLOAD_SUCCESS:")[-1].strip().split()[0]
                 vid_id = vid_url.rstrip("/").split("/")[-1]
                 upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str}
-                record_published_metadata(vid_id, cat, spec["template"], spec["anim_mode"], report["technical"]["duration"], spec["phrases"][0]["hi"][:60], spec["phrases"][-1]["hi"][:60])
+                save_json_file(UPLOAD_STATE_FILE, upload_state)
+                save_json_file(HISTORY_FILE, sorted(list(used_set))[-1500:])
+                hook_type = "question_curiosity" if "?" in spec["phrases"][0]["en"] else "fact_lead"
+                record_published_metadata(vid_id, cat, spec["template"], spec["anim_mode"], report["technical"]["duration"], spec["phrases"][0]["hi"][:60], spec["phrases"][-1]["hi"][:60], hook_type=hook_type)
             else:
                 any_failure = True
 

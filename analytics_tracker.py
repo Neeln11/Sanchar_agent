@@ -1,3 +1,4 @@
+import argparse
 import csv
 import datetime
 import json
@@ -8,11 +9,13 @@ META_DIR = os.path.join(BASE_DIR, "Viral_Clips", "Metadata")
 HISTORY_PATH = os.path.join(META_DIR, "performance_history.json")
 STUDIO_CSV_PATH = os.path.join(META_DIR, "studio_export.csv")
 
+
 def load_history():
     if os.path.exists(HISTORY_PATH):
         with open(HISTORY_PATH, "r", encoding="utf-8") as f:
             return json.load(f)
     return {"videos": [], "last_updated": None}
+
 
 def save_history(data):
     data["last_updated"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -20,25 +23,62 @@ def save_history(data):
     with open(HISTORY_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
-def record_published_metadata(video_id, category, template, anim_mode, duration_sec, hook_text, cta_text):
+
+def record_published_metadata(
+    video_id,
+    category,
+    template,
+    anim_mode,
+    duration_sec,
+    hook_text,
+    cta_text,
+    hook_type="fact_lead",
+    published_utc=None,
+):
     """Log known local publishing attributes without fabricating unavailable analytics."""
     hist = load_history()
-    hist["videos"].append({
+    pub_ts = published_utc or datetime.datetime.now(datetime.timezone.utc).isoformat()
+    entry = {
         "video_id": video_id,
         "category": category,
         "template": template,
         "anim_mode": anim_mode,
         "duration_sec": round(float(duration_sec), 2),
+        "hook_type": hook_type,
         "hook": hook_text,
         "cta": cta_text,
-        "published_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "published_utc": pub_ts,
         "metrics": None,  # Populated only from real YouTube Analytics API or Studio CSV export
-    })
+    }
+    # Replace existing entry for same video_id if re-recorded
+    hist["videos"] = [v for v in hist["videos"] if v.get("video_id") != video_id]
+    hist["videos"].append(entry)
     hist["videos"] = hist["videos"][-500:]
     save_history(hist)
+    return entry
+
+
+def _normalize_studio_row(row):
+    """Map YouTube Studio CSV export headers to standardized metric keys."""
+    def _pick(*names):
+        for n in names:
+            if n in row and str(row[n]).strip() != "":
+                return str(row[n]).strip()
+        return None
+
+    return {
+        "views": _pick("Views", "views"),
+        "engaged_views": _pick("Engaged views", "engaged_views"),
+        "avg_view_duration": _pick("Average view duration", "avg_view_duration"),
+        "avg_percentage_viewed": _pick("Average percentage viewed (%)", "Average percentage viewed", "avg_percentage_viewed"),
+        "likes": _pick("Likes", "likes"),
+        "comments": _pick("Comments", "comments"),
+        "subscribers_gained": _pick("Subscribers", "Subscribers gained", "subscribers_gained"),
+    }
+
 
 def import_studio_csv(csv_path=STUDIO_CSV_PATH):
-    """Ingest real YouTube Studio CSV export (Views, Average view duration, Likes, Comments, etc.)."""
+    """Ingest real YouTube Studio CSV export (Views, Engaged views, AVD, APV, Likes, Comments, Subscribers)."""
     if not os.path.exists(csv_path):
         return {"imported": 0, "status": "NO_STUDIO_CSV_FOUND"}
     hist = load_history()
@@ -47,9 +87,48 @@ def import_studio_csv(csv_path=STUDIO_CSV_PATH):
     with open(csv_path, "r", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            vid = (row.get("Content") or row.get("Video ID") or "").strip()
+            vid = (row.get("Content") or row.get("Video ID") or row.get("video_id") or "").strip()
             if vid in by_id:
-                by_id[vid]["metrics"] = {k: v for k, v in row.items() if v}
+                norm = _normalize_studio_row(row)
+                norm["raw"] = {k: v for k, v in row.items() if v}
+                by_id[vid]["metrics"] = norm
                 imported += 1
     save_history(hist)
     return {"imported": imported, "status": "OK"}
+
+
+def strategy_readiness_status(min_days=14):
+    """Enforce >= 14 days of production data before automated content strategy changes."""
+    hist = load_history()
+    videos = hist.get("videos", [])
+    if not videos:
+        return {"ready": False, "days_collected": 0, "min_days": min_days, "videos_tracked": 0, "reason": "No production videos tracked yet"}
+    dates = set()
+    with_metrics = 0
+    for v in videos:
+        pub = v.get("published_utc", "")[:10]
+        if pub:
+            dates.add(pub)
+        if v.get("metrics"):
+            with_metrics += 1
+    days_collected = len(dates)
+    ready = days_collected >= min_days and with_metrics >= min_days * 2
+    return {
+        "ready": ready,
+        "days_collected": days_collected,
+        "min_days": min_days,
+        "videos_tracked": len(videos),
+        "videos_with_metrics": with_metrics,
+        "reason": "Ready for strategy optimization" if ready else f"Collecting baseline ({days_collected}/{min_days} days)",
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="The Fact Engine Analytics Tracker")
+    parser.add_argument("--import-csv", type=str, nargs="?", const=STUDIO_CSV_PATH, help="Import YouTube Studio CSV export")
+    parser.add_argument("--status", action="store_true", help="Show 14-day strategy readiness status")
+    args = parser.parse_args()
+    if args.import_csv:
+        print(json.dumps(import_studio_csv(args.import_csv), indent=2))
+    if args.status or not args.import_csv:
+        print(json.dumps(strategy_readiness_status(), indent=2))
