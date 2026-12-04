@@ -80,6 +80,12 @@ jobs:
             python daily_orchestrator.py --publish-time-ist "${{ inputs.publish_time_ist || '17:00' }}"
           fi
 
+      - name: Print artifact sizes & run log summary
+        if: always()
+        run: |
+          ls -lh Viral_Clips/Auto_Daily_Shorts/ || true
+          tail -n 60 Viral_Clips/Metadata/daily_run.log || true
+
       - name: Upload Quality Reports & Rendered Artifacts (7-day retention)
         if: always()
         uses: actions/upload-artifact@v4

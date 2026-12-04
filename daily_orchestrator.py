@@ -350,8 +350,7 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
 
     if any_failure:
         log("Pipeline completed with one or more blocked/failed items.")
-        if not dry_run:
-            sys.exit(1)
+        sys.exit(1)
     log("V2 Pipeline finished cleanly!")
 
 if __name__ == "__main__":

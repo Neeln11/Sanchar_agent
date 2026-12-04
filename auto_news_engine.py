@@ -347,7 +347,9 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
             if pw:
                 cf.write(f"file '{os.path.abspath(pw).replace(chr(92), '/')}'\n")
 
-    subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    c_res = subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], capture_output=True, text=True)
+    if c_res.returncode != 0 or not os.path.exists(out_voice_wav):
+        raise RuntimeError(f"Voice concat failed ({c_res.returncode}): {c_res.stderr[-300:]}")
 
     for rm, tw, pw in temp_files:
         for f in (rm, tw, pw):
@@ -1378,7 +1380,9 @@ async def build_episode(spec_path):
         last_frame_bgr = raw_bgr
         proc.stdin.write(frame_bgr.tobytes())
     proc.stdin.close()
-    proc.wait()
+    v_rc = proc.wait()
+    if v_rc != 0 or not os.path.exists(silent_mp4):
+        raise RuntimeError(f"Silent video encode failed ({v_rc}) for {silent_mp4}")
 
     clean_ass = ass_path.replace("\\", "/").replace(":", "\\:")
     banner = spec["hook_banner"].replace("'", "").replace(":", " -")[:38]
@@ -1407,13 +1411,15 @@ async def build_episode(spec_path):
         f"[vo_mix][bg_duck][sx]amix=inputs=3:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.0:LRA=9[a]"
     )
 
-    subprocess.run([
+    m_res = subprocess.run([
         FFMPEG, "-y", "-i", silent_mp4, "-i", voice_wav, "-stream_loop", "-1", "-i", bgm_wav, "-i", sfx_wav,
         "-filter_complex", f"{v_filter};{a_filter}",
         "-map", "[v]", "-map", "[a]",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", "30", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-t", f"{dur:.2f}", final_mp4
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ], capture_output=True, text=True)
+    if m_res.returncode != 0 or not os.path.exists(final_mp4):
+        raise RuntimeError(f"Final mux failed ({m_res.returncode}): {m_res.stderr[-400:]}")
 
     for tmp in [silent_mp4, voice_wav, sfx_wav, ass_path]:
         if os.path.exists(tmp): os.remove(tmp)
