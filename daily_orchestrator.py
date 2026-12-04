@@ -295,10 +295,13 @@ def pick_live_free_ai_tool(used_set, day_num):
     for rss in FREE_AI_DISCOVERY_FEEDS:
         for item in fetch_candidates(rss, "FREE AI"):
             tl = item["title"].lower()
+            desc_l = (item["summary"] or "").lower()
+            if desc_l.startswith("article url") or desc_l.startswith("comments url") or len(item["summary"] or "") < 28:
+                continue
             if any(k in tl for k in ("ai", "llm", "gpt", "agent", "model", "open", "free", "tool", "code", "voice")):
                 raw_name = re.split(r"[:\-–|]", item["title"])[0].replace("Show HN", "").strip()
                 clean_name = "".join(ch for ch in raw_name if ord(ch) < 128).strip()[:24].upper()
-                if len(clean_name) >= 4 and f"TOOL::{clean_name}" not in used_set:
+                if len(clean_name) >= 4 and len(clean_name.split()) <= 4 and not clean_name.startswith(("WITH ", "HOW ", "WHY ", "WHAT ")) and f"TOOL::{clean_name}" not in used_set:
                     live_pool.append((clean_name, item))
     if live_pool:
         tname, item = live_pool[0]
