@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import textwrap
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -40,17 +41,16 @@ INTL_NEWS_FEEDS = [
     ("INTERNATIONAL", "https://news.google.com/rss/search?q=world+news+when:1d&hl=en-US&gl=US&ceid=US:en"),
 ]
 
-# 2) India National Top-5 News RSS feeds (Video 2: General & Policy; Video 3: Business, Economy & Tech)
+# 2) India National Top-5 News RSS feeds (strictly India-focused)
 INDIA_NATIONAL_FEEDS = [
-    ("INDIA NEWS", "https://timesofindia.indiatimes.com/rssfeedstopstories.cms"),
+    ("INDIA NEWS", "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms"),
     ("INDIA NEWS", "https://www.thehindu.com/news/national/feeder/default.rss"),
-    ("INDIA NEWS", "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en"),
+    ("INDIA NEWS", "https://news.google.com/rss/headlines/section/geo/India?hl=en-IN&gl=IN&ceid=IN:en"),
 ]
 
 INDIA_BIZ_TECH_FEEDS = [
-    ("INDIA BIZ & TECH", "https://economictimes.indiatimes.com/rssfeedstopstories.cms"),
-    ("INDIA BIZ & TECH", "https://news.google.com/rss/search?q=India+AI+OR+economy+OR+tech+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
-    ("INDIA BIZ & TECH", "https://www.wired.com/feed/tag/ai/latest/rss"),
+    ("INDIA BIZ & TECH", "https://economictimes.indiatimes.com/rssfeedsdefault.cms"),
+    ("INDIA BIZ & TECH", "https://news.google.com/rss/search?q=India+AI+OR+economy+OR+RBI+OR+startup+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
 ]
 
 # 3) Live Free AI Tool Discovery feeds
@@ -249,22 +249,36 @@ def score_story(item, used_set):
         score -= 8
     return score
 
-def pick_top_5_news(feeds, fallback_cat, used_set):
+def is_similar_story(t1, t2):
+    stop = {"the", "and", "for", "with", "that", "this", "from", "into", "over", "after", "says", "said", "amid", "near", "what", "how", "why", "will", "new", "india", "world", "news"}
+    w1 = {w for w in re.findall(r"[a-z0-9]{3,}", t1.lower()) if w not in stop}
+    w2 = {w for w in re.findall(r"[a-z0-9]{3,}", t2.lower()) if w not in stop}
+    if not w1 or not w2:
+        return False
+    overlap = len(w1 & w2)
+    return overlap >= 3 or (overlap / min(len(w1), len(w2))) >= 0.45
+
+def pick_top_5_news(feeds, fallback_cat, used_set, chosen_today=None):
+    if chosen_today is None:
+        chosen_today = []
     pool = []
     for cat, rss in feeds:
         pool.extend(fetch_candidates(rss, cat))
-    # Deduplicate by normalized title and exclude already used
     unique = []
-    seen = set()
     for p in pool:
-        key = re.sub(r"[^a-z0-9]", "", p["title"].lower())[:40]
-        if p["title"] not in used_set and key not in seen:
-            seen.add(key)
-            unique.append(p)
+        if p["title"] in used_set:
+            continue
+        if any(is_similar_story(p["title"], prev["title"]) for prev in unique + chosen_today):
+            continue
+        unique.append(p)
     unique.sort(key=lambda x: score_story(x, used_set), reverse=True)
-    chosen = unique[:5]
-    for c in chosen:
-        used_set.add(c["title"])
+    chosen = []
+    for cand in unique:
+        if not any(is_similar_story(cand["title"], c["title"]) for c in chosen + chosen_today):
+            chosen.append(cand)
+            used_set.add(cand["title"])
+        if len(chosen) >= 5:
+            break
     while len(chosen) < 5:
         n = len(chosen) + 1
         chosen.append({
@@ -330,7 +344,13 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
         if not full_t.endswith((".", "!", "?")):
             full_t += "."
         clean_t = smart_trim_sentence(full_t, 68)
-        short_h = smart_trim_sentence(full_t, 30).upper()
+        short_h = smart_trim_sentence(full_t, 28).upper()
+        wrapped_28 = textwrap.wrap(clean_t, width=28) or [short_h]
+        w_l1 = wrapped_28[0]
+        w_l2 = wrapped_28[1] if len(wrapped_28) > 1 else date_str
+        wrapped_32 = textwrap.wrap(clean_t, width=32) or [short_h]
+        w32_1 = wrapped_32[0]
+        w32_2 = wrapped_32[1] if len(wrapped_32) > 1 else date_str
         hi_t = translate_en_to_hi(full_t)
         if not hi_t.endswith(("।", ".", "!", "?")):
             hi_t += "।"
@@ -347,40 +367,40 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
             "scene": i,
         })
 
-        # Alternate crisp visual types across the 5 news items
+        # Alternate crisp visual types across the 5 news items (clean word-wrapped lines)
         if i == 0:
             if slot_idx % 2 == 0:
                 scenes.append({
                     "type": "ALERT_BREAKING", "pill": f"{cat_label} #1", "heading": short_h,
-                    "line1": clean_t[:28], "line2": f"TOP 5 {cat_label} • {date_str[:6]}",
+                    "line1": w_l1, "line2": f"TOP 5 {cat_label} • {date_str[:6]}",
                 })
             else:
                 scenes.append({
                     "type": "SPEC_TABLE", "pill": f"{cat_label} #1", "heading": short_h,
                     "watermark": "01", "hero": "TOP STORY #1",
-                    "rows": [{"k": "CATEGORY", "v": cat_label[:22]}, {"k": "HEADLINE", "v": short_h[:24]}, {"k": "DATE", "v": date_str}],
+                    "rows": [{"k": "CATEGORY", "v": cat_label[:22]}, {"k": "HEADLINE", "v": w_l1[:24]}, {"k": "DATE", "v": date_str}],
                     "badge": "BREAKING 2026",
                 })
         elif i == 1:
             scenes.append({
                 "type": "QUOTE_CARD" if slot_idx != 1 else "KEY_WORD_HIGHLIGHT",
                 "pill": f"{cat_label} #2", "heading": "NEWS #2",
-                "top_line": "STORY #2", "highlight": short_h[:22], "sub": clean_t[24:56] or date_str,
-                "line1": clean_t[:30], "line2": clean_t[30:62] or f"Update on {date_str}", "source": f"{cat_label} • #2",
+                "top_line": "STORY #2", "highlight": w_l1[:22].upper(), "sub": w_l2,
+                "line1": w_l1, "line2": w_l2, "source": f"{cat_label} • #2",
             })
         elif i == 2:
             scenes.append({
                 "type": "NUMBER_SPOTLIGHT" if slot_idx == 2 else "HEADLINE_CARD",
                 "pill": f"{cat_label} #3", "heading": "NEWS #3",
-                "big": "#3", "line1": clean_t[:30], "line2": clean_t[30:64] or date_str,
-                "center_stat": "#3", "sub_line_1": clean_t[:34], "sub_line_2": clean_t[34:70] or date_str,
+                "big": "#3", "line1": w_l1, "line2": w_l2,
+                "center_stat": "#3", "sub_line_1": w32_1, "sub_line_2": w32_2,
             })
         elif i == 3:
             scenes.append({
                 "type": "STEP_CARDS", "pill": f"{cat_label} #4", "heading": "TOP STORIES UPDATE",
                 "items": [
-                    {"title": "NEWS #4", "desc": clean_t[:32]},
-                    {"title": "CATEGORY", "desc": cat_label[:28]},
+                    {"title": "NEWS #4", "desc": w32_1},
+                    {"title": "KEY DETAIL", "desc": w32_2},
                     {"title": "DATE", "desc": date_str},
                 ],
             })
@@ -388,8 +408,8 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
             scenes.append({
                 "type": "CTA_SUMMARY" if slot_idx % 2 == 0 else "WAVEFORM_STAT",
                 "pill": f"{cat_label} #5", "heading": "NEWS #5 & WRAP-UP",
-                "line1": clean_t[:28], "line2": "COMMENT 1 TO 5 BELOW",
-                "stat_badge": "5 / 5 DONE", "bottom_text": clean_t[:34],
+                "line1": w_l1, "line2": "COMMENT 1 TO 5 BELOW",
+                "stat_badge": "5 / 5 DONE", "bottom_text": w32_1,
             })
 
     return {
@@ -480,8 +500,8 @@ def run_cycle(plan_only=False):
     day_num = now_ist.timetuple().tm_yday
 
     intl_5 = pick_top_5_news(INTL_NEWS_FEEDS, "INTERNATIONAL", used_set)
-    nat_5_a = pick_top_5_news(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set)
-    nat_5_b = pick_top_5_news(INDIA_BIZ_TECH_FEEDS, "INDIA BIZ & TECH", used_set)
+    nat_5_a = pick_top_5_news(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set, intl_5)
+    nat_5_b = pick_top_5_news(INDIA_BIZ_TECH_FEEDS, "INDIA BIZ & TECH", used_set, intl_5 + nat_5_a)
     ai_tool = pick_live_free_ai_tool(used_set, day_num)
 
     tpls = [ALL_TEMPLATES[(day_num * 4 + i) % len(ALL_TEMPLATES)] for i in range(3)]
