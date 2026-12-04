@@ -20,7 +20,7 @@ ALL_TEMPLATES = [
     "AURORA_BLUE", "SOLAR_AMBER", "MATRIX_MINT", "COBALT_SLATE", "ROSE_QUARTZ",
     "VOLT_LIME", "OCEAN_DEPTH", "COPPER_TECH", "FROST_INDIGO", "CRIMSON_PULSE",
     "HEX_MESH", "DNA_HELIX", "SCANLINES", "ORBIT_SPARKS", "TRIANGLE_NET",
-    "PULSE_GRID", "METEOR_STREAKS", "EQ_SPECTRUM"
+    "PULSE_GRID", "METEOR_STREAKS", "EQ_SPECTRUM", "DEEP_INDIGO"
 ]
 
 FLOW_STYLES = ["TOP_BAR", "DUAL_BEAM", "CORNER_RIBBON", "PULSE_BORDER", "DOT_TRACKER"]
@@ -349,20 +349,30 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
 
         # Alternate crisp visual types across the 5 news items
         if i == 0:
-            scenes.append({
-                "type": "SPEC_TABLE", "pill": f"{cat_label} #1", "heading": short_h,
-                "watermark": "01", "hero": "TOP STORY #1",
-                "rows": [{"k": "CATEGORY", "v": cat_label[:22]}, {"k": "HEADLINE", "v": short_h[:24]}, {"k": "DATE", "v": date_str}],
-                "badge": "BREAKING 2026",
-            })
+            if slot_idx % 2 == 0:
+                scenes.append({
+                    "type": "ALERT_BREAKING", "pill": f"{cat_label} #1", "heading": short_h,
+                    "line1": clean_t[:28], "line2": f"TOP 5 {cat_label} • {date_str[:6]}",
+                })
+            else:
+                scenes.append({
+                    "type": "SPEC_TABLE", "pill": f"{cat_label} #1", "heading": short_h,
+                    "watermark": "01", "hero": "TOP STORY #1",
+                    "rows": [{"k": "CATEGORY", "v": cat_label[:22]}, {"k": "HEADLINE", "v": short_h[:24]}, {"k": "DATE", "v": date_str}],
+                    "badge": "BREAKING 2026",
+                })
         elif i == 1:
             scenes.append({
-                "type": "QUOTE_CARD", "pill": f"{cat_label} #2", "heading": "NEWS #2",
+                "type": "QUOTE_CARD" if slot_idx != 1 else "KEY_WORD_HIGHLIGHT",
+                "pill": f"{cat_label} #2", "heading": "NEWS #2",
+                "top_line": "STORY #2", "highlight": short_h[:22], "sub": clean_t[24:56] or date_str,
                 "line1": clean_t[:30], "line2": clean_t[30:62] or f"Update on {date_str}", "source": f"{cat_label} • #2",
             })
         elif i == 2:
             scenes.append({
-                "type": "HEADLINE_CARD", "pill": f"{cat_label} #3", "heading": "NEWS #3",
+                "type": "NUMBER_SPOTLIGHT" if slot_idx == 2 else "HEADLINE_CARD",
+                "pill": f"{cat_label} #3", "heading": "NEWS #3",
+                "big": "#3", "line1": clean_t[:30], "line2": clean_t[30:64] or date_str,
                 "center_stat": "#3", "sub_line_1": clean_t[:34], "sub_line_2": clean_t[34:70] or date_str,
             })
         elif i == 3:
@@ -376,7 +386,9 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
             })
         else:
             scenes.append({
-                "type": "WAVEFORM_STAT", "pill": f"{cat_label} #5", "heading": "NEWS #5 & WRAP-UP",
+                "type": "CTA_SUMMARY" if slot_idx % 2 == 0 else "WAVEFORM_STAT",
+                "pill": f"{cat_label} #5", "heading": "NEWS #5 & WRAP-UP",
+                "line1": clean_t[:28], "line2": "COMMENT 1 TO 5 BELOW",
                 "stat_badge": "5 / 5 DONE", "bottom_text": clean_t[:34],
             })
 
@@ -385,6 +397,7 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
         "date_label": date_str,
         "template": template,
         "anim_mode": anim_mode,
+        "kinetic_captions": True,
         "hook_banner": f"TOP 5 {cat_label[:22]} ({date_str[:6]})",
         "voice": "hi-IN-SwaraNeural",
         "bgm": "editorial" if slot_idx < 2 else "psychology",
@@ -395,11 +408,13 @@ def build_top5_news_episode(slot_idx, ep_tag, cat_label, stories, template, anim
 def build_ai_tool_episode(tool, anim_mode, date_str, date_compact):
     tname = tool["tool"]
     ep_id = f"DAILY_{date_compact}_04_FREE_AI_TOOL"
+    ai_tpl = "DEEP_INDIGO" if (datetime.datetime.now().timetuple().tm_yday % 2 == 0) else "UNMACHINE_GOLD"
     return {
         "id": ep_id,
         "date_label": date_str,
-        "template": "UNMACHINE_GOLD",
+        "template": ai_tpl,
         "anim_mode": anim_mode,
+        "kinetic_captions": True,
         "hook_banner": f"FREE AI TOOL - {tname[:22]}",
         "voice": "hi-IN-SwaraNeural",
         "bgm": "science",
@@ -427,16 +442,18 @@ def build_ai_tool_episode(tool, anim_mode, date_str, date_compact):
                 "badge": tool["badge"][:22],
             },
             {
-                "type": "TIMELINE", "pill": "STEP BY STEP", "heading": f"HOW TO USE {tname[:18]}",
-                "steps": [
-                    {"title": "STEP 1: OPEN LINK", "desc": tool["where"][:32], "color": [250, 204, 21]},
-                    {"title": "STEP 2: FREE ACCESS", "desc": "No paid subscription needed", "color": [56, 189, 248]},
-                    {"title": "STEP 3: RUN WORKFLOW", "desc": tool["badge"][:32], "color": [16, 185, 129]},
-                ],
+                "type": "UI_APP_WINDOW", "pill": "LIVE WORKSPACE", "heading": f"OPEN {tname[:18]}",
+                "url": tool["where"][:32], "app_title": tname[:22],
+                "prompt_txt": f"Try {tname[:18]} free in browser...",
+                "out_txt": tool["badge"][:34],
+                "pills": ["IN BROWSER", "RS 0 FREE", "NO CARD"],
             },
             {
-                "type": "GRID_2X2", "pill": "KEY FEATURES", "heading": f"WHY {tname[:18]}",
-                "cards": [{"title": c[0], "sub": c[1]} for c in tool["cards"][:4]],
+                "type": "UI_SPLIT_CARDS", "pill": "KEY FEATURES", "heading": f"WHY {tname[:18]}",
+                "left_head": "FEATURES",
+                "left_rows": [c[0][:18] for c in tool["cards"][:4]],
+                "right_head": "ACCESS",
+                "right_rows": ["FREE TIER", "RS 0 COST", "FAST SETUP", "2026 READY"],
             },
             {
                 "type": "WAVEFORM_STAT", "pill": "ZERO COST STACK", "heading": "2026 FREE AI PICK",

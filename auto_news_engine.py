@@ -145,6 +145,11 @@ TEMPLATES = {
         "pill": (77, 124, 15), "card": (22, 32, 18), "text": "#F7FEE7", "sub": "#D9F99D",
         "bg_style": "spectrum", "banner_y": 78, "banner_col": (54, 83, 20)
     },
+    "DEEP_INDIGO": {
+        "bg": (11, 7, 24), "grid": (30, 19, 56), "accent": (139, 123, 255),
+        "pill": (24, 18, 48), "card": (18, 13, 38), "text": "#FFFFFF", "sub": "#A5B4FC",
+        "bg_style": "aurora", "banner_y": 78, "banner_col": (18, 12, 42)
+    },
 }
 
 def pick_font(candidates):
@@ -314,7 +319,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if pt["scene"] not in scene_starts:
             scene_starts[pt["scene"]] = pt["start"]
 
-    return t_cursor, scene_starts
+    return t_cursor, scene_starts, phrase_timings
 
 def build_sfx_track(total_dur, transition_times, out_wav):
     n_samples = int(total_dur * SR) + SR
@@ -1025,6 +1030,74 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.rounded_rectangle([260, 865, 820, 965], radius=24, fill=gold)
         d.text((540, 915), "SUBSCRIBE • THE FACT ENGINE", font=F["h3"], fill="#0D0D0D", anchor="mm")
 
+    elif stype == "UI_APP_WINDOW":
+        # Minimalist macOS browser window + floating callout pills (@TGH-tech18 + @deepoffduty inspired)
+        p = ease_out_cubic(lt / 0.8)
+        d.rounded_rectangle([95, 450, 985, 1020], radius=24, fill=(244, 245, 249), outline=th["accent"], width=4)
+        d.rounded_rectangle([95, 450, 985, 515], radius=24, fill=(228, 231, 239))
+        d.rectangle([95, 490, 985, 515], fill=(228, 231, 239))
+        for di, dc in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
+            d.ellipse([125 + di * 30, 472, 145 + di * 30, 492], fill=dc)
+        d.rounded_rectangle([240, 466, 940, 500], radius=12, fill=(255, 255, 255))
+        d.text((590, 483), sc_cfg.get("url", "aistudio.google.com")[:34], font=F["small"], fill="#475569", anchor="mm")
+        d.text((540, 600), sc_cfg.get("app_title", "FREE AI WORKSPACE")[:26], font=F["h2"], fill="#0F172A", anchor="mm")
+        d.rounded_rectangle([145, 655, 935, 800], radius=16, fill=(255, 255, 255), outline=(203, 213, 225), width=2)
+        d.text((180, 728), sc_cfg.get("prompt_txt", "Prompt: Build & test AI in browser...")[:38], font=F["body"], fill="#334155", anchor="lm")
+        d.rounded_rectangle([145, 830, 935, 960], radius=16, fill=(238, 242, 255), outline=th["accent"], width=2)
+        d.text((180, 895), sc_cfg.get("out_txt", "Output: Instant Gemini response at Rs 0!")[:38], font=F["body"], fill="#312E81", anchor="lm")
+        pills = sc_cfg.get("pills", ["RUNS IN BROWSER", "RS 0 FREE TIER", "NO CARD"])[:3]
+        for pi, pl in enumerate(pills):
+            if p > 0.3 + pi * 0.2:
+                px = 120 + pi * 290
+                d.rounded_rectangle([px, 1055, px + 265, 1118], radius=22, fill=(20, 16, 44), outline=th["accent"], width=3)
+                d.text((px + 132, 1086), str(pl)[:18], font=F["small"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "UI_SPLIT_CARDS":
+        # Side-by-side light/dark SaaS feature mockup cards (@deepoffduty inspired)
+        p = ease_out_cubic(lt / 0.8)
+        d.rounded_rectangle([90, 470, 520, 1060], radius=24, fill=(248, 250, 252), outline=th["accent"], width=4)
+        d.text((305, 535), sc_cfg.get("left_head", "FEATURES")[:16], font=F["h3"], fill="#0F172A", anchor="mm")
+        for ri, row in enumerate(sc_cfg.get("left_rows", ["1M+ TOKENS", "CODE & PDF", "FAST API", "FREE TIER"])[:4]):
+            ry = 605 + ri * 100
+            d.rounded_rectangle([125, ry, 485, ry + 72], radius=14, fill=(237, 233, 254) if ri == 0 else (241, 245, 249))
+            d.text((305, ry + 36), str(row)[:18], font=F["body"], fill="#4C1D95" if ri == 0 else "#334155", anchor="mm")
+        d.rounded_rectangle([560, 470, 990, 1060], radius=24, fill=(18, 14, 40), outline=th["accent"], width=4)
+        d.text((775, 535), sc_cfg.get("right_head", "ACCESS")[:16], font=F["h3"], fill="#FFFFFF", anchor="mm")
+        for ri, row in enumerate(sc_cfg.get("right_rows", ["GMAIL LOGIN", "RS 0 COST", "NO WAITLIST", "2026 READY"])[:4]):
+            ry = 605 + ri * 100
+            if p > 0.2 + ri * 0.15:
+                d.rounded_rectangle([595, ry, 955, ry + 72], radius=14, fill=(30, 24, 66), outline=th["accent"], width=2)
+                d.text((775, ry + 36), f"{row[:16]}  OK", font=F["body"], fill="#C4B5FD", anchor="mm")
+
+    # Word-by-word dim-to-bright kinetic captions (@deepoffduty inspired)
+    if spec.get("kinetic_captions") and spec.get("_timings"):
+        cur_pt = None
+        for pt in spec["_timings"]:
+            if pt["start"] <= t_global <= pt["end"] + 0.35:
+                cur_pt = pt
+                break
+        if cur_pt and cur_pt.get("en"):
+            words = cur_pt["en"].split()
+            prog = max(0.0, min(1.0, (t_global - cur_pt["start"]) / max(0.2, cur_pt["dur"])))
+            lit_count = int(math.ceil(prog * len(words)))
+            lines = []
+            cur_line = []
+            for wi, w in enumerate(words):
+                cur_line.append((w, wi < lit_count))
+                if len(" ".join(x[0] for x in cur_line)) > 26 or wi == len(words) - 1:
+                    lines.append(cur_line)
+                    cur_line = []
+            for li, ln in enumerate(lines[:3]):
+                full_s = " ".join(x[0] for x in ln)
+                tw = d.textlength(full_s, font=F["h2"])
+                x_cur = 540 - tw / 2
+                y_cur = 1235 + li * 62
+                for w, is_lit in ln:
+                    w_sp = w + " "
+                    col = "#A78BFA" if (is_lit and any(k in w.lower() for k in ("free", "ai", "google", "rs", "0", "studio", "browser"))) else ("#FFFFFF" if is_lit else "#4B5563")
+                    d.text((x_cur, y_cur), w_sp, font=F["h2"], fill=col, anchor="lm")
+                    x_cur += d.textlength(w_sp, font=F["h2"])
+
     # Bottom-left watermark + Bottom-right original animated EngineCore mascot
     d.text((85, 1690), "@thefact-engine", font=F["small"], fill="#9CA3AF", anchor="lm")
     mx = 920 + int(5 * math.cos(t_global * 2.2))
@@ -1064,9 +1137,10 @@ async def build_episode(spec_path):
     silent_mp4 = f"{OUT_DIR}/{sid}_silent.mp4"
     final_mp4  = f"{OUT_DIR}/{sid}.mp4"
 
-    dur, scene_starts = await generate_hindi_voice_and_english_subs(
+    dur, scene_starts, phrase_timings = await generate_hindi_voice_and_english_subs(
         sid, spec.get("voice", "hi-IN-MadhurNeural"), spec["phrases"], ass_path, voice_wav
     )
+    spec["_timings"] = phrase_timings
     transitions = [scene_starts[k] for k in sorted(scene_starts.keys()) if k > 0]
     build_sfx_track(dur, transitions, sfx_wav)
 
@@ -1239,10 +1313,11 @@ async def build_episode(spec_path):
 
     ff_font = (FONT_IMP or "").replace("\\", "/").replace(":", "\\:")
     font_arg = f"fontfile='{ff_font}':" if ff_font else ""
+    ass_part = "" if spec.get("kinetic_captions") else f",ass='{clean_ass}'"
     v_filter = (
         f"[0:v]drawbox=x=50:y={by}:w=980:h=105:color={b_hex}:t=fill:enable='between(t,0,2.8)',"
-        f"drawtext={font_arg}text='{banner}':fontsize=44:fontcolor=#FFD700:x=(w-text_w)/2:y={by+28}:enable='between(t,0,2.8)',"
-        f"ass='{clean_ass}'[v]"
+        f"drawtext={font_arg}text='{banner}':fontsize=44:fontcolor=#FFD700:x=(w-text_w)/2:y={by+28}:enable='between(t,0,2.8)'"
+        f"{ass_part}[v]"
     )
     a_filter = (
         f"[1:a]volume=1.40[vo];[2:a]volume=0.18[bg];[3:a]volume=0.45[sx];"
