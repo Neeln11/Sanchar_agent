@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-04T17:54:36.771817",
+  "reports": [
+    {
+      "id": "DAILY_20261204_01_INTL_TOP5",
+      "passed": true,
+      "score": 100,
+      "threshold": 85,
+      "breakdown": {
+        "factual_accuracy": 25,
+        "hook_and_storytelling": 20,
+        "visual_design": 20,
+        "narration_and_audio": 15,
+        "caption_quality": 10,
+        "technical_quality": 10
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 41.6,
+        "lufs": -14.6,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false
+      },
+      "critical_failures": []
+    },
+    {
+      "id": "DAILY_20261204_02_INDIA_TOP5_1",
+      "passed": true,
+      "score": 100,
+      "threshold": 85,
+      "breakdown": {
+        "factual_accuracy": 25,
+        "hook_and_storytelling": 20,
+        "visual_design": 20,
+        "narration_and_audio": 15,
+        "caption_quality": 10,
+        "technical_quality": 10
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 52.3,
+        "lufs": -14.4,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false
+      },
+      "critical_failures": []
+    },
+    {
+      "id": "DAILY_20261204_03_INDIA_TOP5_2",
+      "passed": true,
+      "score": 100,
+      "threshold": 85,
+      "breakdown": {
+        "factual_accuracy": 25,
+        "hook_and_storytelling": 20,
+        "visual_design": 20,
+        "narration_and_audio": 15,
+        "caption_quality": 10,
+        "technical_quality": 10
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 61.13,
+        "lufs": -14.7,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false
+      },
+      "critical_failures": []
+    },
+    {
+      "id": "DAILY_20261204_04_FREE_AI_TOOL",
+      "passed": true,
+      "score": 100,
+      "threshold": 85,
+      "breakdown": {
+        "factual_accuracy": 25,
+        "hook_and_storytelling": 20,
+        "visual_design": 20,
+        "narration_and_audio": 15,
+        "caption_quality": 10,
+        "technical_quality": 10
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 34.4,
+        "lufs": -14.5,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false
+      },
+      "critical_failures": []
+    }
+  ]
+}

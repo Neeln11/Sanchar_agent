@@ -7,6 +7,13 @@ os.makedirs(os.path.join(BASE_DIR, "Viral_Clips", "Source", "bgm"), exist_ok=Tru
 SR = 44100
 
 def save_wav(path, audio):
+    # Apply smooth 0.6s fade-in and 1.2s fade-out to avoid abrupt starts/endings
+    fade_in = min(len(audio) // 4, int(SR * 0.6))
+    fade_out = min(len(audio) // 4, int(SR * 1.2))
+    if fade_in > 0:
+        audio[:fade_in] *= np.linspace(0.0, 1.0, fade_in)
+    if fade_out > 0:
+        audio[-fade_out:] *= np.linspace(1.0, 0.0, fade_out)
     audio = np.clip(audio, -0.98, 0.98)
     pcm = (audio * 32767).astype(np.int16)
     with wave.open(path, "w") as wf:

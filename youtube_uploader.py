@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import time
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -76,15 +77,23 @@ def upload_short(video_path, title, description, tags_csv, privacy="public", cat
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
     print(f"Uploading '{video_path}' to YouTube ({privacy})...")
-    response = None
-    while response is None:
-        status, response = request.next_chunk()
-        if status:
-            print(f"  Upload progress: {int(status.progress() * 100)}%")
-
-    vid_id = response.get("id")
-    print(f"UPLOAD_SUCCESS: https://youtube.com/shorts/{vid_id}")
-    return vid_id
+    for attempt in range(3):
+        try:
+            response = None
+            while response is None:
+                status, response = request.next_chunk()
+                if status:
+                    print(f"  Upload progress: {int(status.progress() * 100)}%")
+            vid_id = response.get("id")
+            print(f"UPLOAD_SUCCESS: https://youtube.com/shorts/{vid_id}")
+            return vid_id
+        except Exception as exc:
+            if attempt == 2:
+                print(f"UPLOAD_FAILED: {exc}", file=sys.stderr)
+                sys.exit(4)
+            wait_s = 2 ** (attempt + 1)
+            print(f"Upload retry {attempt+1}/3 in {wait_s}s after error: {exc}", file=sys.stderr)
+            time.sleep(wait_s)
 
 def main():
     parser = argparse.ArgumentParser(description="YouTube Shorts Auto-Uploader for The Fact Engine")
