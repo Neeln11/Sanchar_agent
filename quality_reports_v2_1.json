@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-12-04T18:50:12.206632",
+  "reports": [
+    {
+      "id": "DAILY_20261204_01_INTL_TOP5",
+      "passed": true,
+      "score": 94,
+      "threshold": 85,
+      "pillars": {
+        "deterministic_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps, 48000Hz"
+        },
+        "factual_verification": {
+          "score": 21,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "5 claims, 5 sources"
+        },
+        "semantic_content_hook": {
+          "score": 18,
+          "max": 20,
+          "status": "PASSED",
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_layout": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "5 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 25,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "-14.6 LUFS, 28 SRT cues"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 66.57,
+        "lufs": -14.6,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 6
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)",
+        "External LLM semantic review NOT_EVALUATED (deterministic checks passed)"
+      ]
+    },
+    {
+      "id": "DAILY_20261204_02_INDIA_TOP5_1",
+      "passed": true,
+      "score": 98,
+      "threshold": 85,
+      "pillars": {
+        "deterministic_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps, 48000Hz"
+        },
+        "factual_verification": {
+          "score": 25,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "5 claims, 5 sources"
+        },
+        "semantic_content_hook": {
+          "score": 18,
+          "max": 20,
+          "status": "PASSED",
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_layout": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "5 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 25,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "-14.6 LUFS, 22 SRT cues"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 65.13,
+        "lufs": -14.6,
+        "true_peak": -0.9,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 6
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "External LLM semantic review NOT_EVALUATED (deterministic checks passed)"
+      ]
+    },
+    {
+      "id": "DAILY_20261204_03_INDIA_TOP5_2",
+      "passed": true,
+      "score": 94,
+      "threshold": 85,
+      "pillars": {
+        "deterministic_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps, 48000Hz"
+        },
+        "factual_verification": {
+          "score": 21,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "5 claims, 5 sources"
+        },
+        "semantic_content_hook": {
+          "score": 18,
+          "max": 20,
+          "status": "PASSED",
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_layout": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "5 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 25,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "-14.8 LUFS, 30 SRT cues"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 77.07,
+        "lufs": -14.8,
+        "true_peak": -0.9,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 6
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)",
+        "External LLM semantic review NOT_EVALUATED (deterministic checks passed)"
+      ]
+    },
+    {
+      "id": "DAILY_20261204_04_FREE_AI_TOOL",
+      "passed": true,
+      "score": 94,
+      "threshold": 85,
+      "pillars": {
+        "deterministic_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps, 48000Hz"
+        },
+        "factual_verification": {
+          "score": 21,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "1 claims, 1 sources"
+        },
+        "semantic_content_hook": {
+          "score": 18,
+          "max": 20,
+          "status": "PASSED",
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_layout": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "4 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 25,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "-14.5 LUFS, 12 SRT cues"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 34.4,
+        "lufs": -14.5,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 6
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "External LLM semantic review NOT_EVALUATED (deterministic checks passed)"
+      ]
+    }
+  ]
+}

@@ -294,8 +294,37 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         else:
             pause_wav = None
 
-        # Semantic phrase-level English caption segments (3-7 words each)
-        segs = p.get("en_segments") or [p["en"]]
+        # Semantic phrase-level English caption segments (3-6 words, max 4.2s per cue, max 2 lines)
+        raw_segs = p.get("en_segments") or [p["en"]]
+        segs = []
+        for rs in raw_segs:
+            words_rs = rs.split()
+            if len(words_rs) > 6:
+                mid = len(words_rs) // 2
+                segs.append(" ".join(words_rs[:mid]))
+                segs.append(" ".join(words_rs[mid:]))
+            else:
+                segs.append(rs)
+        # Ensure no cue exceeds 4.0s or overflows 2 lines of 840px width
+        _cap_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))
+        while segs and (
+            ((dur / len(segs)) > 4.0 and any(len(s.split()) >= 3 for s in segs))
+            or any(len(" ".join(fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)).split()) < len(s.split()) and len(s.split()) >= 2 for s in segs)
+        ):
+            new_segs = []
+            for s in segs:
+                ws = s.split()
+                wrapped = fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)
+                too_wide = len(" ".join(wrapped).split()) < len(ws)
+                if len(ws) >= 2 and (too_wide or (len(ws) >= 3 and (dur / len(segs)) > 4.0)):
+                    m = len(ws) // 2
+                    new_segs.extend([" ".join(ws[:m]), " ".join(ws[m:])])
+                else:
+                    new_segs.append(s)
+            if len(new_segs) == len(segs):
+                break
+            segs = new_segs
+
         seg_dur = dur / max(1, len(segs))
         seg_items = []
         for si, stxt in enumerate(segs):
@@ -326,11 +355,13 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     if os.path.exists(concat_txt): os.remove(concat_txt)
 
     if srt_path:
+        _srt_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))
         srt_lines = []
         idx_srt = 1
         for pt in phrase_timings:
             for seg in pt["segments"]:
-                srt_lines.append(f"{idx_srt}\n{format_srt_time(seg['start'])} --> {format_srt_time(seg['end'])}\n{seg['text']}\n")
+                wrapped_cue = "\n".join(fit_text_lines(_srt_d, seg["text"], 840, F["h2"], max_lines=2)) or seg["text"]
+                srt_lines.append(f"{idx_srt}\n{format_srt_time(seg['start'])} --> {format_srt_time(seg['end'])}\n{wrapped_cue}\n")
                 idx_srt += 1
         with open(srt_path, "w", encoding="utf-8") as sf:
             sf.write("\n".join(srt_lines))
@@ -1036,10 +1067,13 @@ def draw_scene_frame(t_global, scene_starts, spec):
     elif stype == "KEY_WORD_HIGHLIGHT":
         p = ease_out_cubic(lt / 1.0)
         d.rounded_rectangle([110, 520, 970, 1040], radius=26, fill=th["card"], outline=th["grid"], width=3)
-        hw = max(40, int(720 * p))
-        d.rounded_rectangle([180, 675, 180 + hw, 775], radius=14, fill=gold)
+        hw = max(40, int(800 * p))
+        d.rounded_rectangle([140, 675, 140 + hw, 775], radius=14, fill=gold)
         d.text((540, 610), sc_cfg.get("top_line", "KEY POINT")[:28], font=F["h3"], fill="#CBD5E1", anchor="mm")
-        d.text((540, 725), sc_cfg.get("highlight", sc_cfg["heading"])[:22], font=F["h2"], fill="#0D0D0D", anchor="mm")
+        hl_raw = sc_cfg.get("highlight", sc_cfg["heading"])
+        hl_font = F["h2"] if d.textlength(hl_raw, font=F["h2"]) <= 740 else F["h3"]
+        hl_fit = fit_text_lines(d, hl_raw, 740, hl_font, max_lines=1)[0]
+        d.text((540, 725), hl_fit, font=hl_font, fill="#0D0D0D", anchor="mm")
         d.text((540, 885), sc_cfg.get("sub", "VERIFIED UPDATE")[:32], font=F["h3"], fill="#FFFFFF", anchor="mm")
 
     elif stype == "THREE_PILLARS":
@@ -1239,7 +1273,7 @@ async def build_episode(spec_path):
 
         frame_bgr = raw_bgr
         dt = t_cur - scene_starts.get(active_sc, 0.0)
-        if 0.0 <= dt < 0.42:
+        if 0.0 <= dt < 0.42 and prev_frame_bgr is not None:
             p = ease_out_cubic(dt / 0.42)
             base_bg = prev_frame_bgr if prev_frame_bgr is not None else np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
             if anim_mode in ("SLIDE_LEFT", "SLIDE_RIGHT"):
