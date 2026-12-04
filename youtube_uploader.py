@@ -1,13 +1,18 @@
 import argparse
 import os
 import sys
+import time
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CLIENT_SECRETS_FILE = os.path.join(BASE_DIR, "client_secrets.json")
 TOKEN_FILE = os.path.join(BASE_DIR, "youtube_token.json")
@@ -46,6 +51,29 @@ def get_authenticated_service(allow_interactive=False):
 
     return build("youtube", "v3", credentials=creds)
 
+def find_existing_upload(ep_id, title_prefix=""):
+    """Reconcile against YouTube uploads playlist using marker [TFE_ID:<ep_id>] to prevent duplicate public videos."""
+    try:
+        youtube = get_authenticated_service(allow_interactive=False)
+        ch = youtube.channels().list(part="contentDetails", mine=True).execute()
+        items = ch.get("items", [])
+        if not items:
+            return None
+        uploads_pl = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        pl = youtube.playlistItems().list(part="snippet", playlistId=uploads_pl, maxResults=20).execute()
+        marker = f"[TFE_ID:{ep_id}]"
+        for it in pl.get("items", []):
+            sn = it.get("snippet", {})
+            vid = sn.get("resourceId", {}).get("videoId")
+            desc = sn.get("description", "")
+            ttl = sn.get("title", "")
+            if marker in desc or (title_prefix and ttl.startswith(title_prefix[:45])):
+                return vid
+    except Exception as exc:
+        print(f"RECONCILE_SKIPPED: {exc}", file=sys.stderr)
+    return None
+
+
 def upload_short(video_path, title, description, tags_csv, privacy="public", category_id="28", publish_at=None):
     if not os.path.exists(video_path):
         print(f"ERROR: Video file not found: {video_path}", file=sys.stderr)
@@ -76,20 +104,29 @@ def upload_short(video_path, title, description, tags_csv, privacy="public", cat
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
     print(f"Uploading '{video_path}' to YouTube ({privacy})...")
-    response = None
-    while response is None:
-        status, response = request.next_chunk()
-        if status:
-            print(f"  Upload progress: {int(status.progress() * 100)}%")
-
-    vid_id = response.get("id")
-    print(f"UPLOAD_SUCCESS: https://youtube.com/shorts/{vid_id}")
-    return vid_id
+    for attempt in range(3):
+        try:
+            response = None
+            while response is None:
+                status, response = request.next_chunk()
+                if status:
+                    print(f"  Upload progress: {int(status.progress() * 100)}%")
+            vid_id = response.get("id")
+            print(f"UPLOAD_SUCCESS: https://youtube.com/shorts/{vid_id}")
+            return vid_id
+        except Exception as exc:
+            if attempt == 2:
+                print(f"UPLOAD_FAILED: {exc}", file=sys.stderr)
+                sys.exit(4)
+            wait_s = 2 ** (attempt + 1)
+            print(f"Upload retry {attempt+1}/3 in {wait_s}s after error: {exc}", file=sys.stderr)
+            time.sleep(wait_s)
 
 def main():
     parser = argparse.ArgumentParser(description="YouTube Shorts Auto-Uploader for The Fact Engine")
     parser.add_argument("--auth", action="store_true", help="Run one-time interactive OAuth browser login")
     parser.add_argument("--check", action="store_true", help="Check whether YouTube credentials & token are ready")
+    parser.add_argument("--reconcile-id", type=str, default=None, help="Check if episode ID marker already exists in YouTube uploads")
     parser.add_argument("--upload", type=str, help="Path to MP4 file to upload")
     parser.add_argument("--title", type=str, default="Daily Tech & World Update #Shorts")
     parser.add_argument("--description", type=str, default="Daily animated update by The Fact Engine #Shorts")
@@ -107,10 +144,21 @@ def main():
         print(f"client_secrets.json present: {has_secret}")
         print(f"youtube_token.json present: {has_token}")
         if has_secret and has_token:
-            get_authenticated_service(allow_interactive=False)
-            print("STATUS: READY_FOR_AUTO_UPLOAD")
+            yt_svc = get_authenticated_service(allow_interactive=False)
+            granted = set((yt_svc._http.credentials.scopes or []))
+            missing = [s for s in SCOPES if s not in granted]
+            if missing:
+                print(f"STATUS: MISSING_SCOPES {missing}")
+            else:
+                print("STATUS: READY_FOR_AUTO_UPLOAD")
         else:
             print("STATUS: SETUP_NEEDED")
+    elif args.reconcile_id:
+        vid = find_existing_upload(args.reconcile_id)
+        if vid:
+            print(f"RECONCILED_EXISTING: https://youtube.com/shorts/{vid}")
+        else:
+            print("RECONCILED_NONE")
     elif args.upload:
         upload_short(args.upload, args.title, args.description, args.tags, args.privacy, args.category, args.publish_at)
     else:

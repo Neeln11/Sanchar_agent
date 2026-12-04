@@ -11,6 +11,7 @@ import cv2
 import edge_tts
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from pronunciation import clean_for_hindi_tts, compute_punctuation_pause
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FFMPEG = os.path.join(BASE_DIR, "ffmpeg.exe") if os.path.exists(os.path.join(BASE_DIR, "ffmpeg.exe")) else "ffmpeg"
@@ -148,7 +149,27 @@ TEMPLATES = {
     "DEEP_INDIGO": {
         "bg": (11, 7, 24), "grid": (30, 19, 56), "accent": (139, 123, 255),
         "pill": (24, 18, 48), "card": (18, 13, 38), "text": "#FFFFFF", "sub": "#A5B4FC",
-        "bg_style": "aurora", "banner_y": 78, "banner_col": (18, 12, 42)
+        "bg_style": "minimal", "banner_y": 78, "banner_col": (18, 12, 42)
+    },
+    "SIG_INTL_NAVY": {
+        "bg": (7, 16, 36), "grid": (18, 38, 76), "accent": (56, 189, 248),
+        "pill": (15, 42, 88), "card": (12, 26, 56), "text": "#F8FAFC", "sub": "#BAE6FD",
+        "bg_style": "minimal", "banner_y": 78, "banner_col": (12, 28, 64)
+    },
+    "SIG_INDIA_SAFFRON": {
+        "bg": (18, 18, 22), "grid": (46, 38, 32), "accent": (249, 115, 22),
+        "pill": (124, 45, 18), "card": (28, 26, 30), "text": "#FFFBEB", "sub": "#FED7AA",
+        "bg_style": "minimal", "banner_y": 78, "banner_col": (67, 20, 7)
+    },
+    "SIG_BIZ_EMERALD": {
+        "bg": (10, 15, 13), "grid": (20, 44, 34), "accent": (16, 185, 129),
+        "pill": (6, 95, 70), "card": (16, 26, 22), "text": "#ECFDF5", "sub": "#A7F3D0",
+        "bg_style": "minimal", "banner_y": 78, "banner_col": (6, 78, 59)
+    },
+    "SIG_AI_INDIGO": {
+        "bg": (11, 7, 24), "grid": (30, 19, 56), "accent": (139, 123, 255),
+        "pill": (46, 28, 92), "card": (18, 13, 38), "text": "#FFFFFF", "sub": "#DDD6FE",
+        "bg_style": "minimal", "banner_y": 78, "banner_col": (24, 16, 56)
     },
 }
 
@@ -204,36 +225,33 @@ def format_ass_time(sec):
     s = sec % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-def clean_for_hindi_tts(text):
-    t = re.sub(r"[\"'()\[\]]+", "", text or "").strip()
-    replacements = [
-        (r"\bJAN\b", "जनवरी"), (r"\bFEB\b", "फरवरी"), (r"\bMAR\b", "मार्च"),
-        (r"\bAPR\b", "अप्रैल"), (r"\bMAY\b", "मई"), (r"\bJUN\b", "जून"),
-        (r"\bJUL\b", "जुलाई"), (r"\bAUG\b", "अगस्त"), (r"\bSEP\b", "सितंबर"),
-        (r"\bOCT\b", "अक्टूबर"), (r"\bNOV\b", "नवंबर"), (r"\bDEC\b", "दिसंबर"),
-        (r"\bAI\b", "एआई"), (r"\bLLM\b", "एलएलएम"), (r"\bSLM\b", "एसएलएम"),
-        (r"\bAPI\b", "एपीआई"), (r"\bGPU\b", "जीपीयू"), (r"\bPDF\b", "पीडीएफ"),
-        (r"\bVS CODE\b", "वीएस कोड"), (r"\bRS\b", "रुपये"),
-        (r"\.com\b", " डॉट कॉम"), (r"\.ai\b", " डॉट एआई"),
-        (r"\.google\b", " डॉट गूगल"), (r"\.org\b", " डॉट ओआरजी"),
-    ]
-    for pat, rep in replacements:
-        t = re.sub(pat, rep, t, flags=re.IGNORECASE)
-    t = t.replace(":", ", ").replace(" - ", ", ")
-    return re.sub(r"\s+", " ", t).strip()
+def format_srt_time(sec):
+    ms = int(round((sec % 1) * 1000))
+    tot = int(sec)
+    h, m, s = tot // 3600, (tot % 3600) // 60, tot % 60
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
-async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_path, out_voice_wav):
+def fit_text_lines(d, text, max_w, font, max_lines=2):
+    """Measure text bounding box via textlength and wrap cleanly without mid-word clipping."""
+    words = (text or "").split()
+    lines, cur = [], []
+    for w in words:
+        cand = " ".join(cur + [w])
+        if d.textlength(cand, font=font) <= max_w or not cur:
+            cur.append(w)
+        else:
+            lines.append(" ".join(cur))
+            cur = [w]
+            if len(lines) >= max_lines:
+                break
+    if cur and len(lines) < max_lines:
+        lines.append(" ".join(cur))
+    return lines or [""]
+
+async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_path, out_voice_wav, srt_path=None):
     temp_files = []
     phrase_timings = []
     concat_txt = f"{OUT_DIR}/{sid}_vconcat.txt"
-    pause_wav = f"{OUT_DIR}/{sid}_pause.wav"
-    pause_sec = 0.38
-    with wave.open(pause_wav, "w") as pw:
-        pw.setnchannels(1)
-        pw.setsampwidth(2)
-        pw.setframerate(SR)
-        pw.writeframes(np.zeros(int(SR * pause_sec), dtype=np.int16).tobytes())
-
     t_cursor = 0.0
 
     for idx, p in enumerate(phrases):
@@ -242,9 +260,9 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         saved = False
         last_err = None
         speech_txt = clean_for_hindi_tts(p["hi"])
-        for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "en-IN-NeerjaNeural"):
+        for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "hi-IN-MadhurNeural"):
             try:
-                c = edge_tts.Communicate(speech_txt, v_try, rate="+0%")
+                c = edge_tts.Communicate(speech_txt, v_try, rate="+6%")
                 await c.save(raw_mp3)
                 if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
                     saved = True
@@ -257,7 +275,7 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
 
         subprocess.run([
             FFMPEG, "-y", "-i", raw_mp3,
-            "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_silence=0.22:start_threshold=-48dB,areverse",
+            "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_silence=0.14:start_threshold=-48dB,areverse",
             "-ar", str(SR), "-ac", "1", trim_wav
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -266,23 +284,89 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
             subprocess.run([FFMPEG, "-y", "-i", raw_mp3, "-ar", str(SR), "-ac", "1", trim_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             dur = get_audio_duration(trim_wav)
 
-        phrase_timings.append({"start": t_cursor, "end": t_cursor + dur, "dur": dur, "en": p["en"], "scene": p["scene"]})
-        t_cursor += dur + (pause_sec if idx < len(phrases) - 1 else 0.0)
-        temp_files.append((raw_mp3, trim_wav))
+        # Punctuation-aware pause after each phrase
+        pause_sec = compute_punctuation_pause(p["hi"]) if idx < len(phrases) - 1 else 0.0
+        pause_wav = f"{OUT_DIR}/{sid}_pause_{idx}.wav"
+        if pause_sec > 0:
+            with wave.open(pause_wav, "w") as pw:
+                pw.setnchannels(1); pw.setsampwidth(2); pw.setframerate(SR)
+                pw.writeframes(np.zeros(int(SR * pause_sec), dtype=np.int16).tobytes())
+        else:
+            pause_wav = None
+
+        # Semantic phrase-level English caption segments (3-6 words, max 4.2s per cue, max 2 lines)
+        raw_segs = p.get("en_segments") or [p["en"]]
+        segs = []
+        for rs in raw_segs:
+            words_rs = rs.split()
+            if len(words_rs) > 6:
+                mid = len(words_rs) // 2
+                segs.append(" ".join(words_rs[:mid]))
+                segs.append(" ".join(words_rs[mid:]))
+            else:
+                segs.append(rs)
+        # Ensure no cue exceeds 4.0s or overflows 2 lines of 840px width
+        _cap_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))
+        while segs and (
+            ((dur / len(segs)) > 4.0 and any(len(s.split()) >= 3 for s in segs))
+            or any(len(" ".join(fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)).split()) < len(s.split()) and len(s.split()) >= 2 for s in segs)
+        ):
+            new_segs = []
+            for s in segs:
+                ws = s.split()
+                wrapped = fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)
+                too_wide = len(" ".join(wrapped).split()) < len(ws)
+                if len(ws) >= 2 and (too_wide or (len(ws) >= 3 and (dur / len(segs)) > 4.0)):
+                    m = len(ws) // 2
+                    new_segs.extend([" ".join(ws[:m]), " ".join(ws[m:])])
+                else:
+                    new_segs.append(s)
+            if len(new_segs) == len(segs):
+                break
+            segs = new_segs
+
+        seg_dur = dur / max(1, len(segs))
+        seg_items = []
+        for si, stxt in enumerate(segs):
+            seg_items.append({
+                "start": t_cursor + si * seg_dur,
+                "end": t_cursor + (si + 1) * seg_dur,
+                "text": stxt,
+            })
+
+        phrase_timings.append({
+            "start": t_cursor, "end": t_cursor + dur, "dur": dur,
+            "en": p["en"], "segments": seg_items, "scene": p["scene"]
+        })
+        t_cursor += dur + pause_sec
+        temp_files.append((raw_mp3, trim_wav, pause_wav))
 
     with open(concat_txt, "w", encoding="utf-8") as cf:
-        for i_tf, (_, tw) in enumerate(temp_files):
+        for _, tw, pw in temp_files:
             cf.write(f"file '{os.path.abspath(tw).replace(chr(92), '/')}'\n")
-            if i_tf < len(temp_files) - 1:
-                cf.write(f"file '{os.path.abspath(pause_wav).replace(chr(92), '/')}'\n")
+            if pw:
+                cf.write(f"file '{os.path.abspath(pw).replace(chr(92), '/')}'\n")
 
-    subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    c_res = subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], capture_output=True, text=True)
+    if c_res.returncode != 0 or not os.path.exists(out_voice_wav):
+        raise RuntimeError(f"Voice concat failed ({c_res.returncode}): {c_res.stderr[-300:]}")
 
-    for rm, tw in temp_files:
-        for f in (rm, tw):
-            if os.path.exists(f): os.remove(f)
-    for f in (concat_txt, pause_wav):
-        if os.path.exists(f): os.remove(f)
+    for rm, tw, pw in temp_files:
+        for f in (rm, tw, pw):
+            if f and os.path.exists(f): os.remove(f)
+    if os.path.exists(concat_txt): os.remove(concat_txt)
+
+    if srt_path:
+        _srt_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))
+        srt_lines = []
+        idx_srt = 1
+        for pt in phrase_timings:
+            for seg in pt["segments"]:
+                wrapped_cue = "\n".join(fit_text_lines(_srt_d, seg["text"], 840, F["h2"], max_lines=2)) or seg["text"]
+                srt_lines.append(f"{idx_srt}\n{format_srt_time(seg['start'])} --> {format_srt_time(seg['end'])}\n{wrapped_cue}\n")
+                idx_srt += 1
+        with open(srt_path, "w", encoding="utf-8") as sf:
+            sf.write("\n".join(srt_lines))
 
     header = """[Script Info]
 ScriptType: v4.00+
@@ -472,11 +556,12 @@ def draw_template_background(d, t_global, th):
             bh = int(120 + 110 * abs(math.sin(t_global * 3.2 + k * 0.5)))
             d.rounded_rectangle([bx, H - bh, bx + 32, H], radius=8, fill=th["grid"])
 
-    for i in range(5):
-        px = int((200 * i + 100 + 50 * math.sin(t_global * 0.7 + i)) % W)
-        py = int((340 * i + 180 - t_global * (22 + 5 * i)) % H)
-        r = 5 + (i % 3) * 3
-        d.ellipse([px - r, py - r, px + r, py + r], fill=th["accent"])
+    if style != "minimal":
+        for i in range(5):
+            px = int((200 * i + 100 + 50 * math.sin(t_global * 0.7 + i)) % W)
+            py = int((340 * i + 180 - t_global * (22 + 5 * i)) % H)
+            r = 5 + (i % 3) * 3
+            d.ellipse([px - r, py - r, px + r, py + r], fill=th["accent"])
 
 def draw_scene_frame(t_global, scene_starts, spec):
     tpl_name = spec.get("template", "CYBER_GRID")
@@ -984,10 +1069,13 @@ def draw_scene_frame(t_global, scene_starts, spec):
     elif stype == "KEY_WORD_HIGHLIGHT":
         p = ease_out_cubic(lt / 1.0)
         d.rounded_rectangle([110, 520, 970, 1040], radius=26, fill=th["card"], outline=th["grid"], width=3)
-        hw = max(40, int(720 * p))
-        d.rounded_rectangle([180, 675, 180 + hw, 775], radius=14, fill=gold)
+        hw = max(40, int(800 * p))
+        d.rounded_rectangle([140, 675, 140 + hw, 775], radius=14, fill=gold)
         d.text((540, 610), sc_cfg.get("top_line", "KEY POINT")[:28], font=F["h3"], fill="#CBD5E1", anchor="mm")
-        d.text((540, 725), sc_cfg.get("highlight", sc_cfg["heading"])[:22], font=F["h2"], fill="#0D0D0D", anchor="mm")
+        hl_raw = sc_cfg.get("highlight", sc_cfg["heading"])
+        hl_font = F["h2"] if d.textlength(hl_raw, font=F["h2"]) <= 740 else F["h3"]
+        hl_fit = fit_text_lines(d, hl_raw, 740, hl_font, max_lines=1)[0]
+        d.text((540, 725), hl_fit, font=hl_font, fill="#0D0D0D", anchor="mm")
         d.text((540, 885), sc_cfg.get("sub", "VERIFIED UPDATE")[:32], font=F["h3"], fill="#FFFFFF", anchor="mm")
 
     elif stype == "THREE_PILLARS":
@@ -1069,57 +1157,46 @@ def draw_scene_frame(t_global, scene_starts, spec):
                 d.rounded_rectangle([595, ry, 955, ry + 72], radius=14, fill=(30, 24, 66), outline=th["accent"], width=2)
                 d.text((775, ry + 36), f"{row[:16]}  OK", font=F["body"], fill="#C4B5FD", anchor="mm")
 
-    # Word-by-word dim-to-bright kinetic captions (@deepoffduty inspired)
+    # Semantic phrase-level English caption segments (3-7 words, high contrast, safe-zone aligned)
     if spec.get("kinetic_captions") and spec.get("_timings"):
-        cur_pt = None
+        active_seg = None
         for pt in spec["_timings"]:
-            if pt["start"] <= t_global <= pt["end"] + 0.35:
-                cur_pt = pt
+            for seg in pt.get("segments", []):
+                if seg["start"] <= t_global <= seg["end"] + 0.15:
+                    active_seg = seg["text"]
+                    break
+            if active_seg:
                 break
-        if cur_pt and cur_pt.get("en"):
-            words = cur_pt["en"].split()
-            prog = max(0.0, min(1.0, (t_global - cur_pt["start"]) / max(0.2, cur_pt["dur"])))
-            lit_count = int(math.ceil(prog * len(words)))
-            lines = []
-            cur_line = []
-            for wi, w in enumerate(words):
-                cur_line.append((w, wi < lit_count))
-                if len(" ".join(x[0] for x in cur_line)) > 26 or wi == len(words) - 1:
-                    lines.append(cur_line)
-                    cur_line = []
-            for li, ln in enumerate(lines[:3]):
-                full_s = " ".join(x[0] for x in ln)
-                tw = d.textlength(full_s, font=F["h2"])
-                x_cur = 540 - tw / 2
-                y_cur = 1235 + li * 62
-                for w, is_lit in ln:
-                    w_sp = w + " "
-                    col = "#A78BFA" if (is_lit and any(k in w.lower() for k in ("free", "ai", "google", "rs", "0", "studio", "browser"))) else ("#FFFFFF" if is_lit else "#4B5563")
-                    d.text((x_cur, y_cur), w_sp, font=F["h2"], fill=col, anchor="lm")
-                    x_cur += d.textlength(w_sp, font=F["h2"])
+        if active_seg:
+            lines = fit_text_lines(d, active_seg, 840, F["h2"], max_lines=2)
+            box_h = 56 * len(lines) + 34
+            d.rounded_rectangle([95, 1275, 985, 1275 + box_h], radius=18, fill=(10, 12, 22), outline=th["accent"], width=2)
+            for li, ln in enumerate(lines):
+                d.text((540, 1308 + li * 54), ln, font=F["h2"], fill="#FFFFFF", anchor="mm")
 
-    # Bottom-left watermark + Bottom-right original animated EngineCore mascot
+    # Bottom-left watermark + Optional animated EngineCore mascot
     d.text((85, 1690), "@thefact-engine", font=F["small"], fill="#9CA3AF", anchor="lm")
-    mx = 920 + int(5 * math.cos(t_global * 2.2))
-    my = 1650 + int(8 * math.sin(t_global * 3.0))
-    aura_r = 72 + int(6 * abs(math.sin(t_global * 2.8)))
-    d.ellipse([mx - aura_r, my - aura_r, mx + aura_r, my + aura_r], fill=(45, 38, 12))
-    d.rounded_rectangle([mx - 52, my - 48, mx + 52, my + 48], radius=20, fill=(18, 18, 18), outline=(255, 255, 255), width=5)
-    d.rounded_rectangle([mx - 42, my - 38, mx + 42, my + 38], radius=14, fill=(24, 24, 24), outline=gold, width=3)
-    d.line([(mx, my - 48), (mx, my - 66)], fill=(255, 255, 255), width=4)
-    ant_r = 8 + (2 if (int(t_global * 4) % 2 == 0) else 0)
-    d.ellipse([mx - ant_r, my - 66 - ant_r, mx + ant_r, my - 66 + ant_r], fill=gold, outline=(255, 255, 255), width=2)
-    expr = int(t_global * 1.5) % 9
-    if expr in (0, 1):
-        d.arc([mx - 26, my - 12, mx - 6, my + 4], 180, 360, fill="#FFFFFF", width=4)
-        d.arc([mx + 6, my - 12, mx + 26, my + 4], 180, 360, fill="#FFFFFF", width=4)
-    elif expr == 5:
-        d.ellipse([mx - 26, my - 16, mx - 6, my + 8], fill=gold)
-        d.ellipse([mx + 6, my - 16, mx + 26, my + 8], fill=gold)
-    else:
-        d.ellipse([mx - 24, my - 14, mx - 8, my + 6], fill="#FFFFFF")
-        d.ellipse([mx + 8, my - 14, mx + 24, my + 6], fill="#FFFFFF")
-    d.arc([mx - 14, my + 8, mx + 14, my + 26], 10, 170, fill=gold, width=4)
+    if spec.get("show_mascot", False):
+        mx = 920 + int(4 * math.cos(t_global * 2.2))
+        my = 1650 + int(6 * math.sin(t_global * 3.0))
+        aura_r = 70 + int(5 * abs(math.sin(t_global * 2.8)))
+        d.ellipse([mx - aura_r, my - aura_r, mx + aura_r, my + aura_r], fill=(45, 38, 12))
+        d.rounded_rectangle([mx - 52, my - 48, mx + 52, my + 48], radius=20, fill=(18, 18, 18), outline=(255, 255, 255), width=5)
+        d.rounded_rectangle([mx - 42, my - 38, mx + 42, my + 38], radius=14, fill=(24, 24, 24), outline=gold, width=3)
+        d.line([(mx, my - 48), (mx, my - 66)], fill=(255, 255, 255), width=4)
+        ant_r = 8 + (2 if (int(t_global * 4) % 2 == 0) else 0)
+        d.ellipse([mx - ant_r, my - 66 - ant_r, mx + ant_r, my - 66 + ant_r], fill=gold, outline=(255, 255, 255), width=2)
+        expr = int(t_global * 1.5) % 9
+        if expr in (0, 1):
+            d.arc([mx - 26, my - 12, mx - 6, my + 4], 180, 360, fill="#FFFFFF", width=4)
+            d.arc([mx + 6, my - 12, mx + 26, my + 4], 180, 360, fill="#FFFFFF", width=4)
+        elif expr == 5:
+            d.ellipse([mx - 26, my - 16, mx - 6, my + 8], fill=gold)
+            d.ellipse([mx + 6, my - 16, mx + 26, my + 8], fill=gold)
+        else:
+            d.ellipse([mx - 24, my - 14, mx - 8, my + 6], fill="#FFFFFF")
+            d.ellipse([mx + 8, my - 14, mx + 24, my + 6], fill="#FFFFFF")
+        d.arc([mx - 14, my + 8, mx + 14, my + 26], 10, 170, fill=gold, width=4)
 
     return cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
 
@@ -1137,8 +1214,9 @@ async def build_episode(spec_path):
     silent_mp4 = f"{OUT_DIR}/{sid}_silent.mp4"
     final_mp4  = f"{OUT_DIR}/{sid}.mp4"
 
+    srt_path   = f"{OUT_DIR}/{sid}.srt"
     dur, scene_starts, phrase_timings = await generate_hindi_voice_and_english_subs(
-        sid, spec.get("voice", "hi-IN-MadhurNeural"), spec["phrases"], ass_path, voice_wav
+        sid, spec.get("voice", "hi-IN-SwaraNeural"), spec["phrases"], ass_path, voice_wav, srt_path=srt_path
     )
     spec["_timings"] = phrase_timings
     transitions = [scene_starts[k] for k in sorted(scene_starts.keys()) if k > 0]
@@ -1197,7 +1275,7 @@ async def build_episode(spec_path):
 
         frame_bgr = raw_bgr
         dt = t_cur - scene_starts.get(active_sc, 0.0)
-        if 0.0 <= dt < 0.42:
+        if 0.0 <= dt < 0.42 and prev_frame_bgr is not None:
             p = ease_out_cubic(dt / 0.42)
             base_bg = prev_frame_bgr if prev_frame_bgr is not None else np.full((H, W, 3), th["bg"][::-1], dtype=np.uint8)
             if anim_mode in ("SLIDE_LEFT", "SLIDE_RIGHT"):
@@ -1302,7 +1380,9 @@ async def build_episode(spec_path):
         last_frame_bgr = raw_bgr
         proc.stdin.write(frame_bgr.tobytes())
     proc.stdin.close()
-    proc.wait()
+    v_rc = proc.wait()
+    if v_rc != 0 or not os.path.exists(silent_mp4):
+        raise RuntimeError(f"Silent video encode failed ({v_rc}) for {silent_mp4}")
 
     clean_ass = ass_path.replace("\\", "/").replace(":", "\\:")
     banner = spec["hook_banner"].replace("'", "").replace(":", " -")[:38]
@@ -1314,23 +1394,32 @@ async def build_episode(spec_path):
     ff_font = (FONT_IMP or "").replace("\\", "/").replace(":", "\\:")
     font_arg = f"fontfile='{ff_font}':" if ff_font else ""
     ass_part = "" if spec.get("kinetic_captions") else f",ass='{clean_ass}'"
-    v_filter = (
-        f"[0:v]drawbox=x=50:y={by}:w=980:h=105:color={b_hex}:t=fill:enable='between(t,0,2.8)',"
-        f"drawtext={font_arg}text='{banner}':fontsize=44:fontcolor=#FFD700:x=(w-text_w)/2:y={by+28}:enable='between(t,0,2.8)'"
-        f"{ass_part}[v]"
-    )
+    if spec.get("hide_hook_banner"):
+        v_filter = f"[0:v]null{ass_part}[v]" if ass_part else "[0:v]copy[v]"
+    else:
+        v_filter = (
+            f"[0:v]drawbox=x=50:y={by}:w=980:h=105:color={b_hex}:t=fill:enable='between(t,0,2.8)',"
+            f"drawtext={font_arg}text='{banner}':fontsize=44:fontcolor=#FFD700:x=(w-text_w)/2:y={by+28}:enable='between(t,0,2.8)'"
+            f"{ass_part}[v]"
+        )
+    # Dynamic audio ducking via sidechaincompress + 48kHz stereo/mono clean loudnorm
     a_filter = (
-        f"[1:a]volume=1.40[vo];[2:a]volume=0.18[bg];[3:a]volume=0.45[sx];"
-        f"[vo][bg][sx]amix=inputs=3:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.0:LRA=9[a]"
+        f"[1:a]volume=1.35,asplit=2[vo_sc][vo_mix];"
+        f"[2:a]volume=0.22[bg_raw];"
+        f"[bg_raw][vo_sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=250[bg_duck];"
+        f"[3:a]volume=0.30[sx];"
+        f"[vo_mix][bg_duck][sx]amix=inputs=3:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.0:LRA=9[a]"
     )
 
-    subprocess.run([
+    m_res = subprocess.run([
         FFMPEG, "-y", "-i", silent_mp4, "-i", voice_wav, "-stream_loop", "-1", "-i", bgm_wav, "-i", sfx_wav,
         "-filter_complex", f"{v_filter};{a_filter}",
         "-map", "[v]", "-map", "[a]",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", "30", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", final_mp4
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        "-c:a", "aac", "-ar", "48000", "-b:a", "192k", "-t", f"{dur:.2f}", final_mp4
+    ], capture_output=True, text=True)
+    if m_res.returncode != 0 or not os.path.exists(final_mp4):
+        raise RuntimeError(f"Final mux failed ({m_res.returncode}): {m_res.stderr[-400:]}")
 
     for tmp in [silent_mp4, voice_wav, sfx_wav, ass_path]:
         if os.path.exists(tmp): os.remove(tmp)

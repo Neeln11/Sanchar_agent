@@ -7,6 +7,13 @@ os.makedirs(os.path.join(BASE_DIR, "Viral_Clips", "Source", "bgm"), exist_ok=Tru
 SR = 44100
 
 def save_wav(path, audio):
+    # Apply smooth 0.6s fade-in and 1.2s fade-out to avoid abrupt starts/endings
+    fade_in = min(len(audio) // 4, int(SR * 0.6))
+    fade_out = min(len(audio) // 4, int(SR * 1.2))
+    if fade_in > 0:
+        audio[:fade_in] *= np.linspace(0.0, 1.0, fade_in)
+    if fade_out > 0:
+        audio[-fade_out:] *= np.linspace(1.0, 0.0, fade_out)
     audio = np.clip(audio, -0.98, 0.98)
     pcm = (audio * 32767).astype(np.int16)
     with wave.open(path, "w") as wf:
@@ -42,7 +49,7 @@ def make_editorial_business_bgm(duration=50.0):
             bf = roots[c_idx]
             bass = 0.28 * np.sin(2 * np.pi * bf * tm) * np.exp(-5.0 * tm)
             mix[mask] += bass
-    save_wav(r"Viral_Clips\Source\bgm\editorial.wav", mix * 0.65)
+    save_wav(os.path.join(BASE_DIR, "Viral_Clips", "Source", "bgm", "editorial.wav"), mix * 0.65)
 
 def make_psychology_ambient_bgm(duration=50.0):
     # Moody, thought-provoking ambient chord pad + soft clockwork tick
@@ -55,7 +62,7 @@ def make_psychology_ambient_bgm(duration=50.0):
     # Soft 60 BPM clockwork tick
     tick_phase = t % 1.0
     tick = 0.14 * np.sin(2 * np.pi * 1200.0 * tick_phase) * np.exp(-65.0 * tick_phase)
-    save_wav(r"Viral_Clips\Source\bgm\psychology.wav", (drone + tick) * 0.5)
+    save_wav(os.path.join(BASE_DIR, "Viral_Clips", "Source", "bgm", "psychology.wav"), (drone + tick) * 0.5)
 
 def make_science_pulse_bgm(duration=50.0):
     # Driving 120 BPM futuristic tech bass + crisp harmonic pulse
@@ -65,7 +72,7 @@ def make_science_pulse_bgm(duration=50.0):
     arp_phase = (t * 4.0) % 1.0
     arp = 0.14 * np.sin(2 * np.pi * 220.0 * t) * np.exp(-8.0 * arp_phase)
     kick = 0.28 * np.sin(2 * np.pi * (48.0 + 70.0 * np.exp(-26.0 * beat)) * beat) * np.exp(-15.0 * beat)
-    save_wav(r"Viral_Clips\Source\bgm\science.wav", (sub + arp + kick) * 0.55)
+    save_wav(os.path.join(BASE_DIR, "Viral_Clips", "Source", "bgm", "science.wav"), (sub + arp + kick) * 0.55)
 
 if __name__ == "__main__":
     make_editorial_business_bgm()
