@@ -1,0 +1,146 @@
+{
+  "id": "DAILY_20261205_04_FREE_AI_TOOL",
+  "yt_title": "Hugging Face Spaces: Free AI Tool Breakdown & Limits #Shorts",
+  "yt_category_id": "27",
+  "default_audio_language": "hi",
+  "editorial_version": "v2.3",
+  "ai_tool_id": "huggingface_spaces",
+  "date_label": "DEC 05, 2026",
+  "template": "SIG_AI_INDIGO",
+  "anim_mode": "CROSSFADE",
+  "flow_style": "TOP_BAR",
+  "kinetic_captions": true,
+  "hide_hook_banner": true,
+  "show_mascot": true,
+  "hook_banner": "FREE AI TOOL - Hugging Face Spaces",
+  "voice": "hi-IN-SwaraNeural",
+  "bgm": "science",
+  "source_urls": [
+    "https://huggingface.co/spaces"
+  ],
+  "claim_verifications": [
+    {
+      "claim": "Hugging Face Spaces: Yes — Free CPU Spaces & public demos (paid GPU upgrades optional) (Shared CPU/ZeroGPU quotas apply on free public demos)",
+      "original_publisher": "huggingface.co",
+      "canonical_url": "https://huggingface.co/spaces",
+      "source_url": "https://huggingface.co/spaces",
+      "pub_timestamp": "2026-12-05T00:00:00+00:00",
+      "verified_at": "2026-12-05T12:50:15.172822+00:00",
+      "supporting_evidence": "Official docs check (HTTP 200; official markers: pricing, mit, api, 50); account: Optional for public demos; free account to host",
+      "extraction_method": "official_url_check",
+      "relevance_score": 0.95,
+      "entailment": "SUPPORTS",
+      "numerical_consistency": "MATCHED",
+      "confidence": 0.95,
+      "status": "VERIFIED",
+      "free_plan_verified": true,
+      "numerical_values": []
+    }
+  ],
+  "story_titles_raw": [
+    "Hugging Face Spaces"
+  ],
+  "phrases": [
+    {
+      "hi": "हजारों ओपन-सोर्स एआई टूल्स को बिना किसी पेड ऐप के आप सीधे ब्राउजर में मुफ्त टेस्ट कर सकते हैं!",
+      "en": "Try thousands of open-source AI demos right in browser!",
+      "en_segments": [
+        "Try thousands of open-source AI demos",
+        "right in browser!"
+      ],
+      "scene": 0
+    },
+    {
+      "hi": "huggingface.co/spaces पर जाकर ऑडियो, इमेज और कोडिंग के ओपन-सोर्स डेमो तुरंत चलाकर देखें।",
+      "en": "Browse public Spaces for open-source audio, image & code tools.",
+      "en_segments": [
+        "Browse public Spaces for open-source audio,",
+        "image & code tools."
+      ],
+      "scene": 1
+    },
+    {
+      "hi": "फ्री प्लान में शामिल है, Shared CPU/ZeroGPU quotas apply on free public demos। और इसके लिए Optional for public demos; free account to host की जरूरत होती है।",
+      "en": "Free limits: Shared CPU/ZeroGPU quotas apply on free public demos",
+      "en_segments": [
+        "Free limits: Shared CPU/ZeroGPU quotas apply",
+        "on free public demos"
+      ],
+      "scene": 2
+    },
+    {
+      "hi": "क्या आप इस एआई टूल को इस्तेमाल करेंगे, कमेंट में बताएं।",
+      "en": "Will you try this free AI tool? Comment below.",
+      "en_segments": [
+        "Will you try this",
+        "free AI tool?",
+        "Comment below."
+      ],
+      "scene": 3
+    }
+  ],
+  "scenes": [
+    {
+      "type": "SPEC_TABLE",
+      "pill": "100% OPEN-SOURCE",
+      "heading": "Hugging Face Spaces",
+      "watermark": "01",
+      "hero": "Hugging Face Spaces",
+      "rows": [
+        {
+          "k": "FREE PLAN",
+          "v": "100% FREE / OSS"
+        },
+        {
+          "k": "ACCOUNT",
+          "v": "Optional for public demos;"
+        },
+        {
+          "k": "OFFICIAL URL",
+          "v": "huggingface.co"
+        }
+      ],
+      "badge": "VERIFIED 2026-12-05"
+    },
+    {
+      "type": "UI_APP_WINDOW",
+      "pill": "CONCEPTUAL DEMO",
+      "heading": "HOW Hugging Face Spaces WORKS",
+      "url": "huggingface.co",
+      "app_title": "Hugging Face Spaces",
+      "prompt_txt": "Community hub hosting thousands of open-",
+      "out_txt": "Yes — Free CPU Spaces & public demos (pa",
+      "pills": [
+        "100% OPEN-SOURCE",
+        "huggingface.co",
+        "CHECK DOCS"
+      ]
+    },
+    {
+      "type": "UI_SPLIT_CARDS",
+      "pill": "VERIFIED LIMITS",
+      "heading": "FREE PLAN DETAILS",
+      "left_head": "FEATURES",
+      "left_rows": [
+        "Open-Source Demos",
+        "Image & Audio AI",
+        "Run in Browser",
+        "Host Free Spaces"
+      ],
+      "right_head": "VERIFICATION",
+      "right_rows": [
+        "OPEN SOURCE",
+        "huggingface.co",
+        "2026-12-05",
+        "OFFICIAL DOCS"
+      ]
+    },
+    {
+      "type": "CTA_SUMMARY",
+      "pill": "YOUR VIEW",
+      "heading": "Hugging Face Spaces",
+      "line1": "WILL YOU USE THIS TOOL?",
+      "line2": "OFFICIAL: huggingface.co"
+    }
+  ]
+}
