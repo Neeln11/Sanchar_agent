@@ -591,7 +591,7 @@ def call_llm_polish(prompt_text):
             req = urllib.request.Request(
                 "https://api.groq.com/openai/v1/chat/completions",
                 data=body,
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {groq_key}"},
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {groq_key}", "User-Agent": "Mozilla/5.0"},
             )
             with urllib.request.urlopen(req, timeout=15) as r:
                 d = json.loads(r.read().decode("utf-8"))

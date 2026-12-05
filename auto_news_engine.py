@@ -1182,7 +1182,7 @@ def draw_scene_frame(t_global, scene_starts, spec):
         for li, ln in enumerate(l2):
             d.text((540, 730 + li * 44), ln, font=F["h3"], fill=gold, anchor="mm")
         d.rounded_rectangle([200, 865, 880, 965], radius=24, fill=gold)
-        btn_txt = sc_cfg.get("cta_btn", "SHARE YOUR VIEW • @THEFACT-ENGINE")
+        btn_txt = sc_cfg.get("cta_btn", "SHARE YOUR VIEW BELOW")
         b_font = F["body"] if d.textlength(btn_txt, font=F["body"]) <= 620 else F["small"]
         b_fit = fit_text_lines(d, btn_txt, 620, b_font, max_lines=1)[0]
         d.text((540, 915), b_fit, font=b_font, fill="#0D0D0D", anchor="mm")

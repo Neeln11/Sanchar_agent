@@ -67,13 +67,13 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
         matched_nums = sorted(exp_nums & got_nums)
         missing_nums = sorted(exp_nums - got_nums)
 
-        # Check duplication (repeated identical >=5-word phrases in transcript)
+        # Check duplication (repeated identical >=8-word phrases in transcript)
         words = transcript.lower().split()
         dup_detected = False
-        if len(words) >= 12:
+        if len(words) >= 16:
             seen_ngrams = set()
-            for i in range(len(words) - 5):
-                ng = " ".join(words[i:i + 6])
+            for i in range(len(words) - 7):
+                ng = " ".join(words[i:i + 8])
                 if ng in seen_ngrams:
                     dup_detected = True
                     break

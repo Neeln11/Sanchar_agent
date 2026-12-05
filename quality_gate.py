@@ -291,8 +291,8 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
             if not q_txt.endswith("?") or len(a_txt.split()) < 4:
                 critical_failures.append(f"Arbitrary/invalid Q&A split in scene[{si}]")
         if stype == "CTA_SUMMARY":
-            btn = sc.get("cta_btn", "SHARE YOUR VIEW • @THEFACT-ENGINE")
-            if dummy_d.textlength(btn, font=f_body) > 640 and dummy_d.textlength(btn, font=f_h3) > 640:
+            btn = sc.get("cta_btn", "SHARE YOUR VIEW BELOW")
+            if dummy_d.textlength(btn, font=f_body) > 640:
                 overflow_issues.append(f"scene[{si}].cta_btn overflow")
     if overflow_issues:
         critical_failures.append(f"Visual text overflow/clipping: {overflow_issues}")
