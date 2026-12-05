@@ -7,6 +7,9 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from acoustic_validator import validate_rendered_audio
+from content_brain import call_llm_polish
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FFMPEG = os.path.join(BASE_DIR, "ffmpeg.exe") if os.path.exists(os.path.join(BASE_DIR, "ffmpeg.exe")) else "ffmpeg"
 
@@ -34,8 +37,9 @@ GENERIC_BOILERPLATE = (
 def _load_measure_font():
     for p in ("C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
         if os.path.exists(p):
-            return ImageFont.truetype(p, 46), ImageFont.truetype(p, 36)
-    return ImageFont.load_default(), ImageFont.load_default()
+            return ImageFont.truetype(p, 46), ImageFont.truetype(p, 36), ImageFont.truetype(p, 31)
+    d = ImageFont.load_default()
+    return d, d, d
 
 
 def is_incomplete_sentence(text):
@@ -118,7 +122,6 @@ def check_video_streams_and_frames(mp4_path):
     cap = cv2.VideoCapture(mp4_path)
     total_f = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     sampled = []
-    # Sample opening, hook, scene transitions, mid-points, and final frame
     for frac in (0.0, 0.03, 0.15, 0.30, 0.50, 0.70, 0.85, 0.97):
         idx = min(max(0, total_f - 1), int(total_f * frac))
         cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
@@ -142,8 +145,34 @@ def check_video_streams_and_frames(mp4_path):
     return res
 
 
-def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None, upload_state=None):
-    """V2.3 Quality Gate: independent hard-failure checks BEFORE revised 100-pt scoring."""
+def run_llm_editorial_review(spec):
+    """Real LLM editorial & hook evaluation when GEMINI_API_KEY/GROQ_API_KEY is available. Never fabricated."""
+    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GROQ_API_KEY")):
+        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "No LLM API key"}
+    phrases = spec.get("phrases", [])
+    script_txt = "\n".join(f"- HI: {p.get('hi', '')} | EN: {p.get('en', '')}" for p in phrases[:4])
+    prompt = (
+        "Evaluate this YouTube Short script strictly on factual clarity, editorial originality (0-5), "
+        "and opening hook strength (0-5). Return ONLY JSON: {\"editorial_0_5\": int, \"hook_0_5\": int, \"issue\": str}\n"
+        f"Title: {spec.get('yt_title', '')}\n{script_txt}"
+    )
+    raw = call_llm_polish(prompt)
+    if not raw:
+        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "LLM call returned empty"}
+    m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+    if not m:
+        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "LLM output not JSON"}
+    try:
+        obj = json.loads(m.group(0))
+        ed = max(0, min(5, int(obj.get("editorial_0_5", 3))))
+        hk = max(0, min(5, int(obj.get("hook_0_5", 3))))
+        return {"status": "EVALUATED", "editorial_pts": ed, "hook_pts": hk, "issue": str(obj.get("issue", ""))}
+    except Exception:
+        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "JSON parse failed"}
+
+
+def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None, upload_state=None, run_acoustic=True, run_llm=True):
+    """V2.3.1 Quality Gate: strict evidence-based scoring + zero points for unperformed checks."""
     critical_failures = []
     weaknesses = []
 
@@ -155,6 +184,12 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         critical_failures.append("Missing narration audio stream")
     if tech["lufs"] < -20.0 or tech["lufs"] > -11.0 or tech["true_peak"] > -0.2:
         critical_failures.append(f"Audio loudness/clipping violation: {tech['lufs']} LUFS, peak {tech['true_peak']} dBFS")
+
+    # Duration bounds (Phase 3: News 35-55s, AI Tool 30-45s; allow small tolerance or editorial_exception)
+    is_ai = "FREE_AI_TOOL" in spec.get("id", "")
+    max_dur = 48.0 if is_ai else 57.0
+    if tech["duration"] > max_dur and not spec.get("editorial_exception"):
+        weaknesses.append(f"Duration {tech['duration']}s exceeds target ({max_dur}s)")
 
     # --- HARD GATE B: Factual accuracy, promo rejection & freshness ---
     claims = spec.get("claim_verifications", [])
@@ -192,7 +227,7 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
             critical_failures.append(f"Promotional text treated as evidence: {promo_hits[:2]}")
         if outdated_claims:
             critical_failures.append(f"Outdated news (>72h): {outdated_claims[:2]}")
-        if "FREE_AI_TOOL" in spec.get("id", "") and any(not c.get("free_plan_verified", False) for c in claims):
+        if is_ai and any(not c.get("free_plan_verified", False) for c in claims):
             critical_failures.append("Unverified or incorrect Free AI tool plan claim")
 
     # --- HARD GATE C: Duplicates & upload reconciliation ---
@@ -216,10 +251,9 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
     phrases = spec.get("phrases", [])
     bad_sentences = []
     for idx, p in enumerate(phrases):
-        for field in ("en",):
-            inc, rsn = is_incomplete_sentence(p.get(field, ""))
-            if inc:
-                bad_sentences.append(f"phrase[{idx}].{field}: {rsn}")
+        inc, rsn = is_incomplete_sentence(p.get("en", ""))
+        if inc:
+            bad_sentences.append(f"phrase[{idx}].en: {rsn}")
         for seg in p.get("en_segments", []):
             if "..." in seg or seg.strip().endswith("-"):
                 bad_sentences.append(f"phrase[{idx}].seg: '{seg}'")
@@ -233,14 +267,14 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
     if spec.get("misleading_hook"):
         critical_failures.append("Misleading/exaggerated hook flagged")
 
-    # --- HARD GATE E: Visual layout, charts & Q&A integrity ---
-    f_h2, f_h3 = _load_measure_font()
+    # --- HARD GATE E: Visual layout, charts, Q&A & CTA padding ---
+    _, f_h3, f_body = _load_measure_font()
+    f_h2, _, _ = _load_measure_font()
     dummy_d = ImageDraw.Draw(Image.new("RGB", (1080, 1920)))
     overflow_issues = []
     for si, sc in enumerate(spec.get("scenes", [])):
         hd = sc.get("heading", "")
-        hd_words = hd.split()
-        if any(dummy_d.textlength(w, font=f_h3) > 880 for w in hd_words) or dummy_d.textlength(hd, font=f_h3) > 1720:
+        if any(dummy_d.textlength(w, font=f_h3) > 880 for w in hd.split()) or dummy_d.textlength(hd, font=f_h3) > 1720:
             overflow_issues.append(f"scene[{si}].heading overflow")
         if hd.strip().endswith("-"):
             overflow_issues.append(f"scene[{si}].heading broken hyphen")
@@ -256,10 +290,14 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
             a_txt = (sc.get("a") or "").strip()
             if not q_txt.endswith("?") or len(a_txt.split()) < 4:
                 critical_failures.append(f"Arbitrary/invalid Q&A split in scene[{si}]")
+        if stype == "CTA_SUMMARY":
+            btn = sc.get("cta_btn", "SHARE YOUR VIEW • @THEFACT-ENGINE")
+            if dummy_d.textlength(btn, font=f_body) > 640 and dummy_d.textlength(btn, font=f_h3) > 640:
+                overflow_issues.append(f"scene[{si}].cta_btn overflow")
     if overflow_issues:
         critical_failures.append(f"Visual text overflow/clipping: {overflow_issues}")
 
-    # --- HARD GATE F: Audio & Captions ---
+    # --- HARD GATE F: Subtitles & Acoustic Validation ---
     cues = parse_srt_file(srt_path)
     caption_issues = []
     if not cues:
@@ -279,30 +317,48 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
     if caption_issues:
         critical_failures.append(f"Caption alignment/timing failure: {caption_issues[:3]}")
 
-    # --- REVISED 100-POINT SCORING FRAMEWORK ---
-    has_llm = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GROQ_API_KEY"))
-    # 1. Factual accuracy & evidence quality (25)
+    expected_hi = " ".join(p.get("hi", "") for p in phrases)
+    acoustic = validate_rendered_audio(mp4_path, expected_hi, srt_cues=cues) if (run_acoustic and tech["ok"]) else {"status": "NOT_EVALUATED", "reason": "Skipped or stream invalid"}
+    if acoustic.get("status") == "EVALUATED" and acoustic.get("critical_mismatch"):
+        critical_failures.append(f"Acoustic narration mismatch: {acoustic.get('transcript', '')[:80]}")
+
+    llm_eval = run_llm_editorial_review(spec) if run_llm else {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0}
+
+    # --- EVIDENCE-BASED SCORING (Zero points awarded for NOT_EVALUATED checks) ---
     s_factual = 25 if (claims and not bad_claims and not promo_hits and corroborated_n > 0) else (21 if (claims and not bad_claims and not promo_hits) else 6)
     if corroborated_n == 0 and claims:
         weaknesses.append("Single-source claims only (no cross-source corroboration)")
 
-    # 2. Editorial originality & storytelling (20)
     story_cnt = len(spec.get("story_titles_raw", []))
-    s_editorial = 20 if (not bad_sentences and story_cnt <= 2 and len(phrases) >= 3) else (15 if not bad_sentences else 6)
+    dur_ok = tech["duration"] <= max_dur or bool(spec.get("editorial_exception"))
+    s_ed_det = 15 if (not bad_sentences and story_cnt <= 2 and len(phrases) >= 3 and dur_ok) else (12 if not bad_sentences else 4)
+    s_ed_llm = llm_eval["editorial_pts"] if llm_eval["status"] == "EVALUATED" else 0
+    s_editorial = s_ed_det + s_ed_llm
 
-    # 3. Opening hook & engagement potential (15 — explicitly subjective)
-    s_hook = 13 if (not any(g in hook_txt or g in en_hook for g in GENERIC_BOILERPLATE) and not spec.get("misleading_hook")) else 5
-    if not has_llm:
-        weaknesses.append("External LLM semantic review NOT_EVALUATED")
+    s_hk_det = 10 if (not any(g in hook_txt or g in en_hook for g in GENERIC_BOILERPLATE) and not spec.get("misleading_hook")) else 3
+    s_hk_llm = llm_eval["hook_pts"] if llm_eval["status"] == "EVALUATED" else 0
+    s_hook = s_hk_det + s_hk_llm
 
-    # 4. Visual clarity & semantic correctness (20)
     s_visual = 20 if (not overflow_issues and not any("gauge" in f or "Q&A" in f for f in critical_failures)) else 6
 
-    # 5. Audio & captions (10)
-    s_audio_cap = 10 if (cues and not caption_issues and -16.0 <= tech["lufs"] <= -13.0 and tech["true_peak"] <= -0.5) else 3
+    s_ac_det = 7 if (cues and not caption_issues and -16.0 <= tech["lufs"] <= -13.0 and tech["true_peak"] <= -0.5) else 2
+    s_ac_stt = (3 if not acoustic.get("critical_mismatch") else 0) if acoustic.get("status") == "EVALUATED" else 0
+    s_audio_cap = s_ac_det + s_ac_stt
 
-    # 6. Metadata & technical quality (10)
     s_meta_tech = 10 if (tech["ok"] and spec.get("default_audio_language", "hi") == "hi" and not (yt_title and is_incomplete_sentence(re.sub(r"\s*#Shorts$", "", yt_title))[0])) else 2
+
+    # Coverage calculation across 10 evaluation components
+    eval_flags = [
+        True, True, True, True, True, True, True, True,  # 8 deterministic checks
+        llm_eval["status"] == "EVALUATED",
+        acoustic.get("status") == "EVALUATED",
+    ]
+    eval_coverage_pct = round(100.0 * sum(1 for x in eval_flags if x) / len(eval_flags), 1)
+    mandatory_eval_complete = (llm_eval["status"] == "EVALUATED") and (acoustic.get("status") == "EVALUATED")
+    if llm_eval["status"] != "EVALUATED":
+        weaknesses.append("LLM editorial/hook review NOT_EVALUATED (0/10 LLM pts awarded)")
+    if acoustic.get("status") != "EVALUATED":
+        weaknesses.append("Acoustic STT narration validation NOT_EVALUATED (0/3 STT pts awarded)")
 
     total_score = s_factual + s_editorial + s_hook + s_visual + s_audio_cap + s_meta_tech
     passed = (len(critical_failures) == 0) and (total_score >= threshold)
@@ -312,15 +368,19 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         "passed": passed,
         "score": total_score,
         "threshold": threshold,
+        "evaluation_coverage_pct": eval_coverage_pct,
+        "mandatory_eval_complete": mandatory_eval_complete,
         "pillars": {
-            "factual_accuracy_evidence": {"score": s_factual, "max": 25, "status": "PASSED" if s_factual >= 18 and not bad_claims else "FAILED", "measurement": f"{len(claims)} claims, {len(sources)} sources"},
-            "editorial_originality_storytelling": {"score": s_editorial, "max": 20, "status": "PASSED" if s_editorial >= 14 else "FAILED", "story_count": story_cnt},
-            "opening_hook_engagement": {"score": s_hook, "max": 15, "subjective": True, "predicts_viral": False, "llm_review": "EVALUATED" if has_llm else "NOT_EVALUATED"},
-            "visual_clarity_semantic": {"score": s_visual, "max": 20, "status": "PASSED" if s_visual >= 15 else "FAILED", "measurement": f"{len(spec.get('scenes', []))} scenes measured"},
-            "audio_and_captions": {"score": s_audio_cap, "max": 10, "status": "PASSED" if s_audio_cap >= 7 else "FAILED", "measurement": f"{tech['lufs']} LUFS, {len(cues)} SRT cues"},
-            "metadata_and_technical": {"score": s_meta_tech, "max": 10, "status": "PASSED" if s_meta_tech >= 8 else "FAILED", "measurement": f"{tech['width']}x{tech['height']}@{tech['fps']}fps"},
+            "factual_accuracy_evidence": {"score": s_factual, "max": 25, "deterministic": True, "status": "PASSED" if s_factual >= 18 and not bad_claims else "FAILED", "measurement": f"{len(claims)} claims, {len(sources)} sources"},
+            "editorial_originality_storytelling": {"score": s_editorial, "max": 20, "deterministic_pts": s_ed_det, "llm_pts": s_ed_llm, "llm_review": llm_eval["status"], "story_count": story_cnt},
+            "opening_hook_engagement": {"score": s_hook, "max": 15, "subjective": True, "predicts_viral": False, "deterministic_pts": s_hk_det, "llm_pts": s_hk_llm, "llm_review": llm_eval["status"]},
+            "visual_clarity_semantic": {"score": s_visual, "max": 20, "deterministic": True, "status": "PASSED" if s_visual >= 15 else "FAILED", "measurement": f"{len(spec.get('scenes', []))} scenes measured"},
+            "audio_and_captions": {"score": s_audio_cap, "max": 10, "deterministic_pts": s_ac_det, "acoustic_pts": s_ac_stt, "acoustic_stt": acoustic.get("status"), "measurement": f"{tech['lufs']} LUFS, {len(cues)} SRT cues"},
+            "metadata_and_technical": {"score": s_meta_tech, "max": 10, "deterministic": True, "status": "PASSED" if s_meta_tech >= 8 else "FAILED", "measurement": f"{tech['width']}x{tech['height']}@{tech['fps']}fps"},
         },
         "technical": tech,
+        "acoustic": acoustic,
+        "llm_eval": llm_eval,
         "critical_failures": critical_failures,
         "weaknesses": weaknesses,
     }

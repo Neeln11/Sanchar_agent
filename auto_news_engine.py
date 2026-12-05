@@ -1175,10 +1175,17 @@ def draw_scene_frame(t_global, scene_starts, spec):
 
     elif stype == "CTA_SUMMARY":
         d.rounded_rectangle([110, 490, 970, 1060], radius=28, fill=th["card"], outline=gold, width=5)
-        d.text((540, 620), sc_cfg.get("line1", "WHICH ONE WAS BEST?")[:28], font=F["h2"], fill="#FFFFFF", anchor="mm")
-        d.text((540, 735), sc_cfg.get("line2", "COMMENT 1 TO 5 BELOW")[:30], font=F["h3"], fill=gold, anchor="mm")
-        d.rounded_rectangle([260, 865, 820, 965], radius=24, fill=gold)
-        d.text((540, 915), "SUBSCRIBE • THE FACT ENGINE", font=F["h3"], fill="#0D0D0D", anchor="mm")
+        l1 = fit_text_lines(d, sc_cfg.get("line1", "WHAT DO YOU THINK?"), 780, F["h2"], max_lines=2)
+        for li, ln in enumerate(l1):
+            d.text((540, 600 + li * 52), ln, font=F["h2"], fill="#FFFFFF", anchor="mm")
+        l2 = fit_text_lines(d, sc_cfg.get("line2", "KEY TAKEAWAY"), 780, F["h3"], max_lines=2)
+        for li, ln in enumerate(l2):
+            d.text((540, 730 + li * 44), ln, font=F["h3"], fill=gold, anchor="mm")
+        d.rounded_rectangle([200, 865, 880, 965], radius=24, fill=gold)
+        btn_txt = sc_cfg.get("cta_btn", "SHARE YOUR VIEW • @THEFACT-ENGINE")
+        b_font = F["body"] if d.textlength(btn_txt, font=F["body"]) <= 620 else F["small"]
+        b_fit = fit_text_lines(d, btn_txt, 620, b_font, max_lines=1)[0]
+        d.text((540, 915), b_fit, font=b_font, fill="#0D0D0D", anchor="mm")
 
     elif stype == "UI_APP_WINDOW":
         # Minimalist macOS browser window + floating callout pills (@TGH-tech18 + @deepoffduty inspired)

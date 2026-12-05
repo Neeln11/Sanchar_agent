@@ -28,6 +28,7 @@ HISTORY_FILE = os.path.join(META_DIR, "used_headlines.json")
 UPLOAD_STATE_FILE = os.path.join(META_DIR, "upload_state.json")
 CLAIM_VERIFICATION_FILE = os.path.join(BASE_DIR, "claim_verification.json")
 QUALITY_REPORTS_FILE = os.path.join(BASE_DIR, "quality_reports.json")
+ACOUSTIC_VALIDATION_FILE = os.path.join(BASE_DIR, "acoustic_validation.json")
 os.makedirs(META_DIR, exist_ok=True)
 
 # 4 Consistent Signature Brand Identities + YouTube Category IDs
@@ -265,7 +266,7 @@ def persist_durable_state(upload_state, used_set, content_history=None):
         branch = os.environ.get("GITHUB_REF_NAME", "main")
         subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=BASE_DIR, check=False)
         subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=BASE_DIR, check=False)
-        subprocess.run(["git", "add", "-f", UPLOAD_STATE_FILE, HISTORY_FILE], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "add", "-f", UPLOAD_STATE_FILE, HISTORY_FILE, os.path.join(META_DIR, "content_history.json"), os.path.join(META_DIR, "performance_history.json")], cwd=BASE_DIR, check=False)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE_DIR)
         if diff.returncode != 0:
             subprocess.run(["git", "commit", "-m", "chore: durable per-slot upload state"], cwd=BASE_DIR, check=False)
@@ -410,6 +411,7 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                 any_failure = True
 
     save_json_file(QUALITY_REPORTS_FILE, {"generated_at": datetime.datetime.now().isoformat(), "reports": quality_reports})
+    save_json_file(ACOUSTIC_VALIDATION_FILE, {"generated_at": datetime.datetime.now().isoformat(), "reports": [{"id": r.get("id"), "acoustic": r.get("acoustic")} for r in quality_reports]})
     all_claims = {spec["id"]: spec.get("claim_verifications", []) for spec, _, _, _ in jobs}
     save_json_file(CLAIM_VERIFICATION_FILE, {"generated_at": datetime.datetime.now().isoformat(), "episodes": all_claims})
     if not dry_run:

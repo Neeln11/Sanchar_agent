@@ -173,10 +173,10 @@ VERIFIED_AI_TOOLS = [
         "open_source": False,
         "features": ["50 Sources / Book", "Audio Overview", "Exact Citations", "Study Guides"],
         "verified_date": "2026-12-05",
-        "hi_hook": "पचास पीडीएफ या रिसर्च नोट्स पढ़ने में घंटे लगते हैं, लेकिन नोटबुक एलएम मिनटों में समरी बना देता है!",
-        "en_hook": "Turn 50 PDFs into grounded summaries and audio fast!",
-        "hi_demo": "notebooklm.google.com पर नोट्स या लिंक अपलोड करें। यह सिर्फ आपके सोर्स से सटीक जवाब देता है।",
-        "en_demo": "Upload PDFs or links for cited answers and audio overviews.",
+        "hi_hook": "पचास अलग-अलग सोर्स या रिसर्च नोट्स पढ़ने में घंटे लगते हैं, लेकिन नोटबुक एलएम उन्हें मिनटों में समरी बना देता है!",
+        "en_hook": "Turn up to 50 sources into grounded summaries fast!",
+        "hi_demo": "notebooklm.google.com पर पीडीएफ, डॉक्स या लिंक अपलोड करें। यह सिर्फ आपके सोर्स से सटीक जवाब देता है।",
+        "en_demo": "Upload up to 50 sources for cited answers and audio.",
     },
 ]
 
@@ -985,5 +985,22 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
         hi2 = translate_en_to_hi(ctx2) + " इस अपडेट पर आपकी क्या राय है, कमेंट में बताएं।"
         phrases.append({"hi": hi2, "en": ctx2, "en_segments": make_caption_chunks(ctx2, 3, 6), "scene": 2, "source_url": source_urls[0] if source_urls else ""})
         scenes.append(pick_semantic_scene(lead, 2, cat_label, date_str, mode="TAKEAWAY"))
+
+    # Duration-aware script control: target 35-55s for news without mid-sentence truncation
+    def _est_sec(phs):
+        return sum(len((p.get("hi") or "").split()) / 2.45 + 0.4 for p in phs)
+
+    if _est_sec(phrases) > 51.0 and len(stories) > 1:
+        en2_concise = st2.get("_rewritten") or rewrite_complete_headline(st2["title"], "", max_len=74)
+        hi2_concise = translate_en_to_hi(en2_concise) + " इस पर आपकी क्या राय है, कमेंट में बताएं।"
+        phrases[2] = {"hi": hi2_concise, "en": en2_concise, "en_segments": make_caption_chunks(en2_concise, 3, 6), "scene": 2, "source_url": source_urls[-1] if source_urls else ""}
+
+    if _est_sec(phrases) > 52.0:
+        ctx1_short = smart_trim(ctx1, 115)
+        if not is_incomplete_text(ctx1_short):
+            hi1_short = translate_en_to_hi(ctx1_short)
+            if not hi1_short.endswith(("।", ".", "!", "?")):
+                hi1_short += "।"
+            phrases[1] = {"hi": hi1_short, "en": ctx1_short, "en_segments": make_caption_chunks(ctx1_short, 3, 6), "scene": 1, "source_url": source_urls[0] if source_urls else ""}
 
     return phrases, scenes, source_urls, claim_verifications, hook_info["all_hooks"]

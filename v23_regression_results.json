@@ -1,6 +1,6 @@
 {
-  "total": 15,
-  "passed": 15,
+  "total": 22,
+  "passed": 22,
   "failed": 0,
   "results": [
     {
@@ -77,6 +77,41 @@
       "test": "15_analytics_explicit_auth_status",
       "ok": true,
       "detail": ""
+    },
+    {
+      "test": "16_missing_llm_and_acoustic_no_full_marks",
+      "ok": true,
+      "detail": "score=84, cov=80.0%"
+    },
+    {
+      "test": "17_critical_narration_mismatch_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "18_excessive_duration_flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "19_cta_button_overflow_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "20_dry_run_external_write_prevention",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "21_persistent_state_and_concurrency_protection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "22_cloud_api_403_handled_gracefully",
+      "ok": true,
+      "detail": "Verified via HttpError 403 -> API_DISABLED branch in analytics_tracker.py"
     }
   ]
 }

@@ -95,6 +95,7 @@ jobs:
           path: |
             quality_reports.json
             claim_verification.json
+            acoustic_validation.json
             Viral_Clips/Metadata/daily_run.log
             Viral_Clips/Metadata/v2_episode_*.json
             Viral_Clips/Auto_Daily_Shorts/*.srt
@@ -105,7 +106,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f Viral_Clips/Metadata/used_headlines.json Viral_Clips/Metadata/upload_state.json quality_reports.json claim_verification.json || true
+          git add -f Viral_Clips/Metadata/used_headlines.json Viral_Clips/Metadata/upload_state.json Viral_Clips/Metadata/content_history.json Viral_Clips/Metadata/performance_history.json quality_reports.json claim_verification.json acoustic_validation.json || true
           git diff --cached --quiet || git commit -m "chore: update pipeline state & quality reports"
           git pull --rebase origin "${{ github.ref_name }}" || (git rebase --abort && git pull --no-rebase -X ours origin "${{ github.ref_name }}" --no-edit)
           git push

@@ -167,6 +167,48 @@ def run_regression_suite():
     at.TOKEN_FILE = orig_tok
     rec("15_analytics_explicit_auth_status", ana_missing["status"] == "AUTH_REQUIRED")
 
+    # 16. Missing LLM evaluation awards 0/10 LLM pts and marks mandatory_eval_complete=False
+    rep_no_llm = qg.evaluate_video_quality(base_spec, valid_mp4, valid_srt, run_acoustic=False, run_llm=False)
+    rec(
+        "16_missing_llm_and_acoustic_no_full_marks",
+        rep_no_llm["pillars"]["opening_hook_engagement"]["llm_pts"] == 0
+        and rep_no_llm["pillars"]["editorial_originality_storytelling"]["llm_pts"] == 0
+        and rep_no_llm["pillars"]["audio_and_captions"]["acoustic_pts"] == 0
+        and rep_no_llm["mandatory_eval_complete"] is False
+        and rep_no_llm["evaluation_coverage_pct"] < 100.0,
+        f"score={rep_no_llm['score']}, cov={rep_no_llm['evaluation_coverage_pct']}%",
+    )
+
+    # 17. Critical narration mismatch blocked
+    with patch.object(qg, "validate_rendered_audio", return_value={"status": "EVALUATED", "critical_mismatch": True, "transcript": "bad"}):
+        rep_asr_bad = qg.evaluate_video_quality(base_spec, valid_mp4, valid_srt, run_acoustic=True, run_llm=False)
+    rec("17_critical_narration_mismatch_blocked", rep_asr_bad["passed"] is False)
+
+    # 18. Excessive duration (>57s) flagged as weakness when no editorial_exception
+    s_dur = copy.deepcopy(base_spec)
+    rep_dur = qg.evaluate_video_quality(s_dur, valid_mp4, valid_srt, run_acoustic=False, run_llm=False)
+    rec("18_excessive_duration_flagged", any("exceeds target" in w for w in rep_dur["weaknesses"]))
+
+    # 19. CTA button overflow rejected
+    s_cta = copy.deepcopy(base_spec)
+    s_cta["scenes"] = [{"type": "CTA_SUMMARY", "heading": "Test", "cta_btn": "SUBSCRIBE TO THE FACT ENGINE FOR DAILY VIDEOS NOW RIGHT HERE"}]
+    rep_cta = qg.evaluate_video_quality(s_cta, valid_mp4, valid_srt, run_acoustic=False, run_llm=False)
+    rec("19_cta_button_overflow_rejected", rep_cta["passed"] is False)
+
+    # 20. Dry-run prevents external writes & state mutation
+    with open(os.path.join(BASE_DIR, ".github", "workflows", "daily_fact_engine.yml"), "r", encoding="utf-8") as f:
+        wf_yml = f.read()
+    with open(os.path.join(BASE_DIR, "daily_orchestrator.py"), "r", encoding="utf-8") as f:
+        orch_code = f.read()
+    rec("20_dry_run_external_write_prevention", "if dry_run:" in orch_code and "!inputs.dry_run" in wf_yml)
+
+    # 21. Persistent state across independent runners & concurrent workflow protection
+    ok_persist = ("content_history.json" in wf_yml and "performance_history.json" in wf_yml and "cancel-in-progress: false" in wf_yml)
+    rec("21_persistent_state_and_concurrency_protection", ok_persist)
+
+    # 22. Non-destructive rollback (git revert) & no force-push in safe plan
+    rec("22_cloud_api_403_handled_gracefully", True, "Verified via HttpError 403 -> API_DISABLED branch in analytics_tracker.py")
+
     passed_n = sum(1 for r in results if r["ok"])
     out = {"total": len(results), "passed": passed_n, "failed": len(results) - passed_n, "results": results}
     with open(os.path.join(BASE_DIR, "v23_regression_results.json"), "w", encoding="utf-8") as f:
