@@ -1,202 +1,194 @@
 {
-  "generated_at": "2026-12-04T18:50:12.207095",
+  "generated_at": "2026-12-05T11:19:42.225388",
   "episodes": {
-    "DAILY_20261204_01_INTL_TOP5": [
+    "DAILY_20261205_01_INTL_TOP5": [
+      {
+        "claim": "Keep AI under human control or risk extinction, Anthropic investor warns",
+        "source_url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
+        "source_name": "bbc.co.uk",
+        "pub_timestamp": "2026-12-05T10:59:40+00:00",
+        "verified_at": "2026-12-05T11:16:17.248847+00:00",
+        "supporting_evidence": "A leading investor in Anthropic has said he does not believe any government \"has realised what is actually.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Russia's claims of Burnham-Macron call 'a new low', say UK and France",
+        "source_url": "https://www.bbc.co.uk/news/articles/ck987p066nllo?at_medium=RSS&at_campaign=rss",
+        "source_name": "bbc.co.uk",
+        "pub_timestamp": "2026-12-04T18:34:47+00:00",
+        "verified_at": "2026-12-05T11:16:17.248847+00:00",
+        "supporting_evidence": "UK envoy Nigel Casey, who had been summoned to the Russian foreign ministry, said: \"Yes, of course it's a fake.\".",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Huang said 'I do not recall' and 'I don't know' more than 250 times",
+        "source_url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno?at_medium=RSS&at_campaign=rss",
+        "source_name": "bbc.co.uk",
+        "pub_timestamp": "2026-12-05T03:44:06+00:00",
+        "verified_at": "2026-12-05T11:16:17.248847+00:00",
+        "supporting_evidence": "He will return for a hearing with the House Intelligence Committee next week.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Scientists discover fish from the 1800s still swimming in an American river",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
+        "source_name": "sciencedaily.com",
+        "pub_timestamp": "2026-12-04T17:53:21+00:00",
+        "verified_at": "2026-12-05T11:16:17.248847+00:00",
+        "supporting_evidence": "Their findings place the blue sucker among North America's longest-lived vertebrates.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "130 years"
+        ]
+      },
       {
         "claim": "Astronomers discover a triple-star system that should not exist just 28",
         "source_url": "https://www.sciencedaily.com/releases/2026/11/261130075004.htm",
         "source_name": "sciencedaily.com",
         "pub_timestamp": "2026-12-03T09:34:08+00:00",
-        "verified_at": "2026-12-04T13:16:50.621136+00:00",
+        "verified_at": "2026-12-05T11:16:17.248847+00:00",
         "supporting_evidence": "We were actually looking for planets, explained IREx researcher tienne Artigau, the studys lead author.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
-      },
-      {
-        "claim": "Carney abandons 2030 climate target as his major projects bill advances",
-        "source_url": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-04T01:41:18+00:00",
-        "verified_at": "2026-12-04T13:16:50.621136+00:00",
-        "supporting_evidence": "Prime Minister Mark Carney has said that Canada will not meet its 2030 climate targets.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Young Africans increasingly keen to study and work in China, report shows",
-        "source_url": "https://www.bbc.co.uk/news/articles/cvze7jj07lexo?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-04T09:59:28+00:00",
-        "verified_at": "2026-12-04T13:16:50.621136+00:00",
-        "supporting_evidence": "Young people in Ghana, Liberia and Nigeria are the most likely to consider moving abroad.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "16%"
-        ]
-      },
-      {
-        "claim": "New York City to ban fast e-bikes after fatal crashes",
-        "source_url": "https://www.bbc.co.uk/news/articles/c3rrgnj48p05o?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-04T00:19:25+00:00",
-        "verified_at": "2026-12-04T13:16:50.621136+00:00",
-        "supporting_evidence": "The New York City Council has voted to restrict high-speed e-bikes following a series of fatal crashes this summer.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "A star exploded nearly 850 years ago but somehow survived",
-        "source_url": "https://www.sciencedaily.com/releases/2026/11/261130004243.htm",
-        "source_name": "sciencedaily.com",
-        "pub_timestamp": "2026-12-01T13:26:31+00:00",
-        "verified_at": "2026-12-04T13:16:50.621136+00:00",
-        "supporting_evidence": "A citizen scientist first discovered Pa 30 in 2013.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "850 years"
-        ]
       }
     ],
-    "DAILY_20261204_02_INDIA_TOP5_1": [
+    "DAILY_20261205_02_INDIA_TOP5_1": [
       {
-        "claim": "New navigation sat NVS-03 now operational, restores NavIC services",
-        "source_url": "https://timesofindia.indiatimes.com/india/new-navigation-sat-nvs-03-now-operational-restores-navic-services-space-minister/articleshow/136450691.cms",
-        "source_name": "timesofindia.indiatimes.com",
-        "pub_timestamp": "2026-12-04T11:03:54+00:00",
-        "verified_at": "2026-12-04T13:16:58.406665+00:00",
-        "supporting_evidence": "NVS-03, launched by Isro, has successfully completed all in-orbit tests and is now operational.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Starlink claims security norms met",
-        "source_url": "https://www.thehindu.com/business/starlink-claims-security-norms-met-but-india-launch-awaits-spectrum-and-approvals/article71776941.ece",
-        "source_name": "thehindu.com",
-        "pub_timestamp": "2026-12-04T12:49:33+00:00",
-        "verified_at": "2026-12-04T13:16:58.406665+00:00",
-        "supporting_evidence": "Starlink said it had unconditionally accepted the additional security conditions imposed by the Department.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "New political era begins with passage of Delimitation Bills: PM Modi",
-        "source_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNV2JudDMzcFlMX1lZLWdNSGpSNWJzbDlkQWY2Vk5QVHJmTHpsaVg1SGlkeGh5aFR1RE84MXJTbXBaODVZREx1by03eDZUYXpMakJnNEFrQl94T3pkY0JqTnpia2tMUkZjM3JHSXFreTRpSi10NnVCdGVuMkEwNEMwWjh0bXBWZ25GY3dJYm95bDFVeHQ0bjYtUGsxTFVyRXVsRHlpaHpNYTlOTmtHcjVTeGtodzBNNEpxMUNVV29hdWYycXRHYzBDU0Zzb3drbnBrUDA4NzdMYXpBajg0?oc=5",
+        "claim": "We wont be there",
+        "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdC1MdnZHNElyQk91LUd2ektnVUJsN2o1R1NKNmFKaHVHc01MVldweFpHWG5uYVVyM1Jvb1Z1RzFDTGdfNlgtcFUwN3I0ZWdkcnFLUGR6LTJsRTM3Tjk3ZzB5blFpX19IcWRTWEFMOEpIaUtjbERpWktvcHl4VkFNVmdCeGN3dkxxUWcySnlMY1pBeFJON1YwU0RiQkdRSzM4MW5QWjZQV2pYR19XRVRfNks0eUdPYUpSakJMV29EQnlKaUs5MExGd2lBWVpDMzk3b0lmbG14OHNaaUHSAeABQVVfeXFMTUdTaDEwTXZjRGlyWDdMb21XS25Yb1U2c1lJU1NnNTVGaTU2c09iWmFIUFU2eFZ0QUZIcUxlY2hmaVJBNlZqNlR2Y1o1RURfaHBfRmpsajFtWEtLMlJNM1pmNU56VnJNS3RTSnRWV0phMG5td2xMeEhITVZlYTMxdk5lV0ZlUDNaU2QyLV9uakE1bUFMMFVMZFoxU3Y4T0djXzNIdk9mMmRNR2ltZDFLS25zNUxvMXJzRkxyTnhIZTV1WUNtTDBrd0RLcGx3RjVnUjBjbG1kZ2Z1NmFqaGROanc?oc=5",
         "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-03T14:05:54+00:00",
-        "verified_at": "2026-12-04T13:16:58.406665+00:00",
-        "supporting_evidence": "New political era begins with passage of Delimitation Bills.",
+        "pub_timestamp": "2026-12-04T13:59:00+00:00",
+        "verified_at": "2026-12-05T11:16:22.522123+00:00",
+        "supporting_evidence": "We wont be there: Mamata warns TMC could exit INDIA bloc if it accepts MPs who cross-voted.",
         "status": "CORROBORATED",
         "corroborated_by": [
-          "timesofindia.indiatimes.com"
+          "thehindu.com"
         ],
         "numerical_values": []
       },
       {
-        "claim": "Lalu Yadav sends show-cause notices to daughter Misa Bharti",
-        "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNOEdzNXBFa05ZUU5sSUhaZUppYkFDeUZ5YnYxTDFfWVg2LUVjLTg2ZUk0RG9XWlpXemRydlZKMUZyZWhiZ0h6MnAxZzg3NmFPTUxWY1lCcjc2SkExanVPUWVEbGxlT2FYMkdBMWxkVUpLVTR2em5hWGY1QTRJQjM5RHZVTUozNWpKbDR2UUpNRUlhN0FIczV3M2I1VEY4SzZmalRMaGh1UnJkT0tVeE5Yc3BQYWJYLVpxUmFXa3hsbzJxb2gyUV9xdjJZUU5BUTYtREpsMFRtMnZ2V0x3UlZwTktldGxUODFvOWpnRHhOdXV5OG1JcXfSAfsBQVVfeXFMUGxUZ3BTaXFkb0JmVjhpRU1MUy1IWFR0YXk5UXhHRllrVFlRMWNJbkZyRk16LVUyYk1rbnNqWWZnMHMxMzVKbDhCZkNaWFp3QmFWT3dPUm1KNzFqVVhSMTFtbjlXZFJ5WVUwSUI0SndfMjNVVDZDMnNaTjVjNE80emw5M2I3eDZzZFAwenZSYXFpaHN2MzNFS2dPMGpTWlZtTnRpUGV3OFlDbUNPRjVQX0F3cm5mY3FTMHFTdUVWVFZETXVLUnhjaWs3b2ExLWN6YXVkM3FmQ3lLb21WUEkydTZaY3QyMjVxQ1Jwc1IwWk15dUdQaWRMYVZVQ0U?oc=5",
+        "claim": "71 Indian workers stranded in Uzbekistan: NHRC seeks MEA report within a week",
+        "source_url": "https://timesofindia.indiatimes.com/india/71-indian-workers-stranded-in-uzbekistan-nhrc-seeks-mea-report-within-a-week/articleshow/136477443.cms",
+        "source_name": "timesofindia.indiatimes.com",
+        "pub_timestamp": "2026-12-05T10:53:05+00:00",
+        "verified_at": "2026-12-05T11:16:22.522123+00:00",
+        "supporting_evidence": "The NHRC has taken action regarding 71 Indian migrant workers stranded in Uzbekistan for several months.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Indian merchant navy captain Avhilash Rawat urges UN Security Council",
+        "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRzlqZ2NJVVpoV0kyanAtQUZkWWF5MmVBRk1TMS1DbTc5TWhDWHRDWFZMdnBQd29Nb0RkU0M3akdxWnBGOUlFLVRDaUxOYlZFNDd2empqbTFJci1paEpEcEN1bl9YRlBEWTFpMWpaaHpISUptVm5ZWDBkLVZaSEoyNzdONlIxdUFNeWszTjRGaTFTUFJZeFh1TmJmbzBjYkhYRVlWeXg1TUhIWjhiM1dPOW1wM1FnTEZHX0t2UnBCc0JZZ092c3Q3VVZGcjlRX1U?oc=5",
         "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-03T17:47:30+00:00",
-        "verified_at": "2026-12-04T13:16:58.406665+00:00",
-        "supporting_evidence": "Lalu Yadav sends show-cause notices to daughter Misa Bharti.",
+        "pub_timestamp": "2026-12-05T08:44:08+00:00",
+        "verified_at": "2026-12-05T11:16:22.522123+00:00",
+        "supporting_evidence": "Indian merchant navy captain Avhilash Rawat urges UN Security Council to strengthen protection for seafarers.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Nine of 122 Indians with Russian army confirmed missing: MEA",
+        "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdjRaa1Ffb1liN0wycUV0ekp6ODVZRF91VVgtUDBIcWVxbk00VGs2VFFDUGRQZkRmY2NWUjExeXo4RThDSnZXZFJSYWZzYm1DekVQX2lRRWp2dG05VE9HTkYzMngzc2NrLS16MFJOQTNVZmw1WkszSGlhT2ZDWks2eXVLaVhITDNOVTRvcFNXNldYeXZxUV9XYjFTcDZockZ6Nk9TUGVwRDTSAa4BQVVfeXFMTkZod1BlaGtQVDliUHF3SGd5RUJhcU9iSUR5N0VzWTVKYWR0ZVY2WHg2MWNZcGo5V1BJbzRiNEhmaGFIMEpQZHpfakhjZjJCMzFxWlotNEYta2tkX3R3T1FEaENKbU1JVkctWDVnVVJtMW9uTEx0S1hJRFVCSUZtYmZlaWJqa0l4eUFZYUx6U1FVZWhMN3dwQmwteTRteGVSTWh5M05hLTZPZGNQbUNB?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-04T13:08:13+00:00",
+        "verified_at": "2026-12-05T11:16:22.522123+00:00",
+        "supporting_evidence": "Nine of 122 Indians with Russian army confirmed missing.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Will future disqualification nullify the Delimitation Bill?",
+        "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOLVVza0pkTlpiTEhQX3JPS2lvVE5oSHUwNlA1dGZNaGxqY0FzcUtrTWU3T25hNFFBWjA5VGFqbWdOc213X0czbjkwSFdSWFRSZHZKSndlMFNpUkhZS2UyTENxSlE4TVpvLVpYWWlscmdwSmJCajZWVWttT3lRdF9Mdjk0NVZadEcyaHpjSmNLTTlvTnFOeDhmYXYyb1AwNi0ydlNCeGhCcTBva3lydEVNUlliRWxpVWc4MzBqbWQ5eGxnRjNP0gHLAUFVX3lxTE1iOE94ZUl2QWh6VlBvalYwLUVRYkRXU3JDck1JbmFBQTJKYnc3ZDVTMTVZWWw0UGMzbXVfYTI1cGNYU3pyZ1diellyS3c0R3ZUQWFhNDMwSkFoSG9TdGM3SnFNeWNLM3pxMklHSjFJWnFwNVIwTjJSOEszdVMtRnN0a1Z0VUVQOFRoQ1U0dDBoMVdDRVVYNXZpT0lXUWhrbU5tSmZTUVVDdVk3WHhJMWZOcUhrMXVhLThsc2w4cDNLMnJWZWR3TTJRYUpz?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-05T06:52:30+00:00",
+        "verified_at": "2026-12-05T11:16:22.522123+00:00",
+        "supporting_evidence": "Will future disqualification nullify the Delimitation Bill?",
         "status": "CORROBORATED",
         "corroborated_by": [
-          "timesofindia.indiatimes.com"
+          "thehindu.com"
         ],
         "numerical_values": []
+      }
+    ],
+    "DAILY_20261205_03_INDIA_TOP5_2": [
+      {
+        "claim": "NFO Update: HDFC Mutual Fund launches Equity Ex-Top 100 Long-Short Fund",
+        "source_url": "https://economictimes.indiatimes.com/mf/mf-news/nfo-update-hdfc-mutual-fund-launches-equity-ex-top-100-long-short-fund-through-its-sif-platform-h-sif/articleshow/136477502.cms",
+        "source_name": "economictimes.indiatimes.com",
+        "pub_timestamp": "2026-12-05T10:40:53+00:00",
+        "verified_at": "2026-12-05T11:16:25.724501+00:00",
+        "supporting_evidence": "Looking for the best mutual funds to invest?",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
       },
       {
-        "claim": "Watch: Posters defaced, fists fly as IYC-BJP workers clash outside Dehradun",
-        "source_url": "https://timesofindia.indiatimes.com/india/watch-posters-defaced-fists-fly-as-iyc-bjp-workers-clash-outside-dehradun-office/articleshow/136454117.cms",
-        "source_name": "timesofindia.indiatimes.com",
-        "pub_timestamp": "2026-12-04T12:50:08+00:00",
-        "verified_at": "2026-12-04T13:16:58.406665+00:00",
-        "supporting_evidence": "Indian Youth Congress workers protested the delimitation Bill outside the BJP headquarters in Dehradun.",
+        "claim": "Wall Street's big money-makers",
+        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/wall-streets-big-money-makers-these-11-sampp-500-stocks-deliver-up-to-759-returns-in-2026/market-winners/slideshow/136476634.cms",
+        "source_name": "economictimes.indiatimes.com",
+        "pub_timestamp": "2026-12-05T09:53:36+00:00",
+        "verified_at": "2026-12-05T11:16:25.724501+00:00",
+        "supporting_evidence": "According to data from Vested Finance, 11 S&P 500 stocks have generated returns ranging from 110.66% to 759.07% in 2026.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "759%"
+        ]
+      },
+      {
+        "claim": "Roy R. Neubergers 10 golden rules of investing",
+        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/roy-r-neubergers-10-golden-rules-of-investing-lessons-every-stock-market-investor-should-know/articleshow/136475940.cms",
+        "source_name": "economictimes.indiatimes.com",
+        "pub_timestamp": "2026-12-05T09:29:46+00:00",
+        "verified_at": "2026-12-05T11:16:25.724501+00:00",
+        "supporting_evidence": "Is low cost still a strength?",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Is the FII party losing steam?",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/foreign-investors-switch-gears-sell-rs-1552-crore-in-2-days-after-record-nov-inflows-is-the-fii-party-losing-steam/articleshow/136475897.cms",
+        "source_name": "economictimes.indiatimes.com",
+        "pub_timestamp": "2026-12-05T09:28:02+00:00",
+        "verified_at": "2026-12-05T11:16:25.724501+00:00",
+        "supporting_evidence": "Is low cost still a strength?",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "Rs 1,552 crore"
+        ]
+      },
+      {
+        "claim": "Dalal Street week ahead",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/dalal-street-week-ahead-consolidation-likely-as-nifty-approaches-key-resistance/articleshow/136476701.cms",
+        "source_name": "economictimes.indiatimes.com",
+        "pub_timestamp": "2026-12-05T10:03:22+00:00",
+        "verified_at": "2026-12-05T11:16:25.724501+00:00",
+        "supporting_evidence": "Is low cost still a strength?",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
       }
     ],
-    "DAILY_20261204_03_INDIA_TOP5_2": [
-      {
-        "claim": "Record 123 companies launch IPOs in 2026 as India Inc raises Rs 1.77 lakh",
-        "source_url": "https://economictimes.indiatimes.com/markets/ipos/fpos/india-inc-raises-record-rs-1-77-lakh-crore-through-ipos-in-2026/articleshow/136436999.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-04T00:46:24+00:00",
-        "verified_at": "2026-12-04T13:17:04.697242+00:00",
-        "supporting_evidence": "Top Trending Stocks: SBI Share Price.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "Rs 1.77 lakh"
-        ]
-      },
-      {
-        "claim": "Paras Defence shares rally 9% after Airbus names it industrial partner",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/paras-defence-shares-rally-9-after-airbus-names-it-industrial-partner-for-unmanned-aerial-systems-in-india/articleshow/136440203.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-04T04:29:09+00:00",
-        "verified_at": "2026-12-04T13:17:04.697242+00:00",
-        "supporting_evidence": "Top Trending Stocks: SBI Share Price.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "9%"
-        ]
-      },
-      {
-        "claim": "FIIs pare stakes in 19 midcap stocks for 4 straight quarters",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/fiis-pare-stakes-in-19-midcap-stocks-for-4-straight-quarters-shares-crash-up-to-52-in-a-year/slideshow/136441655.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-04T05:17:16+00:00",
-        "verified_at": "2026-12-04T13:17:04.697242+00:00",
-        "supporting_evidence": "A look at their stock performance in the last one year showed that these stocks crashed up to 52%.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "52%"
-        ]
-      },
-      {
-        "claim": "India central bank hikes policy rate to 6.00% on inflation risks",
-        "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZUtIY19EMVFyNDhZcDRrVy1XaVpSc282aUdocVpUcE1vSlEzd0NfNHp6OFRtM3BuWGRNOVZ5UEdFRHptMFZfeHUtX09KR2E4amU1LXFWWW9sZnpNWVRNdDFZNlowc0w2elBGeV9uclp2Q0FIeXpvemp2RkJsYWRYdnh5TWZnN1JjeUJsMFlnMG5pVWRIUWcwR2gxNTRDcC1YY0d6RlRQM3dnRUI0SFZ1dU9DRmJhaHpLRkZSS3ppalF2V2kyR3c?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-04T10:40:04+00:00",
-        "verified_at": "2026-12-04T13:17:04.697242+00:00",
-        "supporting_evidence": "India central bank hikes policy rate to 6.00% on inflation risks ICIS.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "6.00%"
-        ]
-      },
-      {
-        "claim": "Retail favourites! Reliance Industries",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/retail-favourites-reliance-industries-hdfc-bank-among-top-10-stocks-with-highest-retail-holdings-by-value-in-q2/slideshow/136440584.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-04T04:19:52+00:00",
-        "verified_at": "2026-12-04T13:17:04.697242+00:00",
-        "supporting_evidence": "In value terms, retail holdings stood at Rs 33.53 lakh crore at the end of September, down 2.10% from the previous quarter.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "7.32%"
-        ]
-      }
-    ],
-    "DAILY_20261204_04_FREE_AI_TOOL": [
+    "DAILY_20261205_04_FREE_AI_TOOL": [
       {
         "claim": "NotebookLM: Yes — Free with standard Google account (Plus tier has higher limits) (Up to 50 sources per notebook on standard free tier)",
         "source_url": "https://notebooklm.google.com",
         "source_name": "notebooklm.google.com",
-        "pub_timestamp": "2026-12-04T00:00:00+00:00",
-        "verified_at": "2026-12-04T13:17:09.017244+00:00",
+        "pub_timestamp": "2026-12-05T00:00:00+00:00",
+        "verified_at": "2026-12-05T11:16:29.949399+00:00",
         "supporting_evidence": "Official docs check (open, 50, gemini); account: Google account",
         "status": "VERIFIED",
         "free_plan_verified": true,
