@@ -1,0 +1,45 @@
+1
+00:00:00,000 --> 00:00:03,295
+Try thousands of open-source AI
+demos
+
+2
+00:00:03,295 --> 00:00:06,590
+right in browser!
+
+3
+00:00:07,010 --> 00:00:10,395
+Browse public Spaces for
+open-source audio,
+
+4
+00:00:10,395 --> 00:00:13,780
+image & code tools.
+
+5
+00:00:14,120 --> 00:00:17,177
+Free limits: Shared
+
+6
+00:00:17,177 --> 00:00:20,235
+CPU/ZeroGPU quotas apply
+
+7
+00:00:20,235 --> 00:00:23,292
+on free
+
+8
+00:00:23,292 --> 00:00:26,350
+public demos
+
+9
+00:00:26,690 --> 00:00:27,983
+Will you try this
+
+10
+00:00:27,983 --> 00:00:29,277
+free AI tool?
+
+11
+00:00:29,277 --> 00:00:30,570
+Comment below.

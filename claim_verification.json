@@ -1,60 +1,39 @@
 {
-  "generated_at": "2026-12-05T11:19:42.225388",
+  "generated_at": "2026-12-05T18:15:59.608011",
   "episodes": {
     "DAILY_20261205_01_INTL_TOP5": [
       {
-        "claim": "Keep AI under human control or risk extinction, Anthropic investor warns",
-        "source_url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-05T10:59:40+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "A leading investor in Anthropic has said he does not believe any government \"has realised what is actually.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Russia's claims of Burnham-Macron call 'a new low', say UK and France",
-        "source_url": "https://www.bbc.co.uk/news/articles/ck987p066nllo?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-04T18:34:47+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "UK envoy Nigel Casey, who had been summoned to the Russian foreign ministry, said: \"Yes, of course it's a fake.\".",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Huang said 'I do not recall' and 'I don't know' more than 250 times",
-        "source_url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-05T03:44:06+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "He will return for a hearing with the House Intelligence Committee next week.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Scientists discover fish from the 1800s still swimming in an American river",
-        "source_url": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
-        "source_name": "sciencedaily.com",
-        "pub_timestamp": "2026-12-04T17:53:21+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "Their findings place the blue sucker among North America's longest-lived vertebrates.",
+        "claim": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+        "original_publisher": "BBC News",
+        "canonical_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+        "source_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+        "pub_timestamp": "2026-12-04T23:44:49.150Z",
+        "verified_at": "2026-12-05T12:43:31.864153+00:00",
+        "supporting_evidence": "An American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescued by a US drone boat.",
+        "extraction_method": "article_container",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "130 years"
+          "-16 "
         ]
       },
       {
-        "claim": "Astronomers discover a triple-star system that should not exist just 28",
-        "source_url": "https://www.sciencedaily.com/releases/2026/11/261130075004.htm",
-        "source_name": "sciencedaily.com",
-        "pub_timestamp": "2026-12-03T09:34:08+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "We were actually looking for planets, explained IREx researcher tienne Artigau, the studys lead author.",
+        "claim": "South Africans voted for change and some are not happy the ANC is back",
+        "original_publisher": "BBC News",
+        "canonical_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
+        "source_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
+        "pub_timestamp": "2026-12-05T01:42:21.656Z",
+        "verified_at": "2026-12-05T12:43:32.145433+00:00",
+        "supporting_evidence": "On the streets of Gauteng, some of those who voted for the DA are disappointed that although they voted for change, the same parties remain in power.",
+        "extraction_method": "article_container",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
@@ -62,134 +41,106 @@
     ],
     "DAILY_20261205_02_INDIA_TOP5_1": [
       {
-        "claim": "We wont be there",
-        "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdC1MdnZHNElyQk91LUd2ektnVUJsN2o1R1NKNmFKaHVHc01MVldweFpHWG5uYVVyM1Jvb1Z1RzFDTGdfNlgtcFUwN3I0ZWdkcnFLUGR6LTJsRTM3Tjk3ZzB5blFpX19IcWRTWEFMOEpIaUtjbERpWktvcHl4VkFNVmdCeGN3dkxxUWcySnlMY1pBeFJON1YwU0RiQkdRSzM4MW5QWjZQV2pYR19XRVRfNks0eUdPYUpSakJMV29EQnlKaUs5MExGd2lBWVpDMzk3b0lmbG14OHNaaUHSAeABQVVfeXFMTUdTaDEwTXZjRGlyWDdMb21XS25Yb1U2c1lJU1NnNTVGaTU2c09iWmFIUFU2eFZ0QUZIcUxlY2hmaVJBNlZqNlR2Y1o1RURfaHBfRmpsajFtWEtLMlJNM1pmNU56VnJNS3RTSnRWV0phMG5td2xMeEhITVZlYTMxdk5lV0ZlUDNaU2QyLV9uakE1bUFMMFVMZFoxU3Y4T0djXzNIdk9mMmRNR2ltZDFLS25zNUxvMXJzRkxyTnhIZTV1WUNtTDBrd0RLcGx3RjVnUjBjbG1kZ2Z1NmFqaGROanc?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-04T13:59:00+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "We wont be there: Mamata warns TMC could exit INDIA bloc if it accepts MPs who cross-voted.",
-        "status": "CORROBORATED",
-        "corroborated_by": [
-          "thehindu.com"
-        ],
-        "numerical_values": []
-      },
-      {
-        "claim": "71 Indian workers stranded in Uzbekistan: NHRC seeks MEA report within a week",
-        "source_url": "https://timesofindia.indiatimes.com/india/71-indian-workers-stranded-in-uzbekistan-nhrc-seeks-mea-report-within-a-week/articleshow/136477443.cms",
-        "source_name": "timesofindia.indiatimes.com",
-        "pub_timestamp": "2026-12-05T10:53:05+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "The NHRC has taken action regarding 71 Indian migrant workers stranded in Uzbekistan for several months.",
+        "claim": "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+        "original_publisher": "The Times Of India",
+        "canonical_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
+        "source_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
+        "pub_timestamp": "2026-12-05T14:45:00+05:30",
+        "verified_at": "2026-12-05T12:43:38.114167+00:00",
+        "supporting_evidence": "All 33 Indian seafarers aboard the vessel are safe, with no injuries reported, Union minister for ports, shipping and waterways Sarbananda Sonowal said.The government is closely monitoring the situation and is in regular",
+        "extraction_method": "jsonld",
+        "relevance_score": 1.33,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.96,
         "status": "VERIFIED",
         "corroborated_by": [],
-        "numerical_values": []
+        "numerical_values": [
+          "33 ",
+          "33 ",
+          "5",
+          "33 "
+        ]
       },
       {
-        "claim": "Indian merchant navy captain Avhilash Rawat urges UN Security Council",
-        "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRzlqZ2NJVVpoV0kyanAtQUZkWWF5MmVBRk1TMS1DbTc5TWhDWHRDWFZMdnBQd29Nb0RkU0M3akdxWnBGOUlFLVRDaUxOYlZFNDd2empqbTFJci1paEpEcEN1bl9YRlBEWTFpMWpaaHpISUptVm5ZWDBkLVZaSEoyNzdONlIxdUFNeWszTjRGaTFTUFJZeFh1TmJmbzBjYkhYRVlWeXg1TUhIWjhiM1dPOW1wM1FnTEZHX0t2UnBCc0JZZ092c3Q3VVZGcjlRX1U?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-05T08:44:08+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "Indian merchant navy captain Avhilash Rawat urges UN Security Council to strengthen protection for seafarers.",
+        "claim": "Small boats, big blasts: How India set Karachi Port ablaze in 1971",
+        "original_publisher": "news.google.com",
+        "canonical_url": "",
+        "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVEFUR1hoM1VOM09VSzlCaklEdTZXVi00SUxzcnY5SHc2cmMxOVVvdlFWRG8waHRJQ1JmNktQLTB6a002TDBDZTIxclhrY3J5NDlSR3JLenNLa1F5YldZaENDWlUtNFFqbEpmQ3dJZFNrSk9zbmxvUk45VVhXSzFma3BnSW1QNmZFckZWeFdWUnV4UlVvZzJtTG41Um1QZzlxZGNyNG0tdm8zcnFLVHE3TDNyMEQwSldtQWt0bDYzdS1FQklFc0JsUUY1djFYX1d10gHWAUFVX3lxTE1yWGtpWmd2ZFY4aDhjV0JCbHd4dU5sYUticzRfS282cTFIWkNmVFNNTEk2RkN5NGhJUVFKN2ViSWd1NVFEc3ktR2tsWGFWYXpPX2hRbmJEVi1GZWcteklMb0dqNFNmNGtPYlA4YlpscTM5NUFTNGg3WTNkVUlnZjIwRkhON2ExWTNDYXMxYlJSQVBNU1E2aXRjejV6TDZON2FPd040b21Rb0kyUGxEVDZZUHRkSnpMdVkzRllmdUhsQkR2aElZZExKOFVjNUdTbTYxMy0tenc?oc=5",
+        "pub_timestamp": "2026-12-05T01:00:00+00:00",
+        "verified_at": "2026-12-05T12:43:38.114431+00:00",
+        "supporting_evidence": "Small boats, big blasts: How India set Karachi Port ablaze in 1971 India Today Thousands throng RK Beach in Visakhapatnam for Navy Day ops demo The Hindu Prime Minister greets Indian Navy personnel on Navy Day NarendraMo",
+        "extraction_method": "rss_summary_only_google_redirect",
+        "relevance_score": 1.5,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.96,
         "status": "VERIFIED",
         "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Nine of 122 Indians with Russian army confirmed missing: MEA",
-        "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdjRaa1Ffb1liN0wycUV0ekp6ODVZRF91VVgtUDBIcWVxbk00VGs2VFFDUGRQZkRmY2NWUjExeXo4RThDSnZXZFJSYWZzYm1DekVQX2lRRWp2dG05VE9HTkYzMngzc2NrLS16MFJOQTNVZmw1WkszSGlhT2ZDWks2eXVLaVhITDNOVTRvcFNXNldYeXZxUV9XYjFTcDZockZ6Nk9TUGVwRDTSAa4BQVVfeXFMTkZod1BlaGtQVDliUHF3SGd5RUJhcU9iSUR5N0VzWTVKYWR0ZVY2WHg2MWNZcGo5V1BJbzRiNEhmaGFIMEpQZHpfakhjZjJCMzFxWlotNEYta2tkX3R3T1FEaENKbU1JVkctWDVnVVJtMW9uTEx0S1hJRFVCSUZtYmZlaWJqa0l4eUFZYUx6U1FVZWhMN3dwQmwteTRteGVSTWh5M05hLTZPZGNQbUNB?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-04T13:08:13+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "Nine of 122 Indians with Russian army confirmed missing.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Will future disqualification nullify the Delimitation Bill?",
-        "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOLVVza0pkTlpiTEhQX3JPS2lvVE5oSHUwNlA1dGZNaGxqY0FzcUtrTWU3T25hNFFBWjA5VGFqbWdOc213X0czbjkwSFdSWFRSZHZKSndlMFNpUkhZS2UyTENxSlE4TVpvLVpYWWlscmdwSmJCajZWVWttT3lRdF9Mdjk0NVZadEcyaHpjSmNLTTlvTnFOeDhmYXYyb1AwNi0ydlNCeGhCcTBva3lydEVNUlliRWxpVWc4MzBqbWQ5eGxnRjNP0gHLAUFVX3lxTE1iOE94ZUl2QWh6VlBvalYwLUVRYkRXU3JDck1JbmFBQTJKYnc3ZDVTMTVZWWw0UGMzbXVfYTI1cGNYU3pyZ1diellyS3c0R3ZUQWFhNDMwSkFoSG9TdGM3SnFNeWNLM3pxMklHSjFJWnFwNVIwTjJSOEszdVMtRnN0a1Z0VUVQOFRoQ1U0dDBoMVdDRVVYNXZpT0lXUWhrbU5tSmZTUVVDdVk3WHhJMWZOcUhrMXVhLThsc2w4cDNLMnJWZWR3TTJRYUpz?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-05T06:52:30+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "Will future disqualification nullify the Delimitation Bill?",
-        "status": "CORROBORATED",
-        "corroborated_by": [
-          "thehindu.com"
-        ],
-        "numerical_values": []
+        "numerical_values": [
+          "1971 ",
+          "1971 "
+        ]
       }
     ],
     "DAILY_20261205_03_INDIA_TOP5_2": [
       {
-        "claim": "NFO Update: HDFC Mutual Fund launches Equity Ex-Top 100 Long-Short Fund",
-        "source_url": "https://economictimes.indiatimes.com/mf/mf-news/nfo-update-hdfc-mutual-fund-launches-equity-ex-top-100-long-short-fund-through-its-sif-platform-h-sif/articleshow/136477502.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T10:40:53+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Looking for the best mutual funds to invest?",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Wall Street's big money-makers",
-        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/wall-streets-big-money-makers-these-11-sampp-500-stocks-deliver-up-to-759-returns-in-2026/market-winners/slideshow/136476634.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T09:53:36+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "According to data from Vested Finance, 11 S&P 500 stocks have generated returns ranging from 110.66% to 759.07% in 2026.",
+        "claim": "RBI raises repo rate to 6%",
+        "original_publisher": "news.google.com",
+        "canonical_url": "",
+        "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQOGRwM0M2QWw4dkI5VVdQSzI4eWVleGhDc1lyWFZwVU9Eb2FwcGNON1hNdURCRWloOVZYM2I2ZFNlNGczd1E5dVNnMUdScWhzYnNVN042S0R3bTVFNk80dUFIMXBUc3lSOVRkWE9yWWFMTmFwbFNBY2VkczFZZnN6Q0VnUE9tSjBwODdUMTZMTWpaU25oRUJ0c0VYcXZMWEhMQmt3cEpNT2lrc3UyeHVUdzlmdk94VnFtRzh5a3VDQ3JqUkV6cFVLemFvQnVxdDRxSGVQeUtVRnVMd2lXTWtncFJtb3Q4M29HZXdLWS1hWGjSAfYBQVVfeXFMT1o1X3ZTYzZZeDlBSjhReGJXVDRmMGdzSjZMR2tTMDBfbGwxd0l6VF9nQnAtY3c2aU04YkxhWFZwMFZGRGVjMEFWbDhJX2lxVzBEQ3JWUGZmU3YtdTVNV3hSSFJncWp2bHllbEdxV3RPXzdXMjcxMXZDMVl3Ui15SldHa2hjVUVkS3JwZTRvUVJXUFVJNXoyTzRBc1V4dGVoNndDV3AwT29xNlI2UjJjSkRxNGFiQkVpNHhiME4tX2dHaHVOdUgzbnRvYUNMMmtfQUdlSloteWIydy1qYTdxWklubFA1bVNGMEdSWXZVSE5DaU92RDJn?oc=5",
+        "pub_timestamp": "2026-12-05T03:56:15+00:00",
+        "verified_at": "2026-12-05T12:43:39.537491+00:00",
+        "supporting_evidence": "RBI raises repo rate to 6%, liberalises foreign investment to deepen India’s debt market ET Government",
+        "extraction_method": "rss_summary_only_google_redirect",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "759%"
+          "6%",
+          "6%"
         ]
       },
       {
-        "claim": "Roy R. Neubergers 10 golden rules of investing",
-        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/roy-r-neubergers-10-golden-rules-of-investing-lessons-every-stock-market-investor-should-know/articleshow/136475940.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T09:29:46+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Is low cost still a strength?",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Is the FII party losing steam?",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/foreign-investors-switch-gears-sell-rs-1552-crore-in-2-days-after-record-nov-inflows-is-the-fii-party-losing-steam/articleshow/136475897.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T09:28:02+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Is low cost still a strength?",
+        "claim": "RBI hikes repo rate by 50 bps to 6%",
+        "original_publisher": "news.google.com",
+        "canonical_url": "",
+        "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOOVRBQTBFd2VVZzJ3NjZBTEtQb0dXb01aRWhnVkt1bkpod3hxQmktamxCNl9qam82TUItRDBKcjVnMWJwRDlDVEk0cTBiZlZ2cWREWTZoMWhNSU82ZUx3ZjF4cTJnd2V0Sm1BUGdDaW9pSDF4VmxuTkNrQ280UzZNU1A0Y25abFUzSEFlOGRJUzg1RV9rRm5ZczJSTlVneldiTlg5ZEpLd1VpTDRTeGZyUUJVSGlIckVGMUd5RUxUbkI5blRFVTRpdkFWSDlwTjhLZmw2dzNfNW0wNkhsaFYyamZBblh3aHPSAe4BQVVfeXFMUGg0cDNWalgwQkdGYzRaNkpsRENhTlc3NElpN2d0RkZwUkhUeWdzVE1hVnQyakM4MEE2TDRFOWxaWTFVWUxoOEVhOWFoYno0OFcwWnFiNTMyZVRtWGVfb1BWSy1yNzdTaGltU1IxNW1GNmJkblljRTZWeUNoY2VjTDlPLVJHSWFRdlJaUm5JeVJrbEx6OTRxaXdQMHRiTG5DMmJIdF84QVVfSVlab1dlOEFzRURLWmY5RlVyaGNDc1pwSEYtSk1FcEhZZzRLa25ldDc5c3FfXzBwMllzRng2ZXVuMFNCem1Qdi1wUmwwZw?oc=5",
+        "pub_timestamp": "2026-12-05T07:27:19+00:00",
+        "verified_at": "2026-12-05T12:43:39.537761+00:00",
+        "supporting_evidence": "RBI hikes repo rate by 50 bps to 6%: What it means for your loans, EMIs and savings | Explained The Hindu",
+        "extraction_method": "rss_summary_only_google_redirect",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "Rs 1,552 crore"
+          "50 bps",
+          "6%",
+          "50 bps",
+          "6%"
         ]
-      },
-      {
-        "claim": "Dalal Street week ahead",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/dalal-street-week-ahead-consolidation-likely-as-nifty-approaches-key-resistance/articleshow/136476701.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T10:03:22+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Is low cost still a strength?",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
       }
     ],
     "DAILY_20261205_04_FREE_AI_TOOL": [
       {
-        "claim": "NotebookLM: Yes — Free with standard Google account (Plus tier has higher limits) (Up to 50 sources per notebook on standard free tier)",
-        "source_url": "https://notebooklm.google.com",
-        "source_name": "notebooklm.google.com",
+        "claim": "Hugging Face Spaces: Yes — Free CPU Spaces & public demos (paid GPU upgrades optional) (Shared CPU/ZeroGPU quotas apply on free public demos)",
+        "original_publisher": "huggingface.co",
+        "canonical_url": "https://huggingface.co/spaces",
+        "source_url": "https://huggingface.co/spaces",
         "pub_timestamp": "2026-12-05T00:00:00+00:00",
-        "verified_at": "2026-12-05T11:16:29.949399+00:00",
-        "supporting_evidence": "Official docs check (open, 50, gemini); account: Google account",
+        "verified_at": "2026-12-05T12:43:42.985981+00:00",
+        "supporting_evidence": "Official docs check (HTTP 200; official markers: pricing, mit, api); account: Optional for public demos; free account to host",
+        "extraction_method": "official_url_check",
+        "relevance_score": 0.95,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
         "status": "VERIFIED",
         "free_plan_verified": true,
         "numerical_values": []

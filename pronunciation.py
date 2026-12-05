@@ -1,6 +1,6 @@
 import re
 
-# Reusable Hindi TTS pronunciation dictionary (brands, AI models, tech terms, currency, dates)
+# Reusable Hindi TTS pronunciation dictionary (brands, AI models, tech/finance terms, currency, dates)
 PRONUNCIATION_DICT = {
     r"\bOpenAI\b": "ओपन एआई",
     r"\bChatGPT\b": "चैट जीपीटी",
@@ -29,6 +29,17 @@ PRONUNCIATION_DICT = {
     r"\bSEBI\b": "सेबी",
     r"\bNASA\b": "नासा",
     r"\bUNESCO\b": "यूनेस्को",
+    r"\bHDFC\b": "एचडीएफसी",
+    r"\bNFO\b": "एनएफओ",
+    r"\bFIIs?\b": "एफआईआई",
+    r"\bDIIs?\b": "डीआईआई",
+    r"\bNifty\b": "निफ्टी",
+    r"\bSensex\b": "सेंसेक्स",
+    r"\bS&P\b": "एस एंड पी",
+    r"\bTMC\b": "टीएमसी",
+    r"\bMEA\b": "विदेश मंत्रालय",
+    r"\bNHRC\b": "एनएचआरसी",
+    r"\bUNSC\b": "यूएनएससी",
     r"\bAI\b": "एआई",
     r"\bML\b": "एमएल",
     r"\bLLM\b": "एलएलएम",
@@ -41,9 +52,12 @@ PRONUNCIATION_DICT = {
     r"\bGDP\b": "जीडीपी",
     r"\bUPI\b": "यूपीआई",
     r"\bVS Code\b": "वीएस कोड",
-    r"\bRS\.?\b": "रुपये",
+    r"\bRs\.?\b": "रुपये",
     r"\bINR\b": "रुपये",
     r"\bUSD\b": "डॉलर",
+    r"\bcrore\b": "करोड़",
+    r"\blakh\b": "लाख",
+    r"\bbps\b": "बेसिस पॉइंट्स",
     r"\bJAN\b": "जनवरी",
     r"\bFEB\b": "फरवरी",
     r"\bMAR\b": "मार्च",
@@ -63,10 +77,10 @@ PRONUNCIATION_DICT = {
     r"\.dev\b": " डॉट डेव",
 }
 
+
 def clean_for_hindi_tts(text):
     """Normalize English terms, currency, percentages, and punctuation for clear Hindi TTS."""
     t = re.sub(r"[\"'()\[\]{}]+", "", text or "").strip()
-    # Convert $100 / ₹1,999 / 45% to natural spoken Hindi
     t = re.sub(r"\$(\d+(?:[\.,]\d+)?)", r"\1 डॉलर", t)
     t = re.sub(r"₹\s*(\d+(?:[\.,]\d+)?)", r"\1 रुपये", t)
     t = re.sub(r"(\d+(?:\.\d+)?)\s*%", r"\1 प्रतिशत", t)
@@ -75,6 +89,7 @@ def clean_for_hindi_tts(text):
         t = re.sub(pat, rep, t, flags=re.IGNORECASE)
     t = t.replace(":", ", ").replace(" - ", ", ").replace("—", ", ")
     return re.sub(r"\s+", " ", t).strip()
+
 
 def compute_punctuation_pause(text):
     """Return natural pause duration (seconds) based on trailing punctuation."""

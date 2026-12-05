@@ -74,7 +74,27 @@ def find_existing_upload(ep_id, title_prefix=""):
     return None
 
 
-def upload_short(video_path, title, description, tags_csv, privacy="public", category_id="28", publish_at=None):
+def upload_captions(youtube, vid_id, srt_path, language="en", name="English"):
+    """Idempotent caption upload; failure never triggers duplicate video upload."""
+    if not srt_path or not os.path.exists(srt_path):
+        return False
+    try:
+        existing = youtube.captions().list(part="snippet", videoId=vid_id).execute()
+        for item in existing.get("items", []):
+            if item.get("snippet", {}).get("language") == language:
+                print(f"CAPTION_EXISTS: {vid_id} ({language})")
+                return True
+        cap_body = {"snippet": {"videoId": vid_id, "language": language, "name": name, "isDraft": False}}
+        media = MediaFileUpload(srt_path, mimetype="application/x-subrip")
+        youtube.captions().insert(part="snippet", body=cap_body, media_body=media).execute()
+        print(f"CAPTION_UPLOADED: {vid_id} ({language})")
+        return True
+    except Exception as exc:
+        print(f"CAPTION_UPLOAD_WARNING ({vid_id}): {exc}", file=sys.stderr)
+        return False
+
+
+def upload_short(video_path, title, description, tags_csv, privacy="public", category_id="28", publish_at=None, default_audio_language="hi", default_language="en", srt_path=None):
     if not os.path.exists(video_path):
         print(f"ERROR: Video file not found: {video_path}", file=sys.stderr)
         sys.exit(1)
@@ -87,7 +107,6 @@ def upload_short(video_path, title, description, tags_csv, privacy="public", cat
         "selfDeclaredMadeForKids": False,
     }
     if publish_at:
-        # Must be ISO 8601 UTC string like 2026-12-01T15:30:00Z
         status_obj["publishAt"] = publish_at
 
     body = {
@@ -95,7 +114,9 @@ def upload_short(video_path, title, description, tags_csv, privacy="public", cat
             "title": title[:100],
             "description": description,
             "tags": tags,
-            "categoryId": category_id,  # 28 = Science & Technology, 27 = Education
+            "categoryId": category_id,
+            "defaultAudioLanguage": default_audio_language,
+            "defaultLanguage": default_language,
         },
         "status": status_obj,
     }
@@ -103,7 +124,7 @@ def upload_short(video_path, title, description, tags_csv, privacy="public", cat
     media = MediaFileUpload(video_path, chunksize=1024 * 1024 * 4, resumable=True, mimetype="video/mp4")
     request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
-    print(f"Uploading '{video_path}' to YouTube ({privacy})...")
+    print(f"Uploading '{video_path}' to YouTube ({privacy}, audio={default_audio_language})...")
     for attempt in range(3):
         try:
             response = None
@@ -112,6 +133,15 @@ def upload_short(video_path, title, description, tags_csv, privacy="public", cat
                 if status:
                     print(f"  Upload progress: {int(status.progress() * 100)}%")
             vid_id = response.get("id")
+            # Validate uploaded language metadata via read-back
+            try:
+                chk = youtube.videos().list(part="snippet", id=vid_id).execute()
+                sn = (chk.get("items") or [{}])[0].get("snippet", {})
+                print(f"METADATA_VERIFIED: audio={sn.get('defaultAudioLanguage')} lang={sn.get('defaultLanguage')} cat={sn.get('categoryId')}")
+            except Exception as exc:
+                print(f"METADATA_VERIFY_WARNING: {exc}", file=sys.stderr)
+            if srt_path:
+                upload_captions(youtube, vid_id, srt_path, language="en", name="English")
             print(f"UPLOAD_SUCCESS: https://youtube.com/shorts/{vid_id}")
             return vid_id
         except Exception as exc:
@@ -134,6 +164,9 @@ def main():
     parser.add_argument("--privacy", type=str, default="public", choices=["public", "private", "unlisted"])
     parser.add_argument("--category", type=str, default="28")
     parser.add_argument("--publish-at", type=str, default=None, help="ISO-8601 UTC publish time for scheduled Shorts")
+    parser.add_argument("--audio-lang", type=str, default="hi", help="Explicit YouTube defaultAudioLanguage (hi)")
+    parser.add_argument("--default-lang", type=str, default="en", help="Explicit YouTube defaultLanguage")
+    parser.add_argument("--srt", type=str, default=None, help="Optional SRT file to upload idempotently")
     args = parser.parse_args()
 
     if args.auth:
@@ -160,7 +193,10 @@ def main():
         else:
             print("RECONCILED_NONE")
     elif args.upload:
-        upload_short(args.upload, args.title, args.description, args.tags, args.privacy, args.category, args.publish_at)
+        upload_short(
+            args.upload, args.title, args.description, args.tags, args.privacy,
+            args.category, args.publish_at, args.audio_lang, args.default_lang, args.srt,
+        )
     else:
         parser.print_help()
 

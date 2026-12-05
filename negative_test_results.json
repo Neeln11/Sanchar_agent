@@ -7,9 +7,11 @@
       "test": "01_incomplete_headline",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 85,
+      "score": 70,
       "critical_failures": [
-        "Incomplete sentences detected: [\"phrase[0].en: dangling trailing word 'should'\"]"
+        "Broken/incomplete sentences: [\"phrase[0].en: dangling trailing word 'should'\"]",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -17,9 +19,11 @@
       "test": "02_unsupported_statistic",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 84,
       "critical_failures": [
-        "Unsupported quantitative chart in scene[0] without verified values"
+        "Unsupported quantitative chart in scene[0] without verified values",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -27,9 +31,11 @@
       "test": "03_missing_source",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 73,
+      "score": 84,
       "critical_failures": [
-        "Missing claim-level verification records or source URLs"
+        "Missing claim-level verification records or source URLs",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -37,9 +43,11 @@
       "test": "04_outdated_news",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 83,
+      "score": 84,
       "critical_failures": [
-        "Outdated news (>72h): ['Test verified claim']"
+        "Outdated news (>72h): ['Test verified claim']",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -47,9 +55,11 @@
       "test": "05_duplicate_story",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 84,
       "critical_failures": [
-        "Duplicate story detected against history"
+        "Duplicate story detected against history",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -57,9 +67,11 @@
       "test": "06_misleading_hook",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 76,
       "critical_failures": [
-        "Misleading/exaggerated hook flagged"
+        "Misleading/exaggerated hook flagged",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -67,9 +79,11 @@
       "test": "07_caption_overflow",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 88,
+      "score": 77,
       "critical_failures": [
-        "Caption alignment/timing failure: ['cue[1] word count 15 > 9', 'cue[1] line width overflow']"
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]",
+        "Caption alignment/timing failure: ['cue[1] word count > 9', 'cue[1] line width overflow']"
       ],
       "test_ok": true
     },
@@ -77,8 +91,10 @@
       "test": "08_excessively_long_cue",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 88,
+      "score": 77,
       "critical_failures": [
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]",
         "Caption alignment/timing failure: ['cue[1] duration 8.5s > 5.5s']"
       ],
       "test_ok": true
@@ -87,8 +103,10 @@
       "test": "09_overlapping_timestamps",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 88,
+      "score": 77,
       "critical_failures": [
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]",
         "Caption alignment/timing failure: ['cue[2] overlaps cue[1]']"
       ],
       "test_ok": true
@@ -97,10 +115,12 @@
       "test": "10_incorrect_resolution",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 69,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 640, 'height': 480, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 6}",
-        "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS"
+        "Technical stream/frame failure: {'ok': False, 'width': 640, 'height': 480, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 8}",
+        "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -108,11 +128,13 @@
       "test": "11_missing_audio",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 69,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': '', 'sr': 0, 'duration': 16.0, 'lufs': -99.0, 'true_peak': 0.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 6}",
-        "Missing audio stream",
-        "Audio loudness/clipping violation: -99.0 LUFS, peak 0.0 dBFS"
+        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': '', 'sr': 0, 'duration': 16.0, 'lufs': -99.0, 'true_peak': 0.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 8}",
+        "Missing narration audio stream",
+        "Audio loudness/clipping violation: -99.0 LUFS, peak 0.0 dBFS",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -120,10 +142,12 @@
       "test": "12_black_frames",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 69,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 6, 'frozen': True, 'sampled_count': 6}",
-        "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS"
+        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 8, 'frozen': True, 'sampled_count': 8}",
+        "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -131,10 +155,12 @@
       "test": "13_frozen_video",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 69,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': True, 'sampled_count': 6}",
-        "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS"
+        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': True, 'sampled_count': 8}",
+        "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -142,9 +168,11 @@
       "test": "14_audio_clipping",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 94,
+      "score": 77,
       "critical_failures": [
-        "Audio loudness/clipping violation: -21.9 LUFS, peak -13.4 dBFS"
+        "Audio loudness/clipping violation: -21.9 LUFS, peak -13.4 dBFS",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -152,9 +180,11 @@
       "test": "15_incorrect_free_plan_claim",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 84,
       "critical_failures": [
-        "Unverified or incorrect Free AI tool plan claim"
+        "Unverified or incorrect Free AI tool plan claim",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     },
@@ -162,9 +192,11 @@
       "test": "16_duplicate_upload_attempt",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 84,
       "critical_failures": [
-        "Duplicate upload attempt blocked"
+        "Duplicate upload attempt blocked",
+        "Arbitrary/invalid Q&A split in scene[2]",
+        "Arbitrary/invalid Q&A split in scene[3]"
       ],
       "test_ok": true
     }

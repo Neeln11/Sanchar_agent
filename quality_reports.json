@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T11:19:42.224907",
+  "generated_at": "2026-12-05T18:15:59.607328",
   "reports": [
     {
       "id": "DAILY_20261205_01_INTL_TOP5",
@@ -7,35 +7,42 @@
       "score": 94,
       "threshold": 85,
       "pillars": {
-        "deterministic_technical": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps, 48000Hz"
-        },
-        "factual_verification": {
+        "factual_accuracy_evidence": {
           "score": 21,
           "max": 25,
           "status": "PASSED",
-          "measurement": "5 claims, 5 sources"
+          "measurement": "2 claims, 2 sources"
         },
-        "semantic_content_hook": {
-          "score": 18,
-          "max": 20,
-          "status": "PASSED",
-          "llm_review": "EVALUATED"
-        },
-        "visual_layout": {
+        "editorial_originality_storytelling": {
           "score": 20,
           "max": 20,
           "status": "PASSED",
-          "measurement": "5 scenes measured"
+          "story_count": 2
+        },
+        "opening_hook_engagement": {
+          "score": 13,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "3 scenes measured"
         },
         "audio_and_captions": {
-          "score": 25,
-          "max": 25,
+          "score": 10,
+          "max": 10,
           "status": "PASSED",
-          "measurement": "-14.6 LUFS, 25 SRT cues"
+          "measurement": "-14.6 LUFS, 16 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
         }
       },
       "technical": {
@@ -46,53 +53,61 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 69.37,
+        "duration": 38.83,
         "lufs": -14.6,
-        "true_peak": -0.9,
+        "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
-        "sampled_count": 6
+        "sampled_count": 8
       },
       "critical_failures": [],
       "weaknesses": [
-        "Single-source claims only (no cross-source corroboration)"
+        "Single-source claims only (no cross-source corroboration)",
+        "External LLM semantic review NOT_EVALUATED"
       ]
     },
     {
       "id": "DAILY_20261205_02_INDIA_TOP5_1",
       "passed": true,
-      "score": 98,
+      "score": 94,
       "threshold": 85,
       "pillars": {
-        "deterministic_technical": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps, 48000Hz"
-        },
-        "factual_verification": {
-          "score": 25,
+        "factual_accuracy_evidence": {
+          "score": 21,
           "max": 25,
           "status": "PASSED",
-          "measurement": "5 claims, 5 sources"
+          "measurement": "2 claims, 2 sources"
         },
-        "semantic_content_hook": {
-          "score": 18,
-          "max": 20,
-          "status": "PASSED",
-          "llm_review": "EVALUATED"
-        },
-        "visual_layout": {
+        "editorial_originality_storytelling": {
           "score": 20,
           "max": 20,
           "status": "PASSED",
-          "measurement": "5 scenes measured"
+          "story_count": 2
+        },
+        "opening_hook_engagement": {
+          "score": 13,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "3 scenes measured"
         },
         "audio_and_captions": {
-          "score": 25,
-          "max": 25,
+          "score": 10,
+          "max": 10,
           "status": "PASSED",
-          "measurement": "-14.7 LUFS, 23 SRT cues"
+          "measurement": "-14.5 LUFS, 19 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
         }
       },
       "technical": {
@@ -103,15 +118,18 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 58.53,
-        "lufs": -14.7,
+        "duration": 61.6,
+        "lufs": -14.5,
         "true_peak": -0.9,
         "black_frames": 0,
         "frozen": false,
-        "sampled_count": 6
+        "sampled_count": 8
       },
       "critical_failures": [],
-      "weaknesses": []
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)",
+        "External LLM semantic review NOT_EVALUATED"
+      ]
     },
     {
       "id": "DAILY_20261205_03_INDIA_TOP5_2",
@@ -119,35 +137,42 @@
       "score": 94,
       "threshold": 85,
       "pillars": {
-        "deterministic_technical": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps, 48000Hz"
-        },
-        "factual_verification": {
+        "factual_accuracy_evidence": {
           "score": 21,
           "max": 25,
           "status": "PASSED",
-          "measurement": "5 claims, 5 sources"
+          "measurement": "2 claims, 2 sources"
         },
-        "semantic_content_hook": {
-          "score": 18,
-          "max": 20,
-          "status": "PASSED",
-          "llm_review": "EVALUATED"
-        },
-        "visual_layout": {
+        "editorial_originality_storytelling": {
           "score": 20,
           "max": 20,
           "status": "PASSED",
-          "measurement": "5 scenes measured"
+          "story_count": 2
+        },
+        "opening_hook_engagement": {
+          "score": 13,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "3 scenes measured"
         },
         "audio_and_captions": {
-          "score": 25,
-          "max": 25,
+          "score": 10,
+          "max": 10,
           "status": "PASSED",
-          "measurement": "-14.6 LUFS, 18 SRT cues"
+          "measurement": "-14.7 LUFS, 11 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
         }
       },
       "technical": {
@@ -158,16 +183,17 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 48.63,
-        "lufs": -14.6,
-        "true_peak": -0.9,
+        "duration": 33.03,
+        "lufs": -14.7,
+        "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
-        "sampled_count": 6
+        "sampled_count": 8
       },
       "critical_failures": [],
       "weaknesses": [
-        "Single-source claims only (no cross-source corroboration)"
+        "Single-source claims only (no cross-source corroboration)",
+        "External LLM semantic review NOT_EVALUATED"
       ]
     },
     {
@@ -176,35 +202,42 @@
       "score": 94,
       "threshold": 85,
       "pillars": {
-        "deterministic_technical": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps, 48000Hz"
-        },
-        "factual_verification": {
+        "factual_accuracy_evidence": {
           "score": 21,
           "max": 25,
           "status": "PASSED",
           "measurement": "1 claims, 1 sources"
         },
-        "semantic_content_hook": {
-          "score": 18,
+        "editorial_originality_storytelling": {
+          "score": 20,
           "max": 20,
           "status": "PASSED",
-          "llm_review": "EVALUATED"
+          "story_count": 1
         },
-        "visual_layout": {
+        "opening_hook_engagement": {
+          "score": 13,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "llm_review": "NOT_EVALUATED"
+        },
+        "visual_clarity_semantic": {
           "score": 20,
           "max": 20,
           "status": "PASSED",
           "measurement": "4 scenes measured"
         },
         "audio_and_captions": {
-          "score": 25,
-          "max": 25,
+          "score": 10,
+          "max": 10,
           "status": "PASSED",
-          "measurement": "-14.6 LUFS, 12 SRT cues"
+          "measurement": "-14.7 LUFS, 11 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
         }
       },
       "technical": {
@@ -215,15 +248,18 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 34.4,
-        "lufs": -14.6,
+        "duration": 30.6,
+        "lufs": -14.7,
         "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
-        "sampled_count": 6
+        "sampled_count": 8
       },
       "critical_failures": [],
-      "weaknesses": []
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)",
+        "External LLM semantic review NOT_EVALUATED"
+      ]
     }
   ]
 }

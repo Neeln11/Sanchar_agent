@@ -1,0 +1,82 @@
+{
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "test": "01_promo_text_rejection",
+      "ok": true,
+      "detail": "UNSUPPORTED"
+    },
+    {
+      "test": "02_unsupported_claim_rejection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "03_claim_evidence_entailment",
+      "ok": true,
+      "detail": "VERIFIED"
+    },
+    {
+      "test": "04_canonical_url_tracking_strip",
+      "ok": true,
+      "detail": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o"
+    },
+    {
+      "test": "05_incomplete_headline_rejection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "06_word_boundary_title_generation",
+      "ok": true,
+      "detail": "NFO Update: HDFC Mutual Fund launches Equity Ex-Top 100 #Shorts"
+    },
+    {
+      "test": "07_numerical_consistency",
+      "ok": true,
+      "detail": "MISMATCH"
+    },
+    {
+      "test": "08_percentage_bounds_and_gt100_metric_card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "09_arbitrary_qa_split_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "10_long_word_overflow_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "11_audio_language_bn_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "12_subtitle_sync_valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "13_semantic_duplicate_and_30d_ai_cooldown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "14_reconciliation_schedule_late_and_dup_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "15_analytics_explicit_auth_status",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -590,7 +590,11 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.rounded_rectangle([640, 215, 940, 275], radius=30, fill=(20, 28, 48), outline=(250, 204, 21), width=2)
         d.text((790, 245), date_lbl[:16], font=F["tag"], fill="#FDE047", anchor="mm")
 
-    d.text((540, 345), sc_cfg["heading"][:34], font=F["h2"], fill=th["text"], anchor="mm")
+    hd_raw = sc_cfg.get("heading", "")
+    hd_font = F["h2"] if d.textlength(hd_raw, font=F["h2"]) <= 880 else F["h3"]
+    hd_lines = fit_text_lines(d, hd_raw, 880, hd_font, max_lines=2)
+    for hi_idx, hln in enumerate(hd_lines):
+        d.text((540, 338 + hi_idx * 44), hln, font=hd_font, fill=th["text"], anchor="mm")
     total_sc = max(1, len(spec["scenes"]))
     d.text((940, 295), f"{active + 1:02d} / {total_sc:02d}", font=F["small"], fill="#FACC15", anchor="rm")
 
@@ -677,16 +681,74 @@ def draw_scene_frame(t_global, scene_starts, spec):
         for idx, pt in enumerate(right["points"][:3]):
             d.text((780, 650 + idx * 110), pt[:20], font=F["body"], fill="#ECFDF5", anchor="mm")
 
-    elif stype == "DONUT_STAT":
+    elif stype in ("DONUT_STAT", "RING_GAUGE"):
         cx, cy = 540, 720
-        pct = float(sc_cfg.get("percent", 85))
-        prog = ease_out_cubic(lt / 2.4)
-        d.ellipse([cx - 240, cy - 240, cx + 240, cy + 240], fill=th["card"], outline=th["grid"], width=24)
-        d.arc([cx - 240, cy - 240, cx + 240, cy + 240], -90, -90 + int(360 * (pct / 100.0) * prog), fill=th["accent"], width=24)
-        d.text((cx, cy - 20), f"{int(pct * prog)}%", font=F["huge"], fill="#FDE047", anchor="mm")
-        d.text((cx, cy + 90), sc_cfg.get("sub_label", "GLOBAL IMPACT")[:22], font=F["h3"], fill="#FFFFFF", anchor="mm")
-        d.rounded_rectangle([140, 1050, 940, 1200], radius=22, fill=th["card"], outline=th["accent"], width=4)
-        d.text((540, 1125), sc_cfg.get("bottom_text", "VERIFIED SHIFT IN 2026")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
+        pct = float(sc_cfg.get("percent", sc_cfg.get("pct", 85)))
+        if pct < 0 or pct > 100:
+            # Never clamp >100% or negative percentages to 99%; render as clean Metric Card
+            d.rounded_rectangle([120, 480, 960, 1090], radius=28, fill=th["card"], outline=gold, width=5)
+            val_txt = str(sc_cfg.get("center_label") or f"{pct:g}%")
+            v_font = F["huge"] if d.textlength(val_txt, font=F["huge"]) <= 760 else F["title"]
+            d.text((cx, 660), val_txt, font=v_font, fill="#FDE047", anchor="mm")
+            d.text((cx, 770), sc_cfg.get("sub_label", "VERIFIED FIGURE")[:28], font=F["h3"], fill="#FFFFFF", anchor="mm")
+            ctx_lines = fit_text_lines(d, sc_cfg.get("bottom_text", "VERIFIED METRIC"), 760, F["body"], max_lines=2)
+            for ci, cln in enumerate(ctx_lines):
+                d.text((cx, 910 + ci * 42), cln, font=F["body"], fill=th["sub"], anchor="mm")
+        else:
+            prog = ease_out_cubic(lt / 2.4)
+            d.ellipse([cx - 240, cy - 240, cx + 240, cy + 240], fill=th["card"], outline=th["grid"], width=24)
+            d.arc([cx - 240, cy - 240, cx + 240, cy + 240], -90, -90 + int(360 * (pct / 100.0) * prog), fill=th["accent"], width=24)
+            disp_lbl = sc_cfg.get("center_label") if prog > 0.95 else f"{int(pct * prog)}%"
+            d.text((cx, cy - 20), disp_lbl or f"{int(pct * prog)}%", font=F["huge"], fill="#FDE047", anchor="mm")
+            d.text((cx, cy + 90), sc_cfg.get("sub_label", "VERIFIED SHARE")[:22], font=F["h3"], fill="#FFFFFF", anchor="mm")
+            d.rounded_rectangle([140, 1050, 940, 1200], radius=22, fill=th["card"], outline=th["accent"], width=4)
+            blines = fit_text_lines(d, sc_cfg.get("bottom_text", "VERIFIED METRIC"), 740, F["h3"], max_lines=2)
+            for bi, bln in enumerate(blines):
+                d.text((540, 1102 + bi * 42), bln, font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "METRIC_CARD":
+        d.rounded_rectangle([110, 475, 970, 1120], radius=28, fill=th["card"], outline=gold, width=5)
+        val_txt = str(sc_cfg.get("metric_value", "VERIFIED"))
+        v_font = F["huge"] if d.textlength(val_txt, font=F["huge"]) <= 780 else F["title"]
+        d.text((540, 640), val_txt, font=v_font, fill="#FDE047", anchor="mm")
+        d.text((540, 745), str(sc_cfg.get("metric_label", "VERIFIED FIGURE"))[:28], font=F["tag"], fill=th["sub"], anchor="mm")
+        d.line([(200, 790), (880, 790)], fill=th["grid"], width=3)
+        clines = fit_text_lines(d, sc_cfg.get("context_line", sc_cfg["heading"]), 780, F["h3"], max_lines=3)
+        for ci, cln in enumerate(clines):
+            d.text((540, 860 + ci * 46), cln, font=F["h3"], fill="#FFFFFF", anchor="mm")
+        d.text((540, 1055), f"Source: {sc_cfg.get('source', 'Verified')}", font=F["small"], fill="#9CA3AF", anchor="mm")
+
+    elif stype == "EDITORIAL_CARD":
+        p = ease_out_cubic(lt / 0.8)
+        d.text((170, 505), str(sc_cfg.get("num", "01"))[:3], font=F["huge"], fill=th["grid"], anchor="mm")
+        d.text((540, 505), str(sc_cfg.get("title", "WHAT HAPPENED"))[:24], font=F["title"], fill="#FFFFFF", anchor="mm")
+        d.line([(200, 570), (880, 570)], fill=gold, width=5)
+        for idx, row in enumerate(sc_cfg.get("rows", [])[:3]):
+            ry = 615 + idx * 145
+            if p > idx * 0.2:
+                d.rounded_rectangle([105, ry, 975, ry + 120], radius=18, fill=th["card"], outline=th["grid"], width=3)
+                d.text((140, ry + 60), str(row.get("k", ""))[:12], font=F["tag"], fill="#9CA3AF", anchor="lm")
+                v_txt = str(row.get("v", ""))
+                v_lines = fit_text_lines(d, v_txt, 580, F["body"], max_lines=2)
+                for vi, vln in enumerate(v_lines):
+                    d.text((940, ry + (42 if len(v_lines) == 2 else 60) + vi * 36), vln, font=F["body"], fill="#FACC15" if idx == 0 else "#FFFFFF", anchor="rm")
+        if sc_cfg.get("footer"):
+            d.rounded_rectangle([130, 1065, 950, 1185], radius=18, fill=th["card"], outline=th["accent"], width=3)
+            flines = fit_text_lines(d, sc_cfg["footer"], 760, F["body"], max_lines=2)
+            for fi, fln in enumerate(flines):
+                d.text((540, 1105 + fi * 38), fln, font=F["body"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "WHY_IT_MATTERS":
+        d.rounded_rectangle([105, 470, 975, 810], radius=24, fill=th["card"], outline=th["accent"], width=4)
+        d.text((150, 525), str(sc_cfg.get("top_label", "KEY CONTEXT"))[:24], font=F["tag"], fill=gold, anchor="lm")
+        tlines = fit_text_lines(d, sc_cfg.get("top_text", ""), 800, F["h3"], max_lines=4)
+        for ti, tln in enumerate(tlines):
+            d.text((150, 595 + ti * 46), tln, font=F["h3"], fill="#FFFFFF", anchor="lm")
+        d.rounded_rectangle([105, 850, 975, 1110], radius=24, fill=th["card"], outline=gold, width=4)
+        d.text((150, 905), str(sc_cfg.get("bottom_label", "SOURCE & IMPACT"))[:24], font=F["tag"], fill=(52, 211, 153), anchor="lm")
+        blines = fit_text_lines(d, sc_cfg.get("bottom_text", ""), 800, F["h3"], max_lines=2)
+        for bi, bln in enumerate(blines):
+            d.text((150, 975 + bi * 46), bln, font=F["h3"], fill="#FFFFFF", anchor="lm")
 
     elif stype == "LINE_CURVE":
         ox, oy, gw, gh = 150, 1020, 780, 500
@@ -1148,14 +1210,20 @@ def draw_scene_frame(t_global, scene_starts, spec):
         for ri, row in enumerate(sc_cfg.get("left_rows", ["1M+ TOKENS", "CODE & PDF", "FAST API", "FREE TIER"])[:4]):
             ry = 605 + ri * 100
             d.rounded_rectangle([125, ry, 485, ry + 72], radius=14, fill=(237, 233, 254) if ri == 0 else (241, 245, 249))
-            d.text((305, ry + 36), str(row)[:18], font=F["body"], fill="#4C1D95" if ri == 0 else "#334155", anchor="mm")
+            r_txt = str(row)
+            r_font = F["body"] if d.textlength(r_txt, font=F["body"]) <= 325 else F["small"]
+            r_fit = fit_text_lines(d, r_txt, 325, r_font, max_lines=1)[0]
+            d.text((305, ry + 36), r_fit, font=r_font, fill="#4C1D95" if ri == 0 else "#334155", anchor="mm")
         d.rounded_rectangle([560, 470, 990, 1060], radius=24, fill=(18, 14, 40), outline=th["accent"], width=4)
         d.text((775, 535), sc_cfg.get("right_head", "ACCESS")[:16], font=F["h3"], fill="#FFFFFF", anchor="mm")
         for ri, row in enumerate(sc_cfg.get("right_rows", ["GMAIL LOGIN", "RS 0 COST", "NO WAITLIST", "2026 READY"])[:4]):
             ry = 605 + ri * 100
             if p > 0.2 + ri * 0.15:
                 d.rounded_rectangle([595, ry, 955, ry + 72], radius=14, fill=(30, 24, 66), outline=th["accent"], width=2)
-                d.text((775, ry + 36), f"{row[:16]}  OK", font=F["body"], fill="#C4B5FD", anchor="mm")
+                r_txt = f"{str(row)}  OK"
+                r_font = F["body"] if d.textlength(r_txt, font=F["body"]) <= 325 else F["small"]
+                r_fit = fit_text_lines(d, r_txt, 325, r_font, max_lines=1)[0]
+                d.text((775, ry + 36), r_fit, font=r_font, fill="#C4B5FD", anchor="mm")
 
     # Semantic phrase-level English caption segments (3-7 words, high contrast, safe-zone aligned)
     if spec.get("kinetic_captions") and spec.get("_timings"):
