@@ -572,15 +572,16 @@ def call_llm_polish(prompt_text):
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if gem_key:
-        try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={gem_key}"
-            body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=15) as r:
-                d = json.loads(r.read().decode("utf-8"))
-            return d["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except Exception:
-            pass
+        for gem_model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{gem_model}:generateContent?key={gem_key}"
+                body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    d = json.loads(r.read().decode("utf-8"))
+                return d["candidates"][0]["content"]["parts"][0]["text"].strip()
+            except Exception as exc:
+                print(f"LLM_GEMINI_WARN ({gem_model}): {type(exc).__name__}")
     if groq_key:
         try:
             body = json.dumps({
@@ -596,8 +597,8 @@ def call_llm_polish(prompt_text):
             with urllib.request.urlopen(req, timeout=15) as r:
                 d = json.loads(r.read().decode("utf-8"))
             return d["choices"][0]["message"]["content"].strip()
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"LLM_GROQ_WARN: {type(exc).__name__}")
     return None
 
 

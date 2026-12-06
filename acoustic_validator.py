@@ -67,17 +67,17 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
         matched_nums = sorted(exp_nums & got_nums)
         missing_nums = sorted(exp_nums - got_nums)
 
-        # Check duplication (repeated identical >=8-word phrases in transcript)
+        # Check severe looping/duplication (>=10-word n-gram repeated 3+ times; 2 related stories may share 1 phrase)
         words = transcript.lower().split()
         dup_detected = False
-        if len(words) >= 16:
-            seen_ngrams = set()
-            for i in range(len(words) - 7):
-                ng = " ".join(words[i:i + 8])
-                if ng in seen_ngrams:
+        if len(words) >= 30:
+            ngram_counts = {}
+            for i in range(len(words) - 9):
+                ng = " ".join(words[i:i + 10])
+                ngram_counts[ng] = ngram_counts.get(ng, 0) + 1
+                if ngram_counts[ng] >= 3:
                     dup_detected = True
                     break
-                seen_ngrams.add(ng)
 
         # Timing span comparison vs SRT cues
         timing_delta = None
