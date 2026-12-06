@@ -15,10 +15,12 @@ from content_brain import (
     save_content_history,
     select_focused_stories,
     select_verified_ai_tool,
+    spec_content_hash,
     strip_tracking_params,
+    validate_and_repair_episode_spec,
 )
 from content_brain import build_news_presenter_script
-from llm_client import run_llm_preflight
+from llm_client import get_llm_usage_stats, run_llm_preflight
 from quality_gate import evaluate_video_quality
 
 IST_TZ = ZoneInfo("Asia/Kolkata")
@@ -31,6 +33,7 @@ CLAIM_VERIFICATION_FILE = os.path.join(BASE_DIR, "claim_verification.json")
 QUALITY_REPORTS_FILE = os.path.join(BASE_DIR, "quality_reports.json")
 ACOUSTIC_VALIDATION_FILE = os.path.join(BASE_DIR, "acoustic_validation.json")
 LLM_PREFLIGHT_FILE = os.path.join(BASE_DIR, "LLM_PROVIDER_PREFLIGHT.json")
+CATEGORY_PLANNING_FILE = os.path.join(BASE_DIR, "CATEGORY_PLANNING_REPORT.json")
 os.makedirs(META_DIR, exist_ok=True)
 
 # 4 Consistent Signature Brand Identities + YouTube Category IDs
@@ -55,7 +58,16 @@ INDIA_NATIONAL_FEEDS = [
 
 INDIA_BIZ_TECH_FEEDS = [
     ("INDIA BIZ & TECH", "https://economictimes.indiatimes.com/rssfeedsdefault.cms"),
-    ("INDIA BIZ & TECH", "https://news.google.com/rss/search?q=India+AI+OR+economy+OR+RBI+OR+startup+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
+    ("INDIA BIZ & TECH", "https://www.livemint.com/rss/economy"),
+    ("INDIA BIZ & TECH", "https://www.livemint.com/rss/technology"),
+    ("INDIA BIZ & TECH", "https://www.thehindu.com/business/feeder/default.rss"),
+    ("INDIA BIZ & TECH", "https://www.thehindubusinessline.com/economy/feeder/default.rss"),
+    ("INDIA BIZ & TECH", "https://inc42.com/feed/"),
+]
+
+INDIA_BIZ_ALT_FEEDS = [
+    ("INDIA BIZ & TECH", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
+    ("INDIA BIZ & TECH", "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml"),
 ]
 
 
@@ -298,10 +310,43 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
     content_history = load_content_history()
     day_num = now_ist.timetuple().tm_yday
 
-    intl_stories = select_focused_stories(INTL_NEWS_FEEDS, "WORLD NEWS", used_set, [], count=2, history_data=content_history)
-    nat_stories = select_focused_stories(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set, intl_stories, count=2, history_data=content_history)
-    biz_stories = select_focused_stories(INDIA_BIZ_TECH_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=2, history_data=content_history)
+    intl_stats, nat_stats, biz_stats = {}, {}, {}
+    intl_stories = select_focused_stories(INTL_NEWS_FEEDS, "WORLD NEWS", used_set, [], count=2, history_data=content_history, planning_stats=intl_stats)
+    nat_stories = select_focused_stories(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set, intl_stories, count=2, history_data=content_history, planning_stats=nat_stats)
+    biz_stories = select_focused_stories(INDIA_BIZ_TECH_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=2, history_data=content_history, planning_stats=biz_stats)
+    if not biz_stories:
+        alt_stats = {}
+        biz_stories = select_focused_stories(INDIA_BIZ_ALT_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=2, history_data=content_history, planning_stats=alt_stats)
+        if alt_stats:
+            biz_stats["alternative_search"] = alt_stats
+            biz_stats["verified_count"] = alt_stats.get("verified_count", 0)
+            biz_stats["selected_stories"] = alt_stats.get("selected_stories", [])
+
     ai_tool = select_verified_ai_tool(used_set, day_num, history_data=content_history, cooldown_days=30)
+
+    planning_report = {
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "expected_categories": ["INTL_TOP5", "INDIA_TOP5_1", "INDIA_TOP5_2", "FREE_AI_TOOL"],
+        "categories": {
+            "INTL_TOP5": {**intl_stats, "expected_category": "INTL_TOP5", "status": "PLANNED" if intl_stories else "FAILED_NO_VERIFIED_STORIES"},
+            "INDIA_TOP5_1": {**nat_stats, "expected_category": "INDIA_TOP5_1", "status": "PLANNED" if nat_stories else "FAILED_NO_VERIFIED_STORIES"},
+            "INDIA_TOP5_2": {**biz_stats, "expected_category": "INDIA_TOP5_2", "status": "PLANNED" if biz_stories else "FAILED_NO_VERIFIED_STORIES"},
+            "FREE_AI_TOOL": {
+                "expected_category": "FREE_AI_TOOL",
+                "candidate_count": 1 if ai_tool else 0,
+                "verified_count": 1 if ai_tool else 0,
+                "rejected_count": 0 if ai_tool else 1,
+                "rejection_reasons": {} if ai_tool else {"no_verified_ai_tool": 1},
+                "selected_stories": [ai_tool.get("name") or ai_tool.get("tool") or ai_tool.get("id", "")] if ai_tool else [],
+                "status": "PLANNED" if ai_tool else "FAILED_NO_VERIFIED_TOOL",
+            },
+        },
+        "all_four_planned": bool(intl_stories and nat_stories and biz_stories and ai_tool),
+    }
+    save_json_file(CATEGORY_PLANNING_FILE, planning_report)
+    if not planning_report["all_four_planned"]:
+        missing = [k for k, v in planning_report["categories"].items() if v["status"] != "PLANNED"]
+        log(f"PLAN_MISSING_CATEGORY: Missing {missing}. See CATEGORY_PLANNING_REPORT.json.")
 
     jobs = []
     if intl_stories:
@@ -336,8 +381,17 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
         mp4_path = os.path.join(BASE_DIR, "Viral_Clips", "Auto_Daily_Shorts", f"{ep_id}.mp4")
         srt_path = os.path.join(BASE_DIR, "Viral_Clips", "Auto_Daily_Shorts", f"{ep_id}.srt")
 
+        if validate_and_repair_episode_spec(spec):
+            log(f"PRE_RENDER_REPAIR applied on {ep_id} before rendering.")
+
         report = None
+        seen_hashes = set()
         for attempt in range(1, 4):
+            cur_hash = spec_content_hash(spec)
+            if cur_hash in seen_hashes:
+                log(f"ABORT_IDENTICAL_RETRY {ep_id}: Regenerated content hash matches previous failed attempt; stopping retries.")
+                break
+            seen_hashes.add(cur_hash)
             save_json_file(spec_path, spec)
             log(f"[{idx + 1}/{len(jobs)}] Attempt {attempt}/3 rendering {ep_id} ({spec['template']} / {spec['anim_mode']})...")
             res = subprocess.run([sys.executable, os.path.join(BASE_DIR, "auto_news_engine.py"), "--spec", spec_path], capture_output=True, text=True)
@@ -348,6 +402,9 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
             log(f"Quality Gate {ep_id}: passed={report['passed']} score={report['score']}/100 fails={report['critical_failures']}")
             if report["passed"]:
                 break
+            if attempt < 3:
+                if validate_and_repair_episode_spec(spec, report=report):
+                    log(f"POST_GATE_REPAIR applied on {ep_id} for attempt {attempt + 1}.")
 
         quality_reports.append(report or {"id": ep_id, "passed": False, "score": 0, "critical_failures": ["Render failed"]})
         if not report or not report["passed"]:
@@ -439,6 +496,8 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
     if not dry_run:
         persist_durable_state(upload_state, used_set, content_history)
 
+    llm_usage = get_llm_usage_stats()
+    log(f"LLM Usage Summary: total_requests={llm_usage['total_requests']} providers={llm_usage['providers']}")
     if any_failure:
         log("Pipeline completed with one or more blocked/failed items.")
         sys.exit(1)

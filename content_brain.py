@@ -55,7 +55,7 @@ DANGLING_WORDS = {
     "a", "an", "the", "to", "of", "in", "for", "and", "or", "with", "as", "by",
     "on", "at", "from", "that", "which", "who", "should", "would", "could",
     "will", "shall", "may", "might", "must", "is", "are", "was", "were",
-    "has", "have", "had", "restores", "replaces", "claims", "says", "inc", "ltd", "corp",
+    "has", "have", "had", "restores", "replaces", "claims", "says", "inc", "ltd", "corp", "over", "after", "under", "amid", "into",
 }
 
 VERIFIED_AI_TOOLS = [
@@ -337,20 +337,6 @@ def extract_article_evidence(url, fallback_summary=""):
         }
 
     low_html = html_txt.lower()
-    if any(pw in low_html for pw in PAYWALL_MARKERS):
-        return {
-            "status": "EXTRACTION_FAILED",
-            "canonical_url": final_url,
-            "original_url": orig_url,
-            "publisher": domain,
-            "headline_original": "",
-            "pub_timestamp": "",
-            "sentences": [],
-            "full_text": "",
-            "method": "paywall_detected",
-            "paywall_detected": True,
-        }
-
     m_canon = re.search(r'<link[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', html_txt, flags=re.IGNORECASE)
     if m_canon:
         canon_cand = strip_tracking_params(html.unescape(m_canon.group(1).strip()))
@@ -389,7 +375,8 @@ def extract_article_evidence(url, fallback_summary=""):
     combined = re.sub(r"\s*\.{2,}.*$", "", combined).strip()
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", combined) if len(s.strip()) >= 28 and not any(b in s.lower() for b in BAD_EVIDENCE_MARKERS)]
 
-    if not sents:
+    is_paywalled = (len(sents) < 2) and any(pw in low_html for pw in PAYWALL_MARKERS)
+    if not sents or is_paywalled:
         return {
             "status": "EXTRACTION_FAILED",
             "canonical_url": final_url,
@@ -399,8 +386,8 @@ def extract_article_evidence(url, fallback_summary=""):
             "pub_timestamp": (jsonld or {}).get("datePublished") or "",
             "sentences": [],
             "full_text": "",
-            "method": method,
-            "paywall_detected": False,
+            "method": "paywall_detected" if is_paywalled else method,
+            "paywall_detected": is_paywalled,
         }
 
     return {
@@ -504,7 +491,7 @@ def verify_claim_against_evidence(claim, evidence_obj, pub_iso="", corroborated_
         "source_url": (evidence_obj or {}).get("canonical_url") or (evidence_obj or {}).get("original_url", ""),
         "pub_timestamp": (evidence_obj or {}).get("pub_timestamp") or pub_iso or now_iso,
         "verified_at": now_iso,
-        "supporting_evidence": best_sent[:220],
+        "supporting_evidence": smart_trim(best_sent, 220),
         "extraction_method": (evidence_obj or {}).get("method", "unknown"),
         "relevance_score": round(overlap, 2),
         "entailment": entailment,
@@ -516,7 +503,7 @@ def verify_claim_against_evidence(claim, evidence_obj, pub_iso="", corroborated_
     }
 
 
-def rewrite_complete_headline(title, summary="", max_len=66):
+def rewrite_complete_headline(title, summary="", max_len=66, allow_llm=True):
     """Rewrite headline cleanly on word/clause boundaries without mid-word truncation."""
     raw = re.sub(r"\s*\|.*$", "", re.sub(r"\s+Live Updates.*$", "", title or "", flags=re.IGNORECASE)).strip()
     raw = re.sub(r"^India News Live Updates[:,]?\s*", "", raw, flags=re.IGNORECASE).strip()
@@ -524,11 +511,12 @@ def rewrite_complete_headline(title, summary="", max_len=66):
     if len(raw) <= max_len and not is_incomplete_text(raw):
         return raw.rstrip(",;:-")
 
-    llm_out = call_llm_polish(
-        f"Rewrite this news headline into ONE complete, factual, concise English sentence under {max_len} characters without inventing facts:\nTitle: {raw}\nContext: {(summary or '')[:200]}"
-    )
-    if llm_out and len(llm_out) <= max_len + 6 and not is_incomplete_text(llm_out):
-        return llm_out.strip().strip('"')
+    if allow_llm:
+        llm_out = call_llm_polish(
+            f"Rewrite this news headline into ONE complete, factual, concise English sentence under {max_len} characters without inventing facts:\nTitle: {raw}\nContext: {(summary or '')[:200]}"
+        )
+        if llm_out and len(llm_out) <= max_len + 6 and not is_incomplete_text(llm_out):
+            return llm_out.strip().strip('"')
 
     # Prefer full headline if clause after colon is too short (avoid "We won't be there" stub!)
     for sep in (": ", "; ", " — ", " - "):
@@ -579,10 +567,13 @@ def translate_en_to_hi(text):
     if not t:
         return ""
     llm_hi = call_llm_polish(
-        f"Translate into natural conversational Hinglish/Hindi for a crisp 45-second YouTube Short presenter (keep technical English terms like AI, PDF, RBI, FII, Nifty; no filler, no invented facts, end with ।):\n{t}"
+        f"Translate ONLY this exact sentence into concise Hindi/Hinglish (1 short sentence, maximum 22 words, keep English acronyms like AI/RBI/FII/PDF, no greetings, no extra facts or numbers, end with ।):\n{t}"
     )
+    max_words = max(26, int(len(t.split()) * 2.0) + 6)
     if llm_hi and any("\u0900" <= ch <= "\u097F" for ch in llm_hi):
-        return llm_hi.strip()
+        clean_hi = re.sub(r"\s+", " ", llm_hi).strip()
+        if len(clean_hi.split()) <= max_words and len(clean_hi) <= 240:
+            return clean_hi
     try:
         q = urllib.parse.quote(t)
         url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q={q}"
@@ -753,31 +744,42 @@ def extract_verified_metric(text):
     return m.group(1).strip() if m else None
 
 
-def select_focused_stories(feeds, category_label, used_set, already_chosen, count=2, history_data=None):
+def select_focused_stories(feeds, category_label, used_set, already_chosen, count=2, history_data=None, planning_stats=None):
     """Select 1 primary story (or up to 2 related verified stories) for deep 35-55s Shorts."""
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     pool = []
     for _, url in feeds:
         pool.extend(fetch_rss_items(url, category_label))
 
+    reasons = {}
+    def _rej(reason):
+        reasons[reason] = reasons.get(reason, 0) + 1
+
     scored = []
     for item in pool:
         if item["title"] in used_set or f"FP::{item['fingerprint']}" in used_set:
+            _rej("duplicate_used_set")
             continue
         if history_data and is_duplicate_in_history(item, history_data):
+            _rej("duplicate_history")
             continue
         if any(is_similar_story(item["title"], prev["title"]) for prev in already_chosen):
+            _rej("duplicate_cross_slot")
             continue
         if score_candidate(item, pool, now_utc) > 0:
             scored.append(item)
+        else:
+            _rej("filtered_low_score_or_old")
 
     scored.sort(key=lambda x: x["editorial_score"], reverse=True)
     chosen = []
-    for cand in scored:
+    for cand in scored[:18]:
         if any(is_similar_story(cand["title"], c["title"]) for c in chosen + already_chosen):
+            _rej("duplicate_in_slot")
             continue
-        rewritten = rewrite_complete_headline(cand["title"], cand.get("summary", ""), max_len=74)
+        rewritten = rewrite_complete_headline(cand["title"], cand.get("summary", ""), max_len=74, allow_llm=False)
         if is_incomplete_text(rewritten) or rewritten.lower() in ("india news", "world news", "latest news", "business news"):
+            _rej("incomplete_headline")
             continue
         # Verify real evidence before accepting into slot (do not feed rewritten claim as circular fallback)
         ev = extract_article_evidence(cand.get("link", ""), cand.get("summary", ""))
@@ -789,6 +791,7 @@ def select_focused_stories(feeds, category_label, used_set, already_chosen, coun
             high_impact=high_impact,
         )
         if claim_rec["status"] in ("UNSUPPORTED", "CONTRADICTED", "SOURCE_UNAVAILABLE", "EXTRACTION_FAILED"):
+            _rej(f"claim_{claim_rec['status'].lower()}")
             continue
         cand["_evidence"] = ev
         cand["_claim_record"] = claim_rec
@@ -798,6 +801,15 @@ def select_focused_stories(feeds, category_label, used_set, already_chosen, coun
         used_set.add(f"FP::{cand['fingerprint']}")
         if len(chosen) >= count:
             break
+
+    if isinstance(planning_stats, dict):
+        planning_stats.update({
+            "candidate_count": len(pool),
+            "verified_count": len(chosen),
+            "rejected_count": max(0, len(pool) - len(chosen)),
+            "rejection_reasons": reasons,
+            "selected_stories": [c.get("_rewritten") or c.get("title", "") for c in chosen],
+        })
     return chosen
 
 
@@ -972,8 +984,12 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
     if len(stories) > 1:
         st2 = stories[1]
         en2 = st2.get("_rewritten") or rewrite_complete_headline(st2["title"], "", max_len=74)
-        ev2 = (st2.get("_claim_record") or {}).get("supporting_evidence") or ""
-        en2_full = f"{en2}. {ev2}".strip() if ev2 and ev2.lower() != en2.lower() else en2
+        ev2_raw = (st2.get("_claim_record") or {}).get("supporting_evidence") or ""
+        ev2 = smart_trim(ev2_raw, 140) if ev2_raw else ""
+        if ev2 and not is_incomplete_text(ev2) and ev2.lower() != en2.lower():
+            en2_full = f"{en2.rstrip('.')}." + f" {ev2}"
+        else:
+            en2_full = en2
         hi2 = translate_en_to_hi(en2_full) + " इस पर आपकी क्या राय है, कमेंट में बताएं।"
         phrases.append({"hi": hi2, "en": en2_full, "en_segments": make_caption_chunks(en2_full, 3, 6), "scene": 2, "source_url": source_urls[-1] if source_urls else ""})
         scenes.append(pick_semantic_scene(st2, 2, cat_label, date_str, mode="WHY"))
@@ -1001,3 +1017,92 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
             phrases[1] = {"hi": hi1_short, "en": ctx1_short, "en_segments": make_caption_chunks(ctx1_short, 3, 6), "scene": 1, "source_url": source_urls[0] if source_urls else ""}
 
     return phrases, scenes, source_urls, claim_verifications, hook_info["all_hooks"]
+
+
+def spec_content_hash(spec):
+    """Stable SHA-256 hash of rendered textual content to prevent identical failed retries."""
+    import hashlib
+    payload = json.dumps({
+        "yt_title": spec.get("yt_title", ""),
+        "phrases": [{"en": p.get("en", ""), "hi": p.get("hi", ""), "en_segments": p.get("en_segments", [])} for p in spec.get("phrases", [])],
+        "scenes": spec.get("scenes", []),
+    }, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _repair_sentence_from_evidence(bad_text, claim_verifications, story_titles_raw, idx):
+    """Repair a truncated/dangling English sentence using verified claims without inventing facts."""
+    txt = re.sub(r"\s+", " ", (bad_text or "")).strip()
+    # 1. Keep complete leading sentence(s) if trailing fragment is broken
+    parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", txt) if s.strip()]
+    complete_parts = [s for s in parts if not is_incomplete_text(s)]
+    if complete_parts:
+        candidate = " ".join(complete_parts)
+        if not is_incomplete_text(candidate):
+            return candidate
+    # 2. Trim dangling words cleanly
+    trimmed = smart_trim(txt, max(36, len(txt) - 4))
+    if trimmed and not is_incomplete_text(trimmed):
+        return trimmed if trimmed.endswith((".", "!", "?")) else f"{trimmed}."
+    # 3. Fall back to verified claim / story headline
+    claims = claim_verifications or []
+    titles = story_titles_raw or []
+    cand_pool = []
+    if idx < len(claims):
+        cand_pool.append(claims[idx].get("supporting_evidence", ""))
+        cand_pool.append(claims[idx].get("claim", ""))
+    if idx < len(titles):
+        cand_pool.append(titles[idx])
+    for c in claims:
+        cand_pool.append(c.get("claim", ""))
+    for t in titles:
+        cand_pool.append(t)
+    for cand in cand_pool:
+        cleaned = smart_trim(cand or "", 140)
+        if cleaned and not is_incomplete_text(cleaned):
+            return cleaned if cleaned.endswith((".", "!", "?")) else f"{cleaned}."
+    return txt
+
+
+def validate_and_repair_episode_spec(spec, report=None):
+    """Pre-render & post-gate repair of incomplete phrases, captions, and scene headings."""
+    repaired = False
+    claims = spec.get("claim_verifications") or []
+    titles = spec.get("story_titles_raw") or []
+    phrases = spec.get("phrases") or []
+
+    # Identify specific failing phrase indices if a Quality Gate report is provided
+    failing_indices = set()
+    if report:
+        for cf in report.get("critical_failures", []):
+            for m in re.finditer(r"phrase\[(\d+)\]", str(cf)):
+                failing_indices.add(int(m.group(1)))
+
+    for idx, ph in enumerate(phrases):
+        en_txt = ph.get("en", "")
+        if idx in failing_indices or is_incomplete_text(en_txt):
+            fixed_en = _repair_sentence_from_evidence(en_txt, claims, titles, idx)
+            if fixed_en and fixed_en != en_txt and not is_incomplete_text(fixed_en):
+                ph["en"] = fixed_en
+                ph["en_segments"] = make_caption_chunks(fixed_en, 3, 6)
+                hi_new = translate_en_to_hi(fixed_en)
+                if idx == len(phrases) - 1 and "कमेंट में बताएं" not in hi_new:
+                    hi_new = hi_new.rstrip("।.") + "। इस पर आपकी क्या राय है, कमेंट में बताएं।"
+                elif not hi_new.endswith(("।", ".", "!", "?")):
+                    hi_new += "।"
+                ph["hi"] = hi_new
+                repaired = True
+
+    for s_idx, sc in enumerate(spec.get("scenes") or []):
+        hd = sc.get("heading", "")
+        if hd and is_incomplete_text(hd):
+            fixed_hd = _repair_sentence_from_evidence(hd, claims, titles, min(s_idx, max(0, len(titles) - 1)))
+            if fixed_hd and not is_incomplete_text(fixed_hd):
+                sc["heading"] = smart_trim(fixed_hd, 56)
+                repaired = True
+        top_t = sc.get("top_text", "")
+        if top_t and is_incomplete_text(top_t):
+            sc["top_text"] = smart_trim(top_t, 92)
+            repaired = True
+
+    return repaired

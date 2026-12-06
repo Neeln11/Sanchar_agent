@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-05T18:15:59.607328",
+  "generated_at": "2026-12-06T15:49:11.963796",
   "reports": [
     {
-      "id": "DAILY_20261205_01_INTL_TOP5",
+      "id": "DAILY_20261206_01_INTL_TOP5",
       "passed": true,
-      "score": 94,
+      "score": 91,
       "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
       "pillars": {
         "factual_accuracy_evidence": {
           "score": 21,
           "max": 25,
+          "deterministic": true,
           "status": "PASSED",
           "measurement": "2 claims, 2 sources"
         },
         "editorial_originality_storytelling": {
-          "score": 20,
+          "score": 17,
           "max": 20,
-          "status": "PASSED",
+          "deterministic_pts": 15,
+          "llm_pts": 2,
+          "llm_review": "EVALUATED",
           "story_count": 2
         },
         "opening_hook_engagement": {
@@ -24,23 +29,29 @@
           "max": 15,
           "subjective": true,
           "predicts_viral": false,
-          "llm_review": "NOT_EVALUATED"
+          "deterministic_pts": 10,
+          "llm_pts": 3,
+          "llm_review": "EVALUATED"
         },
         "visual_clarity_semantic": {
           "score": 20,
           "max": 20,
+          "deterministic": true,
           "status": "PASSED",
           "measurement": "3 scenes measured"
         },
         "audio_and_captions": {
           "score": 10,
           "max": 10,
-          "status": "PASSED",
-          "measurement": "-14.6 LUFS, 16 SRT cues"
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.8 LUFS, 15 SRT cues"
         },
         "metadata_and_technical": {
           "score": 10,
           "max": 10,
+          "deterministic": true,
           "status": "PASSED",
           "measurement": "1080x1920@30.0fps"
         }
@@ -53,189 +64,351 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 38.83,
+        "duration": 30.13,
+        "lufs": -14.8,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.98,
+        "transcript": "ka you ne e update dee ka? Luckbach 10-10日 Rogi one Bhutne ke gathya dharth ke liye asli asar dhar upaay bataayi. Luckbach 10-10日 Rogi one badee wishlashan paya geya ke guthne ke bris. Jal adhara therepi and viyam subse asha jana gharoshadee upchar hai. Hes bola kehta hai ki vahasit wakirakshake liye Rajne teq abyan shuru kar raha hai le khin ne ta ne takrav nehi. This par apti kya rai hai, komment me batae.",
+        "segment_count": 11,
+        "expected_numbers": [
+          "000",
+          "10"
+        ],
+        "matched_numbers": [
+          "10"
+        ],
+        "missing_numbers": [
+          "000"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.2,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 9.58
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "editorial_pts": 2,
+        "hook_pts": 3,
+        "hook_engagement_0_5": 3,
+        "editorial_originality_0_5": 2,
+        "storytelling_0_5": 1,
+        "factual_consistency_0_5": 3,
+        "weaknesses": [
+          "Irrelevant content about Hezbollah disrupts the focus on knee arthritis",
+          "Disjointed narrative structure with abrupt topic shift",
+          "Repeated and inconsistent visual cue labels (WHY_IT_MATTERS duplicated)",
+          "Potential confusion for viewers due to mixed languages and unrelated topics"
+        ],
+        "supporting_reasoning": "The hook and first two captions are engaging and relevant to knee arthritis, supported by a credible source (ScienceDaily). However, the sudden insertion of a Hezbollah-related statement breaks the narrative flow and misaligns with the video’s title and primary topic. This creates confusion and reduces overall engagement. The storytelling is weak because the video jumps between unrelated subjects without a clear transition or purpose. Editorial originality is limited as the content simply rehashes known information without adding unique insight. Factual consistency is partially maintained for each claim individually, but the combination of two unrelated claims in one short undermines the overall factual coherence of the piece.",
+        "issue": "Irrelevant content about Hezbollah disrupts the focus on knee arthritis; Disjointed narrative structure with abrupt topic shift"
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ]
+    },
+    {
+      "id": "DAILY_20261206_02_INDIA_TOP5_1",
+      "passed": true,
+      "score": 89,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 21,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "2 claims, 2 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 16,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 1,
+          "llm_review": "EVALUATED",
+          "story_count": 2
+        },
+        "opening_hook_engagement": {
+          "score": 12,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 2,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "3 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.7 LUFS, 14 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 27.23,
+        "lufs": -14.7,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.99,
+        "transcript": "kya apne, ya update, dekha? Shradha valkar hattya mamla New Delhi Coat, Natihar Jail kriport Svkar ki Which means Shradhar OP Aftab Amin Puna vala surakshah kali kadam uthayi. GMC Naysola Sarkilomi 200 Baan ve Guzpet Saff ki Chodhaar 10-157-8 km s. And footpath Puna Prap. This parab ki kya rai hai, gamend me bata hai.",
+        "segment_count": 8,
+        "expected_numbers": [
+          "14.78",
+          "16",
+          "292"
+        ],
+        "matched_numbers": [],
+        "missing_numbers": [
+          "14.78",
+          "16",
+          "292"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.08,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 4.36
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "editorial_pts": 1,
+        "hook_pts": 2,
+        "hook_engagement_0_5": 2,
+        "editorial_originality_0_5": 1,
+        "storytelling_0_5": 1,
+        "factual_consistency_0_5": 0,
+        "weaknesses": [
+          "Title and hook reference Shraddha Walkar murder case but captions and scenes shift abruptly to CMC encroachment story, creating a disjointed narrative.",
+          "Captions are partially garbled and poorly translated, leading to confusion about the actual facts being presented.",
+          "Supporting evidence cited from The Hindu does not match the claims made in the captions; the evidence text is incomplete and unrelated to the murder case claim.",
+          "The video lacks a clear, cohesive storyline or logical progression, making it difficult for viewers to follow.",
+          "The hook does not effectively tease the content that follows, reducing viewer engagement potential."
+        ],
+        "supporting_reasoning": "The short attempts to cover two unrelated news items—Shraddha Walkar murder case and CMC encroachment clearance—without a clear transition or explanation. The captions contain mistranslations and incomplete sentences, which undermine credibility. The supporting evidence references The Hindu but the quoted evidence does not substantiate the claims about the murder case or the encroachment clearance. Consequently, factual consistency is zero. The hook is weak because it promises an update on a murder case but the content diverges. Editorial originality is low as the video merely repeats news headlines without adding analysis or unique perspective. Storytelling is poor due to lack of narrative structure. Overall, the short fails to meet quality standards for a coherent, factually accurate YouTube Shorts editorial.",
+        "issue": "Title and hook reference Shraddha Walkar murder case but captions and scenes shift abruptly to CMC encroachment story, creating a disjointed narrative.; Captions are partially garbled and poorly translated, leading to confusion about the actual facts being presented."
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ]
+    },
+    {
+      "id": "DAILY_20261206_03_INDIA_TOP5_2",
+      "passed": true,
+      "score": 95,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 25,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "2 claims, 2 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 17,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 2,
+          "llm_review": "EVALUATED",
+          "story_count": 2
+        },
+        "opening_hook_engagement": {
+          "score": 13,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 3,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "3 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.6 LUFS, 16 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 33.67,
         "lufs": -14.6,
         "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
         "sampled_count": 8
       },
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.97,
+        "transcript": "Kya, you ne he update, dekha. 7 IPOs, agle hafta primeari market, jai nghe 6-8 rupee Karot Jutani. Ne Delhi 7 Company, Incred Houldings and Veritas Finance eh. Agle hafta IPO launch Karahi. 6-8 Karot Jutani. RBI ne repo dar 5-6 points on the basis points. Kha ne, RBI khe MPC ne shukravar 4-4-12-12-Bis per bada Prabhaavdala. Espar apki ka rai hai, khamend me bata hai.",
+        "segment_count": 10,
+        "expected_numbers": [
+          "000",
+          "2026",
+          "4",
+          "50",
+          "6"
+        ],
+        "matched_numbers": [
+          "4",
+          "6"
+        ],
+        "missing_numbers": [
+          "000",
+          "2026",
+          "50"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.08,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 3.15
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "editorial_pts": 2,
+        "hook_pts": 3,
+        "hook_engagement_0_5": 3,
+        "editorial_originality_0_5": 2,
+        "storytelling_0_5": 2,
+        "factual_consistency_0_5": 3,
+        "weaknesses": [
+          "Hook is generic and lacks a compelling hook beyond a simple question; captions are repetitive and do not add new information; the video mixes two unrelated topics (IPOs and RBI repo rate) without clear linkage; no direct source citations or URLs are provided to verify claims; lack of specific company details or dates reduces credibility; no clear call‑to‑action or audience engagement strategy; captions are not fully translated or formatted consistently; no visual storytelling elements beyond static cards; no evidence of fact‑checking beyond paraphrased statements."
+        ],
+        "supporting_reasoning": "The hook asks a question in Hindi and repeats the English headline, which may engage bilingual viewers but is not particularly striking. The captions largely repeat the hook and add minimal new context, failing to build a narrative arc. The visual scenes are limited to static cards that restate the headline and a generic ‘why it matters’ point about RBI repo rate, which is unrelated to the IPOs and thus weakens the overall story. The factual claims about seven IPOs raising ₹6,000 crore and the RBI repo rate hike are plausible but are only supported by paraphrased statements rather than direct quotes or links to The Hindu articles, making verification difficult. The lack of specific company names, dates, and a clear connection between the RBI rate and the IPO activity reduces the video's informational value. Overall, the video demonstrates moderate factual consistency but suffers from weak editorial originality, storytelling, and engagement.",
+        "issue": "Hook is generic and lacks a compelling hook beyond a simple question; captions are repetitive and do not add new information; the video mixes two unrelated topics (IPOs and RBI repo rate) without clear linkage; no direct source citations or URLs are provided to verify claims; lack of specific company details or dates reduces credibility; no clear call‑to‑action or audience engagement strategy; captions are not fully translated or formatted consistently; no visual storytelling elements beyond static cards; no evidence of fact‑checking beyond paraphrased statements."
+      },
       "critical_failures": [],
-      "weaknesses": [
-        "Single-source claims only (no cross-source corroboration)",
-        "External LLM semantic review NOT_EVALUATED"
-      ]
+      "weaknesses": []
     },
     {
-      "id": "DAILY_20261205_02_INDIA_TOP5_1",
+      "id": "DAILY_20261206_04_FREE_AI_TOOL",
       "passed": true,
-      "score": 94,
+      "score": 92,
       "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
       "pillars": {
         "factual_accuracy_evidence": {
           "score": 21,
           "max": 25,
-          "status": "PASSED",
-          "measurement": "2 claims, 2 sources"
-        },
-        "editorial_originality_storytelling": {
-          "score": 20,
-          "max": 20,
-          "status": "PASSED",
-          "story_count": 2
-        },
-        "opening_hook_engagement": {
-          "score": 13,
-          "max": 15,
-          "subjective": true,
-          "predicts_viral": false,
-          "llm_review": "NOT_EVALUATED"
-        },
-        "visual_clarity_semantic": {
-          "score": 20,
-          "max": 20,
-          "status": "PASSED",
-          "measurement": "3 scenes measured"
-        },
-        "audio_and_captions": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "-14.5 LUFS, 19 SRT cues"
-        },
-        "metadata_and_technical": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps"
-        }
-      },
-      "technical": {
-        "ok": true,
-        "width": 1080,
-        "height": 1920,
-        "fps": 30.0,
-        "vcodec": "h264",
-        "acodec": "aac",
-        "sr": 48000,
-        "duration": 61.6,
-        "lufs": -14.5,
-        "true_peak": -0.9,
-        "black_frames": 0,
-        "frozen": false,
-        "sampled_count": 8
-      },
-      "critical_failures": [],
-      "weaknesses": [
-        "Single-source claims only (no cross-source corroboration)",
-        "External LLM semantic review NOT_EVALUATED"
-      ]
-    },
-    {
-      "id": "DAILY_20261205_03_INDIA_TOP5_2",
-      "passed": true,
-      "score": 94,
-      "threshold": 85,
-      "pillars": {
-        "factual_accuracy_evidence": {
-          "score": 21,
-          "max": 25,
-          "status": "PASSED",
-          "measurement": "2 claims, 2 sources"
-        },
-        "editorial_originality_storytelling": {
-          "score": 20,
-          "max": 20,
-          "status": "PASSED",
-          "story_count": 2
-        },
-        "opening_hook_engagement": {
-          "score": 13,
-          "max": 15,
-          "subjective": true,
-          "predicts_viral": false,
-          "llm_review": "NOT_EVALUATED"
-        },
-        "visual_clarity_semantic": {
-          "score": 20,
-          "max": 20,
-          "status": "PASSED",
-          "measurement": "3 scenes measured"
-        },
-        "audio_and_captions": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "-14.7 LUFS, 11 SRT cues"
-        },
-        "metadata_and_technical": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps"
-        }
-      },
-      "technical": {
-        "ok": true,
-        "width": 1080,
-        "height": 1920,
-        "fps": 30.0,
-        "vcodec": "h264",
-        "acodec": "aac",
-        "sr": 48000,
-        "duration": 33.03,
-        "lufs": -14.7,
-        "true_peak": -1.0,
-        "black_frames": 0,
-        "frozen": false,
-        "sampled_count": 8
-      },
-      "critical_failures": [],
-      "weaknesses": [
-        "Single-source claims only (no cross-source corroboration)",
-        "External LLM semantic review NOT_EVALUATED"
-      ]
-    },
-    {
-      "id": "DAILY_20261205_04_FREE_AI_TOOL",
-      "passed": true,
-      "score": 94,
-      "threshold": 85,
-      "pillars": {
-        "factual_accuracy_evidence": {
-          "score": 21,
-          "max": 25,
+          "deterministic": true,
           "status": "PASSED",
           "measurement": "1 claims, 1 sources"
         },
         "editorial_originality_storytelling": {
-          "score": 20,
+          "score": 17,
           "max": 20,
-          "status": "PASSED",
+          "deterministic_pts": 15,
+          "llm_pts": 2,
+          "llm_review": "EVALUATED",
           "story_count": 1
         },
         "opening_hook_engagement": {
-          "score": 13,
+          "score": 14,
           "max": 15,
           "subjective": true,
           "predicts_viral": false,
-          "llm_review": "NOT_EVALUATED"
+          "deterministic_pts": 10,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED"
         },
         "visual_clarity_semantic": {
           "score": 20,
           "max": 20,
+          "deterministic": true,
           "status": "PASSED",
           "measurement": "4 scenes measured"
         },
         "audio_and_captions": {
           "score": 10,
           "max": 10,
-          "status": "PASSED",
-          "measurement": "-14.7 LUFS, 11 SRT cues"
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.6 LUFS, 10 SRT cues"
         },
         "metadata_and_technical": {
           "score": 10,
           "max": 10,
+          "deterministic": true,
           "status": "PASSED",
           "measurement": "1080x1920@30.0fps"
         }
@@ -248,17 +421,52 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 30.6,
-        "lufs": -14.7,
-        "true_peak": -1.0,
+        "duration": 29.67,
+        "lufs": -14.6,
+        "true_peak": -0.9,
         "black_frames": 0,
         "frozen": false,
         "sampled_count": 8
       },
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.99,
+        "transcript": "KSAOKO appna coding project for 3 and 3 AI API Grow Cloud Deke Console.Grow.com for 3 API and Lama Vavispar Models is very cum latency made test Free plan is Shamil Daily token RPM CapSone Free TIA Pay TIA for Production scale and its account is known for its free development or you will automatically automatically Comment May batai.",
+        "segment_count": 14,
+        "expected_numbers": [],
+        "matched_numbers": [],
+        "missing_numbers": [],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.02,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 5.99
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "editorial_pts": 2,
+        "hook_pts": 4,
+        "hook_engagement_0_5": 4,
+        "editorial_originality_0_5": 3,
+        "storytelling_0_5": 2,
+        "factual_consistency_0_5": 4,
+        "weaknesses": [
+          "Hook is bilingual but lacks a punchy, memorable phrase that could boost click‑through",
+          "The video relies heavily on text captions without visual demonstrations of the API in action",
+          "Storyline is a simple list of facts; no narrative arc or personal anecdote to keep viewers engaged",
+          "Limited comparison to competitors or deeper explanation of token/RPM limits reduces perceived value"
+        ],
+        "supporting_reasoning": "The hook directly addresses a common pain point (free, fast AI API) and uses bilingual text to broaden reach, earning a 4/5 for engagement. Editorial originality is moderate (3/5) because the content follows a standard “tool breakdown” format without unique framing. Storytelling is minimal (2/5) due to the absence of a narrative or personal touch. Factual consistency is high (4/5) as the stated free tier limits align with Groq’s official documentation. Weaknesses include a generic hook, lack of visual API demos, a flat list structure, and no competitive context, which could be improved to enhance viewer retention and value perception.",
+        "issue": "Hook is bilingual but lacks a punchy, memorable phrase that could boost click‑through; The video relies heavily on text captions without visual demonstrations of the API in action"
+      },
       "critical_failures": [],
       "weaknesses": [
-        "Single-source claims only (no cross-source corroboration)",
-        "External LLM semantic review NOT_EVALUATED"
+        "Single-source claims only (no cross-source corroboration)"
       ]
     }
   ]

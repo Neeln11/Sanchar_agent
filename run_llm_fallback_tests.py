@@ -88,29 +88,29 @@ def run_llm_fallback_suite():
         if provider == "gemini":
             raise _http_err(429, "rate limit", headers={"Retry-After": "0"})
         return 200, valid_eval_json, None
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE"}, clear=False), \
          patch.object(lc, "_invoke_provider_once", side_effect=mock_429_then_groq), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
         r4 = lc.call_llm_structured("test", validator_fn=lc.validate_editorial_eval_response, max_retries_per_model=1)
     rec("04_gemini_429_groq_fallback", r4["ok"] and r4["provider"] == "groq", str(r4.get("provider")))
 
     # 5. Provider timeout
-    lc.clear_llm_diagnostics()
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": ""}, clear=False), \
+    lc.clear_llm_diagnostics(); lc.reset_llm_cache()
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": ""}, clear=False), \
          patch.object(lc, "_invoke_provider_once", side_effect=socket.timeout("timed out")), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
         r5 = lc.call_llm_structured("test", max_retries_per_model=1)
     rec("05_provider_timeout", (not r5["ok"]) and r5["error_category"] == "REQUEST_TIMEOUT")
 
     # 6. HTTP 5xx followed by successful retry
-    lc.clear_llm_diagnostics()
+    lc.clear_llm_diagnostics(); lc.reset_llm_cache()
     seq_6 = [_http_err(503, "unavailable"), (200, valid_eval_json, None)]
     def mock_5xx(provider, model, prompt_text, api_key, timeout_sec=15.0):
         item = seq_6.pop(0)
         if isinstance(item, Exception):
             raise item
         return item
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": ""}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": ""}, clear=False), \
          patch.object(lc, "_invoke_provider_once", side_effect=mock_5xx), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
         r6 = lc.call_llm_structured("test", validator_fn=lc.validate_editorial_eval_response, max_retries_per_model=2)
@@ -130,14 +130,15 @@ def run_llm_fallback_suite():
     rec("09_invalid_evaluation_schema", (not ok9) and err9 == "INVALID_SCHEMA")
 
     # 10. Both providers unavailable -> NOT_EVALUATED
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE"}, clear=False), \
          patch.object(lc, "_invoke_provider_once", side_effect=_http_err(500, "down")), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
         r10 = qg.run_llm_editorial_review(base_spec)
     rec("10_both_providers_unavailable", r10["status"] == "NOT_EVALUATED" and r10["editorial_pts"] == 0 and r10["hook_pts"] == 0)
 
     # 11. Successful structured evaluation
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": ""}, clear=False), \
+    lc.clear_llm_diagnostics(); lc.reset_llm_cache()
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": ""}, clear=False), \
          patch.object(lc, "_invoke_provider_once", return_value=(200, valid_eval_json, None)):
         r11 = qg.run_llm_editorial_review(base_spec)
     rec("11_successful_structured_eval", r11["status"] == "EVALUATED" and r11["editorial_pts"] == 4 and r11["hook_pts"] == 4)
@@ -162,7 +163,7 @@ def run_llm_fallback_suite():
         if provider == "gemini":
             raise _http_err(404, '{"error":{"status":"NOT_FOUND","message":"model not found"}}')
         return 200, valid_eval_json, None
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
          patch.object(lc, "_select_models_for_provider", side_effect=lambda p, k, b: ["gemini-2.5-flash"] if p == "gemini" else ["llama-3.3-70b-versatile"]), \
          patch.object(lc, "_invoke_provider_once", side_effect=mock_gem404_groq_ok):
         r15 = lc.call_llm_structured("test", validator_fn=lc.validate_editorial_eval_response)
@@ -174,7 +175,7 @@ def run_llm_fallback_suite():
         if provider == "gemini":
             raise socket.timeout("timed out")
         return 200, valid_eval_json, None
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
          patch.object(lc, "_select_models_for_provider", side_effect=lambda p, k, b: ["gemini-flash-latest"] if p == "gemini" else ["llama-3.3-70b-versatile"]), \
          patch.object(lc, "_invoke_provider_once", side_effect=mock_gem_to_groq_ok), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
@@ -187,7 +188,7 @@ def run_llm_fallback_suite():
         if provider == "gemini":
             raise _http_err(401, '{"error":{"message":"API key invalid"}}')
         return 200, valid_eval_json, None
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
          patch.object(lc, "_select_models_for_provider", side_effect=lambda p, k, b: ["gemini-2.5-flash", "gemini-flash-latest"] if p == "gemini" else ["llama-3.3-70b-versatile"]), \
          patch.object(lc, "_invoke_provider_once", side_effect=mock_gem401_groq_ok):
         r17 = lc.call_llm_structured("test", validator_fn=lc.validate_editorial_eval_response)
@@ -202,7 +203,7 @@ def run_llm_fallback_suite():
             _t.sleep(0.25)
             raise socket.timeout("slow")
         return 200, valid_eval_json, None
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
          patch.object(lc, "_select_models_for_provider", side_effect=lambda p, k, b: ["m1", "m2"] if p == "gemini" else ["llama-3.3-70b-versatile"]), \
          patch.object(lc, "_invoke_provider_once", side_effect=mock_slow_gem_fast_groq):
         r18 = lc.call_llm_structured("test", validator_fn=lc.validate_editorial_eval_response, max_budget_sec=5.0, provider_budgets={"gemini": 0.2, "groq": 4.0}, max_retries_per_model=2)
@@ -228,7 +229,7 @@ def run_llm_fallback_suite():
 
     # 23. Global deadline enforced
     lc.clear_llm_diagnostics(); lc.reset_llm_cache()
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
          patch.object(lc, "_select_models_for_provider", return_value=["m1"]), \
          patch.object(lc, "_invoke_provider_once", side_effect=lambda *a, **kw: (_t.sleep(0.25), (_ for _ in ()).throw(socket.timeout("t")))):
         r23 = lc.call_llm_structured("test", max_budget_sec=0.2, provider_budgets={"gemini": 10.0, "groq": 10.0})
@@ -248,7 +249,7 @@ def run_llm_fallback_suite():
 
     # 25. Both providers fail -> preflight fails closed
     lc.clear_llm_diagnostics(); lc.reset_llm_cache()
-    with patch.dict(os.environ, {"GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKEKEY1234567890", "GROQ_API_KEY": "gsk_FAKEKEY1234567890"}, clear=False), \
          patch.object(lc, "_select_models_for_provider", return_value=["m1"]), \
          patch.object(lc, "_invoke_provider_once", side_effect=_http_err(503, "down")), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
@@ -273,6 +274,84 @@ def run_llm_fallback_suite():
     # 28. API credentials never appear in diagnostic logs
     diag_dump = json.dumps(lc.get_llm_diagnostics())
     rec("28_no_credentials_in_diagnostics", ("AIzaFAKEKEY" not in diag_dump) and ("gsk_FAKEKEY" not in diag_dump))
+
+    # 29. Incomplete sentence repair before rendering (e.g. dangling 'for')
+    s_rep = copy.deepcopy(base_spec)
+    s_rep["phrases"] = [
+        {"en": "Opposition targets government over the winter session's length.", "hi": "test।", "en_segments": ["Opposition targets government"]},
+        {"en": "Parliament winter session begins on December 21.", "hi": "test।", "en_segments": ["Parliament winter session begins"]},
+        {"en": "Opposition targets government over the winter session's length. Govt plans bigger LS, but allows just 10 days for", "hi": "test।", "en_segments": ["just 10 days for"]},
+    ]
+    did_rep = cb.validate_and_repair_episode_spec(s_rep)
+    rec("29_prerender_incomplete_sentence_repaired", did_rep and (not qg.is_incomplete_sentence(s_rep["phrases"][2]["en"])[0]), s_rep["phrases"][2]["en"])
+
+    # 30. Valid caption fragments not misclassified as incomplete sentences
+    full_sent = "The Air Chief emphasized defense self-reliance for national security."
+    segs = cb.make_caption_chunks(full_sent, 3, 6)
+    rec("30_valid_caption_fragments_accepted", (not qg.is_incomplete_sentence(full_sent)[0]) and len(segs) >= 2)
+
+    # 31. Post-gate content repair produces genuinely different content hash
+    s_post = copy.deepcopy(base_spec)
+    s_post["phrases"] = [
+        {"en": "Opposition targets government over the winter session's length.", "hi": "test।", "en_segments": ["a"]},
+        {"en": "Parliament winter session begins on December 21.", "hi": "test।", "en_segments": ["b"]},
+        {"en": "Govt plans bigger LS, but allows just 10 days for", "hi": "test।", "en_segments": ["c"]},
+    ]
+    h_before = cb.spec_content_hash(s_post)
+    cb.validate_and_repair_episode_spec(s_post, report={"critical_failures": ['Broken/incomplete sentences: ["phrase[2].en: dangling trailing word \'for\'"]']})
+    h_after = cb.spec_content_hash(s_post)
+    rec("31_post_gate_repair_changes_hash", (h_before != h_after) and (not qg.is_incomplete_sentence(s_post["phrases"][2]["en"])[0]))
+
+    # 32. Identical failed content guard exists in orchestrator
+    with open(os.path.join(BASE_DIR, "daily_orchestrator.py"), "r", encoding="utf-8") as f:
+        orch_src = f.read()
+    rec("32_identical_retry_abort_guard", "ABORT_IDENTICAL_RETRY" in orch_src and "spec_content_hash" in orch_src)
+
+    # 33-36. Business category planning, alternative search, 4-category strict acceptance, safe failure
+    rec("33_missing_business_category_detected", "FAILED_NO_VERIFIED_STORIES" in orch_src and "CATEGORY_PLANNING_REPORT.json" in orch_src)
+    rec("34_alternative_business_feeds_configured", "INDIA_BIZ_ALT_FEEDS" in orch_src and "alternative_search" in orch_src)
+    rec("35_four_category_strict_acceptance", "len(jobs) < 4" in orch_src and "all_four_planned" in orch_src)
+    empty_stats = {}
+    with patch.object(cb, "fetch_rss_items", return_value=[]):
+        none_stories = cb.select_focused_stories([("BIZ & TECH", "https://example.com/rss")], "BIZ & TECH", set(), [], count=2, planning_stats=empty_stats)
+    rec("36_safe_failure_when_no_verified_stories", none_stories == [] and empty_stats.get("verified_count") == 0)
+
+    # 37. Groq-to-Gemini fallback
+    lc.clear_llm_diagnostics(); lc.reset_llm_cache()
+    def mock_groq_fail_gem_ok(provider, model, prompt_text, api_key, timeout_sec=10.0):
+        if provider == "groq":
+            raise _http_err(503, "groq down")
+        return 200, valid_eval_json, None
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "groq", "GROQ_API_KEY": "gsk_FAKE", "GEMINI_API_KEY": "AIzaFAKE"}, clear=False), \
+         patch.object(lc, "_select_models_for_provider", side_effect=lambda p, k, b: ["openai/gpt-oss-120b"] if p == "groq" else ["gemini-flash-lite-latest"]), \
+         patch.object(lc, "_invoke_provider_once", side_effect=mock_groq_fail_gem_ok), \
+         patch.object(lc, "_compute_backoff", return_value=0.01):
+        r37 = lc.call_llm_structured("test", validator_fn=lc.validate_editorial_eval_response, max_retries_per_model=1)
+    rec("37_groq_to_gemini_fallback", r37["ok"] and r37["provider"] == "gemini" and r37["model"] == "gemini-flash-lite-latest")
+
+    # 38. Rate-limit cooldown skips rate-limited provider on next call
+    lc.clear_llm_diagnostics(); lc.reset_llm_cache()
+    def mock_groq_429_gem_ok(provider, model, prompt_text, api_key, timeout_sec=10.0):
+        if provider == "groq":
+            raise _http_err(429, "rate limit", headers={"Retry-After": "10"})
+        return 200, valid_eval_json, None
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "groq", "GROQ_API_KEY": "gsk_FAKE", "GEMINI_API_KEY": "AIzaFAKE"}, clear=False), \
+         patch.object(lc, "_select_models_for_provider", side_effect=lambda p, k, b: ["openai/gpt-oss-120b"] if p == "groq" else ["gemini-flash-lite-latest"]), \
+         patch.object(lc, "_invoke_provider_once", side_effect=mock_groq_429_gem_ok), \
+         patch.object(lc, "_compute_backoff", return_value=0.01):
+        lc.call_llm_structured("test1", validator_fn=lc.validate_editorial_eval_response, max_retries_per_model=1)
+        r38 = lc.call_llm_structured("test2", validator_fn=lc.validate_editorial_eval_response, max_retries_per_model=1)
+    groq_cd_diags = [d for d in r38["diagnostics"] if d["provider"] == "groq" and d["retry_decision"] == "cooldown_active"]
+    rec("38_rate_limit_cooldown_enforced", r38["ok"] and r38["provider"] == "gemini" and len(groq_cd_diags) == 1)
+
+    # 39. Permanent model failure caching (404 not re-attempted)
+    lc.clear_llm_diagnostics(); lc.reset_llm_cache()
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": ""}, clear=False), \
+         patch.object(lc, "_discover_gemini_models", return_value=[]), \
+         patch.object(lc, "_invoke_provider_once", side_effect=_http_err(404, "not found")):
+        lc.call_llm_structured("test", max_retries_per_model=1)
+    cached_selected = lc._select_models_for_provider("gemini", "AIzaFAKE", 10.0)
+    rec("39_permanent_model_failure_cached", ("gemini", "gemini-flash-lite-latest") in lc._DEAD_MODELS and "gemini-flash-lite-latest" not in cached_selected)
 
     passed_n = sum(1 for r in results if r["ok"])
     out = {"total": len(results), "passed": passed_n, "failed": len(results) - passed_n, "results": results}

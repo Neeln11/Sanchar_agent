@@ -1,35 +1,55 @@
 {
-  "generated_at": "2026-12-05T18:15:59.608011",
+  "generated_at": "2026-12-06T15:49:11.964864",
   "episodes": {
-    "DAILY_20261205_01_INTL_TOP5": [
+    "DAILY_20261206_01_INTL_TOP5": [
       {
-        "claim": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
-        "original_publisher": "BBC News",
-        "canonical_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
-        "source_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
-        "pub_timestamp": "2026-12-04T23:44:49.150Z",
-        "verified_at": "2026-12-05T12:43:31.864153+00:00",
-        "supporting_evidence": "An American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescued by a US drone boat.",
-        "extraction_method": "article_container",
-        "relevance_score": 1.0,
+        "claim": "Nearly 10,000 patients reveal what really works for knee arthritis pain",
+        "original_publisher": "sciencedaily.com",
+        "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261202040559.htm",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261202040559.htm",
+        "pub_timestamp": "2026-12-05T17:50:11+00:00",
+        "verified_at": "2026-12-06T10:15:24.762621+00:00",
+        "supporting_evidence": "A large analysis of nearly 10,000 patients found that knee braces, water-based therapy, and exercise were the most promising treatments that do not involve medication.",
+        "extraction_method": "main_container",
+        "relevance_score": 0.83,
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
-        "confidence": 0.95,
+        "confidence": 0.87,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "-16 "
+          "10,000 ",
+          "10,000 "
         ]
       },
       {
-        "claim": "South Africans voted for change and some are not happy the ANC is back",
+        "claim": "Hezbollah says it is launching political campaign to defend its existence",
         "original_publisher": "BBC News",
-        "canonical_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
-        "source_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
-        "pub_timestamp": "2026-12-05T01:42:21.656Z",
-        "verified_at": "2026-12-05T12:43:32.145433+00:00",
-        "supporting_evidence": "On the streets of Gauteng, some of those who voted for the DA are disappointed that although they voted for change, the same parties remain in power.",
-        "extraction_method": "article_container",
+        "canonical_url": "https://www.bbc.co.uk/news/articles/cklyezl0e366o",
+        "source_url": "https://www.bbc.co.uk/news/articles/cklyezl0e366o",
+        "pub_timestamp": "2026-12-05T18:55:01.833Z",
+        "verified_at": "2026-12-06T10:15:25.080303+00:00",
+        "supporting_evidence": "The leader of Hezbollah has said the group is launching a political campaign to defend its existence but has no intention of confronting the Lebanese army.",
+        "extraction_method": "jsonld+article_container",
+        "relevance_score": 1.17,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.96,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      }
+    ],
+    "DAILY_20261206_02_INDIA_TOP5_1": [
+      {
+        "claim": "Shraddha Walkar murder case",
+        "original_publisher": "The Hindu",
+        "canonical_url": "https://www.thehindu.com/news/cities/Delhi/shraddha-walkar-murder-case-delhi-court-accepts-tihar-jail-report-on-aaftab-poonawalas-security/article71783181.ece",
+        "source_url": "https://www.thehindu.com/news/cities/Delhi/shraddha-walkar-murder-case-delhi-court-accepts-tihar-jail-report-on-aaftab-poonawalas-security/article71783181.ece",
+        "pub_timestamp": "2026-12-06T11:48:06+05:30",
+        "verified_at": "2026-12-06T10:15:27.378030+00:00",
+        "supporting_evidence": "New Delh A Delhi court has accepted a report submitted by Tihar Jail authorities stating that necessary steps have been taken to ensure the safety and security of Aaftab Amin Poonawala, the accused in the Shraddha",
+        "extraction_method": "jsonld+body_paragraphs",
         "relevance_score": 1.0,
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
@@ -37,40 +57,43 @@
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
-      }
-    ],
-    "DAILY_20261205_02_INDIA_TOP5_1": [
+      },
       {
-        "claim": "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
-        "original_publisher": "The Times Of India",
-        "canonical_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
-        "source_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
-        "pub_timestamp": "2026-12-05T14:45:00+05:30",
-        "verified_at": "2026-12-05T12:43:38.114167+00:00",
-        "supporting_evidence": "All 33 Indian seafarers aboard the vessel are safe, with no injuries reported, Union minister for ports, shipping and waterways Sarbananda Sonowal said.The government is closely monitoring the situation and is in regular",
-        "extraction_method": "jsonld",
-        "relevance_score": 1.33,
+        "claim": "CMC clears 292 encroachments, reclaims 14.78 km of roads and footpaths",
+        "original_publisher": "The Hindu",
+        "canonical_url": "https://www.thehindu.com/news/national/telangana/cmc-clears-292-encroachments-reclaims-1478-km-of-roads-and-footpaths/article71782013.ece",
+        "source_url": "https://www.thehindu.com/news/national/telangana/cmc-clears-292-encroachments-reclaims-1478-km-of-roads-and-footpaths/article71782013.ece",
+        "pub_timestamp": "2026-12-06T15:27:16+05:30",
+        "verified_at": "2026-12-06T10:15:27.990973+00:00",
+        "supporting_evidence": "HYDERABAD Cyberabad Municipal Corporation (CMC) cleared 292 encroachments across its 16 circles and reclaimed 14.78 km of roads and footpaths during a special enforcement drive conducted as part of its Walk Free Weekly",
+        "extraction_method": "jsonld+body_paragraphs",
+        "relevance_score": 0.83,
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
-        "confidence": 0.96,
+        "confidence": 0.87,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "33 ",
-          "33 ",
+          "rs 292 ",
+          "14.78 ",
+          "292 ",
+          "16 ",
+          "14.78 ",
           "5",
-          "33 "
+          "2026"
         ]
-      },
+      }
+    ],
+    "DAILY_20261206_03_INDIA_TOP5_2": [
       {
-        "claim": "Small boats, big blasts: How India set Karachi Port ablaze in 1971",
-        "original_publisher": "news.google.com",
-        "canonical_url": "",
-        "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVEFUR1hoM1VOM09VSzlCaklEdTZXVi00SUxzcnY5SHc2cmMxOVVvdlFWRG8waHRJQ1JmNktQLTB6a002TDBDZTIxclhrY3J5NDlSR3JLenNLa1F5YldZaENDWlUtNFFqbEpmQ3dJZFNrSk9zbmxvUk45VVhXSzFma3BnSW1QNmZFckZWeFdWUnV4UlVvZzJtTG41Um1QZzlxZGNyNG0tdm8zcnFLVHE3TDNyMEQwSldtQWt0bDYzdS1FQklFc0JsUUY1djFYX1d10gHWAUFVX3lxTE1yWGtpWmd2ZFY4aDhjV0JCbHd4dU5sYUticzRfS282cTFIWkNmVFNNTEk2RkN5NGhJUVFKN2ViSWd1NVFEc3ktR2tsWGFWYXpPX2hRbmJEVi1GZWcteklMb0dqNFNmNGtPYlA4YlpscTM5NUFTNGg3WTNkVUlnZjIwRkhON2ExWTNDYXMxYlJSQVBNU1E2aXRjejV6TDZON2FPd040b21Rb0kyUGxEVDZZUHRkSnpMdVkzRllmdUhsQkR2aElZZExKOFVjNUdTbTYxMy0tenc?oc=5",
-        "pub_timestamp": "2026-12-05T01:00:00+00:00",
-        "verified_at": "2026-12-05T12:43:38.114431+00:00",
-        "supporting_evidence": "Small boats, big blasts: How India set Karachi Port ablaze in 1971 India Today Thousands throng RK Beach in Visakhapatnam for Navy Day ops demo The Hindu Prime Minister greets Indian Navy personnel on Navy Day NarendraMo",
-        "extraction_method": "rss_summary_only_google_redirect",
+        "claim": "Seven IPOs to hit primary market next week to raise ₹6,000 crore",
+        "original_publisher": "The Hindu",
+        "canonical_url": "https://www.thehindu.com/business/markets/seven-ipos-to-hit-primary-market-next-week-to-raise-6000-crore/article71783224.ece",
+        "source_url": "https://www.thehindu.com/business/markets/seven-ipos-to-hit-primary-market-next-week-to-raise-6000-crore/article71783224.ece",
+        "pub_timestamp": "2026-12-06T12:26:57+05:30",
+        "verified_at": "2026-12-06T10:15:34.116834+00:00",
+        "supporting_evidence": "New Delhi Seven companies, including InCred Holdings and Veritas Finance, are set to launch their initial public offerings (IPOs) next week to raise nearly 6,000 crore amid sustained fundraising activity in the primary",
+        "extraction_method": "jsonld+body_paragraphs",
         "relevance_score": 1.5,
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
@@ -78,64 +101,46 @@
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "1971 ",
-          "1971 "
-        ]
-      }
-    ],
-    "DAILY_20261205_03_INDIA_TOP5_2": [
-      {
-        "claim": "RBI raises repo rate to 6%",
-        "original_publisher": "news.google.com",
-        "canonical_url": "",
-        "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQOGRwM0M2QWw4dkI5VVdQSzI4eWVleGhDc1lyWFZwVU9Eb2FwcGNON1hNdURCRWloOVZYM2I2ZFNlNGczd1E5dVNnMUdScWhzYnNVN042S0R3bTVFNk80dUFIMXBUc3lSOVRkWE9yWWFMTmFwbFNBY2VkczFZZnN6Q0VnUE9tSjBwODdUMTZMTWpaU25oRUJ0c0VYcXZMWEhMQmt3cEpNT2lrc3UyeHVUdzlmdk94VnFtRzh5a3VDQ3JqUkV6cFVLemFvQnVxdDRxSGVQeUtVRnVMd2lXTWtncFJtb3Q4M29HZXdLWS1hWGjSAfYBQVVfeXFMT1o1X3ZTYzZZeDlBSjhReGJXVDRmMGdzSjZMR2tTMDBfbGwxd0l6VF9nQnAtY3c2aU04YkxhWFZwMFZGRGVjMEFWbDhJX2lxVzBEQ3JWUGZmU3YtdTVNV3hSSFJncWp2bHllbEdxV3RPXzdXMjcxMXZDMVl3Ui15SldHa2hjVUVkS3JwZTRvUVJXUFVJNXoyTzRBc1V4dGVoNndDV3AwT29xNlI2UjJjSkRxNGFiQkVpNHhiME4tX2dHaHVOdUgzbnRvYUNMMmtfQUdlSloteWIydy1qYTdxWklubFA1bVNGMEdSWXZVSE5DaU92RDJn?oc=5",
-        "pub_timestamp": "2026-12-05T03:56:15+00:00",
-        "verified_at": "2026-12-05T12:43:39.537491+00:00",
-        "supporting_evidence": "RBI raises repo rate to 6%, liberalises foreign investment to deepen India’s debt market ET Government",
-        "extraction_method": "rss_summary_only_google_redirect",
-        "relevance_score": 1.0,
-        "entailment": "SUPPORTS",
-        "numerical_consistency": "MATCHED",
-        "confidence": 0.95,
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "6%",
-          "6%"
+          "₹6,000 crore",
+          "6,000 crore"
         ]
       },
       {
         "claim": "RBI hikes repo rate by 50 bps to 6%",
-        "original_publisher": "news.google.com",
-        "canonical_url": "",
-        "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOOVRBQTBFd2VVZzJ3NjZBTEtQb0dXb01aRWhnVkt1bkpod3hxQmktamxCNl9qam82TUItRDBKcjVnMWJwRDlDVEk0cTBiZlZ2cWREWTZoMWhNSU82ZUx3ZjF4cTJnd2V0Sm1BUGdDaW9pSDF4VmxuTkNrQ280UzZNU1A0Y25abFUzSEFlOGRJUzg1RV9rRm5ZczJSTlVneldiTlg5ZEpLd1VpTDRTeGZyUUJVSGlIckVGMUd5RUxUbkI5blRFVTRpdkFWSDlwTjhLZmw2dzNfNW0wNkhsaFYyamZBblh3aHPSAe4BQVVfeXFMUGg0cDNWalgwQkdGYzRaNkpsRENhTlc3NElpN2d0RkZwUkhUeWdzVE1hVnQyakM4MEE2TDRFOWxaWTFVWUxoOEVhOWFoYno0OFcwWnFiNTMyZVRtWGVfb1BWSy1yNzdTaGltU1IxNW1GNmJkblljRTZWeUNoY2VjTDlPLVJHSWFRdlJaUm5JeVJrbEx6OTRxaXdQMHRiTG5DMmJIdF84QVVfSVlab1dlOEFzRURLWmY5RlVyaGNDc1pwSEYtSk1FcEhZZzRLa25ldDc5c3FfXzBwMllzRng2ZXVuMFNCem1Qdi1wUmwwZw?oc=5",
-        "pub_timestamp": "2026-12-05T07:27:19+00:00",
-        "verified_at": "2026-12-05T12:43:39.537761+00:00",
-        "supporting_evidence": "RBI hikes repo rate by 50 bps to 6%: What it means for your loans, EMIs and savings | Explained The Hindu",
-        "extraction_method": "rss_summary_only_google_redirect",
-        "relevance_score": 1.0,
+        "original_publisher": "The Hindu",
+        "canonical_url": "https://www.thehindu.com/business/Economy/rbi-hikes-repo-rate-by-50-bps-to-6-what-it-means-for-your-loans-emis-and-savings-explained/article71780200.ece",
+        "source_url": "https://www.thehindu.com/business/Economy/rbi-hikes-repo-rate-by-50-bps-to-6-what-it-means-for-your-loans-emis-and-savings-explained/article71780200.ece",
+        "pub_timestamp": "2026-12-05T12:57:19+05:30",
+        "verified_at": "2026-12-06T10:15:34.733425+00:00",
+        "supporting_evidence": "Story so far: The Reserve Bank of Indias (RBI) Monetary Policy Committee (MPC) on Friday (December 4, 2026) delivered an outsized 50-basis-point interest rate hike, taking the benchmark repo rate to 6%, its highest",
+        "extraction_method": "jsonld+body_paragraphs",
+        "relevance_score": 0.6,
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
-        "confidence": 0.95,
-        "status": "VERIFIED",
-        "corroborated_by": [],
+        "confidence": 0.75,
+        "status": "CORROBORATED",
+        "corroborated_by": [
+          "livemint.com"
+        ],
         "numerical_values": [
           "50 bps",
           "6%",
-          "50 bps",
+          "4",
+          "2026",
+          "50",
           "6%"
         ]
       }
     ],
-    "DAILY_20261205_04_FREE_AI_TOOL": [
+    "DAILY_20261206_04_FREE_AI_TOOL": [
       {
-        "claim": "Hugging Face Spaces: Yes — Free CPU Spaces & public demos (paid GPU upgrades optional) (Shared CPU/ZeroGPU quotas apply on free public demos)",
-        "original_publisher": "huggingface.co",
-        "canonical_url": "https://huggingface.co/spaces",
-        "source_url": "https://huggingface.co/spaces",
+        "claim": "Groq Cloud: Yes — Free developer tier (rate-limited tokens/requests per minute) (Daily token & RPM caps on free tier; paid tier for production scale)",
+        "original_publisher": "console.groq.com",
+        "canonical_url": "https://console.groq.com",
+        "source_url": "https://console.groq.com",
         "pub_timestamp": "2026-12-05T00:00:00+00:00",
-        "verified_at": "2026-12-05T12:43:42.985981+00:00",
-        "supporting_evidence": "Official docs check (HTTP 200; official markers: pricing, mit, api); account: Optional for public demos; free account to host",
+        "verified_at": "2026-12-06T10:16:38.700937+00:00",
+        "supporting_evidence": "Official docs check (HTTP 200; official markers: mit, api, 50); account: Free developer account",
         "extraction_method": "official_url_check",
         "relevance_score": 0.95,
         "entailment": "SUPPORTS",

@@ -1,31 +1,23 @@
 {
-  "checked_at": "2026-12-06T09:21:15Z",
-  "available": false,
-  "provider": null,
-  "model": null,
-  "error_category": "API_KEY_MISSING",
+  "checked_at": "2026-12-06T10:15:20Z",
+  "available": true,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "error_category": "OK",
   "diagnostics": [
     {
-      "provider": "gemini",
-      "model": "none",
-      "attempt": 0,
-      "http_status": null,
-      "error_category": "API_KEY_MISSING",
-      "duration_sec": 0.0,
-      "retry_decision": "no_retry_permanent",
-      "fallback_decision": "fallback_to_groq",
-      "response_validation_status": "NOT_RECEIVED"
-    },
-    {
       "provider": "groq",
-      "model": "none",
-      "attempt": 0,
-      "http_status": null,
-      "error_category": "API_KEY_MISSING",
-      "duration_sec": 0.0,
-      "retry_decision": "no_retry_permanent",
-      "fallback_decision": "exhausted",
-      "response_validation_status": "NOT_RECEIVED"
+      "model": "openai/gpt-oss-120b",
+      "attempt": 1,
+      "http_status": 200,
+      "error_category": "OK",
+      "duration_sec": 0.661,
+      "total_elapsed_sec": 0.661,
+      "remaining_global_budget_sec": 34.339,
+      "remaining_provider_budget_sec": 17.339,
+      "retry_decision": "none",
+      "fallback_transition": "none",
+      "response_validation_status": "VALID"
     }
   ]
 }

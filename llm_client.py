@@ -23,8 +23,8 @@ ERROR_CATEGORIES = {
     "CONTENT_BLOCKED",
 }
 
-DEFAULT_GEMINI_FALLBACKS = ("gemini-2.5-flash", "gemini-flash-latest")
-DEFAULT_GROQ_FALLBACKS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
+DEFAULT_GEMINI_FALLBACKS = ("gemini-flash-lite-latest", "gemini-2.5-flash-lite")
+DEFAULT_GROQ_FALLBACKS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile")
 
 GEMINI_EXCLUDED_MARKERS = (
     "tts", "image", "vision", "embedding", "aqa", "robotics",
@@ -35,12 +35,15 @@ GROQ_EXCLUDED_MARKERS = (
 )
 
 PROVIDER_BUDGET_SEC = {
-    "gemini": 12.0,
-    "groq": 20.0,
+    "gemini": 14.0,
+    "groq": 18.0,
 }
 
 _DIAGNOSTIC_HISTORY = []
 _MODEL_CACHE = {}
+_DEAD_MODELS = set()
+_PROVIDER_COOLDOWN_UNTIL = {}
+_LLM_USAGE = {"total_requests": 0, "providers": {}}
 
 
 def redact_secrets(text):
@@ -65,6 +68,20 @@ def clear_llm_diagnostics():
 
 def reset_llm_cache():
     _MODEL_CACHE.clear()
+    _DEAD_MODELS.clear()
+    _PROVIDER_COOLDOWN_UNTIL.clear()
+
+
+def get_llm_usage_stats():
+    return {
+        "total_requests": _LLM_USAGE["total_requests"],
+        "providers": {k: dict(v) for k, v in _LLM_USAGE["providers"].items()},
+    }
+
+
+def reset_llm_usage_stats():
+    _LLM_USAGE["total_requests"] = 0
+    _LLM_USAGE["providers"].clear()
 
 
 def _record_diag(entry):
@@ -162,7 +179,7 @@ def _is_groq_chat_model_eligible(model_id):
     low = (model_id or "").lower()
     if not low or any(ex in low for ex in GROQ_EXCLUDED_MARKERS):
         return False
-    return any(tok in low for tok in ("llama", "qwen", "mixtral", "gemma", "gpt"))
+    return any(tok in low for tok in ("gpt-oss", "llama", "qwen", "mixtral", "gemma"))
 
 
 def _discover_gemini_models(api_key, timeout_sec=5.0):
@@ -199,7 +216,7 @@ def _discover_groq_models(api_key, timeout_sec=5.0):
             mid = m.get("id") or ""
             if not _is_groq_chat_model_eligible(mid):
                 continue
-            if "llama-3.3-70b" in mid or "llama-3.1-8b" in mid:
+            if mid in ("openai/gpt-oss-120b", "openai/gpt-oss-20b") or "llama-3.3-70b" in mid:
                 preferred.append(mid)
             else:
                 others.append(mid)
@@ -211,22 +228,23 @@ def _discover_groq_models(api_key, timeout_sec=5.0):
 def _select_models_for_provider(provider, api_key, remaining_prov_budget):
     models = []
     cached = _MODEL_CACHE.get(provider)
-    if cached:
+    if cached and (provider, cached) not in _DEAD_MODELS:
         models.append(cached)
     env_var = "GEMINI_MODEL" if provider == "gemini" else "GROQ_MODEL"
     env_m = os.environ.get(env_var, "").strip()
-    if env_m and env_m not in models:
+    if env_m and env_m not in models and (provider, env_m) not in _DEAD_MODELS:
         if (provider == "gemini" and _is_gemini_text_model_eligible(env_m)) or (provider == "groq" and _is_groq_chat_model_eligible(env_m)):
             models.append(env_m)
-    if remaining_prov_budget > 2.5:
+    fallbacks = DEFAULT_GEMINI_FALLBACKS if provider == "gemini" else DEFAULT_GROQ_FALLBACKS
+    for fb in fallbacks:
+        if fb not in models and (provider, fb) not in _DEAD_MODELS:
+            models.append(fb)
+    if len(models) < 2 and remaining_prov_budget > 2.5:
         disc_timeout = min(4.0, remaining_prov_budget * 0.35)
         discovered = _discover_gemini_models(api_key, disc_timeout) if provider == "gemini" else _discover_groq_models(api_key, disc_timeout)
         for dm in discovered:
-            if dm not in models:
+            if dm not in models and (provider, dm) not in _DEAD_MODELS:
                 models.append(dm)
-    if not models:
-        fallbacks = DEFAULT_GEMINI_FALLBACKS if provider == "gemini" else DEFAULT_GROQ_FALLBACKS
-        models.extend(fallbacks)
     return models[:3]
 
 
@@ -289,8 +307,8 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
 
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    primary = os.environ.get("LLM_PRIMARY_PROVIDER", "gemini").strip().lower()
-    order = ["gemini", "groq"] if primary != "groq" else ["groq", "gemini"]
+    primary = os.environ.get("LLM_PRIMARY_PROVIDER", "groq").strip().lower()
+    order = ["gemini", "groq"] if primary == "gemini" else ["groq", "gemini"]
 
     keys = {"gemini": gem_key, "groq": groq_key}
     attempts_diag = []
@@ -303,10 +321,26 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
             last_error = "REQUEST_TIMEOUT"
             break
 
+        next_provider = order[p_idx + 1] if p_idx + 1 < len(order) else None
+        cooldown_until = _PROVIDER_COOLDOWN_UNTIL.get(provider, 0.0)
+        if now_t < cooldown_until and next_provider and keys.get(next_provider):
+            last_error = "RATE_LIMITED"
+            d = _record_diag({
+                "provider": provider, "model": "cooldown", "attempt": 0, "http_status": 429,
+                "error_category": "RATE_LIMITED", "duration_sec": 0.0,
+                "total_elapsed_sec": round(now_t - start_t, 3),
+                "remaining_global_budget_sec": round(max(0.0, rem_global), 3),
+                "remaining_provider_budget_sec": 0.0,
+                "retry_decision": "cooldown_active",
+                "fallback_transition": f"fallback_to_{next_provider}",
+                "response_validation_status": "NOT_RECEIVED",
+            })
+            attempts_diag.append(d)
+            continue
+
         prov_cap = float(budgets.get(provider, 15.0))
         prov_deadline = min(global_deadline, now_t + prov_cap)
         api_key = keys.get(provider, "")
-        next_provider = order[p_idx + 1] if p_idx + 1 < len(order) else None
 
         if not api_key:
             d = _record_diag({
@@ -363,6 +397,9 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                 val_status = "NOT_RECEIVED"
 
                 try:
+                    _LLM_USAGE["total_requests"] += 1
+                    p_stat = _LLM_USAGE["providers"].setdefault(provider, {"requests": 0, "success": 0, "failures": 0})
+                    p_stat["requests"] += 1
                     http_status, raw_txt, proto_err = _invoke_provider_once(
                         provider, model, prompt_text, api_key, timeout_sec=req_timeout
                     )
@@ -373,6 +410,7 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                         ok_v, parsed_v, v_err = validator_fn(raw_txt)
                         if ok_v:
                             _MODEL_CACHE[provider] = model
+                            _LLM_USAGE["providers"][provider]["success"] += 1
                             end_t = time.monotonic()
                             d = _record_diag({
                                 "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
@@ -389,6 +427,7 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                         val_status = err_cat
                     else:
                         _MODEL_CACHE[provider] = model
+                        _LLM_USAGE["providers"][provider]["success"] += 1
                         end_t = time.monotonic()
                         d = _record_diag({
                             "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
@@ -422,6 +461,13 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                     err_cat = "SERVER_ERROR"
 
                 last_error = err_cat
+                _LLM_USAGE["providers"][provider]["failures"] += 1
+                if err_cat in ("MODEL_NOT_FOUND", "INCOMPATIBLE_MODEL"):
+                    _DEAD_MODELS.add((provider, model))
+                if err_cat == "RATE_LIMITED":
+                    cd = min(30.0, retry_after if retry_after is not None else 8.0)
+                    if cd > 0:
+                        _PROVIDER_COOLDOWN_UNTIL[provider] = time.monotonic() + cd
                 end_t = time.monotonic()
                 rem_global_after = global_deadline - end_t
                 rem_prov_after = prov_deadline - end_t

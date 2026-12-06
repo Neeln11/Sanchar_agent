@@ -1,6 +1,6 @@
 {
-  "total": 28,
-  "passed": 28,
+  "total": 39,
+  "passed": 39,
   "failed": 0,
   "results": [
     {
@@ -11,7 +11,7 @@
     {
       "test": "02_invalid_api_key",
       "ok": true,
-      "detail": "[('gemini', 'gemini-2.5-flash')]"
+      "detail": "[('gemini', 'gemini-flash-lite-latest')]"
     },
     {
       "test": "03_unsupported_model_id",
@@ -121,7 +121,7 @@
     {
       "test": "24_request_timeout_respects_budget",
       "ok": true,
-      "detail": "[1.8999725999077781]"
+      "detail": "[1.899984599999152]"
     },
     {
       "test": "25_both_providers_fail_preflight_closed",
@@ -140,6 +140,61 @@
     },
     {
       "test": "28_no_credentials_in_diagnostics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "29_prerender_incomplete_sentence_repaired",
+      "ok": true,
+      "detail": "Opposition targets government over the winter session's length."
+    },
+    {
+      "test": "30_valid_caption_fragments_accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "31_post_gate_repair_changes_hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "32_identical_retry_abort_guard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "33_missing_business_category_detected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "34_alternative_business_feeds_configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "35_four_category_strict_acceptance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "36_safe_failure_when_no_verified_stories",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "37_groq_to_gemini_fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "38_rate_limit_cooldown_enforced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "39_permanent_model_failure_cached",
       "ok": true,
       "detail": ""
     }

@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-06T15:49:11.964565",
+  "reports": [
+    {
+      "id": "DAILY_20261206_01_INTL_TOP5",
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.98,
+        "transcript": "ka you ne e update dee ka? Luckbach 10-10日 Rogi one Bhutne ke gathya dharth ke liye asli asar dhar upaay bataayi. Luckbach 10-10日 Rogi one badee wishlashan paya geya ke guthne ke bris. Jal adhara therepi and viyam subse asha jana gharoshadee upchar hai. Hes bola kehta hai ki vahasit wakirakshake liye Rajne teq abyan shuru kar raha hai le khin ne ta ne takrav nehi. This par apti kya rai hai, komment me batae.",
+        "segment_count": 11,
+        "expected_numbers": [
+          "000",
+          "10"
+        ],
+        "matched_numbers": [
+          "10"
+        ],
+        "missing_numbers": [
+          "000"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.2,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 9.58
+      }
+    },
+    {
+      "id": "DAILY_20261206_02_INDIA_TOP5_1",
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.99,
+        "transcript": "kya apne, ya update, dekha? Shradha valkar hattya mamla New Delhi Coat, Natihar Jail kriport Svkar ki Which means Shradhar OP Aftab Amin Puna vala surakshah kali kadam uthayi. GMC Naysola Sarkilomi 200 Baan ve Guzpet Saff ki Chodhaar 10-157-8 km s. And footpath Puna Prap. This parab ki kya rai hai, gamend me bata hai.",
+        "segment_count": 8,
+        "expected_numbers": [
+          "14.78",
+          "16",
+          "292"
+        ],
+        "matched_numbers": [],
+        "missing_numbers": [
+          "14.78",
+          "16",
+          "292"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.08,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 4.36
+      }
+    },
+    {
+      "id": "DAILY_20261206_03_INDIA_TOP5_2",
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.97,
+        "transcript": "Kya, you ne he update, dekha. 7 IPOs, agle hafta primeari market, jai nghe 6-8 rupee Karot Jutani. Ne Delhi 7 Company, Incred Houldings and Veritas Finance eh. Agle hafta IPO launch Karahi. 6-8 Karot Jutani. RBI ne repo dar 5-6 points on the basis points. Kha ne, RBI khe MPC ne shukravar 4-4-12-12-Bis per bada Prabhaavdala. Espar apki ka rai hai, khamend me bata hai.",
+        "segment_count": 10,
+        "expected_numbers": [
+          "000",
+          "2026",
+          "4",
+          "50",
+          "6"
+        ],
+        "matched_numbers": [
+          "4",
+          "6"
+        ],
+        "missing_numbers": [
+          "000",
+          "2026",
+          "50"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.08,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 3.15
+      }
+    },
+    {
+      "id": "DAILY_20261206_04_FREE_AI_TOOL",
+      "acoustic": {
+        "status": "EVALUATED",
+        "model": "faster-whisper-tiny",
+        "detected_language": "hi",
+        "language_probability": 0.99,
+        "transcript": "KSAOKO appna coding project for 3 and 3 AI API Grow Cloud Deke Console.Grow.com for 3 API and Lama Vavispar Models is very cum latency made test Free plan is Shamil Daily token RPM CapSone Free TIA Pay TIA for Production scale and its account is known for its free development or you will automatically automatically Comment May batai.",
+        "segment_count": 14,
+        "expected_numbers": [],
+        "matched_numbers": [],
+        "missing_numbers": [],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.02,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check only; subjective accent quality requires human listening",
+        "runtime_sec": 5.99
+      }
+    }
+  ]
+}

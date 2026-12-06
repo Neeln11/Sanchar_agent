@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-06T10:15:35.422434+00:00",
+  "expected_categories": [
+    "INTL_TOP5",
+    "INDIA_TOP5_1",
+    "INDIA_TOP5_2",
+    "FREE_AI_TOOL"
+  ],
+  "categories": {
+    "INTL_TOP5": {
+      "candidate_count": 69,
+      "verified_count": 2,
+      "rejected_count": 67,
+      "rejection_reasons": {
+        "filtered_low_score_or_old": 28,
+        "duplicate_used_set": 6
+      },
+      "selected_stories": [
+        "Nearly 10,000 patients reveal what really works for knee arthritis pain",
+        "Hezbollah says it is launching political campaign to defend its existence"
+      ],
+      "expected_category": "INTL_TOP5",
+      "status": "PLANNED"
+    },
+    "INDIA_TOP5_1": {
+      "candidate_count": 70,
+      "verified_count": 2,
+      "rejected_count": 68,
+      "rejection_reasons": {},
+      "selected_stories": [
+        "Shraddha Walkar murder case",
+        "CMC clears 292 encroachments, reclaims 14.78 km of roads and footpaths"
+      ],
+      "expected_category": "INDIA_TOP5_1",
+      "status": "PLANNED"
+    },
+    "INDIA_TOP5_2": {
+      "candidate_count": 149,
+      "verified_count": 2,
+      "rejected_count": 147,
+      "rejection_reasons": {
+        "duplicate_used_set": 2,
+        "filtered_low_score_or_old": 62
+      },
+      "selected_stories": [
+        "Seven IPOs to hit primary market next week to raise ₹6,000 crore",
+        "RBI hikes repo rate by 50 bps to 6%"
+      ],
+      "expected_category": "INDIA_TOP5_2",
+      "status": "PLANNED"
+    },
+    "FREE_AI_TOOL": {
+      "expected_category": "FREE_AI_TOOL",
+      "candidate_count": 1,
+      "verified_count": 1,
+      "rejected_count": 0,
+      "rejection_reasons": {},
+      "selected_stories": [
+        "Groq Cloud"
+      ],
+      "status": "PLANNED"
+    }
+  },
+  "all_four_planned": true
+}
