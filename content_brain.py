@@ -277,9 +277,28 @@ def _clean_paragraphs(html_fragment):
     return cleaned
 
 
+def _resolve_google_news_url(orig_url):
+    """Best-effort resolution of Google News redirect URLs to canonical publisher URLs."""
+    try:
+        req = urllib.request.Request(orig_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            final_u = strip_tracking_params(resp.geturl() or orig_url)
+            if final_u and "news.google.com" not in final_u:
+                return final_u
+            html_snip = resp.read(16384).decode("utf-8", errors="ignore")
+        m = re.search(r'<link[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', html_snip, flags=re.IGNORECASE)
+        if m and "news.google.com" not in m.group(1):
+            return strip_tracking_params(m.group(1))
+    except Exception:
+        pass
+    return orig_url
+
+
 def extract_article_evidence(url, fallback_summary=""):
     """Fetch publisher article via JSON-LD -> <article>/<main> -> clean <p>, detecting paywalls & promo widgets."""
     orig_url = url or ""
+    if "news.google.com" in orig_url:
+        orig_url = _resolve_google_news_url(orig_url)
     clean_url = strip_tracking_params(orig_url)
     domain = get_domain(orig_url)
 
@@ -454,13 +473,21 @@ def verify_claim_against_evidence(claim, evidence_obj, pub_iso="", corroborated_
         num_ok = claim_nums.issubset(ev_nums)
 
     # Reject promotional/unrelated text immediately
+    is_rss_redirect_only = ((evidence_obj or {}).get("method") == "rss_summary_only_google_redirect")
     if any(b in best_sent.lower() for b in BAD_EVIDENCE_MARKERS) or overlap < 0.18:
         status = "UNSUPPORTED"
         entailment = "IRRELEVANT_OR_PROMO"
         conf = round(min(0.35, overlap), 2)
+    elif is_rss_redirect_only and not corroborated_sources and (claim_nums or high_impact):
+        # Never mark uncorroborated Google News RSS redirects as VERIFIED for financial/numerical/high-impact claims
+        status = "UNSUPPORTED"
+        entailment = "RSS_SUMMARY_INSUFFICIENT"
+        conf = round(min(0.4, overlap), 2)
     else:
         entailment = "SUPPORTS" if (overlap >= 0.30 and num_ok) else "PARTIAL"
-        if high_impact and not corroborated_sources and overlap < 0.35:
+        if is_rss_redirect_only and not corroborated_sources:
+            status = "PARTIALLY_SUPPORTED"
+        elif high_impact and not corroborated_sources and overlap < 0.35:
             status = "PARTIALLY_SUPPORTED"
         elif corroborated_sources and overlap >= 0.28 and num_ok:
             status = "CORROBORATED"
@@ -568,38 +595,7 @@ def translate_en_to_hi(text):
         return t
 
 
-def call_llm_polish(prompt_text):
-    gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if gem_key:
-        for gem_model in ("gemini-2.5-flash", "gemini-2.0-flash"):
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{gem_model}:generateContent?key={gem_key}"
-                body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
-                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=15) as r:
-                    d = json.loads(r.read().decode("utf-8"))
-                return d["candidates"][0]["content"]["parts"][0]["text"].strip()
-            except Exception as exc:
-                print(f"LLM_GEMINI_WARN ({gem_model}): {type(exc).__name__}")
-    if groq_key:
-        try:
-            body = json.dumps({
-                "model": "llama-3.3-70b-versatile",
-                "messages": [{"role": "user", "content": prompt_text}],
-                "temperature": 0.2,
-            }).encode("utf-8")
-            req = urllib.request.Request(
-                "https://api.groq.com/openai/v1/chat/completions",
-                data=body,
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {groq_key}", "User-Agent": "Mozilla/5.0"},
-            )
-            with urllib.request.urlopen(req, timeout=15) as r:
-                d = json.loads(r.read().decode("utf-8"))
-            return d["choices"][0]["message"]["content"].strip()
-        except Exception as exc:
-            print(f"LLM_GROQ_WARN: {type(exc).__name__}")
-    return None
+from llm_client import call_llm_polish, call_llm_structured, redact_secrets
 
 
 def parse_pub_timestamp(pub_str):
@@ -783,8 +779,8 @@ def select_focused_stories(feeds, category_label, used_set, already_chosen, coun
         rewritten = rewrite_complete_headline(cand["title"], cand.get("summary", ""), max_len=74)
         if is_incomplete_text(rewritten) or rewritten.lower() in ("india news", "world news", "latest news", "business news"):
             continue
-        # Verify real evidence before accepting into slot
-        ev = extract_article_evidence(cand.get("link", ""), cand.get("summary") or rewritten)
+        # Verify real evidence before accepting into slot (do not feed rewritten claim as circular fallback)
+        ev = extract_article_evidence(cand.get("link", ""), cand.get("summary", ""))
         high_impact = category_label in ("INDIA NEWS", "BIZ & TECH")
         claim_rec = verify_claim_against_evidence(
             rewritten, ev,

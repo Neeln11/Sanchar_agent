@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from acoustic_validator import validate_rendered_audio
 from content_brain import call_llm_polish
+from llm_client import call_llm_structured, validate_editorial_eval_response
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FFMPEG = os.path.join(BASE_DIR, "ffmpeg.exe") if os.path.exists(os.path.join(BASE_DIR, "ffmpeg.exe")) else "ffmpeg"
@@ -146,29 +147,50 @@ def check_video_streams_and_frames(mp4_path):
 
 
 def run_llm_editorial_review(spec):
-    """Real LLM editorial & hook evaluation when GEMINI_API_KEY/GROQ_API_KEY is available. Never fabricated."""
+    """Real structured LLM editorial & hook evaluation when GEMINI_API_KEY/GROQ_API_KEY is available. Never fabricated."""
     if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GROQ_API_KEY")):
-        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "No LLM API key"}
+        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "API_KEY_MISSING", "error_category": "API_KEY_MISSING"}
     phrases = spec.get("phrases", [])
-    script_txt = "\n".join(f"- HI: {p.get('hi', '')} | EN: {p.get('en', '')}" for p in phrases[:4])
-    prompt = (
-        "Evaluate this YouTube Short script strictly on factual clarity, editorial originality (0-5), "
-        "and opening hook strength (0-5). Return ONLY JSON: {\"editorial_0_5\": int, \"hook_0_5\": int, \"issue\": str}\n"
-        f"Title: {spec.get('yt_title', '')}\n{script_txt}"
+    hook_txt = f"HI: {phrases[0].get('hi', '')} | EN: {phrases[0].get('en', '')}" if phrases else "(none)"
+    script_txt = "\n".join(f"- [{i+1}] HI: {p.get('hi', '')} | EN: {p.get('en', '')}" for i, p in enumerate(phrases))
+    scenes_txt = "\n".join(f"- {sc.get('type', '')}: {sc.get('heading', '')}" for sc in spec.get("scenes", []))
+    claims_txt = "\n".join(
+        f"- Claim: {c.get('claim', '')} | Publisher: {c.get('original_publisher', '')} | Evidence: {c.get('supporting_evidence', '')}"
+        for c in spec.get("claim_verifications", [])
     )
-    raw = call_llm_polish(prompt)
-    if not raw:
-        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "LLM call returned empty"}
-    m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
-    if not m:
-        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "LLM output not JSON"}
-    try:
-        obj = json.loads(m.group(0))
-        ed = max(0, min(5, int(obj.get("editorial_0_5", 3))))
-        hk = max(0, min(5, int(obj.get("hook_0_5", 3))))
-        return {"status": "EVALUATED", "editorial_pts": ed, "hook_pts": hk, "issue": str(obj.get("issue", ""))}
-    except Exception:
-        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "JSON parse failed"}
+    prompt = (
+        "You are a strict YouTube Shorts editorial QA reviewer. Evaluate the actual narration, captions, hook, scenes, and supporting evidence.\n"
+        "Return ONLY valid JSON matching this exact schema (integers 0-5 inclusive):\n"
+        '{"hook_engagement_0_5": 0, "editorial_originality_0_5": 0, "storytelling_0_5": 0, '
+        '"factual_consistency_0_5": 0, "weaknesses": ["..."], "supporting_reasoning": "...", "evaluation_status": "EVALUATED"}\n\n'
+        f"Title: {spec.get('yt_title', '')}\n"
+        f"Opening Hook: {hook_txt}\n"
+        f"Narration & Captions:\n{script_txt}\n"
+        f"Visual Scenes:\n{scenes_txt}\n"
+        f"Supporting Evidence:\n{claims_txt}"
+    )
+    res = call_llm_structured(prompt, validator_fn=validate_editorial_eval_response)
+    if not res["ok"]:
+        err = res.get("error_category") or "LLM_FAILED"
+        return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": err, "error_category": err}
+    obj = res["parsed"]
+    ed = round((obj["editorial_originality_0_5"] + obj["storytelling_0_5"]) / 2)
+    hk = obj["hook_engagement_0_5"]
+    return {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": res.get("provider"),
+        "model": res.get("model"),
+        "editorial_pts": ed,
+        "hook_pts": hk,
+        "hook_engagement_0_5": obj["hook_engagement_0_5"],
+        "editorial_originality_0_5": obj["editorial_originality_0_5"],
+        "storytelling_0_5": obj["storytelling_0_5"],
+        "factual_consistency_0_5": obj["factual_consistency_0_5"],
+        "weaknesses": obj["weaknesses"],
+        "supporting_reasoning": obj["supporting_reasoning"],
+        "issue": "; ".join(obj["weaknesses"][:2]),
+    }
 
 
 def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None, upload_state=None, run_acoustic=True, run_llm=True, require_mandatory_eval=False):

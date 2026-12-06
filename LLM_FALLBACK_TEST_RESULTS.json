@@ -1,0 +1,77 @@
+{
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "test": "01_missing_api_key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "02_invalid_api_key",
+      "ok": true,
+      "detail": "[('gemini', 'gemini-2.5-flash')]"
+    },
+    {
+      "test": "03_unsupported_model_id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "04_gemini_429_groq_fallback",
+      "ok": true,
+      "detail": "groq"
+    },
+    {
+      "test": "05_provider_timeout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "06_http_5xx_retry_success",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "07_empty_llm_response",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "08_malformed_json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "09_invalid_evaluation_schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "10_both_providers_unavailable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "11_successful_structured_eval",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "12_strict_dry_run_mandatory_blocking",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "13_secret_redaction",
+      "ok": true,
+      "detail": "GET https://x?key=[REDACTED] Authorization: Bearer [REDACTED]"
+    },
+    {
+      "test": "14_unverified_rss_fallback_rejected",
+      "ok": true,
+      "detail": "UNSUPPORTED"
+    }
+  ]
+}

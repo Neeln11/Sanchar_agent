@@ -1,0 +1,411 @@
+import json
+import os
+import random
+import re
+import socket
+import time
+import urllib.error
+import urllib.request
+
+ERROR_CATEGORIES = {
+    "API_KEY_MISSING",
+    "AUTHENTICATION_FAILED",
+    "PERMISSION_DENIED",
+    "MODEL_NOT_FOUND",
+    "RATE_LIMITED",
+    "REQUEST_TIMEOUT",
+    "SERVER_ERROR",
+    "EMPTY_RESPONSE",
+    "INVALID_JSON",
+    "INVALID_SCHEMA",
+    "CONTENT_BLOCKED",
+}
+
+DEFAULT_GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")
+DEFAULT_GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
+
+_DIAGNOSTIC_HISTORY = []
+
+
+def redact_secrets(text):
+    """Strip API keys, bearer tokens, and query-string secrets from diagnostic logs."""
+    if not text:
+        return ""
+    s = str(text)
+    s = re.sub(r"(key=)[^&\s\"']+", r"\1[REDACTED]", s, flags=re.IGNORECASE)
+    s = re.sub(r"(Bearer\s+)[A-Za-z0-9._\-]+", r"\1[REDACTED]", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bAIza[0-9A-Za-z\-_]{16,}\b", "[REDACTED_GEMINI_KEY]", s)
+    s = re.sub(r"\bgsk_[0-9A-Za-z]{16,}\b", "[REDACTED_GROQ_KEY]", s)
+    return s
+
+
+def get_llm_diagnostics():
+    return list(_DIAGNOSTIC_HISTORY)
+
+
+def clear_llm_diagnostics():
+    _DIAGNOSTIC_HISTORY.clear()
+
+
+def _record_diag(entry):
+    clean = {k: (redact_secrets(v) if isinstance(v, str) else v) for k, v in entry.items()}
+    _DIAGNOSTIC_HISTORY.append(clean)
+    print(
+        f"LLM_DIAG provider={clean.get('provider')} model={clean.get('model')} "
+        f"attempt={clean.get('attempt')} status={clean.get('http_status')} "
+        f"category={clean.get('error_category')} dur={clean.get('duration_sec')}s "
+        f"retry={clean.get('retry_decision')} fallback={clean.get('fallback_decision')} "
+        f"validation={clean.get('response_validation_status')}"
+    )
+    return clean
+
+
+def _classify_http_error(code, body_text=""):
+    low = (body_text or "").lower()
+    if code == 401:
+        return "AUTHENTICATION_FAILED"
+    if code == 403:
+        if "api key" in low or "invalid" in low:
+            return "AUTHENTICATION_FAILED"
+        return "PERMISSION_DENIED"
+    if code == 404:
+        return "MODEL_NOT_FOUND"
+    if code == 429:
+        return "RATE_LIMITED"
+    if 500 <= code <= 599:
+        return "SERVER_ERROR"
+    if code == 400 and ("api key" in low or "api_key_invalid" in low):
+        return "AUTHENTICATION_FAILED"
+    if code == 400 and ("model" in low and ("not found" in low or "not supported" in low)):
+        return "MODEL_NOT_FOUND"
+    return "SERVER_ERROR"
+
+
+def _is_transient(category):
+    return category in ("RATE_LIMITED", "REQUEST_TIMEOUT", "SERVER_ERROR")
+
+
+def _parse_retry_after(headers):
+    if not headers:
+        return None
+    ra = headers.get("Retry-After") or headers.get("retry-after")
+    if not ra:
+        return None
+    try:
+        return max(0.0, float(ra))
+    except Exception:
+        return None
+
+
+def _compute_backoff(attempt, retry_after=None, remaining_budget=10.0):
+    base = min(8.0, (1.0 * (2 ** max(0, attempt - 1))) + random.uniform(0.05, 0.45))
+    delay = max(base, retry_after) if retry_after is not None else base
+    return max(0.0, min(delay, max(0.0, remaining_budget - 0.5)))
+
+
+def _configured_models(provider):
+    if provider == "gemini":
+        env_m = os.environ.get("GEMINI_MODEL", "").strip()
+        models = [env_m] if env_m else []
+        for m in DEFAULT_GEMINI_MODELS:
+            if m not in models:
+                models.append(m)
+        return models
+    env_m = os.environ.get("GROQ_MODEL", "").strip()
+    models = [env_m] if env_m else []
+    for m in DEFAULT_GROQ_MODELS:
+        if m not in models:
+            models.append(m)
+    return models
+
+
+def _discover_gemini_models(api_key, timeout_sec=8.0):
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        req = urllib.request.Request(url, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        out = []
+        for m in data.get("models", []):
+            name = (m.get("name") or "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" in methods and "flash" in name.lower():
+                out.append(name)
+        return out[:3]
+    except Exception:
+        return []
+
+
+def _discover_groq_models(api_key, timeout_sec=8.0):
+    try:
+        req = urllib.request.Request(
+            "https://api.groq.com/openai/v1/models",
+            headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json", "User-Agent": "TheFactEngine/2.3"},
+        )
+        with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        out = [m.get("id") for m in data.get("data", []) if m.get("id") and ("llama" in m["id"].lower() or "qwen" in m["id"].lower())]
+        return out[:3]
+    except Exception:
+        return []
+
+
+def _invoke_provider_once(provider, model, prompt_text, api_key, timeout_sec=15.0):
+    if provider == "gemini":
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+            status = getattr(r, "status", 200) or 200
+            d = json.loads(r.read().decode("utf-8"))
+        fb = d.get("promptFeedback") or {}
+        if fb.get("blockReason"):
+            return status, "", "CONTENT_BLOCKED"
+        cands = d.get("candidates") or []
+        if not cands:
+            return status, "", "EMPTY_RESPONSE"
+        if cands[0].get("finishReason") in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST"):
+            return status, "", "CONTENT_BLOCKED"
+        parts = (cands[0].get("content") or {}).get("parts") or []
+        txt = "".join(p.get("text", "") for p in parts).strip()
+        if not txt:
+            return status, "", "EMPTY_RESPONSE"
+        return status, txt, None
+
+    body = json.dumps({
+        "model": model,
+        "messages": [{"role": "user", "content": prompt_text}],
+        "temperature": 0.2,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "TheFactEngine/2.3",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+        status = getattr(r, "status", 200) or 200
+        d = json.loads(r.read().decode("utf-8"))
+    choices = d.get("choices") or []
+    if not choices:
+        return status, "", "EMPTY_RESPONSE"
+    if choices[0].get("finish_reason") == "content_filter":
+        return status, "", "CONTENT_BLOCKED"
+    txt = ((choices[0].get("message") or {}).get("content") or "").strip()
+    if not txt:
+        return status, "", "EMPTY_RESPONSE"
+    return status, txt, None
+
+
+def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_budget_sec=35.0, max_retries_per_model=2):
+    """Call primary/fallback LLM providers with bounded retry, Retry-After, and strict validation."""
+    start_t = time.monotonic()
+    gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    primary = os.environ.get("LLM_PRIMARY_PROVIDER", "gemini").strip().lower()
+    order = ["gemini", "groq"] if primary != "groq" else ["groq", "gemini"]
+
+    keys = {"gemini": gem_key, "groq": groq_key}
+    attempts_diag = []
+    last_error = "API_KEY_MISSING"
+
+    for p_idx, provider in enumerate(order):
+        api_key = keys.get(provider, "")
+        next_provider = order[p_idx + 1] if p_idx + 1 < len(order) else None
+        if not api_key:
+            d = _record_diag({
+                "provider": provider, "model": "none", "attempt": 0, "http_status": None,
+                "error_category": "API_KEY_MISSING", "duration_sec": 0.0,
+                "retry_decision": "no_retry_permanent",
+                "fallback_decision": f"fallback_to_{next_provider}" if next_provider else "exhausted",
+                "response_validation_status": "NOT_RECEIVED",
+            })
+            attempts_diag.append(d)
+            continue
+
+        models = _configured_models(provider)
+        discovered_tried = False
+        m_idx = 0
+        while m_idx < len(models):
+            model = models[m_idx]
+            for attempt in range(1, max_retries_per_model + 1):
+                elapsed = time.monotonic() - start_t
+                remaining = max_budget_sec - elapsed
+                if remaining <= 0.5:
+                    last_error = "REQUEST_TIMEOUT"
+                    d = _record_diag({
+                        "provider": provider, "model": model, "attempt": attempt, "http_status": None,
+                        "error_category": "REQUEST_TIMEOUT", "duration_sec": round(elapsed, 3),
+                        "retry_decision": "budget_exhausted",
+                        "fallback_decision": "exhausted",
+                        "response_validation_status": "NOT_RECEIVED",
+                    })
+                    attempts_diag.append(d)
+                    return {"ok": False, "text": None, "parsed": None, "provider": None, "model": None, "error_category": last_error, "diagnostics": attempts_diag}
+
+                t0 = time.monotonic()
+                http_status = None
+                retry_after = None
+                err_cat = None
+                raw_txt = None
+                val_status = "NOT_RECEIVED"
+
+                try:
+                    http_status, raw_txt, proto_err = _invoke_provider_once(
+                        provider, model, prompt_text, api_key, timeout_sec=min(timeout_sec, remaining)
+                    )
+                    if proto_err:
+                        err_cat = proto_err
+                        val_status = proto_err
+                    elif validator_fn is not None:
+                        ok_v, parsed_v, v_err = validator_fn(raw_txt)
+                        if ok_v:
+                            d = _record_diag({
+                                "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
+                                "error_category": "OK", "duration_sec": round(time.monotonic() - t0, 3),
+                                "retry_decision": "none", "fallback_decision": "none",
+                                "response_validation_status": "VALID",
+                            })
+                            attempts_diag.append(d)
+                            return {"ok": True, "text": raw_txt, "parsed": parsed_v, "provider": provider, "model": model, "error_category": "OK", "diagnostics": attempts_diag}
+                        err_cat = v_err or "INVALID_SCHEMA"
+                        val_status = err_cat
+                    else:
+                        d = _record_diag({
+                            "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
+                            "error_category": "OK", "duration_sec": round(time.monotonic() - t0, 3),
+                            "retry_decision": "none", "fallback_decision": "none",
+                            "response_validation_status": "VALID",
+                        })
+                        attempts_diag.append(d)
+                        return {"ok": True, "text": raw_txt, "parsed": None, "provider": provider, "model": model, "error_category": "OK", "diagnostics": attempts_diag}
+                except urllib.error.HTTPError as he:
+                    http_status = getattr(he, "code", None)
+                    retry_after = _parse_retry_after(getattr(he, "headers", None))
+                    try:
+                        body_err = he.read().decode("utf-8", errors="ignore")[:300]
+                    except Exception:
+                        body_err = ""
+                    err_cat = _classify_http_error(http_status or 500, body_err)
+                except (TimeoutError, socket.timeout):
+                    err_cat = "REQUEST_TIMEOUT"
+                except urllib.error.URLError as ue:
+                    reason_str = str(getattr(ue, "reason", ""))
+                    err_cat = "REQUEST_TIMEOUT" if "timed out" in reason_str.lower() else "SERVER_ERROR"
+                except json.JSONDecodeError:
+                    err_cat = "INVALID_JSON"
+                    val_status = "INVALID_JSON"
+                except Exception:
+                    err_cat = "SERVER_ERROR"
+
+                last_error = err_cat
+                can_retry = _is_transient(err_cat) and attempt < max_retries_per_model
+                delay = _compute_backoff(attempt, retry_after, max_budget_sec - (time.monotonic() - start_t)) if can_retry else 0.0
+                if can_retry and delay <= 0.0:
+                    can_retry = False
+
+                retry_dec = "retry_backoff" if can_retry else ("no_retry_permanent" if not _is_transient(err_cat) else "retries_exhausted")
+                fb_dec = "none" if can_retry else (f"fallback_to_{next_provider}" if next_provider else "exhausted")
+                d = _record_diag({
+                    "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
+                    "error_category": err_cat, "duration_sec": round(time.monotonic() - t0, 3),
+                    "retry_decision": retry_dec, "fallback_decision": fb_dec,
+                    "response_validation_status": val_status,
+                })
+                attempts_diag.append(d)
+
+                if can_retry:
+                    time.sleep(delay)
+                    continue
+                if err_cat in ("AUTHENTICATION_FAILED", "PERMISSION_DENIED"):
+                    m_idx = len(models)  # skip remaining models on this provider
+                elif err_cat == "MODEL_NOT_FOUND" and not discovered_tried:
+                    discovered_tried = True
+                    extra = _discover_gemini_models(api_key) if provider == "gemini" else _discover_groq_models(api_key)
+                    for em in extra:
+                        if em not in models:
+                            models.append(em)
+                break
+            m_idx += 1
+
+    return {"ok": False, "text": None, "parsed": None, "provider": None, "model": None, "error_category": last_error, "diagnostics": attempts_diag}
+
+
+def call_llm_polish(prompt_text):
+    """Backwards-compatible LLM text helper returning validated text or None."""
+    res = call_llm_structured(prompt_text)
+    return res["text"] if res["ok"] else None
+
+
+def validate_editorial_eval_response(raw_text):
+    """Strictly validate structured editorial evaluation JSON against required schema."""
+    if not raw_text or not str(raw_text).strip():
+        return False, None, "EMPTY_RESPONSE"
+    m = re.search(r"\{.*\}", str(raw_text), flags=re.DOTALL)
+    if not m:
+        return False, None, "INVALID_JSON"
+    try:
+        obj = json.loads(m.group(0))
+    except Exception:
+        return False, None, "INVALID_JSON"
+    if not isinstance(obj, dict):
+        return False, None, "INVALID_SCHEMA"
+
+    req_scores = (
+        "hook_engagement_0_5",
+        "editorial_originality_0_5",
+        "storytelling_0_5",
+        "factual_consistency_0_5",
+    )
+    for k in req_scores:
+        if k not in obj:
+            return False, None, "INVALID_SCHEMA"
+        v = obj[k]
+        if isinstance(v, bool) or not isinstance(v, int) or v < 0 or v > 5:
+            return False, None, "INVALID_SCHEMA"
+
+    if not isinstance(obj.get("weaknesses"), list) or not all(isinstance(x, str) for x in obj["weaknesses"]):
+        return False, None, "INVALID_SCHEMA"
+    if not isinstance(obj.get("supporting_reasoning"), str) or not obj["supporting_reasoning"].strip():
+        return False, None, "INVALID_SCHEMA"
+    if obj.get("evaluation_status") != "EVALUATED":
+        return False, None, "INVALID_SCHEMA"
+    return True, obj, None
+
+
+def _validate_preflight_json(raw_text):
+    if not raw_text or not str(raw_text).strip():
+        return False, None, "EMPTY_RESPONSE"
+    m = re.search(r"\{.*\}", str(raw_text), flags=re.DOTALL)
+    if not m:
+        return False, None, "INVALID_JSON"
+    try:
+        obj = json.loads(m.group(0))
+    except Exception:
+        return False, None, "INVALID_JSON"
+    if isinstance(obj, dict) and obj.get("preflight_ok") is True and obj.get("status") == "READY":
+        return True, obj, None
+    return False, None, "INVALID_SCHEMA"
+
+
+def run_llm_preflight(output_path=None):
+    """Verify at least one configured LLM provider can complete a structured JSON request."""
+    prompt = 'Return ONLY valid JSON with exact keys: {"preflight_ok": true, "status": "READY"}'
+    res = call_llm_structured(prompt, validator_fn=_validate_preflight_json, timeout_sec=12.0, max_budget_sec=25.0, max_retries_per_model=2)
+    report = {
+        "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "available": bool(res["ok"]),
+        "provider": res.get("provider"),
+        "model": res.get("model"),
+        "error_category": res.get("error_category"),
+        "diagnostics": res.get("diagnostics", []),
+    }
+    if output_path:
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2)
+    return report
+

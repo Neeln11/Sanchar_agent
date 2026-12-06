@@ -18,6 +18,7 @@ from content_brain import (
     strip_tracking_params,
 )
 from content_brain import build_news_presenter_script
+from llm_client import run_llm_preflight
 from quality_gate import evaluate_video_quality
 
 IST_TZ = ZoneInfo("Asia/Kolkata")
@@ -29,6 +30,7 @@ UPLOAD_STATE_FILE = os.path.join(META_DIR, "upload_state.json")
 CLAIM_VERIFICATION_FILE = os.path.join(BASE_DIR, "claim_verification.json")
 QUALITY_REPORTS_FILE = os.path.join(BASE_DIR, "quality_reports.json")
 ACOUSTIC_VALIDATION_FILE = os.path.join(BASE_DIR, "acoustic_validation.json")
+LLM_PREFLIGHT_FILE = os.path.join(BASE_DIR, "LLM_PROVIDER_PREFLIGHT.json")
 os.makedirs(META_DIR, exist_ok=True)
 
 # 4 Consistent Signature Brand Identities + YouTube Category IDs
@@ -277,11 +279,19 @@ def persist_durable_state(upload_state, used_set, content_history=None):
             subprocess.run(["git", "push", "origin", branch], cwd=BASE_DIR, check=False)
 
 
-def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00"):
+def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00", strict_eval=False):
     now_ist = datetime.datetime.now(IST_TZ)
     date_str = now_ist.strftime("%b %d, %Y").upper()
     date_compact = now_ist.strftime("%Y%m%d")
-    log(f"Starting V2.3 Pipeline (dry_run={dry_run}, plan_only={plan_only}, publish_time_ist={publish_time_ist}) for {date_str}")
+    require_mandatory = (not dry_run) or bool(strict_eval)
+    log(f"Starting V2.3 Pipeline (dry_run={dry_run}, strict_eval={strict_eval}, plan_only={plan_only}, publish_time_ist={publish_time_ist}) for {date_str}")
+
+    if not plan_only and require_mandatory:
+        preflight = run_llm_preflight(output_path=LLM_PREFLIGHT_FILE)
+        log(f"LLM Preflight: available={preflight['available']} provider={preflight.get('provider')} model={preflight.get('model')} error={preflight.get('error_category')}")
+        if not preflight["available"]:
+            log("FAIL_CLOSED: Mandatory LLM preflight failed before rendering. Aborting pipeline.")
+            sys.exit(1)
 
     used_set = set(load_json_file(HISTORY_FILE, []))
     upload_state = load_json_file(UPLOAD_STATE_FILE, {})
@@ -334,7 +344,7 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
             if res.returncode != 0:
                 log(f"Render error on {ep_id}: {res.stderr[-300:]}")
                 continue
-            report = evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, upload_state=None if dry_run else upload_state, require_mandatory_eval=(not dry_run))
+            report = evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, upload_state=None if dry_run else upload_state, require_mandatory_eval=require_mandatory)
             log(f"Quality Gate {ep_id}: passed={report['passed']} score={report['score']}/100 fails={report['critical_failures']}")
             if report["passed"]:
                 break
@@ -438,8 +448,9 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="Render & run Quality Gate without uploading publicly")
+    parser.add_argument("--strict-eval", action="store_true", help="Require mandatory LLM & acoustic evaluations during dry-run")
     parser.add_argument("--plan-only", action="store_true", help="Preview selected stories without rendering")
     parser.add_argument("--publish-offset-hours", type=float, default=0.0, help="Deprecated relative offset (use --publish-time-ist)")
     parser.add_argument("--publish-time-ist", type=str, default="17:00", help="Absolute daily target publish time in Asia/Kolkata (HH:MM)")
     args = parser.parse_args()
-    run_cycle(dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours, publish_time_ist=args.publish_time_ist)
+    run_cycle(dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours, publish_time_ist=args.publish_time_ist, strict_eval=args.strict_eval)

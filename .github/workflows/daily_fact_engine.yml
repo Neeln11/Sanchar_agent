@@ -8,6 +8,11 @@ on:
         required: false
         type: boolean
         default: true
+      strict_eval:
+        description: "Require mandatory LLM & acoustic evaluations even in dry-run"
+        required: false
+        type: boolean
+        default: true
       publish_time_ist:
         description: "Absolute daily target publish time in Asia/Kolkata (HH:MM)"
         required: false
@@ -75,7 +80,11 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python daily_orchestrator.py --dry-run
+            if [ "${{ inputs.strict_eval }}" = "true" ]; then
+              python daily_orchestrator.py --dry-run --strict-eval
+            else
+              python daily_orchestrator.py --dry-run
+            fi
           else
             python daily_orchestrator.py --publish-time-ist "${{ inputs.publish_time_ist || '17:00' }}"
           fi
@@ -96,6 +105,7 @@ jobs:
             quality_reports.json
             claim_verification.json
             acoustic_validation.json
+            LLM_PROVIDER_PREFLIGHT.json
             Viral_Clips/Metadata/daily_run.log
             Viral_Clips/Metadata/v2_episode_*.json
             Viral_Clips/Auto_Daily_Shorts/*.srt
