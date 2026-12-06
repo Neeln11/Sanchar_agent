@@ -1,195 +1,199 @@
 {
-  "generated_at": "2026-12-05T11:19:42.225388",
+  "generated_at": "2026-12-06T11:20:01.814707",
   "episodes": {
-    "DAILY_20261205_01_INTL_TOP5": [
+    "DAILY_20261206_01_INTL_TOP5": [
       {
-        "claim": "Keep AI under human control or risk extinction, Anthropic investor warns",
-        "source_url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-05T10:59:40+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "A leading investor in Anthropic has said he does not believe any government \"has realised what is actually.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Russia's claims of Burnham-Macron call 'a new low', say UK and France",
-        "source_url": "https://www.bbc.co.uk/news/articles/ck987p066nllo?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-04T18:34:47+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "UK envoy Nigel Casey, who had been summoned to the Russian foreign ministry, said: \"Yes, of course it's a fake.\".",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Huang said 'I do not recall' and 'I don't know' more than 250 times",
-        "source_url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-05T03:44:06+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "He will return for a hearing with the House Intelligence Committee next week.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Scientists discover fish from the 1800s still swimming in an American river",
-        "source_url": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
+        "claim": "Nearly 10,000 patients reveal what really works for knee arthritis pain",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261202040559.htm",
         "source_name": "sciencedaily.com",
-        "pub_timestamp": "2026-12-04T17:53:21+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "Their findings place the blue sucker among North America's longest-lived vertebrates.",
+        "pub_timestamp": "2026-12-05T17:50:11+00:00",
+        "verified_at": "2026-12-06T11:16:18.493844+00:00",
+        "supporting_evidence": "Some of the most effective ways to relieve knee osteoarthritis pain may also be among the simplest.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Scientists finally crack the secret code of a 400-year-old shipwreck lock",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261201005910.htm",
+        "source_name": "sciencedaily.com",
+        "pub_timestamp": "2026-12-05T16:49:51+00:00",
+        "verified_at": "2026-12-06T11:16:18.493844+00:00",
+        "supporting_evidence": "A brass combination lock recovered from a 16th-century shipwreck has finally revealed its secret after more than 400 years.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "130 years"
+          "400 years"
         ]
       },
       {
-        "claim": "Astronomers discover a triple-star system that should not exist just 28",
-        "source_url": "https://www.sciencedaily.com/releases/2026/11/261130075004.htm",
+        "claim": "Archaeologists discover 40,000-year-old masterpieces named find of the year",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261201010146.htm",
         "source_name": "sciencedaily.com",
-        "pub_timestamp": "2026-12-03T09:34:08+00:00",
-        "verified_at": "2026-12-05T11:16:17.248847+00:00",
-        "supporting_evidence": "We were actually looking for planets, explained IREx researcher tienne Artigau, the studys lead author.",
+        "pub_timestamp": "2026-12-05T05:21:30+00:00",
+        "verified_at": "2026-12-06T11:16:18.493844+00:00",
+        "supporting_evidence": "Despite being no larger than a thumbnail, the sculptures display remarkable detail.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "40,000 years"
+        ]
+      },
+      {
+        "claim": "An extinct human species survived where scientists thought it couldnt",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261201200721.htm",
+        "source_name": "sciencedaily.com",
+        "pub_timestamp": "2026-12-04T23:23:46+00:00",
+        "verified_at": "2026-12-06T11:16:18.493844+00:00",
+        "supporting_evidence": "For nearly two million years.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Hezbollah says it is launching political campaign to defend its existence",
+        "source_url": "https://www.bbc.co.uk/news/articles/cklyezl0e366o?at_medium=RSS&at_campaign=rss",
+        "source_name": "bbc.co.uk",
+        "pub_timestamp": "2026-12-05T18:55:01+00:00",
+        "verified_at": "2026-12-06T11:16:18.493844+00:00",
+        "supporting_evidence": "Lebanese authorities have vowed to disarm the group, which has rejected laying down its weapons.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
       }
     ],
-    "DAILY_20261205_02_INDIA_TOP5_1": [
+    "DAILY_20261206_02_INDIA_TOP5_1": [
       {
-        "claim": "We wont be there",
-        "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdC1MdnZHNElyQk91LUd2ektnVUJsN2o1R1NKNmFKaHVHc01MVldweFpHWG5uYVVyM1Jvb1Z1RzFDTGdfNlgtcFUwN3I0ZWdkcnFLUGR6LTJsRTM3Tjk3ZzB5blFpX19IcWRTWEFMOEpIaUtjbERpWktvcHl4VkFNVmdCeGN3dkxxUWcySnlMY1pBeFJON1YwU0RiQkdRSzM4MW5QWjZQV2pYR19XRVRfNks0eUdPYUpSakJMV29EQnlKaUs5MExGd2lBWVpDMzk3b0lmbG14OHNaaUHSAeABQVVfeXFMTUdTaDEwTXZjRGlyWDdMb21XS25Yb1U2c1lJU1NnNTVGaTU2c09iWmFIUFU2eFZ0QUZIcUxlY2hmaVJBNlZqNlR2Y1o1RURfaHBfRmpsajFtWEtLMlJNM1pmNU56VnJNS3RTSnRWV0phMG5td2xMeEhITVZlYTMxdk5lV0ZlUDNaU2QyLV9uakE1bUFMMFVMZFoxU3Y4T0djXzNIdk9mMmRNR2ltZDFLS25zNUxvMXJzRkxyTnhIZTV1WUNtTDBrd0RLcGx3RjVnUjBjbG1kZ2Z1NmFqaGROanc?oc=5",
+        "claim": "Not comfortable with 6% inflation, taking steps to ease price pressures",
+        "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNT242bUx4S1RETjZLV0lBMFMxalA2Ylgwbzl2N3lkanVwOHJvbGZoWWZmNGoxQ0htcHdDZWxfWkw1aVZ5cEliMHUtVl9qa1c4b1YyVi14aXk1cDI0R0s4Y0JnZmlfS1lUc1VCcUJvNnNwSmxydmt3cGxZX3hJUWdpSkYwS25qdDBzVzVUOVJLM1k2OHgxT2ZhNTFLQ2NSWm1TZFhGdWpiNTlkVmNxSUl5akNLTXBMNENXZUNfVlRyODNGUFduV25jMWNXVlRpaG1lQ1pQMTNlTUtBcDYwOEJmeHd30gHnAUFVX3lxTE9aaXhvanVDSnl3d2tDYWNVZUVXT1NPMkRzTGdHWXN6bW1zeXk4VUs4LVhzS3pOWExJQ1FHYi0zZG1vNVkwYmhzaHRFaTFUd2J4c2dvdFo5bExGQlVGcE5LMlh1eC11b3FmeWpYTzEyaVVWckxucW1ianhNclRLS1J3bHR0MF80OFBwT1dCTFFNZFRJOC1jOUptUV92NC1oVFAwSHBSTkhETk5nQnlBVEVqcjdzd21GR0Z3cUN0T1BDRjBfNngzbklKNUxHWkpLTVNLN2RlamM5OTV5UWZvZ3BUbk1xc1I3VQ?oc=5",
         "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-04T13:59:00+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "We wont be there: Mamata warns TMC could exit INDIA bloc if it accepts MPs who cross-voted.",
+        "pub_timestamp": "2026-12-05T10:07:39+00:00",
+        "verified_at": "2026-12-06T11:16:26.550053+00:00",
+        "supporting_evidence": "Not comfortable with 6% inflation, taking steps to ease price pressures.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "6%"
+        ]
+      },
+      {
+        "claim": "Punjab Congress releases 'chargesheet' against AAP govt",
+        "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOelotSWxIRkVMaDV4aW8zbXJ5OE55TUlXX21jWDl4NnJMaVdBX3piQVRjNzloM25qZ21lU1EtanNzOGdlUURKSzc2RmdpYlNzWTljNGxoTGxDZWhFVk9TU3R0Q3A1YVpaRWlGbDNUNlU0MEx5Z0FVdll1QXFtTHBnU0I3TmVRbThyWmZIc21NcmY4VGdqWXZRZC1DNzBjaWZaam9XUWxlTU01Z2NXWWtTYWtkZ3gzeHE0LVF0SjM2cEZrcXAxU3ltOWgwTEV3YTBCNDNFRENOTzRpQW9kRkNNbWpvRnNyclE0ZUU2TtIB-gFBVV95cUxPaGcxN2gzblpwOFV2bVRqWWJ3UFQ2RGZiTWhzcXgtVk9hT2FpbUFPck1LMWQ3cGRySmhnZlpGTDRRNmk5TmJ3bnllUjIzcGZoMjdTaWdjamhDa1MwenJUTDJSSTVnVS1ia05YWW5XMHhkTGlNU3ZiczI5QllyZzdyQ01fNTJSd2E4YVJ3Y3ZmTGtuTkVTWS15U3BucGRBakZDc0pDb01UeFJid2x2RFhHNUdBWnZRNTlaWXE0bGkzNF9ha1VscmZsU09OaUtKbjdmcEhLczg0emw2alZPZ2xGd2huQU5XOVhydThZZ0JXS2lULWNQSV9vQ2tR?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-05T15:03:15+00:00",
+        "verified_at": "2026-12-06T11:16:26.550053+00:00",
+        "supporting_evidence": "Congress Releases Punjab AAP 'Chargesheet' NDTVCong to release chargesheet on AAP govts five years of misrule.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Kirti Azad files defamation case against Mahua Moitra for calling him",
+        "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSWFGMDBYRW1GQ3VBWElMNDctdFpzTzI2elMxLWI5aHFqaXphWkRJUG0zN1FTaURGX0NTemRva3NqeU9BcklfQnVZejVILXdhMHJPcWcyUWM4SDVNeU9DQTktRDBjNmd2QnJCaHQzeTl1ZFR2bTk5bU9KWElHVlBfZnFraHZ4eXdDOUYyRWxiTVhhb0dsU3VqVUYwdE91ZWhGaEtPZVYyZEVBVWZYc2o40gG8AUFVX3lxTFA4NTdxNDczZ3VfQ193SjFOYVJRYW90MkJxQnZVMHpRcWk5bjZPZmV4WC1NcGpsckdXS1BqajlfRHhib0ItWXBOZFlfSGpYNmVsNUZlQnBtOXA2U1JmTk9YMG1ZbWJuMDNncEYyVlR5ZEY1bTlCYUIyeDFWX0I2OXhfRU1CTlVLMXE3aWxtSkVNeTl5ZVJYSVEtWUdtZ3FRaVFuT0pDd1c4YjhJVTZ4Z0hKbDBUZF9aeVVZeVZ0?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-06T07:03:15+00:00",
+        "verified_at": "2026-12-06T11:16:26.550053+00:00",
+        "supporting_evidence": "Kirti Azad files defamation case against Mahua Moitra for calling him \"traitor\" Bar and BenchOpposition quake.",
         "status": "CORROBORATED",
         "corroborated_by": [
-          "thehindu.com"
+          "timesofindia.indiatimes.com"
         ],
         "numerical_values": []
       },
       {
-        "claim": "71 Indian workers stranded in Uzbekistan: NHRC seeks MEA report within a week",
-        "source_url": "https://timesofindia.indiatimes.com/india/71-indian-workers-stranded-in-uzbekistan-nhrc-seeks-mea-report-within-a-week/articleshow/136477443.cms",
-        "source_name": "timesofindia.indiatimes.com",
-        "pub_timestamp": "2026-12-05T10:53:05+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "The NHRC has taken action regarding 71 Indian migrant workers stranded in Uzbekistan for several months.",
+        "claim": "News In Frames: A bitter season for walnut growers",
+        "source_url": "https://www.thehindu.com/photos/news-in-frames-a-bitter-season-for-walnut-growers/article71782995.ece",
+        "source_name": "thehindu.com",
+        "pub_timestamp": "2026-12-06T11:04:48+00:00",
+        "verified_at": "2026-12-06T11:16:26.550053+00:00",
+        "supporting_evidence": "K ashmir, known for its high-quality walnuts, accounts for more than 90% of Indias walnut production.",
         "status": "VERIFIED",
         "corroborated_by": [],
-        "numerical_values": []
+        "numerical_values": [
+          "90%"
+        ]
       },
       {
-        "claim": "Indian merchant navy captain Avhilash Rawat urges UN Security Council",
-        "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRzlqZ2NJVVpoV0kyanAtQUZkWWF5MmVBRk1TMS1DbTc5TWhDWHRDWFZMdnBQd29Nb0RkU0M3akdxWnBGOUlFLVRDaUxOYlZFNDd2empqbTFJci1paEpEcEN1bl9YRlBEWTFpMWpaaHpISUptVm5ZWDBkLVZaSEoyNzdONlIxdUFNeWszTjRGaTFTUFJZeFh1TmJmbzBjYkhYRVlWeXg1TUhIWjhiM1dPOW1wM1FnTEZHX0t2UnBCc0JZZ092c3Q3VVZGcjlRX1U?oc=5",
+        "claim": "'India First': PM Modi joins 2026 yearend Wrapped trend",
+        "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOMjBmNFpCbG80N1dOblJ4a2hZZDlJV2NPSkxGcWR6SU1wZEsxQW1XVlF2WlJnbWlYU2VFZWlTZC1lSVRFUDVHNGdWcjZ4VE8wQnJYNEJMUmw2cjV4Wm1GLVF2ZmNwUXBLZHViU1Eta2RCeVpIUTRnY2V2YVZzRXBPakYyZ0VibENPRW9XT3k2N3dLMUpIenh5M0x4emtEQlg3dzVnb2NZbk1vTVhOQWNLcWlaYnZGOHJOYndPRmNfZUxUeDFGWTZvUU1IOU1vdTdiaUd2SmZLUVRLYzhFVkNITWU3c0trZnFZTzFWQ1hHV3k4UEpqM1UzTENzZDhrN3VHS2NjS3M4NGNRTVVBUU00aEVyWQ?oc=5",
         "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-05T08:44:08+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "Indian merchant navy captain Avhilash Rawat urges UN Security Council to strengthen protection for seafarers.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Nine of 122 Indians with Russian army confirmed missing: MEA",
-        "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdjRaa1Ffb1liN0wycUV0ekp6ODVZRF91VVgtUDBIcWVxbk00VGs2VFFDUGRQZkRmY2NWUjExeXo4RThDSnZXZFJSYWZzYm1DekVQX2lRRWp2dG05VE9HTkYzMngzc2NrLS16MFJOQTNVZmw1WkszSGlhT2ZDWks2eXVLaVhITDNOVTRvcFNXNldYeXZxUV9XYjFTcDZockZ6Nk9TUGVwRDTSAa4BQVVfeXFMTkZod1BlaGtQVDliUHF3SGd5RUJhcU9iSUR5N0VzWTVKYWR0ZVY2WHg2MWNZcGo5V1BJbzRiNEhmaGFIMEpQZHpfakhjZjJCMzFxWlotNEYta2tkX3R3T1FEaENKbU1JVkctWDVnVVJtMW9uTEx0S1hJRFVCSUZtYmZlaWJqa0l4eUFZYUx6U1FVZWhMN3dwQmwteTRteGVSTWh5M05hLTZPZGNQbUNB?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-04T13:08:13+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "Nine of 122 Indians with Russian army confirmed missing.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Will future disqualification nullify the Delimitation Bill?",
-        "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOLVVza0pkTlpiTEhQX3JPS2lvVE5oSHUwNlA1dGZNaGxqY0FzcUtrTWU3T25hNFFBWjA5VGFqbWdOc213X0czbjkwSFdSWFRSZHZKSndlMFNpUkhZS2UyTENxSlE4TVpvLVpYWWlscmdwSmJCajZWVWttT3lRdF9Mdjk0NVZadEcyaHpjSmNLTTlvTnFOeDhmYXYyb1AwNi0ydlNCeGhCcTBva3lydEVNUlliRWxpVWc4MzBqbWQ5eGxnRjNP0gHLAUFVX3lxTE1iOE94ZUl2QWh6VlBvalYwLUVRYkRXU3JDck1JbmFBQTJKYnc3ZDVTMTVZWWw0UGMzbXVfYTI1cGNYU3pyZ1diellyS3c0R3ZUQWFhNDMwSkFoSG9TdGM3SnFNeWNLM3pxMklHSjFJWnFwNVIwTjJSOEszdVMtRnN0a1Z0VUVQOFRoQ1U0dDBoMVdDRVVYNXZpT0lXUWhrbU5tSmZTUVVDdVk3WHhJMWZOcUhrMXVhLThsc2w4cDNLMnJWZWR3TTJRYUpz?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-05T06:52:30+00:00",
-        "verified_at": "2026-12-05T11:16:22.522123+00:00",
-        "supporting_evidence": "Will future disqualification nullify the Delimitation Bill?",
+        "pub_timestamp": "2026-12-06T08:07:00+00:00",
+        "verified_at": "2026-12-06T11:16:26.550053+00:00",
+        "supporting_evidence": "'India First': PM Modi joins 2026 yearend Wrapped trend.",
         "status": "CORROBORATED",
         "corroborated_by": [
-          "thehindu.com"
+          "timesofindia.indiatimes.com"
         ],
         "numerical_values": []
       }
     ],
-    "DAILY_20261205_03_INDIA_TOP5_2": [
+    "DAILY_20261206_03_INDIA_TOP5_2": [
       {
-        "claim": "NFO Update: HDFC Mutual Fund launches Equity Ex-Top 100 Long-Short Fund",
-        "source_url": "https://economictimes.indiatimes.com/mf/mf-news/nfo-update-hdfc-mutual-fund-launches-equity-ex-top-100-long-short-fund-through-its-sif-platform-h-sif/articleshow/136477502.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T10:40:53+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Looking for the best mutual funds to invest?",
+        "claim": "The Systemic Risk Question",
+        "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQZDRCT1hoVUFoM3d3a3JZejZIRGNCNmlVTkZ2RVB5WS1uQWY0UDZlRGMtcU5LR3hGNTFJSDBhTEtETUdqV0FDUzAxQ2FuMU54d3pibFc3ZVB6eVprdzZJUUJ1dm55UXQ2WU14elhWU29ZX2xwUl9kaE1uRkJrQzlQT1dGWFdFdEpoeVE?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-05T08:45:14+00:00",
+        "verified_at": "2026-12-06T11:16:33.091411+00:00",
+        "supporting_evidence": "The Systemic Risk Question: Indias AI Security Auditing Guidelines (2026) IMPRI Impact and Policy Research Institute.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
       },
       {
-        "claim": "Wall Street's big money-makers",
-        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/wall-streets-big-money-makers-these-11-sampp-500-stocks-deliver-up-to-759-returns-in-2026/market-winners/slideshow/136476634.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T09:53:36+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "According to data from Vested Finance, 11 S&P 500 stocks have generated returns ranging from 110.66% to 759.07% in 2026.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "759%"
-        ]
-      },
-      {
-        "claim": "Roy R. Neubergers 10 golden rules of investing",
-        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/roy-r-neubergers-10-golden-rules-of-investing-lessons-every-stock-market-investor-should-know/articleshow/136475940.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T09:29:46+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Is low cost still a strength?",
+        "claim": "RBI coin rules explained",
+        "source_url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPYXBRWFB2a1FpRDFuLXBmcDJxQVo5Y251NUt1eExvbXlhaHV6OVVNM1ZLUFgzdlZzWHJfLVEzQmJSZm1fSTdPRjE4OXk3N1FDai1EejNmaUM1czlRN3NjeWhHdWxLTW1lT001WVNlejNTLU5pb3JNZ0ZqdFg5LUVQQUxwNnRxeFc4LVBDZjNHTHY0a0lvbEg1U080NEh0VEtUdUZUS1FkOHROMUZscjNveERxYjk4TFhrVUhGSEJKZEZmU2xXcF8wMzk4V2lneTRGbVlQOVlqS3dRTURqYlo1Q1EtVHlSYk1LaGphd2VNSVVaZV9QWEhPRlFQYWrSAYICQVVfeXFMTUxQT3hNLXM5MjQtN3VOUWNtM1RpcW1OQ2xyeVlReF83alpFdFBCQ182djlWNkF3XzBGYTNZQUpueXVmZGFOc01IWi1zZXRPbFhENVhtZVp6VGNOU3BuWjRXb2lXNE16TFg1Zk1mcHhRVlJMajRvOE5fN3FRa3Q5Y3pySWhvOGh1M0dpb1lyQ0lfQzdEd1MwUmlTY2szWFpSNUpXOGg3TGx0d29vX3poNXJ3X0hmOXNjUWJHdlM0YW5aSFdpOUNaR1hmX3p0VWFobmNNNVlSSFNvTS1HbmRwcVBQWjJIcHJOS3JUajU4M21GWHVuQzZiaEsyMkFUZ3dyajBR?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-06T09:23:29+00:00",
+        "verified_at": "2026-12-06T11:16:33.091411+00:00",
+        "supporting_evidence": "RBI coin rules explained: Why 1, 2, 5, 10 and 20 coins of different designs remain legal tender in India Livemint.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
       },
       {
-        "claim": "Is the FII party losing steam?",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/foreign-investors-switch-gears-sell-rs-1552-crore-in-2-days-after-record-nov-inflows-is-the-fii-party-losing-steam/articleshow/136475897.cms",
+        "claim": "Empower India among 4 penny stocks that crashed up to 71% in six months",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/empower-india-among-4-penny-stocks-that-crashed-up-to-71-in-six-months/slideshow/136493244.cms",
         "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T09:28:02+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Is low cost still a strength?",
+        "pub_timestamp": "2026-12-06T04:27:33+00:00",
+        "verified_at": "2026-12-06T11:16:33.091411+00:00",
+        "supporting_evidence": "Home ETPrime Markets Market Data Masterclass News Industry SME Politics Wealth MF Tech AI World Opinion NRI.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "Rs 1,552 crore"
+          "71%"
         ]
       },
       {
-        "claim": "Dalal Street week ahead",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/dalal-street-week-ahead-consolidation-likely-as-nifty-approaches-key-resistance/articleshow/136476701.cms",
-        "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-05T10:03:22+00:00",
-        "verified_at": "2026-12-05T11:16:25.724501+00:00",
-        "supporting_evidence": "Is low cost still a strength?",
+        "claim": "Quantum locks and AI exploits",
+        "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQUHFKUC1CRGVRSXNXZTFmREhBWlkydW8zN3htUC16bUV0Zy1RcWZwbE55bEJlYjJLaUNJUDIwS2h0Zm45RVQ0TFNJWC1NZWhjZGlzRVotZTQ3X3FJRlhlOXJkZGtadVc3T2M4NG9GVkk0d2VaN3NwcG9lbXNJNXBHVTZReHhtNGdGLUVVWDhSbW1zWnI1VlJsTHY1ZnVSM0NrN3NZbEFBUzE5Y0tKWVZtWUFsYl9VS0lOT0FLX0tzUEtaX2E0Um9FbmluejNxVkxMX19MMHlNYnJuRzA2MlR5TWFpWnp0cFdiR3liaW130gHzAUFVX3lxTE82bmlmbGNzcVVZMlVtWFAtcGtaWHNMd3l6eHk5Q216QVFHZ1ExcUltTWF6UDZaMTVadkJWWUlDUXVzenljWVpseGVHNXowQ0hqMGpWcUFXa0VHSnRzaVQ2MjZ4ay0yS3V2cHhlLXBzdmVab3BWZzlTU2NSeXJWRFdTOWhadmVod3JQSG5VMVEteEpYTzNsUjFwQ2EzUTVmS0FjRTVPdWI2NXlaYlVUd3Z3N3R0dEgzbURzT2hzUjdEeExYU1RDSHFDTVpkcElxd0s3WDJEbnpNOERFRVRlNDRUV19oNUMzeHBwYXhuNVdNTjExWQ?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-06T07:53:36+00:00",
+        "verified_at": "2026-12-06T11:16:33.091411+00:00",
+        "supporting_evidence": "Quantum locks and AI exploits: Why India needs two separate cyber defense tracks starting today ET Government.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "RBI Deputy Governor Rohit Jain calls for deeper",
+        "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPY3NxZW5ENzNkZXZXQWk3SVJac2Vnd2FRVWh4ejlSTXdWNHkydjhRc3J6QVFXSHRFeEJDVVlqV293ckZlQUVWbHpoT1RuRVFuSl9DWXdYbnFKVXg2dmxoSUFKcXFaQlJzbnN0bG9TUDctQUJlY3E3MklsYWJYZDAtWXZoM1NpOHJESHlwb3E1RExWRDNpOXZIS0N6QkFQVlItS01Da3RlUWlldmoyMFUtOTlYYmxZMm50ZkNveDRLUHIzVVhSZkE?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-05T19:28:59+00:00",
+        "verified_at": "2026-12-06T11:16:33.091411+00:00",
+        "supporting_evidence": "RBI Deputy Governor Rohit Jain calls for deeper, resilient debt markets to meet Indias financing needs News On AIR.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
       }
     ],
-    "DAILY_20261205_04_FREE_AI_TOOL": [
+    "DAILY_20261206_04_FREE_AI_TOOL": [
       {
-        "claim": "NotebookLM: Yes — Free with standard Google account (Plus tier has higher limits) (Up to 50 sources per notebook on standard free tier)",
-        "source_url": "https://notebooklm.google.com",
-        "source_name": "notebooklm.google.com",
-        "pub_timestamp": "2026-12-05T00:00:00+00:00",
-        "verified_at": "2026-12-05T11:16:29.949399+00:00",
-        "supporting_evidence": "Official docs check (open, 50, gemini); account: Google account",
+        "claim": "Ollama: 100% Free & Open Source (MIT License) (Unlimited local usage (depends only on your PC RAM/GPU))",
+        "source_url": "https://ollama.com",
+        "source_name": "ollama.com",
+        "pub_timestamp": "2026-12-06T00:00:00+00:00",
+        "verified_at": "2026-12-06T11:16:38.781538+00:00",
+        "supporting_evidence": "Official docs check (open, ollama); account: No account required for local CLI",
         "status": "VERIFIED",
         "free_plan_verified": true,
         "numerical_values": []
