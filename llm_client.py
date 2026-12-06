@@ -12,6 +12,8 @@ ERROR_CATEGORIES = {
     "AUTHENTICATION_FAILED",
     "PERMISSION_DENIED",
     "MODEL_NOT_FOUND",
+    "INCOMPATIBLE_MODEL",
+    "BAD_REQUEST",
     "RATE_LIMITED",
     "REQUEST_TIMEOUT",
     "SERVER_ERROR",
@@ -21,10 +23,24 @@ ERROR_CATEGORIES = {
     "CONTENT_BLOCKED",
 }
 
-DEFAULT_GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")
-DEFAULT_GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
+DEFAULT_GEMINI_FALLBACKS = ("gemini-2.5-flash", "gemini-flash-latest")
+DEFAULT_GROQ_FALLBACKS = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
+
+GEMINI_EXCLUDED_MARKERS = (
+    "tts", "image", "vision", "embedding", "aqa", "robotics",
+    "computer-use", "audio", "native-audio", "live", "veo", "imagen",
+)
+GROQ_EXCLUDED_MARKERS = (
+    "whisper", "guard", "tts", "playai", "safeguard", "orpheus",
+)
+
+PROVIDER_BUDGET_SEC = {
+    "gemini": 12.0,
+    "groq": 20.0,
+}
 
 _DIAGNOSTIC_HISTORY = []
+_MODEL_CACHE = {}
 
 
 def redact_secrets(text):
@@ -47,17 +63,39 @@ def clear_llm_diagnostics():
     _DIAGNOSTIC_HISTORY.clear()
 
 
+def reset_llm_cache():
+    _MODEL_CACHE.clear()
+
+
 def _record_diag(entry):
     clean = {k: (redact_secrets(v) if isinstance(v, str) else v) for k, v in entry.items()}
     _DIAGNOSTIC_HISTORY.append(clean)
     print(
         f"LLM_DIAG provider={clean.get('provider')} model={clean.get('model')} "
         f"attempt={clean.get('attempt')} status={clean.get('http_status')} "
-        f"category={clean.get('error_category')} dur={clean.get('duration_sec')}s "
-        f"retry={clean.get('retry_decision')} fallback={clean.get('fallback_decision')} "
+        f"category={clean.get('error_category')} req_dur={clean.get('duration_sec')}s "
+        f"elapsed={clean.get('total_elapsed_sec')}s rem_global={clean.get('remaining_global_budget_sec')}s "
+        f"rem_prov={clean.get('remaining_provider_budget_sec')}s "
+        f"retry={clean.get('retry_decision')} fallback={clean.get('fallback_transition')} "
         f"validation={clean.get('response_validation_status')}"
     )
     return clean
+
+
+def _parse_provider_error(body_text):
+    """Extract sanitized provider error code and message from JSON error body."""
+    if not body_text:
+        return None, ""
+    try:
+        obj = json.loads(body_text)
+        err = obj.get("error") if isinstance(obj, dict) else None
+        if isinstance(err, dict):
+            code = str(err.get("status") or err.get("code") or err.get("type") or "")[:40] or None
+            msg = redact_secrets(str(err.get("message") or ""))[:160]
+            return code, msg
+    except Exception:
+        pass
+    return None, redact_secrets(str(body_text))[:160]
 
 
 def _classify_http_error(code, body_text=""):
@@ -65,7 +103,7 @@ def _classify_http_error(code, body_text=""):
     if code == 401:
         return "AUTHENTICATION_FAILED"
     if code == 403:
-        if "api key" in low or "invalid" in low:
+        if "api key" in low or "api_key_invalid" in low or "invalid" in low:
             return "AUTHENTICATION_FAILED"
         return "PERMISSION_DENIED"
     if code == 404:
@@ -74,10 +112,18 @@ def _classify_http_error(code, body_text=""):
         return "RATE_LIMITED"
     if 500 <= code <= 599:
         return "SERVER_ERROR"
-    if code == 400 and ("api key" in low or "api_key_invalid" in low):
-        return "AUTHENTICATION_FAILED"
-    if code == 400 and ("model" in low and ("not found" in low or "not supported" in low)):
-        return "MODEL_NOT_FOUND"
+    if code == 400:
+        if "api key" in low or "api_key_invalid" in low or "invalid_api_key" in low:
+            return "AUTHENTICATION_FAILED"
+        if any(x in low for x in ("modalities", "tts", "audio output", "does not support", "unsupported", "not support json")):
+            return "INCOMPATIBLE_MODEL"
+        if "model" in low and ("not found" in low or "unknown model" in low):
+            return "MODEL_NOT_FOUND"
+        if any(x in low for x in ("safety", "blocked", "prohibited")):
+            return "CONTENT_BLOCKED"
+        if any(x in low for x in ("quota", "rate limit")):
+            return "RATE_LIMITED"
+        return "BAD_REQUEST"
     return "SERVER_ERROR"
 
 
@@ -97,60 +143,94 @@ def _parse_retry_after(headers):
         return None
 
 
-def _compute_backoff(attempt, retry_after=None, remaining_budget=10.0):
-    base = min(8.0, (1.0 * (2 ** max(0, attempt - 1))) + random.uniform(0.05, 0.45))
+def _compute_backoff(attempt, retry_after=None, remaining_budget=5.0):
+    base = min(4.0, (0.75 * (2 ** max(0, attempt - 1))) + random.uniform(0.05, 0.25))
     delay = max(base, retry_after) if retry_after is not None else base
     return max(0.0, min(delay, max(0.0, remaining_budget - 0.5)))
 
 
-def _configured_models(provider):
-    if provider == "gemini":
-        env_m = os.environ.get("GEMINI_MODEL", "").strip()
-        models = [env_m] if env_m else []
-        for m in DEFAULT_GEMINI_MODELS:
-            if m not in models:
-                models.append(m)
-        return models
-    env_m = os.environ.get("GROQ_MODEL", "").strip()
-    models = [env_m] if env_m else []
-    for m in DEFAULT_GROQ_MODELS:
-        if m not in models:
-            models.append(m)
-    return models
+def _is_gemini_text_model_eligible(model_id, supported_methods=None):
+    low = (model_id or "").lower()
+    if not low or any(ex in low for ex in GEMINI_EXCLUDED_MARKERS):
+        return False
+    if supported_methods is not None and "generateContent" not in supported_methods:
+        return False
+    return ("gemini" in low) or ("gemma" in low)
 
 
-def _discover_gemini_models(api_key, timeout_sec=8.0):
+def _is_groq_chat_model_eligible(model_id):
+    low = (model_id or "").lower()
+    if not low or any(ex in low for ex in GROQ_EXCLUDED_MARKERS):
+        return False
+    return any(tok in low for tok in ("llama", "qwen", "mixtral", "gemma", "gpt"))
+
+
+def _discover_gemini_models(api_key, timeout_sec=5.0):
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
         req = urllib.request.Request(url, headers={"Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+        with urllib.request.urlopen(req, timeout=max(1.0, timeout_sec)) as r:
             data = json.loads(r.read().decode("utf-8"))
-        out = []
+        flash_models, other_models = [], []
         for m in data.get("models", []):
             name = (m.get("name") or "").replace("models/", "")
             methods = m.get("supportedGenerationMethods") or []
-            if "generateContent" in methods and "flash" in name.lower():
-                out.append(name)
-        return out[:3]
+            if not _is_gemini_text_model_eligible(name, methods):
+                continue
+            if "flash" in name.lower():
+                flash_models.append(name)
+            else:
+                other_models.append(name)
+        return (flash_models + other_models)[:4]
     except Exception:
         return []
 
 
-def _discover_groq_models(api_key, timeout_sec=8.0):
+def _discover_groq_models(api_key, timeout_sec=5.0):
     try:
         req = urllib.request.Request(
             "https://api.groq.com/openai/v1/models",
             headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json", "User-Agent": "TheFactEngine/2.3"},
         )
-        with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+        with urllib.request.urlopen(req, timeout=max(1.0, timeout_sec)) as r:
             data = json.loads(r.read().decode("utf-8"))
-        out = [m.get("id") for m in data.get("data", []) if m.get("id") and ("llama" in m["id"].lower() or "qwen" in m["id"].lower())]
-        return out[:3]
+        preferred, others = [], []
+        for m in data.get("data", []):
+            mid = m.get("id") or ""
+            if not _is_groq_chat_model_eligible(mid):
+                continue
+            if "llama-3.3-70b" in mid or "llama-3.1-8b" in mid:
+                preferred.append(mid)
+            else:
+                others.append(mid)
+        return (preferred + others)[:4]
     except Exception:
         return []
 
 
-def _invoke_provider_once(provider, model, prompt_text, api_key, timeout_sec=15.0):
+def _select_models_for_provider(provider, api_key, remaining_prov_budget):
+    models = []
+    cached = _MODEL_CACHE.get(provider)
+    if cached:
+        models.append(cached)
+    env_var = "GEMINI_MODEL" if provider == "gemini" else "GROQ_MODEL"
+    env_m = os.environ.get(env_var, "").strip()
+    if env_m and env_m not in models:
+        if (provider == "gemini" and _is_gemini_text_model_eligible(env_m)) or (provider == "groq" and _is_groq_chat_model_eligible(env_m)):
+            models.append(env_m)
+    if remaining_prov_budget > 2.5:
+        disc_timeout = min(4.0, remaining_prov_budget * 0.35)
+        discovered = _discover_gemini_models(api_key, disc_timeout) if provider == "gemini" else _discover_groq_models(api_key, disc_timeout)
+        for dm in discovered:
+            if dm not in models:
+                models.append(dm)
+    if not models:
+        fallbacks = DEFAULT_GEMINI_FALLBACKS if provider == "gemini" else DEFAULT_GROQ_FALLBACKS
+        models.extend(fallbacks)
+    return models[:3]
+
+
+def _invoke_provider_once(provider, model, prompt_text, api_key, timeout_sec=10.0):
     if provider == "gemini":
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         body = json.dumps({"contents": [{"parts": [{"text": prompt_text}]}]}).encode("utf-8")
@@ -201,9 +281,12 @@ def _invoke_provider_once(provider, model, prompt_text, api_key, timeout_sec=15.
     return status, txt, None
 
 
-def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_budget_sec=35.0, max_retries_per_model=2):
-    """Call primary/fallback LLM providers with bounded retry, Retry-After, and strict validation."""
+def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_budget_sec=35.0, max_retries_per_model=2, provider_budgets=None):
+    """Call primary/fallback LLM providers with genuine shared deadline, per-provider caps, and strict validation."""
     start_t = time.monotonic()
+    global_deadline = start_t + max_budget_sec
+    budgets = provider_budgets or PROVIDER_BUDGET_SEC
+
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     primary = os.environ.get("LLM_PRIMARY_PROVIDER", "gemini").strip().lower()
@@ -214,49 +297,74 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_bu
     last_error = "API_KEY_MISSING"
 
     for p_idx, provider in enumerate(order):
+        now_t = time.monotonic()
+        rem_global = global_deadline - now_t
+        if rem_global <= 0.5:
+            last_error = "REQUEST_TIMEOUT"
+            break
+
+        prov_cap = float(budgets.get(provider, 15.0))
+        prov_deadline = min(global_deadline, now_t + prov_cap)
         api_key = keys.get(provider, "")
         next_provider = order[p_idx + 1] if p_idx + 1 < len(order) else None
+
         if not api_key:
             d = _record_diag({
                 "provider": provider, "model": "none", "attempt": 0, "http_status": None,
                 "error_category": "API_KEY_MISSING", "duration_sec": 0.0,
+                "total_elapsed_sec": round(now_t - start_t, 3),
+                "remaining_global_budget_sec": round(max(0.0, rem_global), 3),
+                "remaining_provider_budget_sec": 0.0,
                 "retry_decision": "no_retry_permanent",
-                "fallback_decision": f"fallback_to_{next_provider}" if next_provider else "exhausted",
+                "fallback_transition": f"fallback_to_{next_provider}" if next_provider else "exhausted",
                 "response_validation_status": "NOT_RECEIVED",
             })
             attempts_diag.append(d)
             continue
 
-        models = _configured_models(provider)
-        discovered_tried = False
-        m_idx = 0
-        while m_idx < len(models):
-            model = models[m_idx]
+        models = _select_models_for_provider(provider, api_key, prov_deadline - time.monotonic())
+        provider_done = False
+
+        for m_idx, model in enumerate(models):
+            if provider_done:
+                break
+            is_last_model = (m_idx == len(models) - 1)
+
             for attempt in range(1, max_retries_per_model + 1):
-                elapsed = time.monotonic() - start_t
-                remaining = max_budget_sec - elapsed
-                if remaining <= 0.5:
+                cur_t = time.monotonic()
+                rem_global = global_deadline - cur_t
+                rem_prov = prov_deadline - cur_t
+                rem_eff = min(rem_global, rem_prov)
+
+                if rem_eff <= 0.4:
                     last_error = "REQUEST_TIMEOUT"
+                    provider_done = True
                     d = _record_diag({
                         "provider": provider, "model": model, "attempt": attempt, "http_status": None,
-                        "error_category": "REQUEST_TIMEOUT", "duration_sec": round(elapsed, 3),
+                        "error_category": "REQUEST_TIMEOUT", "duration_sec": 0.0,
+                        "total_elapsed_sec": round(cur_t - start_t, 3),
+                        "remaining_global_budget_sec": round(max(0.0, rem_global), 3),
+                        "remaining_provider_budget_sec": round(max(0.0, rem_prov), 3),
                         "retry_decision": "budget_exhausted",
-                        "fallback_decision": "exhausted",
+                        "fallback_transition": f"fallback_to_{next_provider}" if (next_provider and rem_global > 0.5) else "exhausted",
                         "response_validation_status": "NOT_RECEIVED",
                     })
                     attempts_diag.append(d)
-                    return {"ok": False, "text": None, "parsed": None, "provider": None, "model": None, "error_category": last_error, "diagnostics": attempts_diag}
+                    break
 
+                req_timeout = min(timeout_sec, max(0.5, rem_eff - 0.1))
                 t0 = time.monotonic()
                 http_status = None
                 retry_after = None
                 err_cat = None
+                prov_err_code = None
+                prov_err_msg = ""
                 raw_txt = None
                 val_status = "NOT_RECEIVED"
 
                 try:
                     http_status, raw_txt, proto_err = _invoke_provider_once(
-                        provider, model, prompt_text, api_key, timeout_sec=min(timeout_sec, remaining)
+                        provider, model, prompt_text, api_key, timeout_sec=req_timeout
                     )
                     if proto_err:
                         err_cat = proto_err
@@ -264,10 +372,15 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_bu
                     elif validator_fn is not None:
                         ok_v, parsed_v, v_err = validator_fn(raw_txt)
                         if ok_v:
+                            _MODEL_CACHE[provider] = model
+                            end_t = time.monotonic()
                             d = _record_diag({
                                 "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
-                                "error_category": "OK", "duration_sec": round(time.monotonic() - t0, 3),
-                                "retry_decision": "none", "fallback_decision": "none",
+                                "error_category": "OK", "duration_sec": round(end_t - t0, 3),
+                                "total_elapsed_sec": round(end_t - start_t, 3),
+                                "remaining_global_budget_sec": round(max(0.0, global_deadline - end_t), 3),
+                                "remaining_provider_budget_sec": round(max(0.0, prov_deadline - end_t), 3),
+                                "retry_decision": "none", "fallback_transition": "none",
                                 "response_validation_status": "VALID",
                             })
                             attempts_diag.append(d)
@@ -275,10 +388,15 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_bu
                         err_cat = v_err or "INVALID_SCHEMA"
                         val_status = err_cat
                     else:
+                        _MODEL_CACHE[provider] = model
+                        end_t = time.monotonic()
                         d = _record_diag({
                             "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
-                            "error_category": "OK", "duration_sec": round(time.monotonic() - t0, 3),
-                            "retry_decision": "none", "fallback_decision": "none",
+                            "error_category": "OK", "duration_sec": round(end_t - t0, 3),
+                            "total_elapsed_sec": round(end_t - start_t, 3),
+                            "remaining_global_budget_sec": round(max(0.0, global_deadline - end_t), 3),
+                            "remaining_provider_budget_sec": round(max(0.0, prov_deadline - end_t), 3),
+                            "retry_decision": "none", "fallback_transition": "none",
                             "response_validation_status": "VALID",
                         })
                         attempts_diag.append(d)
@@ -287,9 +405,10 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_bu
                     http_status = getattr(he, "code", None)
                     retry_after = _parse_retry_after(getattr(he, "headers", None))
                     try:
-                        body_err = he.read().decode("utf-8", errors="ignore")[:300]
+                        body_err = he.read().decode("utf-8", errors="ignore")[:400]
                     except Exception:
                         body_err = ""
+                    prov_err_code, prov_err_msg = _parse_provider_error(body_err)
                     err_cat = _classify_http_error(http_status or 500, body_err)
                 except (TimeoutError, socket.timeout):
                     err_cat = "REQUEST_TIMEOUT"
@@ -303,17 +422,32 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_bu
                     err_cat = "SERVER_ERROR"
 
                 last_error = err_cat
-                can_retry = _is_transient(err_cat) and attempt < max_retries_per_model
-                delay = _compute_backoff(attempt, retry_after, max_budget_sec - (time.monotonic() - start_t)) if can_retry else 0.0
+                end_t = time.monotonic()
+                rem_global_after = global_deadline - end_t
+                rem_prov_after = prov_deadline - end_t
+                rem_eff_after = min(rem_global_after, rem_prov_after)
+
+                can_retry = _is_transient(err_cat) and attempt < max_retries_per_model and rem_eff_after > 0.6
+                delay = _compute_backoff(attempt, retry_after, rem_eff_after) if can_retry else 0.0
                 if can_retry and delay <= 0.0:
                     can_retry = False
 
+                is_auth_fail = err_cat in ("AUTHENTICATION_FAILED", "PERMISSION_DENIED")
+                switching_provider = (not can_retry) and (is_auth_fail or is_last_model or rem_prov_after <= 0.4)
+                if switching_provider:
+                    provider_done = True
+
                 retry_dec = "retry_backoff" if can_retry else ("no_retry_permanent" if not _is_transient(err_cat) else "retries_exhausted")
-                fb_dec = "none" if can_retry else (f"fallback_to_{next_provider}" if next_provider else "exhausted")
+                fb_trans = (f"fallback_to_{next_provider}" if (switching_provider and next_provider and rem_global_after > 0.5) else ("exhausted" if switching_provider and not next_provider else "none"))
+
                 d = _record_diag({
                     "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
-                    "error_category": err_cat, "duration_sec": round(time.monotonic() - t0, 3),
-                    "retry_decision": retry_dec, "fallback_decision": fb_dec,
+                    "error_category": err_cat, "provider_error_code": prov_err_code, "provider_error_message": prov_err_msg,
+                    "duration_sec": round(end_t - t0, 3),
+                    "total_elapsed_sec": round(end_t - start_t, 3),
+                    "remaining_global_budget_sec": round(max(0.0, rem_global_after), 3),
+                    "remaining_provider_budget_sec": round(max(0.0, rem_prov_after), 3),
+                    "retry_decision": retry_dec, "fallback_transition": fb_trans,
                     "response_validation_status": val_status,
                 })
                 attempts_diag.append(d)
@@ -321,16 +455,7 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=15.0, max_bu
                 if can_retry:
                     time.sleep(delay)
                     continue
-                if err_cat in ("AUTHENTICATION_FAILED", "PERMISSION_DENIED"):
-                    m_idx = len(models)  # skip remaining models on this provider
-                elif err_cat == "MODEL_NOT_FOUND" and not discovered_tried:
-                    discovered_tried = True
-                    extra = _discover_gemini_models(api_key) if provider == "gemini" else _discover_groq_models(api_key)
-                    for em in extra:
-                        if em not in models:
-                            models.append(em)
                 break
-            m_idx += 1
 
     return {"ok": False, "text": None, "parsed": None, "provider": None, "model": None, "error_category": last_error, "diagnostics": attempts_diag}
 
@@ -395,7 +520,7 @@ def _validate_preflight_json(raw_text):
 def run_llm_preflight(output_path=None):
     """Verify at least one configured LLM provider can complete a structured JSON request."""
     prompt = 'Return ONLY valid JSON with exact keys: {"preflight_ok": true, "status": "READY"}'
-    res = call_llm_structured(prompt, validator_fn=_validate_preflight_json, timeout_sec=12.0, max_budget_sec=25.0, max_retries_per_model=2)
+    res = call_llm_structured(prompt, validator_fn=_validate_preflight_json, timeout_sec=10.0, max_budget_sec=35.0, max_retries_per_model=2)
     report = {
         "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "available": bool(res["ok"]),
@@ -408,4 +533,3 @@ def run_llm_preflight(output_path=None):
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2)
     return report
-

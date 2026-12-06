@@ -106,6 +106,7 @@ jobs:
             claim_verification.json
             acoustic_validation.json
             LLM_PROVIDER_PREFLIGHT.json
+            LLM_LIVE_DIAGNOSTICS.json
             Viral_Clips/Metadata/daily_run.log
             Viral_Clips/Metadata/v2_episode_*.json
             Viral_Clips/Auto_Daily_Shorts/*.srt
