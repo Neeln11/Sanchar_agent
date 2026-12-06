@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-06T18:26:21.838881",
+  "reports": [
+    {
+      "id": "DAILY_20261206_01_INTL_TOP5",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "INCONCLUSIVE",
+        "model": "faster-whisper-tiny",
+        "fallback_used": true,
+        "fallback_model": "faster-whisper-small",
+        "fallback_runtime_sec": 21.58,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "ki you know, ki 1-10 years old, ki jeevetra hane vale logo ki paid me, 1-10 bakteriya hai. Yusi San Diego ki shood karthau ni 1-10 plus verse ki logo ki paid me, ik ano ka microbeal pattern koja. Ono ni in bakteriya ko badhani ki lii, ingeniered strain istimalkiya. Justi budhape ki chuhu me, metabolic swast his Sudhra. Ya ko zhame bata ti hai ki paid ki bakteriya ko badalkar umra badane ko svast badaya jaasakta hai hai.",
+        "segment_count": 7,
+        "expected_numbers": [
+          "1",
+          "100"
+        ],
+        "matched_numbers": [
+          "1"
+        ],
+        "missing_numbers": [
+          "100"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.02,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
+        "runtime_sec": 24.86
+      }
+    },
+    {
+      "id": "DAILY_20261206_02_INDIA_TOP5_1",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "FAILED",
+        "model": "faster-whisper-tiny",
+        "fallback_used": true,
+        "fallback_model": "faster-whisper-small",
+        "fallback_runtime_sec": 32.05,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "Green fuels & Petro Chemicals have a big dav lagate hoi Indian Oil has a big project in Shaniwaar. The Hindu's Anusaar Odisha, Gujarat, Boshchim Bungal & Tamil Nadu in the Indian Ocean of the Ujnahu School Anumanit Lagat solar hazard 500 kronjas Karodrupaya. Jair Me Nais. K Motabik, in the name of Tamil Nadu's Nagpatinam, 10-11 kronjas Karodrupaya's Green Ammonia plant Sthapna Bhishamil. 7. Company Upnay Tantali's Hazar Fuel Outlets Perkut's Brands Package Drinking Water 8. Company Upnay Tantali's Brands Package Drinking Water",
+        "segment_count": 9,
+        "expected_numbers": [
+          "10071",
+          "16649",
+          "43",
+          "43000"
+        ],
+        "matched_numbers": [],
+        "missing_numbers": [
+          "10071",
+          "16649",
+          "43",
+          "43000"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 3.23,
+        "critical_mismatch": true,
+        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
+        "runtime_sec": 42.42
+      }
+    },
+    {
+      "id": "DAILY_20261206_03_INDIA_TOP5_2",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "INCONCLUSIVE",
+        "model": "faster-whisper-tiny",
+        "fallback_used": true,
+        "fallback_model": "faster-whisper-small",
+        "fallback_runtime_sec": 22.71,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "December's first week, Primeri Market has to be announced in the past few months where the company has no company IPO. The Hindu report says In grade holdings and veritas finance, J.C. Farmo's Lakshyakul Chai Hazar Karoud Jutana. Y.A. IPO Abhiyan 7th December, Gujarat Victoria 4JING SE Shruhohohohohohohoho dialogue, incident on April 15th gewolt dicember 16th November, Gujarat Victoria 4JING SE Munar NERI shit my words K.O.A.P shows my birthday frommorning Arun too.",
+        "segment_count": 11,
+        "expected_numbers": [
+          "10",
+          "6000",
+          "7"
+        ],
+        "matched_numbers": [
+          "7"
+        ],
+        "missing_numbers": [
+          "10",
+          "6000"
+        ],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.14,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
+        "runtime_sec": 33.72
+      }
+    },
+    {
+      "id": "DAILY_20261206_04_FREE_AI_TOOL",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "faster-whisper-base",
+        "fallback_used": true,
+        "fallback_model": "faster-whisper-base",
+        "fallback_runtime_sec": 5.28,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "Pair Subscription ke bina latest Gemini models or coding test kare ne hai? Google i-Studio dekhhe. Estudio.google.com per Google account se login kare. Yaha ek million token takhki files, coding or free API seedhe test kare sakh dekhhe. Free plan me shamil hai. Free in browser rate limited API, hire volume is paid. Aur iss ke liye Google account no credit card for free tier ki zharurat hoti hai. Ya aap is AI tool ko apne workflow me azmainghe?",
+        "segment_count": 10,
+        "expected_numbers": [
+          "1000000"
+        ],
+        "matched_numbers": [
+          "1000000"
+        ],
+        "missing_numbers": [],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.13,
+        "critical_mismatch": false,
+        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
+        "runtime_sec": 6.66
+      }
+    }
+  ]
+}

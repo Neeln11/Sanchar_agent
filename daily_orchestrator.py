@@ -8,6 +8,8 @@ from zoneinfo import ZoneInfo
 
 from analytics_tracker import record_published_metadata
 from content_brain import (
+    apply_pronunciation_dictionary,
+    are_stories_thematically_related,
     is_incomplete_text,
     load_content_history,
     make_caption_chunks,
@@ -136,7 +138,10 @@ def build_verified_ai_episode(tool, date_str, date_compact):
         "original_publisher": tool["domain"],
         "canonical_url": tool["official_url"],
         "source_url": tool["official_url"],
-        "pub_timestamp": f"{tool['verified_date']}T00:00:00+00:00",
+        "source_type": "primary_official",
+        "pub_timestamp": "",
+        "last_verified_at": tool["verified_date"],
+        "retrieval_timestamp": now_iso,
         "verified_at": now_iso,
         "supporting_evidence": f"Official docs check ({tool.get('doc_evidence', 'verified')}); account: {tool['account_req']}",
         "extraction_method": "official_url_check",
@@ -144,8 +149,8 @@ def build_verified_ai_episode(tool, date_str, date_compact):
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
         "confidence": 0.95,
-        "status": "VERIFIED",
-        "free_plan_verified": True,
+        "status": "VERIFIED" if tool.get("http_verified") else "PARTIALLY_SUPPORTED",
+        "free_plan_verified": bool(tool.get("http_verified")),
         "numerical_values": [],
     }]
     yt_title = build_clean_yt_title(f"{tname}: Free AI Tool Breakdown & Limits")
@@ -170,18 +175,18 @@ def build_verified_ai_episode(tool, date_str, date_compact):
         "claim_verifications": claim_records,
         "story_titles_raw": [tname],
         "phrases": [
-            {"hi": tool["hi_hook"], "en": tool["en_hook"], "en_segments": make_caption_chunks(tool["en_hook"]), "scene": 0},
-            {"hi": tool["hi_demo"], "en": tool["en_demo"], "en_segments": make_caption_chunks(tool["en_demo"]), "scene": 1},
+            {"hi": apply_pronunciation_dictionary(tool["hi_hook"]), "en": tool["en_hook"], "en_segments": make_caption_chunks(tool["en_hook"]), "scene": 0},
+            {"hi": apply_pronunciation_dictionary(tool["hi_demo"]), "en": tool["en_demo"], "en_segments": make_caption_chunks(tool["en_demo"]), "scene": 1},
             {
-                "hi": f"फ्री प्लान में शामिल है, {tool['free_limits']}। और इसके लिए {tool['account_req']} की जरूरत होती है।",
+                "hi": apply_pronunciation_dictionary(f"फ्री प्लान में शामिल है, {tool['free_limits']}। और इसके लिए {tool['account_req']} की जरूरत होती है।"),
                 "en": f"Free limits: {tool['free_limits']}",
                 "en_segments": make_caption_chunks(f"Free limits: {tool['free_limits']}"),
                 "scene": 2,
             },
             {
-                "hi": "क्या आप इस एआई टूल को इस्तेमाल करेंगे, कमेंट में बताएं।",
-                "en": "Will you try this free AI tool? Comment below.",
-                "en_segments": make_caption_chunks("Will you try this free AI tool? Comment below."),
+                "hi": apply_pronunciation_dictionary("क्या आप इस एआई टूल को अपने वर्कफ़्लो में आज़माएंगे?"),
+                "en": "Will you try this free AI tool in your workflow?",
+                "en_segments": make_caption_chunks("Will you try this free AI tool in your workflow?"),
                 "scene": 3,
             },
         ],
@@ -247,6 +252,7 @@ def build_episode_bundle(slot_idx, key, cat_label, stories, date_str, date_compa
         "bgm": bgm,
         "source_urls": source_urls,
         "claim_verifications": claim_verifications,
+        "thematic_relationship_verified": (len(stories) <= 1) or are_stories_thematically_related(stories[0], stories[1]),
         "hook_candidates": hook_candidates,
         "story_titles_raw": [s.get("_rewritten") or s["title"] for s in stories],
         "phrases": phrases,
@@ -311,12 +317,12 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
     day_num = now_ist.timetuple().tm_yday
 
     intl_stats, nat_stats, biz_stats = {}, {}, {}
-    intl_stories = select_focused_stories(INTL_NEWS_FEEDS, "WORLD NEWS", used_set, [], count=2, history_data=content_history, planning_stats=intl_stats)
-    nat_stories = select_focused_stories(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set, intl_stories, count=2, history_data=content_history, planning_stats=nat_stats)
-    biz_stories = select_focused_stories(INDIA_BIZ_TECH_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=2, history_data=content_history, planning_stats=biz_stats)
+    intl_stories = select_focused_stories(INTL_NEWS_FEEDS, "WORLD NEWS", used_set, [], count=1, history_data=content_history, planning_stats=intl_stats)
+    nat_stories = select_focused_stories(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set, intl_stories, count=1, history_data=content_history, planning_stats=nat_stats)
+    biz_stories = select_focused_stories(INDIA_BIZ_TECH_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=1, history_data=content_history, planning_stats=biz_stats)
     if not biz_stories:
         alt_stats = {}
-        biz_stories = select_focused_stories(INDIA_BIZ_ALT_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=2, history_data=content_history, planning_stats=alt_stats)
+        biz_stories = select_focused_stories(INDIA_BIZ_ALT_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=1, history_data=content_history, planning_stats=alt_stats)
         if alt_stats:
             biz_stats["alternative_search"] = alt_stats
             biz_stats["verified_count"] = alt_stats.get("verified_count", 0)

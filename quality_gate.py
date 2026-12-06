@@ -32,6 +32,8 @@ GENERIC_BOILERPLATE = (
     "india news live updates", "major global update", "key india update",
     "tech & business shift", "breaking news", "दुनिया से बड़ी खबर",
     "भारत से आज की बड़ी अपडेट", "आज की पांच बड़ी खबरें",
+    "क्या आपने ये अपडेट देखा", "kya aapne ye update dekha",
+    "क्या आपको पता है", "kya aapko pata hai", "आज की बड़ी खबर", "aaj ki badi khabar",
 )
 
 
@@ -159,7 +161,8 @@ def run_llm_editorial_review(spec):
         for c in spec.get("claim_verifications", [])
     )
     prompt = (
-        "You are a strict YouTube Shorts editorial QA reviewer. Evaluate the actual narration, captions, hook, scenes, and supporting evidence.\n"
+        "You are a strict YouTube Shorts editorial QA reviewer. Evaluate the actual narration, captions, hook, procedural animation scenes, and supporting evidence.\n"
+        "Scoring rubric (0-5): 4-5 = coherent single-story progression (Hook -> Fact+Source -> Context -> Takeaway), specific non-generic hook, distinct beats, faithful to evidence; 0-2 = unrelated stories, generic boilerplate hook, repetitive/broken captions, or ungrounded claims.\n"
         "Return ONLY valid JSON matching this exact schema (integers 0-5 inclusive):\n"
         '{"hook_engagement_0_5": 0, "editorial_originality_0_5": 0, "storytelling_0_5": 0, '
         '"factual_consistency_0_5": 0, "weaknesses": ["..."], "supporting_reasoning": "...", "evaluation_status": "EVALUATED"}\n\n'
@@ -231,8 +234,13 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
             ev_txt = (c.get("supporting_evidence") or "").lower()
             if any(pm in ev_txt for pm in PROMO_EVIDENCE_MARKERS):
                 promo_hits.append(c.get("supporting_evidence", "")[:50])
-            if c.get("relevance_score", 1.0) < 0.18:
-                bad_claims.append(f"Low claim-evidence relevance ({c.get('relevance_score')})")
+            if c.get("relevance_score", 1.0) < 0.18 or c.get("relevance_score", 0.0) > 1.0:
+                bad_claims.append(f"Invalid claim-evidence relevance ({c.get('relevance_score')})")
+            if c.get("confidence", 0.5) < 0.0 or c.get("confidence", 0.5) > 1.0:
+                bad_claims.append(f"Confidence out of [0,1] range ({c.get('confidence')})")
+            ev_raw = (c.get("supporting_evidence") or "").strip()
+            if not ev_raw or len(ev_raw) < 24 or "..." in ev_raw or "…" in ev_raw:
+                bad_claims.append("Incomplete supporting evidence text")
             if c.get("numerical_consistency") == "MISMATCH":
                 bad_claims.append("Numerical mismatch between claim and evidence")
             ts = c.get("pub_timestamp")
@@ -288,6 +296,8 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         critical_failures.append("Generic boilerplate hook detected")
     if spec.get("misleading_hook"):
         critical_failures.append("Misleading/exaggerated hook flagged")
+    if len(spec.get("story_titles_raw", [])) > 1 and not spec.get("thematic_relationship_verified", False):
+        critical_failures.append("Unrelated multi-story combination without verified thematic relationship")
 
     # --- HARD GATE E: Visual layout, charts, Q&A & CTA padding ---
     _, f_h3, f_body = _load_measure_font()
@@ -340,11 +350,30 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         critical_failures.append(f"Caption alignment/timing failure: {caption_issues[:3]}")
 
     expected_hi = " ".join(p.get("hi", "") for p in phrases)
-    acoustic = validate_rendered_audio(mp4_path, expected_hi, srt_cues=cues) if (run_acoustic and tech["ok"]) else {"status": "NOT_EVALUATED", "reason": "Skipped or stream invalid"}
-    if acoustic.get("status") == "EVALUATED" and acoustic.get("critical_mismatch"):
+    acoustic = validate_rendered_audio(mp4_path, expected_hi, srt_cues=cues) if (run_acoustic and tech["ok"]) else {"status": "NOT_EVALUATED", "verdict": "NOT_EVALUATED", "reason": "Skipped or stream invalid"}
+    acoustic_verdict = acoustic.get("verdict") or ("FAILED" if acoustic.get("critical_mismatch") else ("PASSED" if acoustic.get("status") == "EVALUATED" else "NOT_EVALUATED"))
+    if acoustic.get("status") == "EVALUATED" and (acoustic.get("critical_mismatch") or acoustic_verdict == "FAILED"):
         critical_failures.append(f"Acoustic narration mismatch: {acoustic.get('transcript', '')[:80]}")
+    elif acoustic.get("status") == "EVALUATED" and acoustic_verdict == "INCONCLUSIVE":
+        weaknesses.append(f"Acoustic numerical verification inconclusive (missing: {acoustic.get('missing_numbers', [])})")
 
     llm_eval = run_llm_editorial_review(spec) if run_llm else {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0}
+    llm_gate_failures = []
+    if llm_eval.get("status") == "EVALUATED":
+        fc = llm_eval.get("factual_consistency_0_5")
+        st = llm_eval.get("storytelling_0_5")
+        eo = llm_eval.get("editorial_originality_0_5")
+        hk = llm_eval.get("hook_engagement_0_5")
+        if fc is not None and fc < 4:
+            llm_gate_failures.append(f"LLM factual consistency {fc}/5 < 4/5")
+        if st is not None and st < 3:
+            llm_gate_failures.append(f"LLM storytelling {st}/5 < 3/5")
+        if eo is not None and eo < 3:
+            llm_gate_failures.append(f"LLM editorial originality {eo}/5 < 3/5")
+        if hk is not None and hk < 3:
+            llm_gate_failures.append(f"LLM hook quality {hk}/5 < 3/5")
+    if llm_gate_failures:
+        critical_failures.extend(llm_gate_failures)
 
     # --- EVIDENCE-BASED SCORING (Zero points awarded for NOT_EVALUATED checks) ---
     s_factual = 25 if (claims and not bad_claims and not promo_hits and corroborated_n > 0) else (21 if (claims and not bad_claims and not promo_hits) else 6)
@@ -364,7 +393,14 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
     s_visual = 20 if (not overflow_issues and not any("gauge" in f or "Q&A" in f for f in critical_failures)) else 6
 
     s_ac_det = 7 if (cues and not caption_issues and -16.0 <= tech["lufs"] <= -13.0 and tech["true_peak"] <= -0.5) else 2
-    s_ac_stt = (3 if not acoustic.get("critical_mismatch") else 0) if acoustic.get("status") == "EVALUATED" else 0
+    if acoustic.get("status") != "EVALUATED":
+        s_ac_stt = 0
+    elif acoustic_verdict == "PASSED" and not acoustic.get("critical_mismatch"):
+        s_ac_stt = 3
+    elif acoustic_verdict == "INCONCLUSIVE":
+        s_ac_stt = 1
+    else:
+        s_ac_stt = 0
     s_audio_cap = s_ac_det + s_ac_stt
 
     s_meta_tech = 10 if (tech["ok"] and spec.get("default_audio_language", "hi") == "hi" and not (yt_title and is_incomplete_sentence(re.sub(r"\s*#Shorts$", "", yt_title))[0])) else 2
@@ -385,11 +421,40 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         critical_failures.append("Mandatory evaluation incomplete (LLM or Acoustic STT NOT_EVALUATED)")
 
     total_score = s_factual + s_editorial + s_hook + s_visual + s_audio_cap + s_meta_tech
-    passed = (len(critical_failures) == 0) and (total_score >= threshold)
+    inconclusive_acoustic = (require_mandatory_eval and acoustic.get("status") == "EVALUATED" and acoustic_verdict == "INCONCLUSIVE")
+    if inconclusive_acoustic:
+        critical_failures.append("Acoustic verification INCONCLUSIVE for mandatory gate")
+
+    if require_mandatory_eval and not mandatory_eval_complete:
+        gate_state = "NOT_EVALUATED"
+    elif inconclusive_acoustic:
+        gate_state = "INCONCLUSIVE"
+    elif critical_failures:
+        repairable_markers = ("Broken/incomplete", "Generic boilerplate", "Caption alignment", "Acoustic narration mismatch", "LLM ")
+        gate_state = "REPAIR_REQUIRED" if any(any(rm in cf for rm in repairable_markers) for cf in critical_failures) else "FAILED"
+    elif total_score < threshold:
+        gate_state = "FAILED"
+    else:
+        gate_state = "PASSED"
+
+    passed = (gate_state == "PASSED")
+    mandatory_gates = {
+        "overall_score_ge_85": total_score >= threshold,
+        "mandatory_eval_complete": mandatory_eval_complete,
+        "llm_factual_ge_4": (llm_eval.get("factual_consistency_0_5", 5) >= 4) if llm_eval.get("status") == "EVALUATED" else (not require_mandatory_eval),
+        "llm_storytelling_ge_3": (llm_eval.get("storytelling_0_5", 5) >= 3) if llm_eval.get("status") == "EVALUATED" else (not require_mandatory_eval),
+        "llm_originality_ge_3": (llm_eval.get("editorial_originality_0_5", 5) >= 3) if llm_eval.get("status") == "EVALUATED" else (not require_mandatory_eval),
+        "llm_hook_ge_3": (llm_eval.get("hook_engagement_0_5", 5) >= 3) if llm_eval.get("status") == "EVALUATED" else (not require_mandatory_eval),
+        "acoustic_passed": (acoustic_verdict == "PASSED") if acoustic.get("status") == "EVALUATED" else (not require_mandatory_eval),
+        "claims_supported": not bad_claims and not promo_hits and bool(claims) and bool(sources),
+        "single_story_or_thematic": not (len(spec.get("story_titles_raw", [])) > 1 and not spec.get("thematic_relationship_verified", False)),
+    }
 
     return {
         "id": spec.get("id"),
         "passed": passed,
+        "gate_state": gate_state,
+        "mandatory_gates": mandatory_gates,
         "score": total_score,
         "threshold": threshold,
         "evaluation_coverage_pct": eval_coverage_pct,

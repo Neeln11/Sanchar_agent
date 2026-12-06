@@ -63,6 +63,7 @@ VERIFIED_AI_TOOLS = [
         "id": "google_ai_studio",
         "tool": "Google AI Studio",
         "official_url": "https://aistudio.google.com",
+        "pricing_url": "https://ai.google.dev/pricing",
         "domain": "aistudio.google.com",
         "purpose": "Browser-based workspace & free API tier for Gemini models",
         "free_plan": "Yes — Free tier with rate limits (RPM/TPM limits apply)",
@@ -97,6 +98,7 @@ VERIFIED_AI_TOOLS = [
         "id": "ollama",
         "tool": "Ollama",
         "official_url": "https://ollama.com",
+        "pricing_url": "https://github.com/ollama/ollama",
         "domain": "ollama.com",
         "purpose": "Run open-source LLMs locally and offline on your own computer",
         "free_plan": "100% Free & Open Source (MIT License)",
@@ -114,6 +116,7 @@ VERIFIED_AI_TOOLS = [
         "id": "huggingface_spaces",
         "tool": "Hugging Face Spaces",
         "official_url": "https://huggingface.co/spaces",
+        "pricing_url": "https://huggingface.co/pricing",
         "domain": "huggingface.co",
         "purpose": "Community hub hosting thousands of open-source AI web demos",
         "free_plan": "Yes — Free CPU Spaces & public demos (paid GPU upgrades optional)",
@@ -131,6 +134,7 @@ VERIFIED_AI_TOOLS = [
         "id": "groq_cloud",
         "tool": "Groq Cloud",
         "official_url": "https://console.groq.com",
+        "pricing_url": "https://groq.com/pricing",
         "domain": "console.groq.com",
         "purpose": "Ultra-fast LPU inference API for open-weights LLMs & Whisper",
         "free_plan": "Yes — Free developer tier (rate-limited tokens/requests per minute)",
@@ -440,14 +444,14 @@ def verify_claim_against_evidence(claim, evidence_obj, pub_iso="", corroborated_
 
     c_toks = _content_tokens(claim)
     e_toks = _content_tokens(ev_text)
-    overlap = len(c_toks & e_toks) / max(1, min(len(c_toks), 6))
+    overlap = min(1.0, len(c_toks & e_toks) / max(1, len(c_toks)))
 
     # Pick most relevant complete sentence from evidence
     best_sent = evidence_obj["sentences"][0] if evidence_obj.get("sentences") else smart_trim(ev_text, 140)
     best_ov = -1.0
     for s in evidence_obj.get("sentences", []):
         st_toks = _content_tokens(s)
-        ov = len(c_toks & st_toks) / max(1, min(len(c_toks), 6))
+        ov = min(1.0, len(c_toks & st_toks) / max(1, len(c_toks)))
         if ov > best_ov:
             best_ov = ov
             best_sent = s
@@ -484,22 +488,32 @@ def verify_claim_against_evidence(claim, evidence_obj, pub_iso="", corroborated_
             status = "PARTIALLY_SUPPORTED"
         conf = round(min(0.96, 0.45 + overlap * 0.5), 2)
 
+    meth = (evidence_obj or {}).get("method", "unknown")
+    src_url = (evidence_obj or {}).get("canonical_url") or (evidence_obj or {}).get("original_url", "")
+    src_type = "rss_summary" if "rss_summary" in meth else ("primary_official" if any(d in src_url for d in ("rbi.org.in", "pib.gov.in", "nih.gov", "who.int", "groq.com", "google.com")) else "publisher_article")
+    # Clean dateline prefix like "NEW DELHI:" only when followed by space, never leaving "New Delh..."
+    clean_ev = re.sub(r"^(?:NEW DELHI|MUMBAI|BENGALURU|CHENNAI|KOLKATA)\s*[:\-–]\s*", "", best_sent.strip(), flags=re.IGNORECASE)
+    if len(clean_ev) < 24 or is_incomplete_text(clean_ev):
+        clean_ev = best_sent.strip()
+
     return {
         "claim": claim,
         "original_publisher": (evidence_obj or {}).get("publisher", ""),
         "canonical_url": (evidence_obj or {}).get("canonical_url", ""),
-        "source_url": (evidence_obj or {}).get("canonical_url") or (evidence_obj or {}).get("original_url", ""),
+        "source_url": src_url,
+        "source_type": src_type,
         "pub_timestamp": (evidence_obj or {}).get("pub_timestamp") or pub_iso or now_iso,
+        "retrieval_timestamp": now_iso,
         "verified_at": now_iso,
-        "supporting_evidence": smart_trim(best_sent, 220),
-        "extraction_method": (evidence_obj or {}).get("method", "unknown"),
-        "relevance_score": round(overlap, 2),
+        "supporting_evidence": smart_trim(clean_ev, 240),
+        "extraction_method": meth,
+        "relevance_score": round(min(1.0, max(0.0, overlap)), 2),
         "entailment": entailment,
         "numerical_consistency": "MATCHED" if num_ok else "MISMATCH",
-        "confidence": conf,
+        "confidence": round(min(1.0, max(0.0, conf)), 2),
         "status": status,
         "corroborated_by": corroborated_sources or [],
-        "numerical_values": extract_all_numbers(f"{claim} {best_sent}"),
+        "numerical_values": extract_all_numbers(f"{claim} {clean_ev}"),
     }
 
 
@@ -736,7 +750,7 @@ def score_candidate(item, all_pool, now_utc):
 
 
 def extract_all_numbers(text):
-    return re.findall(r"(?:Rs\.?\s*|₹\s*|\$\s*)?-?\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|crore|lakh|million|billion|years|year|months|days|bps)?", text or "", flags=re.IGNORECASE)
+    return re.findall(r"(?:(?<!\w)Rs\.?\s*|₹\s*|\$\s*)?-?\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|crore|lakh|million|billion|years|year|months|days|bps|km)?", text or "", flags=re.IGNORECASE)
 
 
 def extract_verified_metric(text):
@@ -818,16 +832,22 @@ def select_top_stories(feeds, category_label, used_set, already_chosen, count=2,
 
 
 def verify_ai_tool_live(tool_obj):
-    try:
-        req = urllib.request.Request(tool_obj["official_url"], headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            ok_http = (200 <= r.status < 400)
-            body = html.unescape(re.sub(r"<[^>]+>", " ", r.read().decode("utf-8", errors="ignore"))).lower()
-            markers = ("free", "pricing", "plan", "open source", "mit", "api", "50", "gemini", "claude", "ollama")
-            hits = [m for m in markers if m in body]
-            return ok_http, f"HTTP {r.status}; official markers: {', '.join(hits[:4]) or 'page reachable'}"
-    except Exception as exc:
-        return False, f"Verification fallback: {exc}"
+    urls = [u for u in (tool_obj.get("pricing_url"), tool_obj.get("official_url")) if u]
+    last_err = None
+    for target_u in urls:
+        try:
+            req = urllib.request.Request(target_u, headers={"User-Agent": "TheFactEngine/2.3"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                ok_http = (200 <= r.status < 400)
+                body = html.unescape(re.sub(r"<[^>]+>", " ", r.read().decode("utf-8", errors="ignore"))).lower()
+                free_markers = ("free tier", "free plan", "no credit card", "open source", "mit license", "apache", "free forever", "free developer", "free")
+                hits = [m for m in free_markers if m in body]
+                if ok_http and len(hits) >= 1:
+                    return True, f"HTTP {r.status} ({target_u}); free-plan markers: {', '.join(hits[:4])}"
+                last_err = f"HTTP {r.status} ({target_u}); free-plan markers: NONE"
+        except Exception as exc:
+            last_err = f"Verification fallback ({target_u}): {exc}"
+    return False, last_err or "Verification failed"
 
 
 def select_verified_ai_tool(used_set, day_num, history_data=None, cooldown_days=30):
@@ -847,6 +867,8 @@ def select_verified_ai_tool(used_set, day_num, history_data=None, cooldown_days=
             except Exception:
                 pass
         ok, evidence_note = verify_ai_tool_live(cand)
+        if not ok:
+            continue
         cand["http_verified"] = ok
         cand["doc_evidence"] = evidence_note
         used_set.add(f"AI::{cand['tool']}")
@@ -924,31 +946,117 @@ def pick_semantic_scene(story, idx, cat_label, date_str, mode="WHAT"):
     }
 
 
+PRONUNCIATION_DICT = {
+    r"\bGroq\b": "ग्रोक",
+    r"\bLlama\b": "लामा",
+    r"\bHugging\s*Face\b": "हगिंग फेस",
+    r"\bRBI\b": "आरबीआई",
+    r"\bIPO\b": "आईपीओ",
+    r"\bIPOs\b": "आईपीओज़",
+    r"\bSEBI\b": "सेबी",
+    r"\bGDP\b": "जीडीपी",
+    r"\bCPI\b": "सीपीआई",
+    r"\bbps\b": "बेसिस पॉइंट",
+}
+
+SENSITIVE_TOPIC_MARKERS = (
+    "murder", "killed", "death", "died", "dies", "suicide", "rape",
+    "assault", "crash", "disaster", "terror", "accused", "victim",
+)
+
+
+def apply_pronunciation_dictionary(text):
+    out = text or ""
+    for pat, rep in PRONUNCIATION_DICT.items():
+        out = re.sub(pat, rep, out, flags=re.IGNORECASE)
+    return out
+
+
+def are_stories_thematically_related(s1, s2):
+    t1 = _content_tokens((s1 or {}).get("_rewritten") or (s1 or {}).get("title", ""))
+    t2 = _content_tokens((s2 or {}).get("_rewritten") or (s2 or {}).get("title", ""))
+    return len(t1 & t2) >= 2
+
+
 def generate_and_select_best_hook(lead_story, category_key):
-    hl = lead_story.get("_rewritten") or rewrite_complete_headline(lead_story["title"], lead_story.get("summary", ""), max_len=66)
-    hi_hl = translate_en_to_hi(hl)
+    hl = lead_story.get("_rewritten") or rewrite_complete_headline(lead_story["title"], lead_story.get("summary", ""), max_len=66, allow_llm=False)
+    hi_hl = apply_pronunciation_dictionary(translate_en_to_hi(hl))
+    if not hi_hl.endswith(("।", ".", "!", "?")):
+        hi_hl += "।"
+
+    metric = extract_verified_metric(hl) or extract_verified_metric((lead_story.get("_claim_record") or {}).get("supporting_evidence", ""))
     candidates = [
-        {"style": "question_curiosity", "en": f"Did you see this? {hl}", "hi_prefix": "क्या आपने ये अपडेट देखा? ", "score": 9.1},
-        {"style": "direct_impact", "en": hl, "hi_prefix": "", "score": 8.9},
-        {"style": "stat_or_fact", "en": f"Key verified update: {hl}", "hi_prefix": "एक अहम वेरिफाइड अपडेट: ", "score": 8.6},
-        {"style": "india_relevance", "en": f"Why this matters now: {hl}", "hi_prefix": "जानिए क्यों ये खबर अहम है: ", "score": 8.4},
-        {"style": "concise_lead", "en": hl, "hi_prefix": "", "score": 8.2},
+        {"style": "direct_fact_lead", "en": hl, "hi": hi_hl, "score": 9.2 if metric else 8.8},
+        {"style": "specific_impact", "en": hl, "hi": hi_hl, "score": 8.7},
+        {"style": "entity_context_lead", "en": hl, "hi": hi_hl, "score": 8.5},
     ]
     best = max(candidates, key=lambda c: c["score"])
     return {
-        "hook_en": hl,
-        "hook_hi": f"{best['hi_prefix']}{hi_hl}",
+        "hook_en": best["en"],
+        "hook_hi": best["hi"],
         "hook_type": best["style"],
         "all_hooks": [c["en"] for c in candidates],
     }
 
 
+def _validate_script_json(raw_text):
+    if not raw_text or not str(raw_text).strip():
+        return False, None, "EMPTY_RESPONSE"
+    m = re.search(r"\{.*\}", str(raw_text), flags=re.DOTALL)
+    if not m:
+        return False, None, "INVALID_JSON"
+    try:
+        obj = json.loads(m.group(0))
+    except Exception:
+        return False, None, "INVALID_JSON"
+    beats = obj.get("beats") if isinstance(obj, dict) else None
+    if not isinstance(beats, list) or len(beats) < 3 or len(beats) > 4:
+        return False, None, "INVALID_SCHEMA"
+    for b in beats:
+        if not isinstance(b, dict):
+            return False, None, "INVALID_SCHEMA"
+        hi = (b.get("hi") or "").strip()
+        en = (b.get("en") or "").strip()
+        if not hi or not en or is_incomplete_text(en) or len(hi.split()) > 26:
+            return False, None, "INVALID_SCHEMA"
+    return True, obj, None
+
+
+def generate_coherent_hindi_script(lead, ev_sents, cat_label):
+    """Generate a cohesive 4-beat single-story Hindi/Hinglish script grounded strictly in verified evidence."""
+    ev_rec = lead.get("_claim_record") or {}
+    pub_name = ev_rec.get("original_publisher") or cat_label
+    headline = lead.get("_rewritten") or rewrite_complete_headline(lead.get("title", ""), "", max_len=74, allow_llm=False)
+    ev_block = "\n".join(f"- {s}" for s in ([ev_rec.get("supporting_evidence", "")] + ev_sents)[:4] if s)
+    is_sensitive = any(m in f"{headline} {ev_block}".lower() for m in SENSITIVE_TOPIC_MARKERS)
+    cta_rule = "Beat 4 must be a dignified factual conclusion (NO comment/like CTA)." if is_sensitive else "Beat 4 must give a meaningful takeaway or specific relevant question."
+    prompt = (
+        "You are a senior Hindi YouTube Shorts news editor. Write a cohesive, non-repetitive 4-beat script for ONE verified story.\n"
+        "Rules:\n"
+        "1. Every beat MUST add new verified information (Beat 1: specific curiosity/impact hook; Beat 2: core fact + source attribution; Beat 3: background/explanation; Beat 4: why it matters / takeaway).\n"
+        "2. Never invent numbers, names, or facts outside the evidence below. Preserve all exact numbers and attribution.\n"
+        "3. Never use generic hooks like 'Kya aapne ye update dekha' or 'Aaj ki badi khabar'.\n"
+        "4. Each 'hi' field: natural conversational Devanagari Hindi/Hinglish, 12-20 words, end with ।\n"
+        "5. Each 'en' field: complete grammatical English sentence (8-18 words, no ellipses or dangling words).\n"
+        f"6. {cta_rule}\n"
+        'Return ONLY valid JSON: {"beats": [{"hi": "...", "en": "..."}, ...]}\n\n'
+        f"Publisher: {pub_name}\nHeadline: {headline}\nVerified Evidence:\n{ev_block}"
+    )
+    res = call_llm_structured(prompt, validator_fn=_validate_script_json, timeout_sec=10.0, max_budget_sec=25.0, max_retries_per_model=1)
+    if res["ok"]:
+        return res["parsed"]["beats"]
+    return None
+
+
 def build_news_presenter_script(stories, category_key, cat_label, date_str):
-    """Build focused 35-55s presenter script from 1-2 verified stories (What, Who, Why, Context, Payoff)."""
+    """Build focused 35-55s presenter script from 1 coherent verified story (or 2 thematically linked stories)."""
+    if len(stories) > 1 and not are_stories_thematically_related(stories[0], stories[1]):
+        stories = [stories[0]]
+
     lead = stories[0]
     hook_info = generate_and_select_best_hook(lead, category_key)
     ev_rec = lead.get("_claim_record") or {}
-    ev_sents = (lead.get("_evidence") or {}).get("sentences", [])
+    ev_sents = [s for s in (lead.get("_evidence") or {}).get("sentences", []) if not is_incomplete_text(s) and not any(b in s.lower() for b in BAD_EVIDENCE_MARKERS)]
 
     phrases = []
     scenes = []
@@ -962,59 +1070,64 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
         if u:
             source_urls.append(u)
 
-    # Scene 0: Hook + What Happened
+    llm_beats = generate_coherent_hindi_script(lead, ev_sents, cat_label)
+    if llm_beats:
+        modes = ["WHAT", "METRIC" if extract_verified_metric(f"{lead.get('title','')} {ev_rec.get('supporting_evidence','')}") else "WHY", "WHY", "TAKEAWAY"]
+        for bi, b in enumerate(llm_beats):
+            en_b = b["en"].strip()
+            hi_b = apply_pronunciation_dictionary(b["hi"].strip())
+            if not hi_b.endswith(("।", ".", "!", "?")):
+                hi_b += "।"
+            phrases.append({"hi": hi_b, "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": bi, "source_url": source_urls[0] if source_urls else ""})
+            sc_obj = pick_semantic_scene(lead, bi, cat_label, date_str, mode=modes[min(bi, len(modes) - 1)])
+            sc_obj["heading"] = smart_trim(en_b, 48)
+            scenes.append(sc_obj)
+        return phrases, scenes, source_urls, claim_verifications, hook_info["all_hooks"]
+
+    # Scene 0: Specific Opening Hook + Main Development
     en0 = hook_info["hook_en"]
     hi0 = hook_info["hook_hi"]
-    if not hi0.endswith(("।", ".", "!", "?")):
-        hi0 += "।"
     phrases.append({"hi": hi0, "en": en0, "en_segments": make_caption_chunks(en0, 3, 6), "scene": 0, "source_url": source_urls[0] if source_urls else ""})
     scenes.append(pick_semantic_scene(lead, 0, cat_label, date_str, mode="WHAT"))
 
-    # Scene 1: Supporting Context / Metric (Why it happened / verified figure)
+    # Scene 1: Supporting Fact / Metric / Context
     ctx1 = ev_rec.get("supporting_evidence") or (ev_sents[0] if ev_sents else en0)
-    if is_incomplete_text(ctx1):
-        ctx1 = en0
-    hi1 = translate_en_to_hi(ctx1)
+    if is_incomplete_text(ctx1) or ctx1.lower() == en0.lower():
+        ctx1 = next((s for s in ev_sents if s.lower() != en0.lower() and not is_incomplete_text(s)), en0)
+    ctx1 = smart_trim(ctx1, 160)
+    hi1 = apply_pronunciation_dictionary(translate_en_to_hi(ctx1))
     if not hi1.endswith(("।", ".", "!", "?")):
         hi1 += "।"
     phrases.append({"hi": hi1, "en": ctx1, "en_segments": make_caption_chunks(ctx1, 3, 6), "scene": 1, "source_url": source_urls[0] if source_urls else ""})
     scenes.append(pick_semantic_scene(lead, 1, cat_label, date_str, mode="METRIC" if extract_verified_metric(f"{en0} {ctx1}") else "WHY"))
 
-    # Scene 2: Why it matters / Second related story or deeper context + CTA
+    # Scene 2: Background / Explanation (distinct sentence from ctx1)
+    ctx2 = next((s for s in ev_sents if s.lower() not in (en0.lower(), ctx1.lower()) and not is_incomplete_text(s)), "")
+    if ctx2:
+        ctx2 = smart_trim(ctx2, 150)
+        hi2 = apply_pronunciation_dictionary(translate_en_to_hi(ctx2))
+        if not hi2.endswith(("।", ".", "!", "?")):
+            hi2 += "।"
+        phrases.append({"hi": hi2, "en": ctx2, "en_segments": make_caption_chunks(ctx2, 3, 6), "scene": 2, "source_url": source_urls[0] if source_urls else ""})
+        scenes.append(pick_semantic_scene(lead, 2, cat_label, date_str, mode="WHY"))
+
+    # Scene 3: Why it matters / Meaningful Conclusion (no generic CTA on sensitive stories)
+    is_sensitive = any(m in f"{en0} {ctx1}".lower() for m in SENSITIVE_TOPIC_MARKERS)
+    pub_name = ev_rec.get("original_publisher") or cat_label
     if len(stories) > 1:
         st2 = stories[1]
-        en2 = st2.get("_rewritten") or rewrite_complete_headline(st2["title"], "", max_len=74)
-        ev2_raw = (st2.get("_claim_record") or {}).get("supporting_evidence") or ""
-        ev2 = smart_trim(ev2_raw, 140) if ev2_raw else ""
-        if ev2 and not is_incomplete_text(ev2) and ev2.lower() != en2.lower():
-            en2_full = f"{en2.rstrip('.')}." + f" {ev2}"
-        else:
-            en2_full = en2
-        hi2 = translate_en_to_hi(en2_full) + " इस पर आपकी क्या राय है, कमेंट में बताएं।"
-        phrases.append({"hi": hi2, "en": en2_full, "en_segments": make_caption_chunks(en2_full, 3, 6), "scene": 2, "source_url": source_urls[-1] if source_urls else ""})
-        scenes.append(pick_semantic_scene(st2, 2, cat_label, date_str, mode="WHY"))
+        en_end = st2.get("_rewritten") or rewrite_complete_headline(st2["title"], "", max_len=74, allow_llm=False)
+        hi_end = apply_pronunciation_dictionary(translate_en_to_hi(en_end))
     else:
-        ctx2 = ev_sents[1] if len(ev_sents) > 1 and not is_incomplete_text(ev_sents[1]) else f"Verified by {ev_rec.get('original_publisher') or cat_label}."
-        hi2 = translate_en_to_hi(ctx2) + " इस अपडेट पर आपकी क्या राय है, कमेंट में बताएं।"
-        phrases.append({"hi": hi2, "en": ctx2, "en_segments": make_caption_chunks(ctx2, 3, 6), "scene": 2, "source_url": source_urls[0] if source_urls else ""})
-        scenes.append(pick_semantic_scene(lead, 2, cat_label, date_str, mode="TAKEAWAY"))
-
-    # Duration-aware script control: target 35-55s for news without mid-sentence truncation
-    def _est_sec(phs):
-        return sum(len((p.get("hi") or "").split()) / 2.45 + 0.4 for p in phs)
-
-    if _est_sec(phrases) > 51.0 and len(stories) > 1:
-        en2_concise = st2.get("_rewritten") or rewrite_complete_headline(st2["title"], "", max_len=74)
-        hi2_concise = translate_en_to_hi(en2_concise) + " इस पर आपकी क्या राय है, कमेंट में बताएं।"
-        phrases[2] = {"hi": hi2_concise, "en": en2_concise, "en_segments": make_caption_chunks(en2_concise, 3, 6), "scene": 2, "source_url": source_urls[-1] if source_urls else ""}
-
-    if _est_sec(phrases) > 52.0:
-        ctx1_short = smart_trim(ctx1, 115)
-        if not is_incomplete_text(ctx1_short):
-            hi1_short = translate_en_to_hi(ctx1_short)
-            if not hi1_short.endswith(("।", ".", "!", "?")):
-                hi1_short += "।"
-            phrases[1] = {"hi": hi1_short, "en": ctx1_short, "en_segments": make_caption_chunks(ctx1_short, 3, 6), "scene": 1, "source_url": source_urls[0] if source_urls else ""}
+        ctx3 = next((s for s in ev_sents if s.lower() not in (en0.lower(), ctx1.lower(), ctx2.lower()) and not is_incomplete_text(s)), "")
+        en_end = smart_trim(ctx3, 140) if ctx3 else f"This verified development is reported by {pub_name}."
+        hi_end = apply_pronunciation_dictionary(translate_en_to_hi(en_end))
+        if not is_sensitive and len(hi_end.split()) <= 20:
+            hi_end = hi_end.rstrip("।.") + "। आपका इस पर क्या विचार है?"
+    if not hi_end.endswith(("।", ".", "!", "?")):
+        hi_end += "।"
+    phrases.append({"hi": hi_end, "en": en_end, "en_segments": make_caption_chunks(en_end, 3, 6), "scene": len(scenes), "source_url": source_urls[-1] if source_urls else ""})
+    scenes.append(pick_semantic_scene(lead, len(scenes), cat_label, date_str, mode="TAKEAWAY"))
 
     return phrases, scenes, source_urls, claim_verifications, hook_info["all_hooks"]
 
@@ -1073,10 +1186,41 @@ def validate_and_repair_episode_spec(spec, report=None):
 
     # Identify specific failing phrase indices if a Quality Gate report is provided
     failing_indices = set()
+    has_llm_gate_fail = False
     if report:
         for cf in report.get("critical_failures", []):
+            if str(cf).startswith("LLM "):
+                has_llm_gate_fail = True
             for m in re.finditer(r"phrase\[(\d+)\]", str(cf)):
                 failing_indices.add(int(m.group(1)))
+
+    if has_llm_gate_fail and claims:
+        weaknesses = (report.get("llm_eval") or {}).get("weaknesses") or []
+        ev_block = "\n".join(f"- {c.get('claim', '')} | Evidence: {c.get('supporting_evidence', '')} (Source: {c.get('original_publisher', '')})" for c in claims)
+        prompt = (
+            "Repair this YouTube Short script to fix EVERY listed weakness while staying 100% faithful to the verified evidence.\n"
+            f"Weaknesses to fix: {'; '.join(weaknesses[:4])}\n"
+            "Rules: 4 distinct beats (Hook, Core Fact+Source, Explanation, Takeaway), natural Devanagari Hindi/Hinglish (12-20 words each, ending with ।), complete English captions (8-18 words), exact numbers preserved.\n"
+            'Return ONLY valid JSON: {"beats": [{"hi": "...", "en": "..."}, ...]}\n\n'
+            f"Verified Evidence:\n{ev_block}"
+        )
+        res = call_llm_structured(prompt, validator_fn=_validate_script_json, timeout_sec=10.0, max_budget_sec=25.0, max_retries_per_model=1)
+        if res["ok"]:
+            new_beats = res["parsed"]["beats"]
+            for bi, b in enumerate(new_beats):
+                hi_b = apply_pronunciation_dictionary(b["hi"].strip())
+                if not hi_b.endswith(("।", ".", "!", "?")):
+                    hi_b += "।"
+                en_b = b["en"].strip()
+                if bi < len(phrases):
+                    phrases[bi]["hi"] = hi_b
+                    phrases[bi]["en"] = en_b
+                    phrases[bi]["en_segments"] = make_caption_chunks(en_b, 3, 6)
+                else:
+                    phrases.append({"hi": hi_b, "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": min(bi, max(0, len(spec.get("scenes", [])) - 1))})
+                if bi < len(spec.get("scenes", [])):
+                    spec["scenes"][bi]["heading"] = smart_trim(en_b, 48)
+            repaired = True
 
     for idx, ph in enumerate(phrases):
         en_txt = ph.get("en", "")
