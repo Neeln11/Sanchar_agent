@@ -52,5 +52,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-06T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261206_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "gIHVihxvifg",
+    "url": "https://youtube.com/shorts/gIHVihxvifg",
+    "date": "DEC 06, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-06T11:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
