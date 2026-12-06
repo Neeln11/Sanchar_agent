@@ -171,7 +171,7 @@ def run_llm_editorial_review(spec):
         return {"status": "NOT_EVALUATED", "editorial_pts": 0, "hook_pts": 0, "reason": "JSON parse failed"}
 
 
-def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None, upload_state=None, run_acoustic=True, run_llm=True):
+def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None, upload_state=None, run_acoustic=True, run_llm=True, require_mandatory_eval=False):
     """V2.3.1 Quality Gate: strict evidence-based scoring + zero points for unperformed checks."""
     critical_failures = []
     weaknesses = []
@@ -359,6 +359,8 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         weaknesses.append("LLM editorial/hook review NOT_EVALUATED (0/10 LLM pts awarded)")
     if acoustic.get("status") != "EVALUATED":
         weaknesses.append("Acoustic STT narration validation NOT_EVALUATED (0/3 STT pts awarded)")
+    if require_mandatory_eval and not mandatory_eval_complete:
+        critical_failures.append("Mandatory evaluation incomplete (LLM or Acoustic STT NOT_EVALUATED)")
 
     total_score = s_factual + s_editorial + s_hook + s_visual + s_audio_cap + s_meta_tech
     passed = (len(critical_failures) == 0) and (total_score >= threshold)

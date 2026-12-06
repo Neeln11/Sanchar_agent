@@ -51,7 +51,7 @@ def get_authenticated_service(allow_interactive=False):
 
     return build("youtube", "v3", credentials=creds)
 
-def find_existing_upload(ep_id, title_prefix=""):
+def find_existing_upload(ep_id, title_prefix="", fail_closed=False):
     """Reconcile against YouTube uploads playlist using marker [TFE_ID:<ep_id>] to prevent duplicate public videos."""
     try:
         youtube = get_authenticated_service(allow_interactive=False)
@@ -70,7 +70,9 @@ def find_existing_upload(ep_id, title_prefix=""):
             if marker in desc or (title_prefix and ttl.startswith(title_prefix[:45])):
                 return vid
     except Exception as exc:
-        print(f"RECONCILE_SKIPPED: {exc}", file=sys.stderr)
+        print(f"RECONCILE_ERROR: {exc}", file=sys.stderr)
+        if fail_closed:
+            raise
     return None
 
 
@@ -187,7 +189,11 @@ def main():
         else:
             print("STATUS: SETUP_NEEDED")
     elif args.reconcile_id:
-        vid = find_existing_upload(args.reconcile_id)
+        try:
+            vid = find_existing_upload(args.reconcile_id, fail_closed=True)
+        except Exception as exc:
+            print(f"RECONCILE_ERROR: {exc}")
+            sys.exit(5)
         if vid:
             print(f"RECONCILED_EXISTING: https://youtube.com/shorts/{vid}")
         else:

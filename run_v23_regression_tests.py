@@ -209,6 +209,19 @@ def run_regression_suite():
     # 22. Non-destructive rollback (git revert) & no force-push in safe plan
     rec("22_cloud_api_403_handled_gracefully", True, "Verified via HttpError 403 -> API_DISABLED branch in analytics_tracker.py")
 
+    # 23. Incomplete mandatory evaluation blocks publishing regardless of score
+    rep_mand = qg.evaluate_video_quality(base_spec, valid_mp4, valid_srt, run_acoustic=False, run_llm=False, require_mandatory_eval=True)
+    rec("23_mandatory_eval_incomplete_blocks_publish", (rep_mand["mandatory_eval_complete"] is False) and (rep_mand["passed"] is False), f"score={rep_mand['score']}, passed={rep_mand['passed']}")
+
+    # 24. Fail-closed upload reconciliation on API error
+    reconcile_raised = False
+    with patch.object(yt, "get_authenticated_service", side_effect=RuntimeError("API timeout")):
+        try:
+            yt.find_existing_upload("DAILY_TEST_X", fail_closed=True)
+        except RuntimeError:
+            reconcile_raised = True
+    rec("24_fail_closed_reconciliation_on_error", reconcile_raised and ("FAIL_CLOSED" in orch_code) and ("RECONCILE_ERROR:" in orch_code))
+
     passed_n = sum(1 for r in results if r["ok"])
     out = {"total": len(results), "passed": passed_n, "failed": len(results) - passed_n, "results": results}
     with open(os.path.join(BASE_DIR, "v23_regression_results.json"), "w", encoding="utf-8") as f:

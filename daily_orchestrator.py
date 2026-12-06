@@ -334,7 +334,7 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
             if res.returncode != 0:
                 log(f"Render error on {ep_id}: {res.stderr[-300:]}")
                 continue
-            report = evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, upload_state=None if dry_run else upload_state)
+            report = evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, upload_state=None if dry_run else upload_state, require_mandatory_eval=(not dry_run))
             log(f"Quality Gate {ep_id}: passed={report['passed']} score={report['score']}/100 fails={report['critical_failures']}")
             if report["passed"]:
                 break
@@ -358,6 +358,10 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                 log(f"RECONCILED {ep_id} already on YouTube ({vid_id}). Skipping duplicate upload.")
                 upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str, "reconciled": True}
                 persist_durable_state(upload_state, used_set, content_history)
+                continue
+            if rec.returncode != 0 or "RECONCILE_ERROR:" in rec.stdout or "RECONCILE_ERROR:" in rec.stderr or "RECONCILED_NONE" not in rec.stdout:
+                log(f"FAIL_CLOSED {ep_id}: Pre-upload reconciliation failed or ambiguous (rc={rec.returncode}): {rec.stdout.strip()} {rec.stderr.strip()}")
+                any_failure = True
                 continue
 
             sched = resolve_publish_schedule(publish_time_ist=publish_time_ist)
@@ -408,7 +412,15 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                     hook_type=hook_type, story_count=len(raw_items), editorial_version="v2.3",
                 )
             else:
-                any_failure = True
+                post_rec = subprocess.run([sys.executable, os.path.join(BASE_DIR, "youtube_uploader.py"), "--reconcile-id", ep_id], capture_output=True, text=True)
+                if post_rec.returncode == 0 and "RECONCILED_EXISTING:" in post_rec.stdout:
+                    vid_url = post_rec.stdout.split("RECONCILED_EXISTING:")[-1].strip().split()[0]
+                    vid_id = vid_url.rstrip("/").split("/")[-1]
+                    log(f"POST_UPLOAD_RECONCILED {ep_id}: Upload landed on YouTube ({vid_id}) despite non-zero exit.")
+                    upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str, "reconciled": True}
+                    persist_durable_state(upload_state, used_set, content_history)
+                else:
+                    any_failure = True
 
     save_json_file(QUALITY_REPORTS_FILE, {"generated_at": datetime.datetime.now().isoformat(), "reports": quality_reports})
     save_json_file(ACOUSTIC_VALIDATION_FILE, {"generated_at": datetime.datetime.now().isoformat(), "reports": [{"id": r.get("id"), "acoustic": r.get("acoustic")} for r in quality_reports]})

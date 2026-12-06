@@ -1,6 +1,6 @@
 {
-  "total": 22,
-  "passed": 22,
+  "total": 24,
+  "passed": 24,
   "failed": 0,
   "results": [
     {
@@ -112,6 +112,16 @@
       "test": "22_cloud_api_403_handled_gracefully",
       "ok": true,
       "detail": "Verified via HttpError 403 -> API_DISABLED branch in analytics_tracker.py"
+    },
+    {
+      "test": "23_mandatory_eval_incomplete_blocks_publish",
+      "ok": true,
+      "detail": "score=84, passed=False"
+    },
+    {
+      "test": "24_fail_closed_reconciliation_on_error",
+      "ok": true,
+      "detail": ""
     }
   ]
 }
