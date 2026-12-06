@@ -61,5 +61,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-06T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261206_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "jM2pHGjLRf0",
+    "url": "https://youtube.com/shorts/jM2pHGjLRf0",
+    "date": "DEC 06, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-06T11:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
