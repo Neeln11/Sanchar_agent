@@ -34,5 +34,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-05T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261206_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "jiuDRXdqMms",
+    "url": "https://youtube.com/shorts/jiuDRXdqMms",
+    "date": "DEC 06, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-06T11:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
