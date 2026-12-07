@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T11:20:01.814110",
+  "generated_at": "2026-12-07T11:21:07.270452",
   "reports": [
     {
-      "id": "DAILY_20261206_01_INTL_TOP5",
+      "id": "DAILY_20261207_01_INTL_TOP5",
       "passed": true,
       "score": 94,
       "threshold": 85,
@@ -35,7 +35,7 @@
           "score": 25,
           "max": 25,
           "status": "PASSED",
-          "measurement": "-14.6 LUFS, 24 SRT cues"
+          "measurement": "-14.7 LUFS, 23 SRT cues"
         }
       },
       "technical": {
@@ -46,9 +46,9 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 67.23,
-        "lufs": -14.6,
-        "true_peak": -0.9,
+        "duration": 57.77,
+        "lufs": -14.7,
+        "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
         "sampled_count": 6
@@ -59,9 +59,9 @@
       ]
     },
     {
-      "id": "DAILY_20261206_02_INDIA_TOP5_1",
-      "passed": true,
-      "score": 98,
+      "id": "DAILY_20261207_02_INDIA_TOP5_1",
+      "passed": false,
+      "score": 85,
       "threshold": 85,
       "pillars": {
         "deterministic_technical": {
@@ -77,9 +77,9 @@
           "measurement": "5 claims, 5 sources"
         },
         "semantic_content_hook": {
-          "score": 18,
+          "score": 5,
           "max": 20,
-          "status": "PASSED",
+          "status": "FAILED",
           "llm_review": "EVALUATED"
         },
         "visual_layout": {
@@ -92,7 +92,7 @@
           "score": 25,
           "max": 25,
           "status": "PASSED",
-          "measurement": "-14.6 LUFS, 24 SRT cues"
+          "measurement": "-14.5 LUFS, 22 SRT cues"
         }
       },
       "technical": {
@@ -103,18 +103,20 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 64.8,
-        "lufs": -14.6,
-        "true_peak": -0.9,
+        "duration": 59.0,
+        "lufs": -14.5,
+        "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
         "sampled_count": 6
       },
-      "critical_failures": [],
+      "critical_failures": [
+        "Incomplete sentences detected: [\"phrase[3].hi: dangling trailing word 'a'\", \"phrase[3].en: dangling trailing word 'a'\"]"
+      ],
       "weaknesses": []
     },
     {
-      "id": "DAILY_20261206_03_INDIA_TOP5_2",
+      "id": "DAILY_20261207_03_INDIA_TOP5_2",
       "passed": true,
       "score": 94,
       "threshold": 85,
@@ -147,7 +149,7 @@
           "score": 25,
           "max": 25,
           "status": "PASSED",
-          "measurement": "-14.7 LUFS, 29 SRT cues"
+          "measurement": "-14.6 LUFS, 23 SRT cues"
         }
       },
       "technical": {
@@ -158,9 +160,9 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 68.03,
-        "lufs": -14.7,
-        "true_peak": -0.9,
+        "duration": 54.13,
+        "lufs": -14.6,
+        "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
         "sampled_count": 6
@@ -171,7 +173,7 @@
       ]
     },
     {
-      "id": "DAILY_20261206_04_FREE_AI_TOOL",
+      "id": "DAILY_20261207_04_FREE_AI_TOOL",
       "passed": true,
       "score": 94,
       "threshold": 85,
@@ -204,7 +206,7 @@
           "score": 25,
           "max": 25,
           "status": "PASSED",
-          "measurement": "-14.5 LUFS, 12 SRT cues"
+          "measurement": "-14.7 LUFS, 10 SRT cues"
         }
       },
       "technical": {
@@ -215,8 +217,8 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 33.33,
-        "lufs": -14.5,
+        "duration": 34.0,
+        "lufs": -14.7,
         "true_peak": -0.9,
         "black_frames": 0,
         "frozen": false,
