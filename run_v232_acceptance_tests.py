@@ -176,7 +176,7 @@ def run_v232_suite():
     def mock_get_model(sz="tiny"):
         call_models.append(sz)
         return sz
-    def mock_transcribe(mdl, wav):
+    def mock_transcribe(mdl, wav, **kw):
         if mdl == "tiny":
             return "kuch nahi mila", [{"start": 0.0, "end": 2.0, "text": "kuch nahi mila"}], type("I", (), {"language": "hi", "language_probability": 0.9})()
         return "दो सौ बानवे अतिक्रमण हटाए गए", [{"start": 0.0, "end": 2.0, "text": "दो सौ बानवे"}], type("I", (), {"language": "hi", "language_probability": 0.95})()

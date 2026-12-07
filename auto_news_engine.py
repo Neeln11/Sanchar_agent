@@ -259,10 +259,12 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
         saved = False
         last_err = None
-        speech_txt = clean_for_hindi_tts(p["hi"])
+        speech_txt = clean_for_hindi_tts(p.get("tts_hi") or p["hi"])
+        has_nums = bool(re.search(r"\d", p["hi"]))
+        tts_rate = "+0%" if has_nums else "+6%"
         for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "hi-IN-MadhurNeural"):
             try:
-                c = edge_tts.Communicate(speech_txt, v_try, rate="+6%")
+                c = edge_tts.Communicate(speech_txt, v_try, rate=tts_rate)
                 await c.save(raw_mp3)
                 if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
                     saved = True
@@ -335,8 +337,8 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
             })
 
         phrase_timings.append({
-            "start": t_cursor, "end": t_cursor + dur, "dur": dur,
-            "en": p["en"], "segments": seg_items, "scene": p["scene"]
+            "sentence_id": idx, "start": round(t_cursor, 3), "end": round(t_cursor + dur, 3), "dur": round(dur, 3),
+            "en": p["en"], "hi": p["hi"], "tts_hi": speech_txt, "segments": seg_items, "scene": p["scene"]
         })
         t_cursor += dur + pause_sec
         temp_files.append((raw_mp3, trim_wav, pause_wav))
@@ -350,6 +352,13 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     c_res = subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], capture_output=True, text=True)
     if c_res.returncode != 0 or not os.path.exists(out_voice_wav):
         raise RuntimeError(f"Voice concat failed ({c_res.returncode}): {c_res.stderr[-300:]}")
+
+    seg_meta_path = f"{OUT_DIR}/{sid}_clean_segments.json"
+    with open(seg_meta_path, "w", encoding="utf-8") as smf:
+        json.dump(
+            [{"sentence_id": pt["sentence_id"], "start": pt["start"], "end": pt["end"], "dur": pt["dur"], "hi": pt["hi"], "tts_hi": pt["tts_hi"]} for pt in phrase_timings],
+            smf, indent=2, ensure_ascii=False,
+        )
 
     for rm, tw, pw in temp_files:
         for f in (rm, tw, pw):
@@ -1496,6 +1505,8 @@ async def build_episode(spec_path):
     if m_res.returncode != 0 or not os.path.exists(final_mp4):
         raise RuntimeError(f"Final mux failed ({m_res.returncode}): {m_res.stderr[-400:]}")
 
+    clean_voice_dst = f"{os.path.splitext(final_mp4)[0]}_clean_voice.wav"
+    subprocess.run([FFMPEG, "-y", "-i", voice_wav, "-ar", "16000", "-ac", "1", clean_voice_dst], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for tmp in [silent_mp4, voice_wav, sfx_wav, ass_path]:
         if os.path.exists(tmp): os.remove(tmp)
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T12:51:00.053124+00:00",
+  "generated_at": "2026-12-07T13:45:29.870981+00:00",
   "expected_categories": [
     "INTL_TOP5",
     "INDIA_TOP5_1",
@@ -12,22 +12,22 @@
       "verified_count": 1,
       "rejected_count": 68,
       "rejection_reasons": {
-        "filtered_low_score_or_old": 24,
-        "duplicate_used_set": 5
+        "filtered_low_score_or_old": 25,
+        "duplicate_used_set": 4
       },
       "selected_stories": [
-        "People who live to 100 share a surprising gut bacteria trait"
+        "OpenAI boss says US government wants closer ties with AI firms"
       ],
       "expected_category": "INTL_TOP5",
       "status": "PLANNED"
     },
     "INDIA_TOP5_1": {
-      "candidate_count": 70,
+      "candidate_count": 69,
       "verified_count": 1,
-      "rejected_count": 69,
+      "rejected_count": 68,
       "rejection_reasons": {},
       "selected_stories": [
-        "Indian Oil approves projects worth ₹16"
+        "'As a tribute to Indian Army'"
       ],
       "expected_category": "INDIA_TOP5_1",
       "status": "PLANNED"
@@ -37,11 +37,10 @@
       "verified_count": 1,
       "rejected_count": 148,
       "rejection_reasons": {
-        "filtered_low_score_or_old": 67,
-        "duplicate_used_set": 1
+        "filtered_low_score_or_old": 55
       },
       "selected_stories": [
-        "Seven IPOs to hit primary market next week to raise ₹6,000 crore"
+        "Explained: Why eMudhra, Saksoft, other cybersecurity stocks rallied up"
       ],
       "expected_category": "INDIA_TOP5_2",
       "status": "PLANNED"

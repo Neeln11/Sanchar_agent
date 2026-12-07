@@ -1,0 +1,15 @@
+{
+  "total_cases": 52,
+  "positive_cases": 40,
+  "negative_cases": 12,
+  "positive_passed": 25,
+  "positive_inconclusive": 1,
+  "positive_failed": 14,
+  "correct_acceptance_rate_pct": 62.5,
+  "false_rejection_rate_pct": 35.0,
+  "inconclusive_rate_pct": 2.5,
+  "negative_false_acceptance_count": 0,
+  "false_acceptance_rate_pct": 0.0,
+  "avg_runtime_sec": 8.11,
+  "note": "Benchmark success demonstrates empirical coverage on 52 real Edge-TTS clips; it does not guarantee zero production errors."
+}

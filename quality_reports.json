@@ -1,8 +1,137 @@
 {
-  "generated_at": "2026-12-06T18:26:21.837910",
+  "generated_at": "2026-12-07T19:21:46.849711",
   "reports": [
     {
-      "id": "DAILY_20261206_01_INTL_TOP5",
+      "id": "DAILY_20261207_01_INTL_TOP5",
+      "passed": true,
+      "gate_state": "PASSED",
+      "mandatory_gates": {
+        "overall_score_ge_85": true,
+        "mandatory_eval_complete": true,
+        "llm_factual_ge_4": true,
+        "llm_storytelling_ge_3": true,
+        "llm_originality_ge_3": true,
+        "llm_hook_ge_3": true,
+        "acoustic_passed": true,
+        "claims_supported": true,
+        "single_story_or_thematic": true
+      },
+      "score": 94,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 21,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1 claims, 1 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 19,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED",
+          "story_count": 1
+        },
+        "opening_hook_engagement": {
+          "score": 14,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "4 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.7 LUFS, 12 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 27.73,
+        "lufs": -14.7,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "faster-whisper-tiny",
+        "asr_backend_used": "faster-whisper-tiny",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "ceap jean te hai ki Ameri ki sarkar AI company o ko encryption me negraani karnachaate hai Open AI ki CEO Sam Altman ne ka ha sarkar AI kriptografi deknachaate hai ya Open AI anthropic ke bayan ke baadaya and cast me uno ne nais sar ki negatta ki zarurad bata hai and ka ha sarkar ne sai fastla ki ha yaa yaa kari negraani AI na vachar ko dheema kari ki yaa data surakshak o muzz boot kari ki",
+        "segment_count": 6,
+        "segment_results": [],
+        "numerical_manifest": [],
+        "expected_numbers": [],
+        "matched_numbers": [],
+        "missing_numbers": [],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.12,
+        "critical_mismatch": false,
+        "pronunciation_note": "Multi-stage ASR check with clean+mixed verification and Hindi/Urdu/Romanized normalization",
+        "runtime_sec": 2.81
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "editorial_pts": 4,
+        "hook_pts": 4,
+        "hook_engagement_0_5": 4,
+        "editorial_originality_0_5": 3,
+        "storytelling_0_5": 4,
+        "factual_consistency_0_5": 5,
+        "weaknesses": [
+          "Hook uses a common “Did you know” format, which is somewhat generic; the final beat is a question rather than a clear takeaway, reducing narrative closure; the caption referencing an “OpenAI‑Anthropic statement” is not directly supported by the cited BBC evidence and may confuse viewers; the context beat (“new level of closeness”) is vague and could benefit from more concrete detail."
+        ],
+        "supporting_reasoning": "The short follows the Hook → Fact+Source → Context → Takeaway structure, with a clear opening hook that is specific to the claim. Captions and visual scenes align with the evidence from BBC News, confirming factual consistency. However, the hook’s generic phrasing and the lack of a definitive takeaway weaken the overall engagement and originality. The mention of an OpenAI‑Anthropic statement is not corroborated by the provided source, creating a minor factual mismatch. Overall, the piece scores well on storytelling and factual accuracy but falls short on originality and a strong concluding beat.",
+        "issue": "Hook uses a common “Did you know” format, which is somewhat generic; the final beat is a question rather than a clear takeaway, reducing narrative closure; the caption referencing an “OpenAI‑Anthropic statement” is not directly supported by the cited BBC evidence and may confuse viewers; the context beat (“new level of closeness”) is vague and could benefit from more concrete detail."
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ]
+    },
+    {
+      "id": "DAILY_20261207_02_INDIA_TOP5_1",
       "passed": false,
       "gate_state": "INCONCLUSIVE",
       "mandatory_gates": {
@@ -58,7 +187,7 @@
           "deterministic_pts": 7,
           "acoustic_pts": 1,
           "acoustic_stt": "EVALUATED",
-          "measurement": "-14.6 LUFS, 11 SRT cues"
+          "measurement": "-14.4 LUFS, 11 SRT cues"
         },
         "metadata_and_technical": {
           "score": 10,
@@ -76,8 +205,8 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 28.8,
-        "lufs": -14.6,
+        "duration": 31.0,
+        "lufs": -14.4,
         "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
@@ -87,28 +216,243 @@
         "status": "EVALUATED",
         "verdict": "INCONCLUSIVE",
         "model": "faster-whisper-tiny",
+        "asr_backend_used": "faster-whisper-small",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
         "fallback_used": true,
         "fallback_model": "faster-whisper-small",
-        "fallback_runtime_sec": 21.58,
+        "fallback_runtime_sec": 44.79,
         "detected_language": "hi",
         "language_probability": 1.0,
-        "transcript": "ki you know, ki 1-10 years old, ki jeevetra hane vale logo ki paid me, 1-10 bakteriya hai. Yusi San Diego ki shood karthau ni 1-10 plus verse ki logo ki paid me, ik ano ka microbeal pattern koja. Ono ni in bakteriya ko badhani ki lii, ingeniered strain istimalkiya. Justi budhape ki chuhu me, metabolic swast his Sudhra. Ya ko zhame bata ti hai ki paid ki bakteriya ko badalkar umra badane ko svast badaya jaasakta hai hai.",
-        "segment_count": 7,
+        "transcript": "Kya vaab janta hai, ki paich pen ve varsheks maran mein sansat mein 1 vishish chittra laksaq ta hai, pur veraaj jas ba saan satt talo chansing ne luk sabha adhyakshon bila ko is chittra ko staapit karne ka anurood kiya. Yacht Chitra Sola December 1,2001 Kodhaka Rascore Sahra Vardy Udyan, General Niyazi's Atmasmar Panko Darshata. Yadhi Sunsat May Yacht Chitra Lutt Kadya. So Bharatiya Sena's Bhumi's Rastriya Gaurav Banjai.",
+        "segment_count": 6,
+        "segment_results": [],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "16",
+            "normalized_value": 16,
+            "unit": "COUNT",
+            "source_evidence": "Former Rajya Sabha MP Tarlochan Singh has urged Lok Sabha Speaker Om Birla to install the iconic portrait of the Pakistan Army's surrender in the 1971 war in Parliament, saying it ",
+            "approved_spoken_form": "सोलह",
+            "expected_visual_form": "16",
+            "sentence_id": 2,
+            "audio_start_sec": null,
+            "audio_end_sec": null,
+            "materiality": "critical",
+            "verification_status": "VERIFIED"
+          },
+          {
+            "claim_id": "claim_02",
+            "source_value": "1971",
+            "normalized_value": 1971,
+            "unit": "COUNT",
+            "source_evidence": "Former Rajya Sabha MP Tarlochan Singh has urged Lok Sabha Speaker Om Birla to install the iconic portrait of the Pakistan Army's surrender in the 1971 war in Parliament, saying it ",
+            "approved_spoken_form": "एक हजार नौ सौ इकहत्तर",
+            "expected_visual_form": "1971",
+            "sentence_id": 2,
+            "audio_start_sec": null,
+            "audio_end_sec": null,
+            "materiality": "critical",
+            "verification_status": "MISSING"
+          }
+        ],
         "expected_numbers": [
-          "1",
-          "100"
+          "16",
+          "1971"
         ],
         "matched_numbers": [
-          "1"
+          "16"
         ],
         "missing_numbers": [
-          "100"
+          "1971"
         ],
         "duplication_detected": false,
-        "timing_delta_vs_srt_sec": 0.02,
+        "timing_delta_vs_srt_sec": 0.05,
         "critical_mismatch": false,
-        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
-        "runtime_sec": 24.86
+        "pronunciation_note": "Multi-stage ASR check with clean+mixed verification and Hindi/Urdu/Romanized normalization",
+        "runtime_sec": 54.62
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "editorial_pts": 4,
+        "hook_pts": 4,
+        "hook_engagement_0_5": 4,
+        "editorial_originality_0_5": 4,
+        "storytelling_0_5": 5,
+        "factual_consistency_0_5": 5,
+        "weaknesses": [
+          "Hook is a generic question rather than a compelling hook; captions repeat the same information without adding new context or source attribution; the supporting evidence is truncated and does not explicitly cite the Times of India article within the captions; visual scene labels (EDITORIAL_CARD, WHY_IT_MATTERS, KEY_WORD_HIGHLIGHT) are listed but not integrated into the narrative flow; no clear beat markers or transitions are shown in the script; the bilingual format may confuse viewers who only speak one language."
+        ],
+        "supporting_reasoning": "The short follows the required Hook → Fact+Source → Context → Takeaway structure, with a clear narrative beat: a hook about a potential new Parliament display, a fact that Tarlochan Singh wrote to Speaker Om Birla, context describing the painting of General Niazi’s surrender, and a takeaway that the display would honor the Indian Army. The hook is specific to the 55th anniversary, which gives it some originality, and the story is coherent and progresses logically. The factual claims are supported by the Times of India source, and the details about the painting and the surrender are accurate. However, the hook could be more engaging, the captions are repetitive and lack explicit source citations, and the visual scene labels are not woven into the narrative. These issues lower the overall score slightly but do not disqualify the short from a high rating.",
+        "issue": "Hook is a generic question rather than a compelling hook; captions repeat the same information without adding new context or source attribution; the supporting evidence is truncated and does not explicitly cite the Times of India article within the captions; visual scene labels (EDITORIAL_CARD, WHY_IT_MATTERS, KEY_WORD_HIGHLIGHT) are listed but not integrated into the narrative flow; no clear beat markers or transitions are shown in the script; the bilingual format may confuse viewers who only speak one language."
+      },
+      "critical_failures": [
+        "Acoustic verification INCONCLUSIVE for mandatory gate"
+      ],
+      "weaknesses": [
+        "Acoustic numerical verification inconclusive (missing: ['1971'])",
+        "Single-source claims only (no cross-source corroboration)"
+      ]
+    },
+    {
+      "id": "DAILY_20261207_03_INDIA_TOP5_2",
+      "passed": true,
+      "gate_state": "PASSED",
+      "mandatory_gates": {
+        "overall_score_ge_85": true,
+        "mandatory_eval_complete": true,
+        "llm_factual_ge_4": true,
+        "llm_storytelling_ge_3": true,
+        "llm_originality_ge_3": true,
+        "llm_hook_ge_3": true,
+        "acoustic_passed": true,
+        "claims_supported": true,
+        "single_story_or_thematic": true
+      },
+      "score": 94,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 21,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1 claims, 1 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 19,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED",
+          "story_count": 1
+        },
+        "opening_hook_engagement": {
+          "score": 14,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "4 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.7 LUFS, 9 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 28.7,
+        "lufs": -14.7,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "faster-whisper-small",
+        "asr_backend_used": "faster-whisper-small",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": true,
+        "fallback_model": "faster-whisper-small",
+        "fallback_runtime_sec": 21.43,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "Today Pandra August 2013 chobis ko cyber surakshah stocks me tez urchal dekha. Electronic MutoRa, Saksoft and Anja naep Pandra Prati Shattaka badaotri ki Arthek Times's Anusaar. AIChalits cyber humlo se encryption and raksa uthpadu ki mang badi, which say nevesh ko ka Vishwas bada. Cyber surakshah me nevesh badaane ka Samai hai. Kyoki AI khatri lagatar bidrahi hai.",
+        "segment_count": 6,
+        "segment_results": [],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "15",
+            "normalized_value": 15,
+            "unit": "INR",
+            "source_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for ",
+            "approved_spoken_form": "पंद्रह",
+            "expected_visual_form": "15",
+            "sentence_id": 0,
+            "audio_start_sec": null,
+            "audio_end_sec": null,
+            "materiality": "critical",
+            "verification_status": "VERIFIED"
+          },
+          {
+            "claim_id": "claim_02",
+            "source_value": "2024",
+            "normalized_value": 2024,
+            "unit": "INR",
+            "source_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for ",
+            "approved_spoken_form": "दो हजार चौबीस",
+            "expected_visual_form": "2024",
+            "sentence_id": 0,
+            "audio_start_sec": null,
+            "audio_end_sec": null,
+            "materiality": "critical",
+            "verification_status": "VERIFIED"
+          },
+          {
+            "claim_id": "claim_03",
+            "source_value": "15",
+            "normalized_value": 15,
+            "unit": "PERCENT",
+            "source_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for ",
+            "approved_spoken_form": "पंद्रह",
+            "expected_visual_form": "15",
+            "sentence_id": 1,
+            "audio_start_sec": null,
+            "audio_end_sec": null,
+            "materiality": "critical",
+            "verification_status": "VERIFIED"
+          }
+        ],
+        "expected_numbers": [
+          "15",
+          "2024"
+        ],
+        "matched_numbers": [
+          "15",
+          "2024"
+        ],
+        "missing_numbers": [],
+        "duplication_detected": false,
+        "timing_delta_vs_srt_sec": 0.05,
+        "critical_mismatch": false,
+        "pronunciation_note": "Multi-stage ASR check with clean+mixed verification and Hindi/Urdu/Romanized normalization",
+        "runtime_sec": 34.41
       },
       "llm_eval": {
         "status": "EVALUATED",
@@ -120,302 +464,22 @@
         "hook_engagement_0_5": 4,
         "editorial_originality_0_5": 3,
         "storytelling_0_5": 5,
-        "factual_consistency_0_5": 4,
-        "weaknesses": [
-          "Generic hook, lacks specificity",
-          "Repetitive 'HI:' prefix in captions",
-          "No explicit source citation in captions",
-          "Limited supporting evidence details",
-          "Duplicate visual scene labels",
-          "Missing specific bacterial names or study details"
-        ],
-        "supporting_reasoning": "The short follows a clear Hook → Fact+Source → Context → Takeaway structure, with distinct beats and a coherent narrative flow, earning high scores in storytelling. The hook is a question that engages viewers, though it could be more specific to boost engagement. The editorial originality is moderate because the content largely summarizes a ScienceDaily article without adding novel insights. Factual consistency is strong, as the claims about a unique gut microbiome pattern in centenarians and engineered bacteria improving metabolic health in mice align with typical findings reported by UC San Diego researchers, though the exact details of the engineered strain are not cited. Weaknesses include repetitive caption formatting, lack of explicit source citations in the captions, minimal supporting evidence, duplicate visual scene labels, and omission of specific bacterial taxa or study details that would strengthen credibility and originality.",
-        "issue": "Generic hook, lacks specificity; Repetitive 'HI:' prefix in captions"
-      },
-      "critical_failures": [
-        "Acoustic verification INCONCLUSIVE for mandatory gate"
-      ],
-      "weaknesses": [
-        "Acoustic numerical verification inconclusive (missing: ['100'])",
-        "Single-source claims only (no cross-source corroboration)"
-      ]
-    },
-    {
-      "id": "DAILY_20261206_02_INDIA_TOP5_1",
-      "passed": false,
-      "gate_state": "REPAIR_REQUIRED",
-      "mandatory_gates": {
-        "overall_score_ge_85": true,
-        "mandatory_eval_complete": true,
-        "llm_factual_ge_4": true,
-        "llm_storytelling_ge_3": true,
-        "llm_originality_ge_3": true,
-        "llm_hook_ge_3": true,
-        "acoustic_passed": false,
-        "claims_supported": true,
-        "single_story_or_thematic": true
-      },
-      "score": 92,
-      "threshold": 85,
-      "evaluation_coverage_pct": 100.0,
-      "mandatory_eval_complete": true,
-      "pillars": {
-        "factual_accuracy_evidence": {
-          "score": 21,
-          "max": 25,
-          "deterministic": true,
-          "status": "PASSED",
-          "measurement": "1 claims, 1 sources"
-        },
-        "editorial_originality_storytelling": {
-          "score": 19,
-          "max": 20,
-          "deterministic_pts": 15,
-          "llm_pts": 4,
-          "llm_review": "EVALUATED",
-          "story_count": 1
-        },
-        "opening_hook_engagement": {
-          "score": 15,
-          "max": 15,
-          "subjective": true,
-          "predicts_viral": false,
-          "deterministic_pts": 10,
-          "llm_pts": 5,
-          "llm_review": "EVALUATED"
-        },
-        "visual_clarity_semantic": {
-          "score": 20,
-          "max": 20,
-          "deterministic": true,
-          "status": "PASSED",
-          "measurement": "4 scenes measured"
-        },
-        "audio_and_captions": {
-          "score": 7,
-          "max": 10,
-          "deterministic_pts": 7,
-          "acoustic_pts": 0,
-          "acoustic_stt": "EVALUATED",
-          "measurement": "-14.7 LUFS, 13 SRT cues"
-        },
-        "metadata_and_technical": {
-          "score": 10,
-          "max": 10,
-          "deterministic": true,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps"
-        }
-      },
-      "technical": {
-        "ok": true,
-        "width": 1080,
-        "height": 1920,
-        "fps": 30.0,
-        "vcodec": "h264",
-        "acodec": "aac",
-        "sr": 48000,
-        "duration": 38.03,
-        "lufs": -14.7,
-        "true_peak": -1.0,
-        "black_frames": 0,
-        "frozen": false,
-        "sampled_count": 8
-      },
-      "acoustic": {
-        "status": "EVALUATED",
-        "verdict": "FAILED",
-        "model": "faster-whisper-tiny",
-        "fallback_used": true,
-        "fallback_model": "faster-whisper-small",
-        "fallback_runtime_sec": 32.05,
-        "detected_language": "hi",
-        "language_probability": 1.0,
-        "transcript": "Green fuels & Petro Chemicals have a big dav lagate hoi Indian Oil has a big project in Shaniwaar. The Hindu's Anusaar Odisha, Gujarat, Boshchim Bungal & Tamil Nadu in the Indian Ocean of the Ujnahu School Anumanit Lagat solar hazard 500 kronjas Karodrupaya. Jair Me Nais. K Motabik, in the name of Tamil Nadu's Nagpatinam, 10-11 kronjas Karodrupaya's Green Ammonia plant Sthapna Bhishamil. 7. Company Upnay Tantali's Hazar Fuel Outlets Perkut's Brands Package Drinking Water 8. Company Upnay Tantali's Brands Package Drinking Water",
-        "segment_count": 9,
-        "expected_numbers": [
-          "10071",
-          "16649",
-          "43",
-          "43000"
-        ],
-        "matched_numbers": [],
-        "missing_numbers": [
-          "10071",
-          "16649",
-          "43",
-          "43000"
-        ],
-        "duplication_detected": false,
-        "timing_delta_vs_srt_sec": 3.23,
-        "critical_mismatch": true,
-        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
-        "runtime_sec": 42.42
-      },
-      "llm_eval": {
-        "status": "EVALUATED",
-        "evaluation_status": "EVALUATED",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "editorial_pts": 4,
-        "hook_pts": 5,
-        "hook_engagement_0_5": 5,
-        "editorial_originality_0_5": 4,
-        "storytelling_0_5": 5,
         "factual_consistency_0_5": 5,
         "weaknesses": [
-          "Explicit takeaway statement is missing, making the ending feel abrupt.",
-          "Supporting evidence section is truncated and lacks full citation details, which could raise doubts about source verification.",
-          "Visual scene descriptions (e.g., WHY_IT_MATTERS) are incomplete, potentially weakening the visual storytelling flow."
+          "Hook is specific but could be more engaging",
+          "CTA \"Now is the time to invest\" is generic",
+          "Lacks deeper context on the specific AI attacks that drove the rally"
         ],
-        "supporting_reasoning": "The hook is specific and bilingual, immediately highlighting Indian Oil’s expansion into green fuels and petrochemicals, which scores high on engagement. The narrative follows a clear progression: hook → cost and geographic scope → specific green ammonia project → additional product launch, demonstrating coherent single‑story beats. The facts presented (₹16,649 crore total cost, states involved, 10,071 crore green ammonia plant, 43,000 outlet water launch) align with the cited source (The Hindu) and the claim of ₹16‑crore projects, ensuring high factual consistency. However, the piece lacks an explicit takeaway or call‑to‑action at the end, and the supporting evidence section is incomplete, which could affect perceived credibility. Overall, the content meets the rubric’s high‑scoring criteria with minor areas for improvement.",
-        "issue": "Explicit takeaway statement is missing, making the ending feel abrupt.; Supporting evidence section is truncated and lacks full citation details, which could raise doubts about source verification."
+        "supporting_reasoning": "The video follows the required structure: a specific hook about the date and surge, a fact with source (Economic Times) and percentage, context explaining AI attacks spurring demand, and a takeaway encouraging investment. The captions and narration align with the evidence provided, confirming factual consistency. The hook is specific but not highly captivating, and the CTA is generic, which slightly lowers originality. Overall, the narrative is coherent and faithful to the source.",
+        "issue": "Hook is specific but could be more engaging; CTA \"Now is the time to invest\" is generic"
       },
-      "critical_failures": [
-        "Acoustic narration mismatch: Green fuels & Petro Chemicals have a big dav lagate hoi Indian Oil has a big pro"
-      ],
+      "critical_failures": [],
       "weaknesses": [
         "Single-source claims only (no cross-source corroboration)"
       ]
     },
     {
-      "id": "DAILY_20261206_03_INDIA_TOP5_2",
-      "passed": false,
-      "gate_state": "INCONCLUSIVE",
-      "mandatory_gates": {
-        "overall_score_ge_85": true,
-        "mandatory_eval_complete": true,
-        "llm_factual_ge_4": true,
-        "llm_storytelling_ge_3": true,
-        "llm_originality_ge_3": true,
-        "llm_hook_ge_3": true,
-        "acoustic_passed": false,
-        "claims_supported": true,
-        "single_story_or_thematic": true
-      },
-      "score": 92,
-      "threshold": 85,
-      "evaluation_coverage_pct": 100.0,
-      "mandatory_eval_complete": true,
-      "pillars": {
-        "factual_accuracy_evidence": {
-          "score": 21,
-          "max": 25,
-          "deterministic": true,
-          "status": "PASSED",
-          "measurement": "1 claims, 1 sources"
-        },
-        "editorial_originality_storytelling": {
-          "score": 19,
-          "max": 20,
-          "deterministic_pts": 15,
-          "llm_pts": 4,
-          "llm_review": "EVALUATED",
-          "story_count": 1
-        },
-        "opening_hook_engagement": {
-          "score": 14,
-          "max": 15,
-          "subjective": true,
-          "predicts_viral": false,
-          "deterministic_pts": 10,
-          "llm_pts": 4,
-          "llm_review": "EVALUATED"
-        },
-        "visual_clarity_semantic": {
-          "score": 20,
-          "max": 20,
-          "deterministic": true,
-          "status": "PASSED",
-          "measurement": "4 scenes measured"
-        },
-        "audio_and_captions": {
-          "score": 8,
-          "max": 10,
-          "deterministic_pts": 7,
-          "acoustic_pts": 1,
-          "acoustic_stt": "EVALUATED",
-          "measurement": "-14.4 LUFS, 13 SRT cues"
-        },
-        "metadata_and_technical": {
-          "score": 10,
-          "max": 10,
-          "deterministic": true,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps"
-        }
-      },
-      "technical": {
-        "ok": true,
-        "width": 1080,
-        "height": 1920,
-        "fps": 30.0,
-        "vcodec": "h264",
-        "acodec": "aac",
-        "sr": 48000,
-        "duration": 32.07,
-        "lufs": -14.4,
-        "true_peak": -1.0,
-        "black_frames": 0,
-        "frozen": false,
-        "sampled_count": 8
-      },
-      "acoustic": {
-        "status": "EVALUATED",
-        "verdict": "INCONCLUSIVE",
-        "model": "faster-whisper-tiny",
-        "fallback_used": true,
-        "fallback_model": "faster-whisper-small",
-        "fallback_runtime_sec": 22.71,
-        "detected_language": "hi",
-        "language_probability": 1.0,
-        "transcript": "December's first week, Primeri Market has to be announced in the past few months where the company has no company IPO. The Hindu report says In grade holdings and veritas finance, J.C. Farmo's Lakshyakul Chai Hazar Karoud Jutana. Y.A. IPO Abhiyan 7th December, Gujarat Victoria 4JING SE Shruhohohohohohohoho dialogue, incident on April 15th gewolt dicember 16th November, Gujarat Victoria 4JING SE Munar NERI shit my words K.O.A.P shows my birthday frommorning Arun too.",
-        "segment_count": 11,
-        "expected_numbers": [
-          "10",
-          "6000",
-          "7"
-        ],
-        "matched_numbers": [
-          "7"
-        ],
-        "missing_numbers": [
-          "10",
-          "6000"
-        ],
-        "duplication_detected": false,
-        "timing_delta_vs_srt_sec": 0.14,
-        "critical_mismatch": false,
-        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
-        "runtime_sec": 33.72
-      },
-      "llm_eval": {
-        "status": "EVALUATED",
-        "evaluation_status": "EVALUATED",
-        "provider": "gemini",
-        "model": "gemini-flash-lite-latest",
-        "editorial_pts": 4,
-        "hook_pts": 4,
-        "hook_engagement_0_5": 4,
-        "editorial_originality_0_5": 4,
-        "storytelling_0_5": 5,
-        "factual_consistency_0_5": 5,
-        "weaknesses": [
-          "The hook uses a slightly dramatic phrasing ('भूचाल आने वाला है'), though it accurately frames the upcoming volume of IPOs."
-        ],
-        "supporting_reasoning": "The script follows a tight, logical progression from a strong opening hook about the upcoming IPO rush, to the specific attribution (The Hindu) and target amount, through to the timeline details, and finishes with an engaging audience question. The narration faithfully reflects the provided supporting evidence.",
-        "issue": "The hook uses a slightly dramatic phrasing ('भूचाल आने वाला है'), though it accurately frames the upcoming volume of IPOs."
-      },
-      "critical_failures": [
-        "Acoustic verification INCONCLUSIVE for mandatory gate"
-      ],
-      "weaknesses": [
-        "Acoustic numerical verification inconclusive (missing: ['10', '6000'])",
-        "Single-source claims only (no cross-source corroboration)"
-      ]
-    },
-    {
-      "id": "DAILY_20261206_04_FREE_AI_TOOL",
+      "id": "DAILY_20261207_04_FREE_AI_TOOL",
       "passed": true,
       "gate_state": "PASSED",
       "mandatory_gates": {
@@ -500,13 +564,33 @@
         "status": "EVALUATED",
         "verdict": "PASSED",
         "model": "faster-whisper-base",
+        "asr_backend_used": "faster-whisper-base",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
         "fallback_used": true,
         "fallback_model": "faster-whisper-base",
-        "fallback_runtime_sec": 5.28,
+        "fallback_runtime_sec": 1.61,
         "detected_language": "hi",
         "language_probability": 1.0,
-        "transcript": "Pair Subscription ke bina latest Gemini models or coding test kare ne hai? Google i-Studio dekhhe. Estudio.google.com per Google account se login kare. Yaha ek million token takhki files, coding or free API seedhe test kare sakh dekhhe. Free plan me shamil hai. Free in browser rate limited API, hire volume is paid. Aur iss ke liye Google account no credit card for free tier ki zharurat hoti hai. Ya aap is AI tool ko apne workflow me azmainghe?",
-        "segment_count": 10,
+        "transcript": "Pade Subscription ke bina latest Gemini models aur coding test kar ne hai? Google i-Studio dekhhe. Estudio.google.com per Google account se login kar he. Yaha ek million token takhki files coding aur free API seedhe test kar sakte hai. Free plan me shamil hai. Free in browser rate limited API, hire volume is paid aur iss ke liye Google account no credit card for free tier ki zharurat hoti hai. Kya aap is AI tool ko upne work flow me aaz mein ke?",
+        "segment_count": 12,
+        "segment_results": [],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "1000000",
+            "normalized_value": 1000000,
+            "unit": "MILLION",
+            "source_evidence": "Official docs check (HTTP 200 (https://ai.google.dev/pricing); free-plan markers: free tier, free); account: Google account (no credit card for free tier)",
+            "approved_spoken_form": "दस लाख",
+            "expected_visual_form": "1000000",
+            "sentence_id": 1,
+            "audio_start_sec": null,
+            "audio_end_sec": null,
+            "materiality": "critical",
+            "verification_status": "VERIFIED"
+          }
+        ],
         "expected_numbers": [
           "1000000"
         ],
@@ -515,10 +599,10 @@
         ],
         "missing_numbers": [],
         "duplication_detected": false,
-        "timing_delta_vs_srt_sec": 0.13,
+        "timing_delta_vs_srt_sec": 0.05,
         "critical_mismatch": false,
-        "pronunciation_note": "ASR lexical/numeric check with Hindi/Hinglish normalization",
-        "runtime_sec": 6.66
+        "pronunciation_note": "Multi-stage ASR check with clean+mixed verification and Hindi/Urdu/Romanized normalization",
+        "runtime_sec": 5.42
       },
       "llm_eval": {
         "status": "EVALUATED",
@@ -528,15 +612,14 @@
         "editorial_pts": 4,
         "hook_pts": 5,
         "hook_engagement_0_5": 5,
-        "editorial_originality_0_5": 4,
-        "storytelling_0_5": 5,
+        "editorial_originality_0_5": 3,
+        "storytelling_0_5": 4,
         "factual_consistency_0_5": 5,
         "weaknesses": [
-          "Visual scene descriptions are vague and lack detail",
-          "Captions use the prefix 'HI:' which may be confusing for viewers"
+          "Hook uses a generic “HI:” prefix that may confuse viewers; captions are repetitive and lack depth (e.g., repeated “Official docs check” without actual content); the script does not provide context on what Gemini models are or how they compare to other tools; no demonstration or visual walkthrough of the free tier limits; the CTA is too vague (“Will you try this free AI tool in your workflow?”) and could be stronger; overall, the video could benefit from a clearer narrative arc and more concrete examples."
         ],
-        "supporting_reasoning": "The hook is specific and directly invites viewers to test Gemini models for free, scoring a 5 for engagement. The content is original enough to avoid generic boilerplate, earning a 4 for editorial originality. The narrative follows a clear Hook → Fact+Source → Context → Takeaway structure, meriting a 5 for storytelling. The factual claims about the free tier and rate limits are corroborated by official Google documentation, giving a 5 for factual consistency. Minor weaknesses include somewhat vague visual scene labels and the potentially confusing 'HI:' prefix in captions.",
-        "issue": "Visual scene descriptions are vague and lack detail; Captions use the prefix 'HI:' which may be confusing for viewers"
+        "supporting_reasoning": "The hook is specific and offers a clear benefit (free Gemini models), scoring it 5 for engagement. Editorial originality is moderate; the content is a straightforward tool breakdown, so 3. Storytelling follows the Hook‑Fact‑Context‑Takeaway structure, though it could be tighter, earning a 4. Factual consistency is high: the claims about free tier, token limits, and no credit card are supported by official documentation, giving a 5. The weaknesses highlight areas where the video could improve clarity, depth, and visual support.",
+        "issue": "Hook uses a generic “HI:” prefix that may confuse viewers; captions are repetitive and lack depth (e.g., repeated “Official docs check” without actual content); the script does not provide context on what Gemini models are or how they compare to other tools; no demonstration or visual walkthrough of the free tier limits; the CTA is too vague (“Will you try this free AI tool in your workflow?”) and could be stronger; overall, the video could benefit from a clearer narrative arc and more concrete examples."
       },
       "critical_failures": [],
       "weaknesses": [

@@ -350,7 +350,7 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         critical_failures.append(f"Caption alignment/timing failure: {caption_issues[:3]}")
 
     expected_hi = " ".join(p.get("hi", "") for p in phrases)
-    acoustic = validate_rendered_audio(mp4_path, expected_hi, srt_cues=cues) if (run_acoustic and tech["ok"]) else {"status": "NOT_EVALUATED", "verdict": "NOT_EVALUATED", "reason": "Skipped or stream invalid"}
+    acoustic = validate_rendered_audio(mp4_path, expected_hi, srt_cues=cues, numerical_manifest=spec.get("numerical_manifest")) if (run_acoustic and tech["ok"]) else {"status": "NOT_EVALUATED", "verdict": "NOT_EVALUATED", "reason": "Skipped or stream invalid"}
     acoustic_verdict = acoustic.get("verdict") or ("FAILED" if acoustic.get("critical_mismatch") else ("PASSED" if acoustic.get("status") == "EVALUATED" else "NOT_EVALUATED"))
     if acoustic.get("status") == "EVALUATED" and (acoustic.get("critical_mismatch") or acoustic_verdict == "FAILED"):
         critical_failures.append(f"Acoustic narration mismatch: {acoustic.get('transcript', '')[:80]}")

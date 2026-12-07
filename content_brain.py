@@ -600,6 +600,7 @@ def translate_en_to_hi(text):
         return t
 
 
+from hindi_numbers import build_numerical_manifest, verbalize_hindi_text
 from llm_client import call_llm_polish, call_llm_structured, redact_secrets
 
 
@@ -1078,7 +1079,7 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
             hi_b = apply_pronunciation_dictionary(b["hi"].strip())
             if not hi_b.endswith(("।", ".", "!", "?")):
                 hi_b += "।"
-            phrases.append({"hi": hi_b, "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": bi, "source_url": source_urls[0] if source_urls else ""})
+            phrases.append({"hi": hi_b, "tts_hi": verbalize_hindi_text(hi_b), "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": bi, "source_url": source_urls[0] if source_urls else ""})
             sc_obj = pick_semantic_scene(lead, bi, cat_label, date_str, mode=modes[min(bi, len(modes) - 1)])
             sc_obj["heading"] = smart_trim(en_b, 48)
             scenes.append(sc_obj)
@@ -1087,7 +1088,7 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
     # Scene 0: Specific Opening Hook + Main Development
     en0 = hook_info["hook_en"]
     hi0 = hook_info["hook_hi"]
-    phrases.append({"hi": hi0, "en": en0, "en_segments": make_caption_chunks(en0, 3, 6), "scene": 0, "source_url": source_urls[0] if source_urls else ""})
+    phrases.append({"hi": hi0, "tts_hi": verbalize_hindi_text(hi0), "en": en0, "en_segments": make_caption_chunks(en0, 3, 6), "scene": 0, "source_url": source_urls[0] if source_urls else ""})
     scenes.append(pick_semantic_scene(lead, 0, cat_label, date_str, mode="WHAT"))
 
     # Scene 1: Supporting Fact / Metric / Context
@@ -1098,7 +1099,7 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
     hi1 = apply_pronunciation_dictionary(translate_en_to_hi(ctx1))
     if not hi1.endswith(("।", ".", "!", "?")):
         hi1 += "।"
-    phrases.append({"hi": hi1, "en": ctx1, "en_segments": make_caption_chunks(ctx1, 3, 6), "scene": 1, "source_url": source_urls[0] if source_urls else ""})
+    phrases.append({"hi": hi1, "tts_hi": verbalize_hindi_text(hi1), "en": ctx1, "en_segments": make_caption_chunks(ctx1, 3, 6), "scene": 1, "source_url": source_urls[0] if source_urls else ""})
     scenes.append(pick_semantic_scene(lead, 1, cat_label, date_str, mode="METRIC" if extract_verified_metric(f"{en0} {ctx1}") else "WHY"))
 
     # Scene 2: Background / Explanation (distinct sentence from ctx1)
@@ -1108,7 +1109,7 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
         hi2 = apply_pronunciation_dictionary(translate_en_to_hi(ctx2))
         if not hi2.endswith(("।", ".", "!", "?")):
             hi2 += "।"
-        phrases.append({"hi": hi2, "en": ctx2, "en_segments": make_caption_chunks(ctx2, 3, 6), "scene": 2, "source_url": source_urls[0] if source_urls else ""})
+        phrases.append({"hi": hi2, "tts_hi": verbalize_hindi_text(hi2), "en": ctx2, "en_segments": make_caption_chunks(ctx2, 3, 6), "scene": 2, "source_url": source_urls[0] if source_urls else ""})
         scenes.append(pick_semantic_scene(lead, 2, cat_label, date_str, mode="WHY"))
 
     # Scene 3: Why it matters / Meaningful Conclusion (no generic CTA on sensitive stories)
@@ -1126,7 +1127,7 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
             hi_end = hi_end.rstrip("।.") + "। आपका इस पर क्या विचार है?"
     if not hi_end.endswith(("।", ".", "!", "?")):
         hi_end += "।"
-    phrases.append({"hi": hi_end, "en": en_end, "en_segments": make_caption_chunks(en_end, 3, 6), "scene": len(scenes), "source_url": source_urls[-1] if source_urls else ""})
+    phrases.append({"hi": hi_end, "tts_hi": verbalize_hindi_text(hi_end), "en": en_end, "en_segments": make_caption_chunks(en_end, 3, 6), "scene": len(scenes), "source_url": source_urls[-1] if source_urls else ""})
     scenes.append(pick_semantic_scene(lead, len(scenes), cat_label, date_str, mode="TAKEAWAY"))
 
     return phrases, scenes, source_urls, claim_verifications, hook_info["all_hooks"]
@@ -1214,12 +1215,14 @@ def validate_and_repair_episode_spec(spec, report=None):
                 en_b = b["en"].strip()
                 if bi < len(phrases):
                     phrases[bi]["hi"] = hi_b
+                    phrases[bi]["tts_hi"] = verbalize_hindi_text(hi_b)
                     phrases[bi]["en"] = en_b
                     phrases[bi]["en_segments"] = make_caption_chunks(en_b, 3, 6)
                 else:
-                    phrases.append({"hi": hi_b, "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": min(bi, max(0, len(spec.get("scenes", [])) - 1))})
+                    phrases.append({"hi": hi_b, "tts_hi": verbalize_hindi_text(hi_b), "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": min(bi, max(0, len(spec.get("scenes", [])) - 1))})
                 if bi < len(spec.get("scenes", [])):
                     spec["scenes"][bi]["heading"] = smart_trim(en_b, 48)
+            spec["numerical_manifest"] = build_numerical_manifest(phrases, claims)
             repaired = True
 
     for idx, ph in enumerate(phrases):

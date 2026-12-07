@@ -1,81 +1,78 @@
 {
-  "generated_at": "2026-12-06T18:26:21.839246",
+  "generated_at": "2026-12-07T19:21:46.851141",
   "episodes": {
-    "DAILY_20261206_01_INTL_TOP5": [
+    "DAILY_20261207_01_INTL_TOP5": [
       {
-        "claim": "People who live to 100 share a surprising gut bacteria trait",
-        "original_publisher": "sciencedaily.com",
-        "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261202080902.htm",
-        "source_url": "https://www.sciencedaily.com/releases/2026/12/261202080902.htm",
+        "claim": "OpenAI boss says US government wants closer ties with AI firms",
+        "original_publisher": "BBC News",
+        "canonical_url": "https://www.bbc.co.uk/news/articles/c60mdjxzvrero",
+        "source_url": "https://www.bbc.co.uk/news/articles/c60mdjxzvrero",
         "source_type": "publisher_article",
-        "pub_timestamp": "2026-12-05T20:51:29+00:00",
-        "retrieval_timestamp": "2026-12-06T12:50:49.741904+00:00",
-        "verified_at": "2026-12-06T12:50:49.741904+00:00",
-        "supporting_evidence": "The gut bacteria of people who live to 100 and beyond may offer valuable clues to healthier aging.",
-        "extraction_method": "main_container",
-        "relevance_score": 0.67,
+        "pub_timestamp": "2026-12-07T10:47:52.209Z",
+        "retrieval_timestamp": "2026-12-07T13:45:17.436483+00:00",
+        "verified_at": "2026-12-07T13:45:17.436483+00:00",
+        "supporting_evidence": "OpenAI's chief executive Sam Altman has said the US government wants to oversee AI companies' work on cryptography - the practice of using codes to keep information secure.",
+        "extraction_method": "article_container",
+        "relevance_score": 0.57,
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
-        "confidence": 0.78,
+        "confidence": 0.74,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      }
+    ],
+    "DAILY_20261207_02_INDIA_TOP5_1": [
+      {
+        "claim": "'As a tribute to Indian Army'",
+        "original_publisher": "The Times Of India",
+        "canonical_url": "https://timesofindia.indiatimes.com/india/as-a-tribute-to-indian-army-ex-mp-urges-lok-sabha-speaker-birla-to-install-1971-pakistan-surrender-painting-in-parliament/articleshow/136529452.cms",
+        "source_url": "https://timesofindia.indiatimes.com/india/as-a-tribute-to-indian-army-ex-mp-urges-lok-sabha-speaker-birla-to-install-1971-pakistan-surrender-painting-in-parliament/articleshow/136529452.cms",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-07T18:05:00+05:30",
+        "retrieval_timestamp": "2026-12-07T13:45:20.751684+00:00",
+        "verified_at": "2026-12-07T13:45:20.751684+00:00",
+        "supporting_evidence": "Former Rajya Sabha MP Tarlochan Singh has urged Lok Sabha Speaker Om Birla to install the iconic portrait of the Pakistan Army's surrender in the 1971 war in Parliament, saying it would be a tribute to the glory of the Indian Army.In his",
+        "extraction_method": "jsonld",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "100 ",
-          "100 "
+          "1971 "
         ]
       }
     ],
-    "DAILY_20261206_02_INDIA_TOP5_1": [
+    "DAILY_20261207_03_INDIA_TOP5_2": [
       {
-        "claim": "Indian Oil approves projects worth ₹16",
-        "original_publisher": "The Hindu",
-        "canonical_url": "https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16649-crore-for-green-ammonia-petrochemicals/article71783573.ece",
-        "source_url": "https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16649-crore-for-green-ammonia-petrochemicals/article71783573.ece",
+        "claim": "Explained: Why eMudhra, Saksoft, other cybersecurity stocks rallied up",
+        "original_publisher": "Economic Times",
+        "canonical_url": "https://m.economictimes.com/markets/stocks/news/emudhra-saksoft-other-cybersecurity-stocks-rally-up-to-15/articleshow/136519398.cms",
+        "source_url": "https://m.economictimes.com/markets/stocks/news/emudhra-saksoft-other-cybersecurity-stocks-rally-up-to-15/articleshow/136519398.cms",
         "source_type": "publisher_article",
-        "pub_timestamp": "2026-12-06T17:29:19+05:30",
-        "retrieval_timestamp": "2026-12-06T12:50:51.945052+00:00",
-        "verified_at": "2026-12-06T12:50:51.945052+00:00",
-        "supporting_evidence": "Expanding their push in green fuels space and in petrochemicals, Indian Oil on Saturday (December 5, 2026) approved projects spanning across their Paradip refinery in Odisha, Gujarat refinery, Haldia refinery in West Bengal and in Tamil",
-        "extraction_method": "jsonld+body_paragraphs",
-        "relevance_score": 0.8,
+        "pub_timestamp": "2026-12-07T13:24:00+05:30",
+        "retrieval_timestamp": "2026-12-07T13:45:25.860653+00:00",
+        "verified_at": "2026-12-07T13:45:25.860653+00:00",
+        "supporting_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for cyber defence and encryption products would increase.In",
+        "extraction_method": "jsonld+article_container",
+        "relevance_score": 0.71,
         "entailment": "SUPPORTS",
         "numerical_consistency": "MATCHED",
-        "confidence": 0.85,
+        "confidence": 0.81,
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "₹16 ",
-          "5",
-          "2026",
-          "16,649 crore"
+          "15%",
+          "15%",
+          "5.2%",
+          "5%",
+          "3.5%"
         ]
       }
     ],
-    "DAILY_20261206_03_INDIA_TOP5_2": [
-      {
-        "claim": "Seven IPOs to hit primary market next week to raise ₹6,000 crore",
-        "original_publisher": "The Hindu",
-        "canonical_url": "https://www.thehindu.com/business/markets/seven-ipos-to-hit-primary-market-next-week-to-raise-6000-crore/article71783224.ece",
-        "source_url": "https://www.thehindu.com/business/markets/seven-ipos-to-hit-primary-market-next-week-to-raise-6000-crore/article71783224.ece",
-        "source_type": "publisher_article",
-        "pub_timestamp": "2026-12-06T12:26:57+05:30",
-        "retrieval_timestamp": "2026-12-06T12:50:54.613454+00:00",
-        "verified_at": "2026-12-06T12:50:54.613454+00:00",
-        "supporting_evidence": "New Delhi Seven companies, including InCred Holdings and Veritas Finance, are set to launch their initial public offerings (IPOs) next week to raise nearly 6,000 crore amid sustained fundraising activity in the primary market.",
-        "extraction_method": "jsonld+body_paragraphs",
-        "relevance_score": 0.9,
-        "entailment": "SUPPORTS",
-        "numerical_consistency": "MATCHED",
-        "confidence": 0.9,
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": [
-          "₹6,000 crore",
-          "6,000 crore"
-        ]
-      }
-    ],
-    "DAILY_20261206_04_FREE_AI_TOOL": [
+    "DAILY_20261207_04_FREE_AI_TOOL": [
       {
         "claim": "Google AI Studio: Yes — Free tier with rate limits (RPM/TPM limits apply) (Free in browser & rate-limited API; higher volume is paid)",
         "original_publisher": "aistudio.google.com",
@@ -84,8 +81,8 @@
         "source_type": "primary_official",
         "pub_timestamp": "",
         "last_verified_at": "2026-12-05",
-        "retrieval_timestamp": "2026-12-06T12:51:17.927805+00:00",
-        "verified_at": "2026-12-06T12:51:17.927805+00:00",
+        "retrieval_timestamp": "2026-12-07T13:46:45.240505+00:00",
+        "verified_at": "2026-12-07T13:46:45.240505+00:00",
         "supporting_evidence": "Official docs check (HTTP 200 (https://ai.google.dev/pricing); free-plan markers: free tier, free); account: Google account (no credit card for free tier)",
         "extraction_method": "official_url_check",
         "relevance_score": 0.95,
