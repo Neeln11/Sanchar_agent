@@ -88,5 +88,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-07T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261207_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "K8FzSHMmwnI",
+    "url": "https://youtube.com/shorts/K8FzSHMmwnI",
+    "date": "DEC 07, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-07T11:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
