@@ -1,14 +1,36 @@
 {
-  "generated_at": "2026-12-07T11:21:07.270908",
+  "generated_at": "2026-12-08T11:19:27.236860",
   "episodes": {
-    "DAILY_20261207_01_INTL_TOP5": [
+    "DAILY_20261208_01_INTL_TOP5": [
       {
-        "claim": "Popular sleep supplement linked to a 90% higher risk of heart failure",
-        "source_url": "https://www.sciencedaily.com/releases/2026/12/261203012508.htm",
-        "source_name": "sciencedaily.com",
-        "pub_timestamp": "2026-12-06T17:27:17+00:00",
-        "verified_at": "2026-12-07T11:16:35.050508+00:00",
-        "supporting_evidence": "Melatonin is widely regarded as a safe, natural way to get a better night's sleep.",
+        "claim": "Zimbabwe brings home remains of 12 ancestors from UK",
+        "source_url": "https://www.bbc.co.uk/news/articles/cv4gn0zj4zelo?at_medium=RSS&at_campaign=rss",
+        "source_name": "bbc.co.uk",
+        "pub_timestamp": "2026-12-08T08:09:19+00:00",
+        "verified_at": "2026-12-08T11:16:18.873597+00:00",
+        "supporting_evidence": "Zimbabwe has for years been pressing Britain to return the remains of its anti-colonial resistance fighters, whose skulls are.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US",
+        "source_url": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
+        "source_name": "bbc.co.uk",
+        "pub_timestamp": "2026-12-08T10:21:37+00:00",
+        "verified_at": "2026-12-08T11:16:18.873597+00:00",
+        "supporting_evidence": "US Defence Secretary Pete Hegseth has drafted a directive that would halt American support to Ukraine.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "North Koreans told to use app to donate for warships",
+        "source_url": "https://www.bbc.co.uk/news/articles/c9gkl0ekemjko?at_medium=RSS&at_campaign=rss",
+        "source_name": "bbc.co.uk",
+        "pub_timestamp": "2026-12-08T04:19:33+00:00",
+        "verified_at": "2026-12-08T11:16:18.873597+00:00",
+        "supporting_evidence": "According to the report, citizens can also donate to national defence, education and other categories via the app.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
@@ -16,185 +38,168 @@
         ]
       },
       {
-        "claim": "Zelensky warns UK that Russia 'hates you'",
-        "source_url": "https://www.bbc.co.uk/news/articles/crwy4j7yvw4do?at_medium=RSS&at_campaign=rss",
+        "claim": "Retail giant Woolworths websites down after new suspected cyber-attack",
+        "source_url": "https://www.bbc.co.uk/news/articles/ckn90q9y3geyo?at_medium=RSS&at_campaign=rss",
         "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-07T07:41:57+00:00",
-        "verified_at": "2026-12-07T11:16:35.050508+00:00",
-        "supporting_evidence": "Russia hates the UK and will try to \"destroy\" its financial system through hybrid attacks, Volodymyr Zelensky has warned.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Search for MH370 plane which vanished 12 years ago resumes as families cling",
-        "source_url": "https://www.bbc.co.uk/news/articles/cmz9d05ypvzqo?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-07T07:39:15+00:00",
-        "verified_at": "2026-12-07T11:16:35.050508+00:00",
-        "supporting_evidence": "Numerous attempts to find MH370 have been unsuccessful.",
+        "pub_timestamp": "2026-12-08T06:52:29+00:00",
+        "verified_at": "2026-12-08T11:16:18.873597+00:00",
+        "supporting_evidence": "It also said on Monday that some of the data had appeared on the internet.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "12 years"
+          "14 million"
         ]
       },
       {
-        "claim": "People who live to 100 share a surprising gut bacteria trait",
-        "source_url": "https://www.sciencedaily.com/releases/2026/12/261202080902.htm",
+        "claim": "Scientists discover a surprising source of protein weve been throwing away",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261201200740.htm",
         "source_name": "sciencedaily.com",
-        "pub_timestamp": "2026-12-05T20:51:29+00:00",
-        "verified_at": "2026-12-07T11:16:35.050508+00:00",
-        "supporting_evidence": "The gut bacteria of people who live to 100 and beyond may offer valuable clues to healthier aging.",
+        "pub_timestamp": "2026-12-07T09:47:47+00:00",
+        "verified_at": "2026-12-08T11:16:18.873597+00:00",
+        "supporting_evidence": "The growing popularity of high-protein foods has fueled demand for plant-based ingredients.",
         "status": "VERIFIED",
         "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Eisenkot says he has formed a government to replace Netanyahu as Israeli PM",
-        "source_url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
-        "source_name": "bbc.co.uk",
-        "pub_timestamp": "2026-12-07T09:34:52+00:00",
-        "verified_at": "2026-12-07T11:16:35.050508+00:00",
-        "supporting_evidence": "Netanyahu's party urged MPs to reject his minority government.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
+        "numerical_values": [
+          "40%"
+        ]
       }
     ],
-    "DAILY_20261207_02_INDIA_TOP5_1": [
+    "DAILY_20261208_02_INDIA_TOP5_1": [
       {
-        "claim": "Bihar Assembly ratifies 132nd Constitution Amendment Bill on delimitation",
-        "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPajJXd1Z2bFVwRVQwTy1fWUJuVFJDdm00RzQxLXMwbGltSVYwWkFnRE1XYjkxMTZSSmdLeDJNbUtIU2VNM1hkajE5dUJQODhJTFZsQXQ5TWtpTG56cG1qZE9QSU5keFRPRll4cTEwcmRXSklhQ3dueU9yQlNzeXUzd3oxMlMyS1daVnRJSmN6aVdHZXRyelBEYlNRVUNzOXo4b0VUcWRKX3NDa2tOWlBmZ0gxWUN2WlI5Q3RTZW8wR2t0b2dPVGswZDkzRTRhYmtHaTNjVEptU1V6RFRsRWFTN2s0UEdycER1MWpqaExBZUg2XzdsY0ZvUllaWFJMTnItczlHcNIBiwJBVV95cUxNZTYtSWZIMjNNX0tsUWgxRzkzSno0bDFqTXZudFZiVjBYaW9zb2lCQWhxZXFEc09wVmlUdmhOdmFiekVBdnZTSUdGT0I2cHdzTXc2LU9talcxd0M1eE9aX1lRNkpDRFpvMEtpcXdScFVNOXRjMy1lLXR3c2Vhb0NyQ3hKOEhyQmJ1UVRSU3BDLXBzVFZ3aXZjd1pHSFd4ZFlzMFVEazhuWjlNMm5NOWg3U2p2dXRNQlRDQ2dGTXZPVDNUZHM3enhsTDNYWHI4UG1nUzZfN3g3Ym5tM254Q2ExZGlOM0Y0dUVtR256ZURESVM3SU9ycU14bndaTENSYWJWSUx1bkUwSTdCMW8?oc=5",
+        "claim": "India-Canada trade deal uncertain days ahead of Modi visit",
+        "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUl81M0xCY0ZQNEdtWnpFY3dpRF9BS3VPODc3VWhjWVAtVE00NW11Q3FrejFBZWswdDNMd05LM1E4NXVDNkR6dEVEY2pZdzZOeGlsM0JwZVIyV3Z6VGxPYm0wUk9kb0FMeG4zV1B0WnNVTERFQVRoSGxMbGp4eWd2QUM2YnZHLVdsRUQyb3kwcUo3V2thSkF3bHVtVGJwb3JmVDdTcV9vVlN4SGpZMm92OHl3ZG5MeDFuMXVIRkt5c3E1SmJDV3RqUzRlUEYtWmlZbWRQMThB0gHcAUFVX3lxTE1JXzJyN0xOUzFfOGZ4ZjBVbDlWTXdDUy1EQUZ0OTVvLWwybVpOUU1uV09aNWxRR1kzVW5lOWkyNjVPeF9tbko4TWZteWwtTEkzUG1kOFNscTJNaFh6U0dRMk9Jd3NTVE0wdVdLVXB3VzBVSzZ4cFpuU2pvVHRjLWxnS1VPOWw1TGsxeG40RlctUnloTVJkUjAwaFdWbFJMNnF5Um85aFdCX1ZDV09KbFdySENBSU5BNnk5X0pvS21pcFFPT2wxbmRDTS1lU1BIT1dSdzVhcW1ralNHd1E?oc=5",
         "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-07T04:33:12+00:00",
-        "verified_at": "2026-12-07T11:16:40.651658+00:00",
-        "supporting_evidence": "Bihar Assembly ratifies 132nd Constitution Amendment Bill on delimitation and womens quota The HinduBihar.",
+        "pub_timestamp": "2026-12-08T05:32:50+00:00",
+        "verified_at": "2026-12-08T11:16:22.827228+00:00",
+        "supporting_evidence": "Canadian PM Rediff.comIndia, Canada mega trade deal will be much more than reducing tariffs.",
         "status": "CORROBORATED",
         "corroborated_by": [
-          "thehindu.com",
+          "thehindu.com"
+        ],
+        "numerical_values": [
+          "99%"
+        ]
+      },
+      {
+        "claim": "After Deepam Lighting Row, Dargah's Flag Hoisting Plan Is New Flashpoint",
+        "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNelMwMC0zeGlqRkVkdmRHVTlVRnBqWkNRRmFBVDN6UGZfalRJdEhOSjI0UVgwQy1YWTN2YlBSdGhFUExHZkRzX0RWbjZia1NsZWxvTUliQ28zNmFFOUNsRHROd2tnUnBBSkhXQTVQb3l1NTRaczJmQ1hqc1pyQXY4VGFQUThUMDhCUGFZZlF5Y0g3ZmdsLUJDa3NNV29ZWFZReDYySC1vLTVTb1FEZnBBVGc2R3Aya1ZNaVhxVXlXT1NtVnNpM09EcDR1ckFYSmc?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-08T05:48:00+00:00",
+        "verified_at": "2026-12-08T11:16:22.827228+00:00",
+        "supporting_evidence": "After Deepam Lighting Row.",
+        "status": "CORROBORATED",
+        "corroborated_by": [
           "timesofindia.indiatimes.com"
         ],
         "numerical_values": []
       },
       {
-        "claim": "India tests 1,000-km-range KAL strike drone, capable of GPS-free flight",
-        "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOSDUydURHUGluRnRybzdPak95XzJWeFBNeUdvaW9fektPd0RJbHJ2T2RBYS1vWTZtMmZNcGRnRS1ROE4teklqckZ1S3Y4NV9yMFRSZVZfaDFPM25PU1hfV0hzcGFabzRTWmtna01jd2x1Vy1UZkRLbnBhLVJDNmZSUDAzc2lwQW1kV0thdVpsRUFIVTNvYnVJWWV3ZEhNdGU0dVF2bW1IclJBN1ZvOXNpQVRwLURiRWphaXhpNFVEdW10ZTFOSGwtQXNPX1NJMXlIWTRrVVF2bk1tYjhwZ29aNHdQN0R0aGNaNXZCdkJGZGg2dmdpZGFYZHNn0gH_AUFVX3lxTE9wd0R0eXpzUFBSUjh2Wno5bWtHVDhxcnpINmRKVjFxUzB1VEk0c2NwTHBQRzBrM2hPTXNpZHVOUkx0cDdLVDlRSm5ZazA2bThlZW9rM1Rkd2xCbWs5US1mOXlUUjA3aUk3d0FuaWJTTXRyemd4ZVJoSzQwOFpBbzk4MUFnNlVIX1VnYmVxcVAwaHY4WC1SNmFzaHpIT1dLczYtLU5qSGpkWXYtdVZSc0NtYnBSZFVrUUhwUU5HRkRwMlRsbmVLYjRHaFJDN2RuNnozUnNaTEJ6RUV0djUzbUlTTzR5VlBoUkQyUnJGV3pnSFRBWW01QTE4MEJveEVFYw?oc=5",
+        "claim": "Dont let humans become robots in tech-driven world, PM Modi urges artists",
+        "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOQkxWSGVCNlgwemxMTUlqVlc3U2lmbEZrZ1pFX21TM0pMcV85ZWgxS21YOXhqV0NKMXZKNFRfREhhcW1PLUNYaHppVm1DX3FDY3RBMGpSWFdXa3JfTlZxNDRZQV80cmNZWFptTjZObjNJNjVyV012WHcyUXJhSk1uUlJmcHI5d3hIWm5Ubmt2SnYzdnd6d0RFYUNLdHZvZkVCZnhxUlp5VnVVZ01PSm9NelZpSW9Gd09wSGJZcGdFQW9pVE1DTzhRb2dhdFlNRVExcWstNFltOA?oc=5",
         "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-06T14:43:53+00:00",
-        "verified_at": "2026-12-07T11:16:40.651658+00:00",
-        "supporting_evidence": "An AI-powered KAL strike drone with GP.",
+        "pub_timestamp": "2026-12-07T20:25:00+00:00",
+        "verified_at": "2026-12-08T11:16:22.827228+00:00",
+        "supporting_evidence": "Modi The HinduIn pictures.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": []
       },
       {
-        "claim": "PM Modi to inaugurate India Biennale 2026 to showcase contemporary art",
-        "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWFFfMEN2aWZhdGJOc0h6eTYzaDRkM3Jma3R6VmlBSEJPNnBlRkpYVEtsMXNCRFYtNFNUSFY2WWE4eEdPeXNwTkJiXzNsS0ZrT3I3U2lyWExBMHNCOUFlQ2x6bjdtNzJkWnpWMXpyaFE3RWxsOU5TamFNYVNsUGtwTENHWDZjVm5BNk5ZdnEzYnJua3g3MFFiYVlEaXRnR3dCVkZB?oc=5",
+        "claim": "Apologise first over police firing",
+        "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRkRtZlBuRkYya3ZTYm85MVNxVXNrM3dQNjNTTXhBM1paZkVHQWtjbnQ4LVB5dHoteXp6MFpOWEhTSDAwa3Nla0hSVEhQQk55cWNUUVpfZmY2N1ZLWUF6OVk1elI1Qjl0V0lXYjJFZVVCLTFXbXlNOTZRbjlBVXY3UHRRa3k0ZDNHTFBROG42RzZUUHpuNTYxazhjcEplT2VFS3dLRC1JVnp1c1ItYkl1UXRWRXpEeDhRTUFaR1MwVktDMzNpZnlpTU1obUlQd05tUmd6WFBLRkQ3QQ?oc=5",
         "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-07T01:03:41+00:00",
-        "verified_at": "2026-12-07T11:16:40.651658+00:00",
-        "supporting_evidence": "PM Modi to inaugurate India Biennale 2026 to showcase contemporary art.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "Invest Telangana Global Summit in Hyderabad LIVE",
-        "source_url": "https://www.thehindu.com/news/national/telangana/invest-telangana-global-summit-hyderabad-live-updates-december-7-2026/article71785729.ece",
-        "source_name": "thehindu.com",
-        "pub_timestamp": "2026-12-07T10:57:07+00:00",
-        "verified_at": "2026-12-07T11:16:40.651658+00:00",
-        "supporting_evidence": "Photo: RAMAKRISHNA G/The Hindu | Photo Credit: RAMAKRISHNA G T elangana Chief Minister A.",
+        "pub_timestamp": "2026-12-08T06:07:59+00:00",
+        "verified_at": "2026-12-08T11:16:22.827228+00:00",
+        "supporting_evidence": "Apologise first over police firing.",
         "status": "CORROBORATED",
         "corroborated_by": [
-          "news.google.com"
+          "timesofindia.indiatimes.com"
         ],
         "numerical_values": []
       },
       {
-        "claim": "Allahabad High Court Stays Single Judge Judgments Quashing PCS-2024 Final",
-        "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZHNGMExRZlU2N2RnTUpnb3VzaGwxU3Ntd2dFVHFzdnlnZXNEMEpfOUQtMTNvVF9uYmVxOUtzQ21wbFRJVWdYUVh2UHJPTzJydmQtUUstRUVWUGk4ZFhBUjRpck52V19UUWlhWmZIUms1TGlJR2FScjFPQlNDMVptX1lGXzRqV3JQZFdlWVVHcw?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-07T09:17:18+00:00",
-        "verified_at": "2026-12-07T11:16:40.651658+00:00",
-        "supporting_evidence": "Rahul blames BJP-led govt for low UPPSC turnout Telegraph IndiaUPPSC exam row.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      }
-    ],
-    "DAILY_20261207_03_INDIA_TOP5_2": [
-      {
-        "claim": "Indias AI-led advertising market to grow 150% in 2027, outpace global growth",
-        "source_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOLVBHMGl2ZHBya3JUYWVfSXB1d2wxY0REWTZaRjE1YlJfYWNtN3haRHNYM0tuT29yYUZ6dFFBT0JHclgzRHpGYnZyX0xrbWNkdDVmWTJmLXRacGlzLVQ4OVpzcnlNcDlZQUVoYnlDREtndkszWkVVb2RPS1VzZW01WldxRmdDbThRVkp0ZEhwUE1FdFF5Sk1ubFV2bTQzVDFLY0w4YlYwRTN3aDNfcFdHNkI2eHNOaVc0ekFzMkZPZ3ZuNF9mcnZsTEFaYWVtUHlQdzktcllzd2gxTFVI?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-07T07:21:52+00:00",
-        "verified_at": "2026-12-07T11:16:46.486675+00:00",
-        "supporting_evidence": "Indias AI-led advertising market to grow 150% in 2027, outpace global growth: WPP Media Exchange4Media.",
+        "claim": "WhatsApp digital arrest scam",
+        "source_url": "https://www.thehindu.com/news/national/kerala/whatsapp-digital-arrest-scam-fraudsters-posing-as-cbi-officials-dupe-keralam-doctor-of-15-crore/article71790050.ece",
+        "source_name": "thehindu.com",
+        "pub_timestamp": "2026-12-08T10:46:34+00:00",
+        "verified_at": "2026-12-08T11:16:22.827228+00:00",
+        "supporting_evidence": "The city cybercrime police have launched an investigation after the doctor became suspicious and filed a complaint.",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "150%"
+          "₹1.5 crore"
         ]
-      },
+      }
+    ],
+    "DAILY_20261208_03_INDIA_TOP5_2": [
       {
-        "claim": "MCX gold prices jump Rs 6",
-        "source_url": "https://economictimes.indiatimes.com/markets/commodities/news/mcx-gold-prices-jump-rs-6000/10g-in-4-days-silver-at-rs-1-62-lakh/kg-as-traders-eye-us-fed-meeting-key-levels-to-track/articleshow/136514398.cms",
+        "claim": "Godrej Properties shares rise over 4% after record Rs 2",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/godrej-properties-shares-in-focus-after-record-rs-2300-crore-sales-on-ultra-luxury-bandra-projects-launch-day/articleshow/136547127.cms",
         "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-07T04:15:27+00:00",
-        "verified_at": "2026-12-07T11:16:46.486675+00:00",
+        "pub_timestamp": "2026-12-08T03:55:24+00:00",
+        "verified_at": "2026-12-08T11:16:26.845895+00:00",
         "supporting_evidence": "Is that now its biggest problem?",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "Rs 1.62 lakh"
+          "4%"
         ]
       },
       {
-        "claim": "Why eMudhra, Saksoft, other cybersecurity stocks rallied up to 15% on Monday",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/emudhra-saksoft-other-cybersecurity-stocks-rally-up-to-15/articleshow/136519398.cms",
+        "claim": "India strengthens its capital market through AI and cyber security",
+        "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcnpwTjBMczA2M192ckJyWS1kQ1ZOZWNQUXZ2dS1vMUNfeDlITElkUGxhX2M3Vm0wVWpQQXFWeGUzUmVqZE9nZWFqLUJQaWluc1F0TENlU3lpZnZDWkVOUFdlSkR1bzJXOThKMmM0bnhJME5KRE5oU0xYNW9OOUJwaERDekR1Z2UzbGFBR29rYnN0Rzhha1FpWldUVGt3WWhCZmRxQS0tZlhhd2xHd003UA?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-07T21:16:29+00:00",
+        "verified_at": "2026-12-08T11:16:26.845895+00:00",
+        "supporting_evidence": "India strengthens its capital market through AI and cyber security, says SEBI Chairman News On AIR.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "How to Build AI Governance in India: A Lean Operating Plan for Founders",
+        "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQR1h2YUhmNmdRVENVWDNDZWN5bHJJY3NvRmFFZ29ONk51dTBUdURNMl8xNkpkMkVOdHFxVUxDSWxyMlAzTWQweVhoUFJ2Vzktd3Axa1dMZDlJTWNMakJJTkxvNVFXWTRZSTZQNTNXbksxdDlWb2d0QW9MbFdIa19qUnlhenFaUmIwd1Y4N0RB?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-08T08:25:57+00:00",
+        "verified_at": "2026-12-08T11:16:26.845895+00:00",
+        "supporting_evidence": "How to Build AI Governance in India: A Lean Operating Plan for Founders Global Advisory Experts.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "India's sovereign AI ambitions in 2026: What changed and what comes next",
+        "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNcmxoOWxLbTNsUmR1TS1nMUw3TDdRUy16d2hsREZiY3NUXzhOV2tadTNVREZ6RzA2Q3dyWTJad1U5OWVXREhMT1RnY0hzQzNHT1FsT2c2YjZNSjlaR3k4d19DYkluanBEU2pXN2IzdzF2TzJJWFRYa3pIdWt2ejgxZnhWanBXOUNCSHJMcGNwUEhlYnd3VEJCcFpXSUlmeFZyMTBMUmlINnpqWDlCZDJDcFpGaklZRlJsQ1QzTHVGQ1Q2TmloVERqbEtEajJWSlhEMEdPVjZEak9fMDA4Z2NB0gHkAUFVX3lxTE9PMHFQTHNYX1Rob282WFNIMlJnU19SWlNrWFdHNDJoaTdTcWFTNjNJRmptT29ON2tvQkdaWlBUbVFUdjJ1NjA1TkptcGJEcUo5QWwwaTMtcWNNU0J2RTRyZzktOU0yaXVTN01oUXRzNE5MNjN6N3MxVi1vMkZ6bk4zOGZwblQ4SkJLWjNLcTcwdU5pTUIwN2VRUmRpX3JLdklzaTZtdk9kY2dFRlpDd2dmNUJzSktSbFhDVXdGbkNidU5wNHgtalhqZTNvbzRTeEswSnBfQlRKcnNCR0t0SUZMbUJWRA?oc=5",
+        "source_name": "news.google.com",
+        "pub_timestamp": "2026-12-08T10:42:29+00:00",
+        "verified_at": "2026-12-08T11:16:26.845895+00:00",
+        "supporting_evidence": "India's sovereign AI ambitions in 2026: What changed and what comes next Business Standard.",
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      },
+      {
+        "claim": "Tech Mahindra shares fall 4% after firms AI day. Heres what Motilal Oswal",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/tech-mahindra-shares-fall-4-after-firms-ai-day-heres-what-motilal-oswal-emkay-others-are-saying/articleshow/136549404.cms",
         "source_name": "economictimes.indiatimes.com",
-        "pub_timestamp": "2026-12-07T07:54:25+00:00",
-        "verified_at": "2026-12-07T11:16:46.486675+00:00",
+        "pub_timestamp": "2026-12-08T05:52:23+00:00",
+        "verified_at": "2026-12-08T11:16:26.845895+00:00",
         "supporting_evidence": "Is that now its biggest problem?",
         "status": "VERIFIED",
         "corroborated_by": [],
         "numerical_values": [
-          "15%"
+          "4%"
         ]
-      },
-      {
-        "claim": "BofA India Trading Head Urges RBI to Ease Banks Dollar Strain",
-        "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOF9tUEpFcHNOLThDSFdrb1A5QnZRZldQUkVfUFlwREJUUHI5UG02X2xidmNwWndjZmNxTUswLUNwMmgtUDhjVGthTXFuaHJTZXFNLUxDWjExZ0ZYTkNabnQweUh0SWs3NFVEUGtfck9wdVVhMzhORkhPVmphRTNic2hiNkpNdDJyLWszN0VfRExYclZBcGpuSEhmQWVoU1prcFZzb3VnRjI2dTZJZ2g5eGhB?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-07T07:20:00+00:00",
-        "verified_at": "2026-12-07T11:16:46.486675+00:00",
-        "supporting_evidence": "BofA India Trading Head Urges RBI to Ease Banks Dollar Strain Bloomberg.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
-      },
-      {
-        "claim": "From AI readiness to real returns",
-        "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOTDg5V3pXZlFfbHFCTW9BMklVLWMzZUFibEFkZFJfa1B4NkdtMGg4WDFWNkJtVGRIcW5qeGdzbWNzU0R4WUprVFBGNGI0cjRRNng2RF9aVmgwNnZ0cEFkZ2FwOVpNd0txejdtOEVfaVpYMEwxSERSNWViWVlKNDltWEhacmd2eVN4SkI1QjlWNUFaSHRNN0thZzZzQm01VkNyQmEyd2ZUb3A1QUlPVUxGZzA0c1Qyd19rSUlHSTFyN2ZoYjJ1RE1LNEJQT0RnQUtkV0RSbDFmVTVnLUNrWk15RkpDZW8wNnlIbzR2SDlsVGxIa3hfM21BbQ?oc=5",
-        "source_name": "news.google.com",
-        "pub_timestamp": "2026-12-07T08:05:33+00:00",
-        "verified_at": "2026-12-07T11:16:46.486675+00:00",
-        "supporting_evidence": "From AI readiness to real returns: Indian Enterprises Score 81.1 on Architecture, 40.6 on Business Impact Deloitte.",
-        "status": "VERIFIED",
-        "corroborated_by": [],
-        "numerical_values": []
       }
     ],
-    "DAILY_20261207_04_FREE_AI_TOOL": [
+    "DAILY_20261208_04_FREE_AI_TOOL": [
       {
-        "claim": "Groq Cloud: Yes — Free developer tier (rate-limited tokens/requests per minute) (Daily token & RPM caps on free tier; paid tier for production scale)",
-        "source_url": "https://console.groq.com",
-        "source_name": "console.groq.com",
-        "pub_timestamp": "2026-12-07T00:00:00+00:00",
-        "verified_at": "2026-12-07T11:16:50.770713+00:00",
-        "supporting_evidence": "Official docs check (open, 50, api, groq); account: Free developer account",
+        "claim": "Hugging Face Spaces: Yes — Free CPU Spaces & public demos (paid GPU upgrades optional) (Shared CPU/ZeroGPU quotas apply on free public demos)",
+        "source_url": "https://huggingface.co/spaces",
+        "source_name": "huggingface.co/spaces",
+        "pub_timestamp": "2026-12-08T00:00:00+00:00",
+        "verified_at": "2026-12-08T11:16:30.676268+00:00",
+        "supporting_evidence": "Official docs check (api); account: Optional for public demos; free account to host",
         "status": "VERIFIED",
         "free_plan_verified": true,
         "numerical_values": []
