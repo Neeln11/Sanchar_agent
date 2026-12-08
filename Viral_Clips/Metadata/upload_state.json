@@ -106,5 +106,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-08T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261208_02_INDIA_TOP5_1": {
+    "status": "UPLOADED",
+    "video_id": "E7DqQSF1BFc",
+    "url": "https://youtube.com/shorts/E7DqQSF1BFc",
+    "date": "DEC 08, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-08T11:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
