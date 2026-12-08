@@ -124,5 +124,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-08T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261208_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "ibX-hkodG88",
+    "url": "https://youtube.com/shorts/ibX-hkodG88",
+    "date": "DEC 08, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-08T11:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
