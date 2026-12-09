@@ -230,6 +230,8 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             mixed_audio_ok = True
             if clean_audio_evaluated:
                 mix_txt = transcribe_hindi_wav(tmp_mixed_wav, decoder="rnnt")
+                if not mix_txt.strip():
+                    mix_txt = transcribe_hindi_wav(tmp_mixed_wav, decoder="ctc")
                 mixed_audio_ok = len(mix_txt.strip()) >= 1 or len(transcript.strip()) < 25
         else:
             transcript, seg_list, info = _transcribe_wav(model, primary_wav, beam_size=2, model_size=effective_ws_size)
