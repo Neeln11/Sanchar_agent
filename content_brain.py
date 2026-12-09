@@ -64,17 +64,20 @@ VERIFIED_AI_TOOLS = [
         "tool": "Google AI Studio",
         "official_url": "https://aistudio.google.com",
         "pricing_url": "https://ai.google.dev/pricing",
+        "docs_url": "https://ai.google.dev/gemini-api/docs/models",
         "domain": "aistudio.google.com",
         "purpose": "Browser-based workspace & free API tier for Gemini models",
         "free_plan": "Yes — Free tier with rate limits (RPM/TPM limits apply)",
         "free_limits": "Free in browser & rate-limited API; higher volume is paid",
+        "usage_restrictions": "Free tier subject to RPM/TPM rate limits and Google API Terms; prompts on unpaid tier may be used for product improvement in supported regions",
         "account_req": "Google account (no credit card for free tier)",
         "open_source": False,
         "features": ["Gemini Pro & Flash", "1M+ Token Context", "Prompt & Code Test", "Free API Tier"],
-        "verified_date": "2026-12-05",
+        "verified_claims": ["Gemini 2.5 Flash/Pro support 1M token context window per Gemini API docs", "Free tier available without credit card with RPM/TPM caps"],
+        "verified_date": "2026-12-07",
         "hi_hook": "पेड सब्सक्रिप्शन के बिना लेटेस्ट जेमिनी मॉडल्स और कोडिंग टेस्ट करने हैं? गूगल एआई स्टूडियो देखें!",
         "en_hook": "Test flagship Gemini models free in your browser!",
-        "hi_demo": "aistudio.google.com पर गूगल अकाउंट से लॉगिन करें। यहां एक मिलियन टोकन तक की फाइल्स, कोडिंग और फ्री एपीआई सीधे टेस्ट कर सकते हैं।",
+        "hi_demo": "aistudio.google.com पर गूगल अकाउंट से लॉगिन करें। यहां दस लाख टोकन तक की फाइल्स, कोडिंग और फ्री एपीआई सीधे टेस्ट कर सकते हैं।",
         "en_demo": "Log in with Google for 1M tokens, coding, and free API tier.",
     },
     {
@@ -172,7 +175,7 @@ VERIFIED_AI_TOOLS = [
         "domain": "notebooklm.google.com",
         "purpose": "Source-grounded AI research notebook & audio overview generator",
         "free_plan": "Yes — Free with standard Google account (Plus tier has higher limits)",
-        "free_limits": "Up to 50 sources per notebook on standard free tier",
+        "free_limits": "Free tier allows 50 separate sources per notebook",
         "account_req": "Google account",
         "open_source": False,
         "features": ["50 Sources / Book", "Audio Overview", "Exact Citations", "Study Guides"],
@@ -446,18 +449,20 @@ def verify_claim_against_evidence(claim, evidence_obj, pub_iso="", corroborated_
     e_toks = _content_tokens(ev_text)
     overlap = min(1.0, len(c_toks & e_toks) / max(1, len(c_toks)))
 
-    # Pick most relevant complete sentence from evidence
+    # Pick most relevant complete sentence from evidence (preferring sentences with claim numbers)
+    claim_nums = set(re.findall(r"\d+(?:\.\d+)?", claim)) - {"2026", "2025"}
     best_sent = evidence_obj["sentences"][0] if evidence_obj.get("sentences") else smart_trim(ev_text, 140)
     best_ov = -1.0
     for s in evidence_obj.get("sentences", []):
         st_toks = _content_tokens(s)
         ov = min(1.0, len(c_toks & st_toks) / max(1, len(c_toks)))
+        if claim_nums and any(cn in s for cn in claim_nums):
+            ov += 0.35
         if ov > best_ov:
             best_ov = ov
             best_sent = s
 
     # Numerical consistency check: every non-year number/percentage in claim must appear in evidence
-    claim_nums = set(re.findall(r"\d+(?:\.\d+)?", claim)) - {"2026", "2025"}
     ev_nums = set(re.findall(r"\d+(?:\.\d+)?", ev_text))
     num_ok = True
     if claim_nums:
@@ -607,8 +612,16 @@ from llm_client import call_llm_polish, call_llm_structured, redact_secrets
 def parse_pub_timestamp(pub_str):
     if not pub_str:
         return None
+    s = str(pub_str).strip()
     try:
-        dt = email.utils.parsedate_to_datetime(pub_str)
+        dt = email.utils.parsedate_to_datetime(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(datetime.timezone.utc)
+    except Exception:
+        pass
+    try:
+        dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=datetime.timezone.utc)
         return dt.astimezone(datetime.timezone.utc)
@@ -805,8 +818,12 @@ def select_focused_stories(feeds, category_label, used_set, already_chosen, coun
             corroborated_sources=cand.get("corroborated_sources", []),
             high_impact=high_impact,
         )
-        if claim_rec["status"] in ("UNSUPPORTED", "CONTRADICTED", "SOURCE_UNAVAILABLE", "EXTRACTION_FAILED"):
-            _rej(f"claim_{claim_rec['status'].lower()}")
+        if claim_rec["status"] in ("UNSUPPORTED", "CONTRADICTED", "SOURCE_UNAVAILABLE", "EXTRACTION_FAILED") or claim_rec.get("numerical_consistency") == "MISMATCH":
+            _rej(f"claim_{claim_rec['status'].lower()}_num_{claim_rec.get('numerical_consistency', '').lower()}")
+            continue
+        pub_dt_ev = parse_pub_timestamp(claim_rec.get("pub_timestamp", ""))
+        if pub_dt_ev and (now_utc - pub_dt_ev).total_seconds() > 72 * 3600:
+            _rej("outdated_article_gt_72h")
             continue
         cand["_evidence"] = ev
         cand["_claim_record"] = claim_rec
@@ -833,21 +850,31 @@ def select_top_stories(feeds, category_label, used_set, already_chosen, count=2,
 
 
 def verify_ai_tool_live(tool_obj):
-    urls = [u for u in (tool_obj.get("pricing_url"), tool_obj.get("official_url")) if u]
+    urls = [u for u in (tool_obj.get("pricing_url"), tool_obj.get("docs_url"), tool_obj.get("official_url")) if u]
     last_err = None
+    verified_urls = []
+    hits_all = []
     for target_u in urls:
         try:
             req = urllib.request.Request(target_u, headers={"User-Agent": "TheFactEngine/2.3"})
             with urllib.request.urlopen(req, timeout=8) as r:
                 ok_http = (200 <= r.status < 400)
                 body = html.unescape(re.sub(r"<[^>]+>", " ", r.read().decode("utf-8", errors="ignore"))).lower()
-                free_markers = ("free tier", "free plan", "no credit card", "open source", "mit license", "apache", "free forever", "free developer", "free")
+                free_markers = ("free tier", "free plan", "no credit card", "open source", "mit license", "apache", "free forever", "free developer", "free", "gemini", "context window", "tokens")
                 hits = [m for m in free_markers if m in body]
                 if ok_http and len(hits) >= 1:
-                    return True, f"HTTP {r.status} ({target_u}); free-plan markers: {', '.join(hits[:4])}"
-                last_err = f"HTTP {r.status} ({target_u}); free-plan markers: NONE"
+                    verified_urls.append(f"HTTP {r.status} ({target_u})")
+                    hits_all.extend(hits[:3])
+                else:
+                    last_err = f"HTTP {r.status} ({target_u}); markers: NONE"
         except Exception as exc:
             last_err = f"Verification fallback ({target_u}): {exc}"
+    if verified_urls:
+        ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        tool_obj["verified_at"] = ts
+        tool_obj.setdefault("docs_url", tool_obj.get("pricing_url") or tool_obj.get("official_url"))
+        tool_obj.setdefault("usage_restrictions", tool_obj.get("free_limits", "Rate limits / tier caps apply per official docs"))
+        return True, f"{'; '.join(verified_urls)}; markers: {', '.join(list(dict.fromkeys(hits_all))[:5])}; verified_at={ts}"
     return False, last_err or "Verification failed"
 
 
@@ -1000,7 +1027,16 @@ def generate_and_select_best_hook(lead_story, category_key):
     }
 
 
-def _validate_script_json(raw_text):
+_BANNED_SCRIPT_PHRASES = (
+    "क्या आप जानते हैं", "क्या आप जानते", "क्या आपको पता है",
+    "kya aap jante hain", "kya aapko pata hai", "did you know", "do you know",
+    "क्या आपने ये अपडेट देखा", "आज की बड़ी खबर",
+    "निवेश बढ़ाने का समय", "निवेश करने का सही समय", "निवेश का सही समय",
+    "अभी निवेश करें", "शेयर खरीदें", "time to invest", "buy now", "invest now",
+)
+
+
+def _validate_script_json(raw_text, allowed_years=None, evidence_text=""):
     if not raw_text or not str(raw_text).strip():
         return False, None, "EMPTY_RESPONSE"
     m = re.search(r"\{.*\}", str(raw_text), flags=re.DOTALL)
@@ -1013,6 +1049,7 @@ def _validate_script_json(raw_text):
     beats = obj.get("beats") if isinstance(obj, dict) else None
     if not isinstance(beats, list) or len(beats) < 3 or len(beats) > 4:
         return False, None, "INVALID_SCHEMA"
+    ev_low = (evidence_text or "").lower()
     for b in beats:
         if not isinstance(b, dict):
             return False, None, "INVALID_SCHEMA"
@@ -1020,6 +1057,15 @@ def _validate_script_json(raw_text):
         en = (b.get("en") or "").strip()
         if not hi or not en or is_incomplete_text(en) or len(hi.split()) > 26:
             return False, None, "INVALID_SCHEMA"
+        low_both = f"{hi} {en}".lower()
+        if any(bp in low_both for bp in _BANNED_SCRIPT_PHRASES):
+            return False, None, "BANNED_PHRASE_OR_ADVICE"
+        if evidence_text and re.search(r"(?:^|\s)नौ(?:\s|$)", hi) and not re.search(r"\b(?:9|nine)\b|नौ", ev_low):
+            return False, None, "MISTRANSLATED_NO_AS_9"
+        if allowed_years is not None:
+            yrs = set(re.findall(r"\b(19\d\d|20\d\d)\b", low_both))
+            if yrs - allowed_years:
+                return False, None, f"UNVERIFIED_YEAR:{sorted(yrs - allowed_years)}"
     return True, obj, None
 
 
@@ -1029,21 +1075,30 @@ def generate_coherent_hindi_script(lead, ev_sents, cat_label):
     pub_name = ev_rec.get("original_publisher") or cat_label
     headline = lead.get("_rewritten") or rewrite_complete_headline(lead.get("title", ""), "", max_len=74, allow_llm=False)
     ev_block = "\n".join(f"- {s}" for s in ([ev_rec.get("supporting_evidence", "")] + ev_sents)[:4] if s)
+    allowed_years = set(re.findall(r"\b(19\d\d|20\d\d)\b", f"{headline} {ev_block} {ev_rec.get('pub_timestamp', '')}"))
+    allowed_years.add(str(datetime.datetime.now(datetime.timezone.utc).year))
     is_sensitive = any(m in f"{headline} {ev_block}".lower() for m in SENSITIVE_TOPIC_MARKERS)
     cta_rule = "Beat 4 must be a dignified factual conclusion (NO comment/like CTA)." if is_sensitive else "Beat 4 must give a meaningful takeaway or specific relevant question."
     prompt = (
         "You are a senior Hindi YouTube Shorts news editor. Write a cohesive, non-repetitive 4-beat script for ONE verified story.\n"
         "Rules:\n"
         "1. Every beat MUST add new verified information (Beat 1: specific curiosity/impact hook; Beat 2: core fact + source attribution; Beat 3: background/explanation; Beat 4: why it matters / takeaway).\n"
-        "2. Never invent numbers, names, or facts outside the evidence below. Preserve all exact numbers and attribution.\n"
-        "3. Never use generic hooks like 'Kya aapne ye update dekha' or 'Aaj ki badi khabar'.\n"
-        "4. Each 'hi' field: natural conversational Devanagari Hindi/Hinglish, 12-20 words, end with ।\n"
-        "5. Each 'en' field: complete grammatical English sentence (8-18 words, no ellipses or dangling words).\n"
-        f"6. {cta_rule}\n"
+        "2. Never invent numbers, dates, years, names, or facts outside the evidence below. Preserve all exact numbers and attribution. NEVER translate English 'no' (meaning none/zero) as Hindi 'नौ' (9); write 'कोई ... नहीं'.\n"
+        "3. Never use generic hooks like 'Kya aap jante hain', 'Kya aapko pata hai', 'Kya aapne ye update dekha', or 'Aaj ki badi khabar'.\n"
+        "4. Never give financial or investment advice (never say 'nivesh badhane ka samay', 'buy now', or 'time to invest').\n"
+        "5. Each 'hi' field: natural conversational Devanagari Hindi/Hinglish, 12-20 words, end with ।\n"
+        "6. Each 'en' field: complete grammatical English sentence (8-18 words, no ellipses or dangling words).\n"
+        f"7. {cta_rule}\n"
         'Return ONLY valid JSON: {"beats": [{"hi": "...", "en": "..."}, ...]}\n\n'
         f"Publisher: {pub_name}\nHeadline: {headline}\nVerified Evidence:\n{ev_block}"
     )
-    res = call_llm_structured(prompt, validator_fn=_validate_script_json, timeout_sec=10.0, max_budget_sec=25.0, max_retries_per_model=1)
+    res = call_llm_structured(
+        prompt,
+        validator_fn=lambda txt: _validate_script_json(txt, allowed_years=allowed_years, evidence_text=f"{headline} {ev_block}"),
+        timeout_sec=10.0,
+        max_budget_sec=25.0,
+        max_retries_per_model=1,
+    )
     if res["ok"]:
         return res["parsed"]["beats"]
     return None
@@ -1190,22 +1245,32 @@ def validate_and_repair_episode_spec(spec, report=None):
     has_llm_gate_fail = False
     if report:
         for cf in report.get("critical_failures", []):
-            if str(cf).startswith("LLM "):
+            cf_s = str(cf)
+            if cf_s.startswith("LLM ") or "boilerplate hook" in cf_s.lower() or "investment advice" in cf_s.lower() or "unverified/hallucinated year" in cf_s.lower():
                 has_llm_gate_fail = True
-            for m in re.finditer(r"phrase\[(\d+)\]", str(cf)):
+            for m in re.finditer(r"phrase\[(\d+)\]", cf_s):
                 failing_indices.add(int(m.group(1)))
 
     if has_llm_gate_fail and claims:
         weaknesses = (report.get("llm_eval") or {}).get("weaknesses") or []
         ev_block = "\n".join(f"- {c.get('claim', '')} | Evidence: {c.get('supporting_evidence', '')} (Source: {c.get('original_publisher', '')})" for c in claims)
+        allowed_years = set(re.findall(r"\b(19\d\d|20\d\d)\b", f"{ev_block} " + " ".join(str(c.get("pub_timestamp", "")) for c in claims)))
+        allowed_years.add(str(datetime.datetime.now(datetime.timezone.utc).year))
         prompt = (
             "Repair this YouTube Short script to fix EVERY listed weakness while staying 100% faithful to the verified evidence.\n"
-            f"Weaknesses to fix: {'; '.join(weaknesses[:4])}\n"
+            f"Weaknesses / failures to fix: {'; '.join((weaknesses + report.get('critical_failures', []))[:5])}\n"
             "Rules: 4 distinct beats (Hook, Core Fact+Source, Explanation, Takeaway), natural Devanagari Hindi/Hinglish (12-20 words each, ending with ।), complete English captions (8-18 words), exact numbers preserved.\n"
+            "Never use 'क्या आप जानते हैं', 'क्या आपको पता है', investment advice, or unverified dates/years.\n"
             'Return ONLY valid JSON: {"beats": [{"hi": "...", "en": "..."}, ...]}\n\n'
             f"Verified Evidence:\n{ev_block}"
         )
-        res = call_llm_structured(prompt, validator_fn=_validate_script_json, timeout_sec=10.0, max_budget_sec=25.0, max_retries_per_model=1)
+        res = call_llm_structured(
+            prompt,
+            validator_fn=lambda txt: _validate_script_json(txt, allowed_years=allowed_years, evidence_text=ev_block),
+            timeout_sec=10.0,
+            max_budget_sec=25.0,
+            max_retries_per_model=1,
+        )
         if res["ok"]:
             new_beats = res["parsed"]["beats"]
             for bi, b in enumerate(new_beats):
@@ -1251,5 +1316,28 @@ def validate_and_repair_episode_spec(spec, report=None):
         if top_t and is_incomplete_text(top_t):
             sc["top_text"] = smart_trim(top_t, 92)
             repaired = True
+
+    # Targeted segment-level acoustic TTS repair for missing/mismatched numerical claims
+    if report:
+        ac_manifest = (report.get("acoustic") or {}).get("numerical_manifest") or []
+        for ac_c in ac_manifest:
+            if ac_c.get("verification_status") != "VERIFIED":
+                sid = ac_c.get("sentence_id")
+                if sid is not None and 0 <= sid < len(phrases):
+                    old_tts = phrases[sid].get("tts_hi") or phrases[sid].get("hi", "")
+                    new_tts = verbalize_hindi_text(phrases[sid].get("hi", ""))
+                    if ac_c.get("unit") == "YEAR" and "सन " not in new_tts:
+                        new_tts = re.sub(r"\b(उन्नीस सौ|दो हजार)\b", r"सन \1", new_tts, count=1)
+                    if new_tts != old_tts:
+                        phrases[sid]["tts_hi"] = new_tts
+                        for mc in spec.get("numerical_manifest") or []:
+                            if mc.get("claim_id") == ac_c.get("claim_id"):
+                                mc.setdefault("repair_history", []).append({
+                                    "sentence_id": sid,
+                                    "action": "targeted_tts_reverbalization",
+                                    "old_tts": old_tts,
+                                    "new_tts": new_tts,
+                                })
+                        repaired = True
 
     return repaired

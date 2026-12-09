@@ -88,7 +88,7 @@ def run_llm_fallback_suite():
         if provider == "gemini":
             raise _http_err(429, "rate limit", headers={"Retry-After": "0"})
         return 200, valid_eval_json, None
-    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE"}, clear=False), \
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE", "TFE_LLM_CACHE": "0"}, clear=False), \
          patch.object(lc, "_invoke_provider_once", side_effect=mock_429_then_groq), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
         r4 = lc.call_llm_structured("test", validator_fn=lc.validate_editorial_eval_response, max_retries_per_model=1)
@@ -130,7 +130,8 @@ def run_llm_fallback_suite():
     rec("09_invalid_evaluation_schema", (not ok9) and err9 == "INVALID_SCHEMA")
 
     # 10. Both providers unavailable -> NOT_EVALUATED
-    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE"}, clear=False), \
+    lc.clear_llm_diagnostics(); lc.reset_llm_cache()
+    with patch.dict(os.environ, {"LLM_PRIMARY_PROVIDER": "gemini", "GEMINI_API_KEY": "AIzaFAKE", "GROQ_API_KEY": "gsk_FAKE", "TFE_LLM_CACHE": "0"}, clear=False), \
          patch.object(lc, "_invoke_provider_once", side_effect=_http_err(500, "down")), \
          patch.object(lc, "_compute_backoff", return_value=0.01):
         r10 = qg.run_llm_editorial_review(base_spec)

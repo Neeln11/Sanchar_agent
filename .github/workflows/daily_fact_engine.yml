@@ -29,7 +29,7 @@ permissions:
 jobs:
   generate-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -41,14 +41,21 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Cache Hugging Face models (IndicF5 + IndicConformer)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-v234-${{ runner.os }}-indicf5-conformer
+
       - name: Install system dependencies (FFmpeg + Fonts)
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
 
-      - name: Install Python dependencies
+      - name: Install Python dependencies (CPU-only PyTorch + requirements)
         run: |
           python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
           pip install -r requirements.txt
 
       - name: Restore YouTube OAuth credentials from Secrets
@@ -74,20 +81,60 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: python youtube_uploader.py --check
 
+      - name: Verify required secrets availability (no values printed)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
+          TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
+        run: |
+          python -c "
+          import os
+          for k in ('HF_TOKEN','GEMINI_API_KEY','GROQ_API_KEY','TFE_REFERENCE_VOICE_TEXT','TFE_REFERENCE_VOICE_LICENSED'):
+              print(f'{k}_SET={bool(os.environ.get(k, \"\").strip())}')
+          assert os.environ.get('HF_TOKEN', '').strip(), 'HF_TOKEN missing'
+          assert os.environ.get('GEMINI_API_KEY', '').strip() or os.environ.get('GROQ_API_KEY', '').strip(), 'LLM key missing'
+          "
+
+      - name: Reconstruct authorized reference voice into /tmp (never in workspace/artifacts)
+        env:
+          TFE_REFERENCE_VOICE_B64_01: ${{ secrets.TFE_REFERENCE_VOICE_B64_01 }}
+          TFE_REFERENCE_VOICE_B64_02: ${{ secrets.TFE_REFERENCE_VOICE_B64_02 }}
+          TFE_REFERENCE_VOICE_B64_03: ${{ secrets.TFE_REFERENCE_VOICE_B64_03 }}
+          TFE_REFERENCE_VOICE_B64_04: ${{ secrets.TFE_REFERENCE_VOICE_B64_04 }}
+          TFE_REFERENCE_VOICE_B64_05: ${{ secrets.TFE_REFERENCE_VOICE_B64_05 }}
+          TFE_REFERENCE_VOICE_B64_06: ${{ secrets.TFE_REFERENCE_VOICE_B64_06 }}
+          TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
+          TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
+        run: python reconstruct_reference_voice.py --out /tmp/tfe_ref_voice.wav
+
       - name: Run V2 Fact Engine Orchestrator & Quality Gate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TFE_REFERENCE_VOICE_WAV: /tmp/tfe_ref_voice.wav
+          TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
+          TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             if [ "${{ inputs.strict_eval }}" = "true" ]; then
-              python daily_orchestrator.py --dry-run --strict-eval
+              /usr/bin/time -v python daily_orchestrator.py --dry-run --strict-eval
             else
-              python daily_orchestrator.py --dry-run
+              /usr/bin/time -v python daily_orchestrator.py --dry-run
             fi
           else
-            python daily_orchestrator.py --publish-time-ist "${{ inputs.publish_time_ist || '17:00' }}"
+            /usr/bin/time -v python daily_orchestrator.py --publish-time-ist "${{ inputs.publish_time_ist || '17:00' }}"
           fi
+
+      - name: Clean up temporary reference voice from /tmp and report cache/RAM
+        if: always()
+        run: |
+          rm -f /tmp/tfe_ref_voice.wav
+          ls -la /tmp/tfe_ref_voice.wav 2>/dev/null || echo "REF_VOICE_CLEANUP_VERIFIED_ABSENT"
+          du -sh ~/.cache/huggingface || true
+          free -m || true
 
       - name: Print artifact sizes & run log summary
         if: always()

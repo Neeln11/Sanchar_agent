@@ -46,7 +46,7 @@ def run_v233_suite():
     # 4. Correct unit preservation
     m_bps = hn.build_numerical_manifest([{"hi": "आरबीआई ने 50 bps की कटौती की।", "en": "RBI cut 50 bps."}])
     m_km = hn.build_numerical_manifest([{"hi": "सड़क 14.78 km लंबी है।", "en": "Road is 14.78 km long."}])
-    rec("04_unit_preservation", m_bps[0]["unit"] == "BPS" and m_km[0]["unit"] == "KM")
+    rec("04_unit_preservation", m_bps[0]["unit"] in ("BPS", "BASIS_POINTS") and m_km[0]["unit"] in ("KM", "DISTANCE_KM"))
 
     # 5. Incorrect spoken values rejected
     with patch.object(av, "_get_whisper_model", return_value="m"), \

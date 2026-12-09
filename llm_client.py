@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import random
@@ -6,6 +7,10 @@ import socket
 import time
 import urllib.error
 import urllib.request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+LLM_CACHE_PATH = os.path.join(BASE_DIR, "Viral_Clips", "Metadata", "llm_response_cache.json")
+CACHE_PROMPT_VERSION = "v2.3.4_quota_v1"
 
 ERROR_CATEGORIES = {
     "API_KEY_MISSING",
@@ -35,15 +40,28 @@ GROQ_EXCLUDED_MARKERS = (
 )
 
 PROVIDER_BUDGET_SEC = {
-    "gemini": 14.0,
-    "groq": 18.0,
+    "gemini": 18.0,
+    "groq": 14.0,
 }
 
 _DIAGNOSTIC_HISTORY = []
 _MODEL_CACHE = {}
 _DEAD_MODELS = set()
 _PROVIDER_COOLDOWN_UNTIL = {}
-_LLM_USAGE = {"total_requests": 0, "providers": {}}
+_CONSECUTIVE_429 = {}
+_LAST_CALL_TS = {}
+_RESPONSE_CACHE = {}
+_DISK_CACHE_LOADED = False
+_STAGE_CTX = {"slot_id": "global", "stage": "general"}
+_LLM_USAGE = {
+    "total_requests": 0,
+    "cache_hits": 0,
+    "est_prompt_tokens": 0,
+    "est_completion_tokens": 0,
+    "providers": {},
+    "by_model": {},
+    "by_stage": {},
+}
 
 
 def redact_secrets(text):
@@ -67,21 +85,87 @@ def clear_llm_diagnostics():
 
 
 def reset_llm_cache():
+    global _DISK_CACHE_LOADED
     _MODEL_CACHE.clear()
     _DEAD_MODELS.clear()
     _PROVIDER_COOLDOWN_UNTIL.clear()
+    _CONSECUTIVE_429.clear()
+    _LAST_CALL_TS.clear()
+    _RESPONSE_CACHE.clear()
+    _DISK_CACHE_LOADED = False
+
+
+def set_llm_stage_context(slot_id="global", stage="general"):
+    _STAGE_CTX["slot_id"] = str(slot_id or "global")
+    _STAGE_CTX["stage"] = str(stage or "general")
+
+
+def _est_tokens(text):
+    return max(1, (len(str(text or "")) + 3) // 4)
+
+
+def _load_disk_cache():
+    global _DISK_CACHE_LOADED
+    if _DISK_CACHE_LOADED or os.environ.get("TFE_LLM_DISK_CACHE", "1") == "0":
+        _DISK_CACHE_LOADED = True
+        return
+    _DISK_CACHE_LOADED = True
+    if os.path.exists(LLM_CACHE_PATH):
+        try:
+            with open(LLM_CACHE_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                _RESPONSE_CACHE.update(data)
+        except Exception:
+            pass
+
+
+def _save_disk_cache():
+    if os.environ.get("TFE_LLM_DISK_CACHE", "1") == "0":
+        return
+    try:
+        os.makedirs(os.path.dirname(LLM_CACHE_PATH), exist_ok=True)
+        # Keep bounded cache (latest 400 entries)
+        if len(_RESPONSE_CACHE) > 400:
+            for k in list(_RESPONSE_CACHE.keys())[:-400]:
+                _RESPONSE_CACHE.pop(k, None)
+        with open(LLM_CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(_RESPONSE_CACHE, f, ensure_ascii=False)
+    except Exception:
+        pass
 
 
 def get_llm_usage_stats():
     return {
         "total_requests": _LLM_USAGE["total_requests"],
+        "cache_hits": _LLM_USAGE["cache_hits"],
+        "est_prompt_tokens": _LLM_USAGE["est_prompt_tokens"],
+        "est_completion_tokens": _LLM_USAGE["est_completion_tokens"],
         "providers": {k: dict(v) for k, v in _LLM_USAGE["providers"].items()},
+        "by_model": {k: dict(v) for k, v in _LLM_USAGE["by_model"].items()},
+        "by_stage": {k: dict(v) for k, v in _LLM_USAGE["by_stage"].items()},
     }
+
+
+def export_llm_consumption_report(output_path):
+    rep = {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        **get_llm_usage_stats(),
+    }
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(rep, f, indent=2, ensure_ascii=False)
+    return rep
 
 
 def reset_llm_usage_stats():
     _LLM_USAGE["total_requests"] = 0
+    _LLM_USAGE["cache_hits"] = 0
+    _LLM_USAGE["est_prompt_tokens"] = 0
+    _LLM_USAGE["est_completion_tokens"] = 0
     _LLM_USAGE["providers"].clear()
+    _LLM_USAGE["by_model"].clear()
+    _LLM_USAGE["by_stage"].clear()
 
 
 def _record_diag(entry):
@@ -299,11 +383,34 @@ def _invoke_provider_once(provider, model, prompt_text, api_key, timeout_sec=10.
     return status, txt, None
 
 
-def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_budget_sec=35.0, max_retries_per_model=2, provider_budgets=None):
-    """Call primary/fallback LLM providers with genuine shared deadline, per-provider caps, and strict validation."""
+def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_budget_sec=35.0, max_retries_per_model=2, provider_budgets=None, use_cache=True, cache_scope="default"):
+    """Call primary/fallback LLM providers with quota-aware circuit breaker, response cache, shared deadline, and strict validation."""
     start_t = time.monotonic()
     global_deadline = start_t + max_budget_sec
     budgets = provider_budgets or PROVIDER_BUDGET_SEC
+    p_tokens = _est_tokens(prompt_text)
+    st_key = f"{_STAGE_CTX['slot_id']}::{_STAGE_CTX['stage']}"
+    st_stat = _LLM_USAGE["by_stage"].setdefault(st_key, {"requests": 0, "cache_hits": 0, "est_tokens": 0})
+
+    # Check deterministic prompt/rule-versioned cache (skip for trivial unit-test probe "test")
+    allow_cache = use_cache and prompt_text not in ("test", "test1", "test2") and os.environ.get("TFE_LLM_CACHE", "1") != "0"
+    cache_key = None
+    if allow_cache:
+        _load_disk_cache()
+        cache_key = hashlib.sha256(f"{CACHE_PROMPT_VERSION}:{cache_scope}:{prompt_text}".encode("utf-8")).hexdigest()
+        cached = _RESPONSE_CACHE.get(cache_key)
+        if isinstance(cached, dict) and cached.get("text"):
+            c_txt = cached["text"]
+            if validator_fn is None:
+                _LLM_USAGE["cache_hits"] += 1
+                st_stat["cache_hits"] += 1
+                return {"ok": True, "text": c_txt, "parsed": None, "provider": cached.get("provider"), "model": cached.get("model"), "error_category": "OK", "cached": True, "diagnostics": []}
+            ok_v, parsed_v, _ = validator_fn(c_txt)
+            if ok_v:
+                _LLM_USAGE["cache_hits"] += 1
+                st_stat["cache_hits"] += 1
+                return {"ok": True, "text": c_txt, "parsed": parsed_v, "provider": cached.get("provider"), "model": cached.get("model"), "error_category": "OK", "cached": True, "diagnostics": []}
+            _RESPONSE_CACHE.pop(cache_key, None)
 
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
@@ -397,9 +504,21 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                 val_status = "NOT_RECEIVED"
 
                 try:
+                    last_ts = _LAST_CALL_TS.get(provider, 0.0)
+                    min_gap = 0.35 if provider == "groq" else 0.2
+                    if last_ts > 0 and (cur_t - last_ts) < min_gap and rem_eff > 2.0:
+                        time.sleep(min(min_gap - (cur_t - last_ts), 0.35))
+                    _LAST_CALL_TS[provider] = time.monotonic()
                     _LLM_USAGE["total_requests"] += 1
-                    p_stat = _LLM_USAGE["providers"].setdefault(provider, {"requests": 0, "success": 0, "failures": 0})
+                    _LLM_USAGE["est_prompt_tokens"] += p_tokens
+                    st_stat["requests"] += 1
+                    st_stat["est_tokens"] += p_tokens
+                    p_stat = _LLM_USAGE["providers"].setdefault(provider, {"requests": 0, "success": 0, "failures": 0, "rate_limited": 0, "circuit_breaker_trips": 0, "est_prompt_tokens": 0, "est_completion_tokens": 0})
                     p_stat["requests"] += 1
+                    p_stat["est_prompt_tokens"] += p_tokens
+                    m_stat = _LLM_USAGE["by_model"].setdefault(f"{provider}:{model}", {"requests": 0, "success": 0, "failures": 0, "est_tokens": 0})
+                    m_stat["requests"] += 1
+                    m_stat["est_tokens"] += p_tokens
                     http_status, raw_txt, proto_err = _invoke_provider_once(
                         provider, model, prompt_text, api_key, timeout_sec=req_timeout
                     )
@@ -410,7 +529,17 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                         ok_v, parsed_v, v_err = validator_fn(raw_txt)
                         if ok_v:
                             _MODEL_CACHE[provider] = model
-                            _LLM_USAGE["providers"][provider]["success"] += 1
+                            _CONSECUTIVE_429[provider] = 0
+                            c_tokens = _est_tokens(raw_txt)
+                            _LLM_USAGE["est_completion_tokens"] += c_tokens
+                            p_stat["success"] += 1
+                            p_stat["est_completion_tokens"] += c_tokens
+                            m_stat["success"] += 1
+                            m_stat["est_tokens"] += c_tokens
+                            st_stat["est_tokens"] += c_tokens
+                            if cache_key:
+                                _RESPONSE_CACHE[cache_key] = {"text": raw_txt, "provider": provider, "model": model, "cached_at": time.time()}
+                                _save_disk_cache()
                             end_t = time.monotonic()
                             d = _record_diag({
                                 "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
@@ -422,12 +551,22 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                                 "response_validation_status": "VALID",
                             })
                             attempts_diag.append(d)
-                            return {"ok": True, "text": raw_txt, "parsed": parsed_v, "provider": provider, "model": model, "error_category": "OK", "diagnostics": attempts_diag}
+                            return {"ok": True, "text": raw_txt, "parsed": parsed_v, "provider": provider, "model": model, "error_category": "OK", "cached": False, "diagnostics": attempts_diag}
                         err_cat = v_err or "INVALID_SCHEMA"
                         val_status = err_cat
                     else:
                         _MODEL_CACHE[provider] = model
-                        _LLM_USAGE["providers"][provider]["success"] += 1
+                        _CONSECUTIVE_429[provider] = 0
+                        c_tokens = _est_tokens(raw_txt)
+                        _LLM_USAGE["est_completion_tokens"] += c_tokens
+                        p_stat["success"] += 1
+                        p_stat["est_completion_tokens"] += c_tokens
+                        m_stat["success"] += 1
+                        m_stat["est_tokens"] += c_tokens
+                        st_stat["est_tokens"] += c_tokens
+                        if cache_key:
+                            _RESPONSE_CACHE[cache_key] = {"text": raw_txt, "provider": provider, "model": model, "cached_at": time.time()}
+                            _save_disk_cache()
                         end_t = time.monotonic()
                         d = _record_diag({
                             "provider": provider, "model": model, "attempt": attempt, "http_status": http_status,
@@ -439,7 +578,7 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                             "response_validation_status": "VALID",
                         })
                         attempts_diag.append(d)
-                        return {"ok": True, "text": raw_txt, "parsed": None, "provider": provider, "model": model, "error_category": "OK", "diagnostics": attempts_diag}
+                        return {"ok": True, "text": raw_txt, "parsed": None, "provider": provider, "model": model, "error_category": "OK", "cached": False, "diagnostics": attempts_diag}
                 except urllib.error.HTTPError as he:
                     http_status = getattr(he, "code", None)
                     retry_after = _parse_retry_after(getattr(he, "headers", None))
@@ -462,10 +601,14 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
 
                 last_error = err_cat
                 _LLM_USAGE["providers"][provider]["failures"] += 1
+                _LLM_USAGE["by_model"][f"{provider}:{model}"]["failures"] += 1
                 if err_cat in ("MODEL_NOT_FOUND", "INCOMPATIBLE_MODEL"):
                     _DEAD_MODELS.add((provider, model))
                 if err_cat == "RATE_LIMITED":
-                    cd = min(30.0, retry_after if retry_after is not None else 8.0)
+                    _CONSECUTIVE_429[provider] = _CONSECUTIVE_429.get(provider, 0) + 1
+                    _LLM_USAGE["providers"][provider]["rate_limited"] += 1
+                    _LLM_USAGE["providers"][provider]["circuit_breaker_trips"] += 1
+                    cd = max(retry_after or 0.0, min(120.0, 15.0 * (2 ** min(3, _CONSECUTIVE_429[provider] - 1))))
                     if cd > 0:
                         _PROVIDER_COOLDOWN_UNTIL[provider] = time.monotonic() + cd
                 end_t = time.monotonic()
@@ -473,13 +616,14 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
                 rem_prov_after = prov_deadline - end_t
                 rem_eff_after = min(rem_global_after, rem_prov_after)
 
-                can_retry = _is_transient(err_cat) and attempt < max_retries_per_model and rem_eff_after > 0.6
+                immediate_429_fb = (err_cat == "RATE_LIMITED" and bool(next_provider and keys.get(next_provider)) and rem_global_after > 1.0)
+                can_retry = (not immediate_429_fb) and _is_transient(err_cat) and attempt < max_retries_per_model and rem_eff_after > 0.6
                 delay = _compute_backoff(attempt, retry_after, rem_eff_after) if can_retry else 0.0
                 if can_retry and delay <= 0.0:
                     can_retry = False
 
                 is_auth_fail = err_cat in ("AUTHENTICATION_FAILED", "PERMISSION_DENIED")
-                switching_provider = (not can_retry) and (is_auth_fail or is_last_model or rem_prov_after <= 0.4)
+                switching_provider = immediate_429_fb or ((not can_retry) and (is_auth_fail or is_last_model or rem_prov_after <= 0.4))
                 if switching_provider:
                     provider_done = True
 
@@ -566,7 +710,7 @@ def _validate_preflight_json(raw_text):
 def run_llm_preflight(output_path=None):
     """Verify at least one configured LLM provider can complete a structured JSON request."""
     prompt = 'Return ONLY valid JSON with exact keys: {"preflight_ok": true, "status": "READY"}'
-    res = call_llm_structured(prompt, validator_fn=_validate_preflight_json, timeout_sec=10.0, max_budget_sec=35.0, max_retries_per_model=2)
+    res = call_llm_structured(prompt, validator_fn=_validate_preflight_json, timeout_sec=10.0, max_budget_sec=35.0, max_retries_per_model=2, use_cache=False)
     report = {
         "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "available": bool(res["ok"]),

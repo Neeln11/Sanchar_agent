@@ -254,37 +254,60 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     concat_txt = f"{OUT_DIR}/{sid}_vconcat.txt"
     t_cursor = 0.0
 
+    tts_provider = os.environ.get("TFE_TTS_PROVIDER", "indicf5").strip().lower()
+    indicf5_nfe = int(os.environ.get("TFE_INDICF5_NFE", "8"))
+    require_commercial_voice = os.environ.get("TFE_ALLOW_NON_COMMERCIAL_REF", "").strip() != "1"
+
     for idx, p in enumerate(phrases):
         raw_mp3 = f"{OUT_DIR}/{sid}_seg_{idx}.mp3"
+        raw_wav = f"{OUT_DIR}/{sid}_seg_{idx}_raw.wav"
         trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
-        saved = False
-        last_err = None
         speech_txt = clean_for_hindi_tts(p.get("tts_hi") or p["hi"])
-        has_nums = bool(re.search(r"\d", p["hi"]))
-        tts_rate = "+0%" if has_nums else "+6%"
-        for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "hi-IN-MadhurNeural"):
-            try:
-                c = edge_tts.Communicate(speech_txt, v_try, rate=tts_rate)
-                await c.save(raw_mp3)
-                if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
-                    saved = True
-                    break
-            except Exception as exc:
-                last_err = exc
-                await asyncio.sleep(0.8)
-        if not saved:
-            raise last_err or RuntimeError("edge-tts failed for all fallback voices")
+        if tts_provider == "indicf5":
+            from indic_audio_models import synthesize_hindi_wav
+            synthesize_hindi_wav(
+                speech_txt,
+                raw_wav,
+                nfe_step=indicf5_nfe,
+                require_commercial=require_commercial_voice,
+            )
+            src_audio = raw_wav
+        elif tts_provider == "edge_tts":
+            saved = False
+            last_err = None
+            has_nums = bool(re.search(r"\d", p["hi"]))
+            tts_rate = "+0%" if has_nums else "+6%"
+            for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "hi-IN-MadhurNeural"):
+                try:
+                    c = edge_tts.Communicate(speech_txt, v_try, rate=tts_rate)
+                    await c.save(raw_mp3)
+                    if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
+                        saved = True
+                        break
+                except Exception as exc:
+                    last_err = exc
+                    await asyncio.sleep(0.8)
+            if not saved:
+                raise last_err or RuntimeError("edge-tts failed for all fallback voices")
+            src_audio = raw_mp3
+        else:
+            raise RuntimeError(f"Unsupported TFE_TTS_PROVIDER: {tts_provider}")
 
         subprocess.run([
-            FFMPEG, "-y", "-i", raw_mp3,
+            FFMPEG, "-y", "-i", src_audio,
             "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_silence=0.14:start_threshold=-48dB,areverse",
             "-ar", str(SR), "-ac", "1", trim_wav
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         dur = get_audio_duration(trim_wav)
         if dur < 0.4:
-            subprocess.run([FFMPEG, "-y", "-i", raw_mp3, "-ar", str(SR), "-ac", "1", trim_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run([FFMPEG, "-y", "-i", src_audio, "-ar", str(SR), "-ac", "1", trim_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             dur = get_audio_duration(trim_wav)
+        if os.path.exists(raw_wav):
+            try:
+                os.remove(raw_wav)
+            except Exception:
+                pass
 
         # Punctuation-aware pause after each phrase
         pause_sec = compute_punctuation_pause(p["hi"]) if idx < len(phrases) - 1 else 0.0
@@ -364,6 +387,9 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         for f in (rm, tw, pw):
             if f and os.path.exists(f): os.remove(f)
     if os.path.exists(concat_txt): os.remove(concat_txt)
+    if tts_provider == "indicf5":
+        from indic_audio_models import unload_indicf5_tts
+        unload_indicf5_tts()
 
     if srt_path:
         _srt_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))

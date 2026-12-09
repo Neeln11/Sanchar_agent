@@ -24,7 +24,7 @@ from content_brain import (
     validate_and_repair_episode_spec,
 )
 from content_brain import build_news_presenter_script
-from llm_client import get_llm_usage_stats, run_llm_preflight
+from llm_client import export_llm_consumption_report, get_llm_usage_stats, run_llm_preflight, set_llm_stage_context
 from quality_gate import evaluate_video_quality
 
 IST_TZ = ZoneInfo("Asia/Kolkata")
@@ -33,6 +33,8 @@ META_DIR = os.path.join(BASE_DIR, "Viral_Clips", "Metadata")
 LOG_FILE = os.path.join(META_DIR, "daily_run.log")
 HISTORY_FILE = os.path.join(META_DIR, "used_headlines.json")
 UPLOAD_STATE_FILE = os.path.join(META_DIR, "upload_state.json")
+SLOT_CHECKPOINT_FILE = os.path.join(META_DIR, "slot_checkpoints.json")
+VALIDATION_RULES_VERSION = "v2.3.4_s1"
 CLAIM_VERIFICATION_FILE = os.path.join(BASE_DIR, "claim_verification.json")
 QUALITY_REPORTS_FILE = os.path.join(BASE_DIR, "quality_reports.json")
 ACOUSTIC_VALIDATION_FILE = os.path.join(BASE_DIR, "acoustic_validation.json")
@@ -307,12 +309,14 @@ def persist_durable_state(upload_state, used_set, content_history=None):
             subprocess.run(["git", "push", "origin", branch], cwd=BASE_DIR, check=False)
 
 
-def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00", strict_eval=False):
+def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00", strict_eval=False, resume_slots=False, slot_filter=None):
     now_ist = datetime.datetime.now(IST_TZ)
     date_str = now_ist.strftime("%b %d, %Y").upper()
     date_compact = now_ist.strftime("%Y%m%d")
     require_mandatory = (not dry_run) or bool(strict_eval)
-    log(f"Starting V2.3 Pipeline (dry_run={dry_run}, strict_eval={strict_eval}, plan_only={plan_only}, publish_time_ist={publish_time_ist}) for {date_str}")
+    dev_resume = bool(dry_run and resume_slots)
+    set_llm_stage_context("global", "preflight")
+    log(f"Starting V2.3 Pipeline (dry_run={dry_run}, strict_eval={strict_eval}, plan_only={plan_only}, resume_slots={dev_resume}, publish_time_ist={publish_time_ist}) for {date_str}")
 
     if not plan_only and require_mandatory:
         preflight = run_llm_preflight(output_path=LLM_PREFLIGHT_FILE)
@@ -386,9 +390,14 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
     yt_ready = os.path.exists(os.path.join(BASE_DIR, "client_secrets.json")) and os.path.exists(os.path.join(BASE_DIR, "youtube_token.json"))
     quality_reports = []
     any_failure = len(jobs) < 4
+    slot_ckpts = load_json_file(SLOT_CHECKPOINT_FILE, {}) if dry_run else {}
+    filter_tokens = [s.strip().upper() for s in str(slot_filter or "").split(",") if s.strip()]
 
     for idx, (spec, cat, yt_title, raw_items) in enumerate(jobs):
         ep_id = spec["id"]
+        if filter_tokens and str(idx + 1) not in filter_tokens and not any(t in ep_id.upper() for t in filter_tokens):
+            log(f"Skipping {ep_id} due to --slot-filter={slot_filter}.")
+            continue
         if not dry_run and upload_state.get(ep_id, {}).get("status") == "UPLOADED":
             log(f"Skipping {ep_id} — already uploaded ({upload_state[ep_id].get('video_id')}).")
             continue
@@ -399,6 +408,23 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
 
         if validate_and_repair_episode_spec(spec):
             log(f"PRE_RENDER_REPAIR applied on {ep_id} before rendering.")
+
+        init_hash = spec_content_hash(spec)
+        if dev_resume:
+            ck = slot_ckpts.get(ep_id) or {}
+            if (
+                ck.get("passed") is True
+                and ck.get("rules_version") == VALIDATION_RULES_VERSION
+                and ck.get("spec_hash") == init_hash
+                and os.path.exists(mp4_path)
+                and os.path.exists(srt_path)
+                and isinstance(ck.get("report"), dict)
+            ):
+                log(f"SLOT_CHECKPOINT_HIT {ep_id}: reusing verified dev checkpoint (score {ck['report'].get('score')}/100).")
+                quality_reports.append(ck["report"])
+                continue
+
+        set_llm_stage_context(ep_id, "render_eval")
 
         report = None
         seen_hashes = set()
@@ -422,7 +448,19 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                 if validate_and_repair_episode_spec(spec, report=report):
                     log(f"POST_GATE_REPAIR applied on {ep_id} for attempt {attempt + 1}.")
 
-        quality_reports.append(report or {"id": ep_id, "passed": False, "score": 0, "critical_failures": ["Render failed"]})
+        final_rep = report or {"id": ep_id, "passed": False, "score": 0, "critical_failures": ["Render failed"]}
+        quality_reports.append(final_rep)
+        if dry_run:
+            slot_ckpts[ep_id] = {
+                "id": ep_id,
+                "rules_version": VALIDATION_RULES_VERSION,
+                "spec_hash": init_hash,
+                "passed": bool(final_rep.get("passed")),
+                "score": final_rep.get("score", 0),
+                "updated_at": datetime.datetime.now().isoformat(),
+                "report": final_rep,
+            }
+            save_json_file(SLOT_CHECKPOINT_FILE, slot_ckpts)
         if not report or not report["passed"]:
             log(f"BLOCKED {ep_id}: Failed Quality Gate after 3 attempts. Skipping upload.")
             any_failure = True
@@ -513,7 +551,8 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
         persist_durable_state(upload_state, used_set, content_history)
 
     llm_usage = get_llm_usage_stats()
-    log(f"LLM Usage Summary: total_requests={llm_usage['total_requests']} providers={llm_usage['providers']}")
+    export_llm_consumption_report(os.path.join(BASE_DIR, "reports", "v2.3.4_final_acceptance", "LLM_REQUEST_CONSUMPTION.json"))
+    log(f"LLM Usage Summary: total_requests={llm_usage['total_requests']} cache_hits={llm_usage.get('cache_hits', 0)} est_tokens={llm_usage.get('est_prompt_tokens', 0) + llm_usage.get('est_completion_tokens', 0)} providers={llm_usage['providers']}")
     if any_failure:
         log("Pipeline completed with one or more blocked/failed items.")
         sys.exit(1)
@@ -525,7 +564,9 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="Render & run Quality Gate without uploading publicly")
     parser.add_argument("--strict-eval", action="store_true", help="Require mandatory LLM & acoustic evaluations during dry-run")
     parser.add_argument("--plan-only", action="store_true", help="Preview selected stories without rendering")
+    parser.add_argument("--resume-slots", action="store_true", help="Dev-mode only: reuse matching PASSED slot checkpoints")
+    parser.add_argument("--slot-filter", type=str, default=None, help="Dev-mode only: comma-separated slot indices or IDs to run")
     parser.add_argument("--publish-offset-hours", type=float, default=0.0, help="Deprecated relative offset (use --publish-time-ist)")
     parser.add_argument("--publish-time-ist", type=str, default="17:00", help="Absolute daily target publish time in Asia/Kolkata (HH:MM)")
     args = parser.parse_args()
-    run_cycle(dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours, publish_time_ist=args.publish_time_ist, strict_eval=args.strict_eval)
+    run_cycle(dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours, publish_time_ist=args.publish_time_ist, strict_eval=args.strict_eval, resume_slots=args.resume_slots, slot_filter=args.slot_filter)

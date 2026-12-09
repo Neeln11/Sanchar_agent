@@ -33,7 +33,16 @@ GENERIC_BOILERPLATE = (
     "tech & business shift", "breaking news", "दुनिया से बड़ी खबर",
     "भारत से आज की बड़ी अपडेट", "आज की पांच बड़ी खबरें",
     "क्या आपने ये अपडेट देखा", "kya aapne ye update dekha",
-    "क्या आपको पता है", "kya aapko pata hai", "आज की बड़ी खबर", "aaj ki badi khabar",
+    "क्या आपको पता है", "kya aapko pata hai",
+    "क्या आप जानते हैं", "क्या आप जानते", "kya aap jante hain", "kya aap jaante hain",
+    "did you know", "do you know",
+    "आज की बड़ी खबर", "aaj ki badi khabar",
+)
+
+INVESTMENT_ADVICE_MARKERS = (
+    "निवेश बढ़ाने का समय", "निवेश करने का सही समय", "निवेश का सही समय",
+    "खरीदने का सही समय", "अभी निवेश करें", "शेयर खरीदें",
+    "time to invest", "buy now", "invest now", "best stock to buy",
 )
 
 
@@ -157,12 +166,13 @@ def run_llm_editorial_review(spec):
     script_txt = "\n".join(f"- [{i+1}] HI: {p.get('hi', '')} | EN: {p.get('en', '')}" for i, p in enumerate(phrases))
     scenes_txt = "\n".join(f"- {sc.get('type', '')}: {sc.get('heading', '')}" for sc in spec.get("scenes", []))
     claims_txt = "\n".join(
-        f"- Claim: {c.get('claim', '')} | Publisher: {c.get('original_publisher', '')} | Evidence: {c.get('supporting_evidence', '')}"
+        f"- Claim: {c.get('claim', '')} | Publisher: {c.get('original_publisher', '')} | URL: {c.get('canonical_url', '')} | Published: {c.get('pub_timestamp', '')} | Evidence: {c.get('supporting_evidence', '')}"
         for c in spec.get("claim_verifications", [])
     )
     prompt = (
-        "You are a strict YouTube Shorts editorial QA reviewer. Evaluate the actual narration, captions, hook, procedural animation scenes, and supporting evidence.\n"
-        "Scoring rubric (0-5): 4-5 = coherent single-story progression (Hook -> Fact+Source -> Context -> Takeaway), specific non-generic hook, distinct beats, faithful to evidence; 0-2 = unrelated stories, generic boilerplate hook, repetitive/broken captions, or ungrounded claims.\n"
+        "You are a strict YouTube Shorts editorial QA reviewer. Evaluate the actual narration, captions, hook, procedural animation scenes, and live-verified supporting evidence.\n"
+        "Scoring rubric (0-5): 4-5 = coherent single-story progression (Hook -> Fact+Source -> Context -> Takeaway), specific non-generic hook, distinct beats, faithful to the provided Supporting Evidence; 0-2 = unrelated stories, generic boilerplate hook, repetitive/broken captions, or claims contradicting/unsupported by the Supporting Evidence.\n"
+        "IMPORTANT: The Supporting Evidence below was retrieved live from the cited canonical URL. Score factual_consistency_0_5 strictly by checking whether the narration/captions accurately match the Supporting Evidence (do NOT penalize recent 2026 news for not being in your pretraining memory).\n"
         "Return ONLY valid JSON matching this exact schema (integers 0-5 inclusive):\n"
         '{"hook_engagement_0_5": 0, "editorial_originality_0_5": 0, "storytelling_0_5": 0, '
         '"factual_consistency_0_5": 0, "weaknesses": ["..."], "supporting_reasoning": "...", "evaluation_status": "EVALUATED"}\n\n'
@@ -298,6 +308,25 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
         critical_failures.append("Misleading/exaggerated hook flagged")
     if len(spec.get("story_titles_raw", [])) > 1 and not spec.get("thematic_relationship_verified", False):
         critical_failures.append("Unrelated multi-story combination without verified thematic relationship")
+
+    # Post-LLM factual grounding: reject unverified years/dates and investment advice
+    all_script_txt = " ".join(f"{p.get('hi', '')} {p.get('en', '')}" for p in phrases).lower()
+    ev_blob = " ".join(
+        f"{cv.get('claim', '')} {cv.get('supporting_evidence', '')} {cv.get('pub_timestamp', '')}"
+        for cv in spec.get("claim_verifications", [])
+    ).lower()
+    for adv in INVESTMENT_ADVICE_MARKERS:
+        if adv in all_script_txt and adv not in ev_blob:
+            critical_failures.append(f"Unsupported investment advice detected: '{adv}'")
+    if spec.get("claim_verifications"):
+        script_years = set(re.findall(r"\b(19\d\d|20\d\d)\b", all_script_txt))
+        ev_years = set(re.findall(r"\b(19\d\d|20\d\d)\b", ev_blob))
+        ep_year_m = re.search(r"DAILY_(\d{4})", str(spec.get("id", "")))
+        if ep_year_m:
+            ev_years.add(ep_year_m.group(1))
+        unverified_years = sorted(script_years - ev_years)
+        if unverified_years:
+            critical_failures.append(f"Unverified/hallucinated year(s) in script not in evidence: {unverified_years}")
 
     # --- HARD GATE E: Visual layout, charts, Q&A & CTA padding ---
     _, f_h3, f_body = _load_measure_font()
