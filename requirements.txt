@@ -19,6 +19,11 @@ safetensors
 onnxruntime
 soundfile
 pydub
+librosa
+einops
+pyyaml
+tqdm
+regex
 vocos
 ema-pytorch
 torchdiffeq
