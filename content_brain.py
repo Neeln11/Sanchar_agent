@@ -1328,6 +1328,11 @@ def validate_and_repair_episode_spec(spec, report=None):
                     new_tts = verbalize_hindi_text(phrases[sid].get("hi", ""))
                     if ac_c.get("unit") == "YEAR" and "सन " not in new_tts:
                         new_tts = re.sub(r"\b(उन्नीस सौ|दो हजार)\b", r"सन \1", new_tts, count=1)
+                    if new_tts == old_tts:
+                        # Add slight prosodic pause around numerical words so IndicF5 articulates clearly
+                        new_tts = re.sub(r"\s+(करोड़|लाख|हजार|हज़ार|प्रतिशत|रुपये|सौ)\b", r", \1", new_tts)
+                        if new_tts == old_tts:
+                            new_tts = new_tts.rstrip("।.") + "।"
                     if new_tts != old_tts:
                         phrases[sid]["tts_hi"] = new_tts
                         for mc in spec.get("numerical_manifest") or []:
