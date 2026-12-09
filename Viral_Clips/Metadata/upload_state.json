@@ -151,5 +151,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-09T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261209_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "CFUMdDJkyMM",
+    "url": "https://youtube.com/shorts/CFUMdDJkyMM",
+    "date": "DEC 09, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-09T11:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
