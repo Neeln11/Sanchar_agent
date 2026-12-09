@@ -1,0 +1,43 @@
+{
+  "run_id": 48372597682,
+  "url": "https://github.com/Neeln11/Sanchar_agent/actions/runs/48372597682",
+  "branch": "v2.3-editorial-intelligence",
+  "commit_sha": "58fd7ce6b372",
+  "inputs": {
+    "dry_run": true,
+    "strict_eval": true,
+    "publish_time_ist": "17:00"
+  },
+  "status": "completed",
+  "conclusion": "success",
+  "cache_mode": "WARM_CACHE",
+  "hf_cache_restored_key": "hf-models-v234-Linux-indicf5-conformer",
+  "hf_cache_restore_sec": 39,
+  "pip_cache_restored": true,
+  "timings": {
+    "created_at": "2026-12-09T18:20:23Z",
+    "started_at": "2026-12-09T18:20:28Z",
+    "completed_at": "2026-12-09T18:45:29Z",
+    "queue_delay_sec": 5,
+    "system_deps_sec": 17,
+    "python_deps_sec": 56,
+    "orchestrator_wall_clock": "22:48.77",
+    "total_job_duration_sec": 1501
+  },
+  "peak_rss_kb": 3663536,
+  "peak_rss_gb": 3.49,
+  "cpu_utilization_pct": 319,
+  "artifact_id": 16322021699,
+  "artifact_size_bytes": 5795052,
+  "reference_voice_sha256_verified": "e1bf7a4e58fc86b3fe2ef6150c049543aa48bcaee9f31a3ac71f94dec4f003be",
+  "tmp_cleanup_verified": true,
+  "state_mutation_skipped": true,
+  "slots": [
+    {"id": "DAILY_20261209_01_INTL_TOP5", "passed": true, "score": 94, "attempts": 1, "eval_coverage_pct": 100.0},
+    {"id": "DAILY_20261209_02_INDIA_TOP5_1", "passed": true, "score": 96, "attempts": 2, "eval_coverage_pct": 100.0},
+    {"id": "DAILY_20261209_03_INDIA_TOP5_2", "passed": true, "score": 95, "attempts": 1, "eval_coverage_pct": 100.0},
+    {"id": "DAILY_20261209_04_FREE_AI_TOOL", "passed": true, "score": 96, "attempts": 1, "eval_coverage_pct": 100.0}
+  ],
+  "slots_passed": 4,
+  "slots_total": 4
+}

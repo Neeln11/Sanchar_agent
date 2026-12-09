@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-10T00:25:00+05:30",
+  "runner_spec": {
+    "provider": "GitHub Actions ubuntu-latest (public repository)",
+    "vcpus": 4,
+    "ram_mb": 15983,
+    "architecture": "x86_64 CPU"
+  },
+  "cloud_cold_cache": {
+    "run_id": 48335426209,
+    "commit_sha": "f36049632f76",
+    "queue_delay_sec": 5,
+    "deps_install_sec": 69,
+    "orchestrator_wall_clock_sec": 1162.01,
+    "total_job_duration_sec": 1271,
+    "total_job_duration_min": 21.18,
+    "peak_rss_kb": 3703492,
+    "peak_rss_gb": 3.53,
+    "ram_headroom_gb": 12.08,
+    "hf_cache_saved_mb": 3542.8,
+    "artifact_size_bytes": 5762056,
+    "slots_passed": "4/4"
+  },
+  "cloud_warm_cache": {
+    "run_id": 48372597682,
+    "commit_sha": "58fd7ce6b372",
+    "queue_delay_sec": 5,
+    "hf_cache_restore_sec": 39,
+    "system_deps_sec": 17,
+    "python_deps_sec": 56,
+    "orchestrator_wall_clock_sec": 1368.77,
+    "total_job_duration_sec": 1501,
+    "total_job_duration_min": 25.02,
+    "peak_rss_kb": 3663536,
+    "peak_rss_gb": 3.49,
+    "ram_headroom_gb": 12.12,
+    "artifact_size_bytes": 5795052,
+    "slots_passed": "4/4"
+  },
+  "local_strict_batches": {
+    "batch_1": {"slots_passed": "4/4", "wall_clock_min": 15.92},
+    "batch_2": {"slots_passed": "4/4", "wall_clock_min": 16.67}
+  },
+  "scheduler_analysis": {
+    "publication_target_ist": "17:00",
+    "current_trigger_ist": "16:45",
+    "current_budget_min": 15,
+    "current_trigger_sufficient": false,
+    "observed_cloud_duration_min": [21.18, 25.02],
+    "recommended_trigger_ist": "16:15",
+    "recommended_budget_min": 45,
+    "safety_margin_min_vs_25m": 19.98,
+    "scheduler_modified_now": false
+  }
+}
