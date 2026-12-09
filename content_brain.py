@@ -1193,7 +1193,7 @@ def spec_content_hash(spec):
     import hashlib
     payload = json.dumps({
         "yt_title": spec.get("yt_title", ""),
-        "phrases": [{"en": p.get("en", ""), "hi": p.get("hi", ""), "en_segments": p.get("en_segments", [])} for p in spec.get("phrases", [])],
+        "phrases": [{"en": p.get("en", ""), "hi": p.get("hi", ""), "tts_hi": p.get("tts_hi", ""), "en_segments": p.get("en_segments", [])} for p in spec.get("phrases", [])],
         "scenes": spec.get("scenes", []),
     }, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
