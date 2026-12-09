@@ -71,6 +71,18 @@ class TestV234Integration(unittest.TestCase):
             with self.assertRaises(iam.CommercialVoiceLicenseError):
                 iam.resolve_reference_voice(require_commercial=True)
 
+    def test_09_empty_manifest_with_indefinite_ek_passes(self):
+        txt = "एयरोस्पेस दिग्गज एयरबस ने भारत को दुनिया के सबसे कठिन बाजारों में से एक बताया है।"
+        manifest = hn.build_numerical_manifest([{"hi": txt}])
+        self.assertEqual(manifest, [])
+        with patch.object(av, "_get_whisper_model", return_value="m"), \
+             patch("subprocess.run", return_value=type("R", (), {"returncode": 0})()), \
+             patch("os.path.exists", side_effect=lambda p: not str(p).endswith("_clean_voice.wav") and not str(p).endswith("_clean_segments.json")), \
+             patch.object(av, "_transcribe_wav", return_value=(txt, [], None)):
+            res = av.validate_rendered_audio("dummy.mp4", txt, model_size="tiny", allow_stronger_fallback=False, numerical_manifest=manifest)
+        self.assertEqual(res["verdict"], "PASSED")
+        self.assertEqual(res["expected_numbers"], [])
+
 
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestV234Integration)

@@ -240,7 +240,7 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
 
         exp_clean = re.sub(r"\s+", " ", (expected_hi_script or "")).strip()
         manifest = [dict(m) for m in (numerical_manifest if numerical_manifest is not None else build_numerical_manifest([{"hi": exp_clean}]))]
-        exp_nums = {str(m["source_value"]) for m in manifest} if manifest else _extract_numbers(exp_clean)
+        exp_nums = {str(m["source_value"]) for m in manifest}
 
         got_nums = _extract_numbers(transcript)
         fallback_used = False
