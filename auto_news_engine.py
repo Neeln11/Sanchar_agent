@@ -334,12 +334,12 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         _cap_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))
         while segs and (
             ((dur / len(segs)) > 4.0 and any(len(s.split()) >= 3 for s in segs))
-            or any(len(" ".join(fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)).split()) < len(s.split()) and len(s.split()) >= 2 for s in segs)
+            or any(len(" ".join(fit_text_lines(_cap_d, s, 760, F["h2"], max_lines=2)).split()) < len(s.split()) and len(s.split()) >= 2 for s in segs)
         ):
             new_segs = []
             for s in segs:
                 ws = s.split()
-                wrapped = fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)
+                wrapped = fit_text_lines(_cap_d, s, 760, F["h2"], max_lines=2)
                 too_wide = len(" ".join(wrapped).split()) < len(ws)
                 if len(ws) >= 2 and (too_wide or (len(ws) >= 3 and (dur / len(segs)) > 4.0)):
                     m = len(ws) // 2
@@ -397,7 +397,7 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         idx_srt = 1
         for pt in phrase_timings:
             for seg in pt["segments"]:
-                wrapped_cue = "\n".join(fit_text_lines(_srt_d, seg["text"], 840, F["h2"], max_lines=2)) or seg["text"]
+                wrapped_cue = "\n".join(fit_text_lines(_srt_d, seg["text"], 760, F["h2"], max_lines=2)) or seg["text"]
                 srt_lines.append(f"{idx_srt}\n{format_srt_time(seg['start'])} --> {format_srt_time(seg['end'])}\n{wrapped_cue}\n")
                 idx_srt += 1
         with open(srt_path, "w", encoding="utf-8") as sf:
