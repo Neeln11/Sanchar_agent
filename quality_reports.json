@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T11:19:27.236342",
+  "generated_at": "2026-12-09T11:18:56.880003",
   "reports": [
     {
-      "id": "DAILY_20261208_01_INTL_TOP5",
+      "id": "DAILY_20261209_01_INTL_TOP5",
       "passed": true,
       "score": 94,
       "threshold": 85,
@@ -35,7 +35,7 @@
           "score": 25,
           "max": 25,
           "status": "PASSED",
-          "measurement": "-14.7 LUFS, 24 SRT cues"
+          "measurement": "-14.9 LUFS, 24 SRT cues"
         }
       },
       "technical": {
@@ -46,9 +46,9 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 56.57,
-        "lufs": -14.7,
-        "true_peak": -0.9,
+        "duration": 58.73,
+        "lufs": -14.9,
+        "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
         "sampled_count": 6
@@ -59,62 +59,7 @@
       ]
     },
     {
-      "id": "DAILY_20261208_02_INDIA_TOP5_1",
-      "passed": true,
-      "score": 98,
-      "threshold": 85,
-      "pillars": {
-        "deterministic_technical": {
-          "score": 10,
-          "max": 10,
-          "status": "PASSED",
-          "measurement": "1080x1920@30.0fps, 48000Hz"
-        },
-        "factual_verification": {
-          "score": 25,
-          "max": 25,
-          "status": "PASSED",
-          "measurement": "5 claims, 5 sources"
-        },
-        "semantic_content_hook": {
-          "score": 18,
-          "max": 20,
-          "status": "PASSED",
-          "llm_review": "EVALUATED"
-        },
-        "visual_layout": {
-          "score": 20,
-          "max": 20,
-          "status": "PASSED",
-          "measurement": "5 scenes measured"
-        },
-        "audio_and_captions": {
-          "score": 25,
-          "max": 25,
-          "status": "PASSED",
-          "measurement": "-14.7 LUFS, 15 SRT cues"
-        }
-      },
-      "technical": {
-        "ok": true,
-        "width": 1080,
-        "height": 1920,
-        "fps": 30.0,
-        "vcodec": "h264",
-        "acodec": "aac",
-        "sr": 48000,
-        "duration": 44.2,
-        "lufs": -14.7,
-        "true_peak": -0.9,
-        "black_frames": 0,
-        "frozen": false,
-        "sampled_count": 6
-      },
-      "critical_failures": [],
-      "weaknesses": []
-    },
-    {
-      "id": "DAILY_20261208_03_INDIA_TOP5_2",
+      "id": "DAILY_20261209_02_INDIA_TOP5_1",
       "passed": true,
       "score": 94,
       "threshold": 85,
@@ -147,7 +92,7 @@
           "score": 25,
           "max": 25,
           "status": "PASSED",
-          "measurement": "-14.6 LUFS, 23 SRT cues"
+          "measurement": "-14.8 LUFS, 21 SRT cues"
         }
       },
       "technical": {
@@ -158,9 +103,9 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 60.3,
-        "lufs": -14.6,
-        "true_peak": -0.9,
+        "duration": 53.63,
+        "lufs": -14.8,
+        "true_peak": -1.0,
         "black_frames": 0,
         "frozen": false,
         "sampled_count": 6
@@ -171,7 +116,64 @@
       ]
     },
     {
-      "id": "DAILY_20261208_04_FREE_AI_TOOL",
+      "id": "DAILY_20261209_03_INDIA_TOP5_2",
+      "passed": true,
+      "score": 94,
+      "threshold": 85,
+      "pillars": {
+        "deterministic_technical": {
+          "score": 10,
+          "max": 10,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps, 48000Hz"
+        },
+        "factual_verification": {
+          "score": 21,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "5 claims, 5 sources"
+        },
+        "semantic_content_hook": {
+          "score": 18,
+          "max": 20,
+          "status": "PASSED",
+          "llm_review": "EVALUATED"
+        },
+        "visual_layout": {
+          "score": 20,
+          "max": 20,
+          "status": "PASSED",
+          "measurement": "5 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 25,
+          "max": 25,
+          "status": "PASSED",
+          "measurement": "-14.7 LUFS, 25 SRT cues"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 68.2,
+        "lufs": -14.7,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 6
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ]
+    },
+    {
+      "id": "DAILY_20261209_04_FREE_AI_TOOL",
       "passed": true,
       "score": 94,
       "threshold": 85,
@@ -204,7 +206,7 @@
           "score": 25,
           "max": 25,
           "status": "PASSED",
-          "measurement": "-14.7 LUFS, 10 SRT cues"
+          "measurement": "-14.7 LUFS, 12 SRT cues"
         }
       },
       "technical": {
@@ -215,7 +217,7 @@
         "vcodec": "h264",
         "acodec": "aac",
         "sr": 48000,
-        "duration": 33.2,
+        "duration": 34.3,
         "lufs": -14.7,
         "true_peak": -1.0,
         "black_frames": 0,
