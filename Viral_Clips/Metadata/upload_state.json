@@ -178,5 +178,14 @@
     "publish_mode": "late_immediate",
     "publish_at_utc": null,
     "late_delay_sec": 231.8
+  },
+  "DAILY_20261210_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "9ZGuInMyHOs",
+    "url": "https://youtube.com/shorts/9ZGuInMyHOs",
+    "date": "DEC 10, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-10T15:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
