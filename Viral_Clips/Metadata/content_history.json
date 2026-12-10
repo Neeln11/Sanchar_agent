@@ -1,4 +1,16 @@
 {
   "ai_tools": {},
-  "stories": []
+  "stories": [
+    {
+      "story_id": "141d3f96c91066d5",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/c68943jnvq82o",
+      "normalized_headline": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's",
+      "semantic_fingerprint": "141d3f96c91066d5",
+      "category": "INTERNATIONAL",
+      "pub_date": "2026-12-10T03:17:01.102138+00:00",
+      "video_id": "XPLvtl-45u8",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
+    }
+  ]
 }

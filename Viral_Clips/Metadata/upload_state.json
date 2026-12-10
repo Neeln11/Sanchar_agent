@@ -169,5 +169,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-09T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261210_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "XPLvtl-45u8",
+    "url": "https://youtube.com/shorts/XPLvtl-45u8",
+    "date": "DEC 10, 2026",
+    "publish_mode": "late_immediate",
+    "publish_at_utc": null,
+    "late_delay_sec": 231.8
   }
 }
