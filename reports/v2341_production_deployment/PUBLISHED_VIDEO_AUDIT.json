@@ -1,0 +1,8 @@
+{
+  "generated_at_utc": "2026-12-10T01:45:00Z",
+  "production_branch": "main",
+  "production_commit_sha": "e5687e126f9f8914492c563f996d8aad0ac9051c",
+  "backup_tag": "backup-main-pre-v2341-be618de",
+  "scheduled_live_videos": [],
+  "status": "AWAITING_FIRST_LIVE_SLOT_AFTER_CRON_SWITCH"
+}
