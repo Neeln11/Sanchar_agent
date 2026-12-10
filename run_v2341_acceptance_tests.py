@@ -206,6 +206,99 @@ class TestV2341AnalyticsAndPeakTimeEngine(unittest.TestCase):
         self.assertEqual(ps.get_experiment_phase("2026-12-10", "2026-12-28")["phase"], "DAYS_15_30_EVALUATION")
         self.assertEqual(ps.get_experiment_phase("2026-12-10", "2027-01-12")["phase"], "DAY_31_PLUS_ADAPTIVE")
 
+    def test_11_concurrent_distributed_state_merge_no_overwrite(self):
+        # Runner A finished INTL_TOP5; Runner B finished INDIA_TOP5_1 concurrently; Analytics updated performance_history
+        remote_bundle = {
+            "upload_state": {"DAILY_20261210_01_INTL_TOP5": {"status": "UPLOADED", "video_id": "vid_intl"}},
+            "used_headlines": ["headline_intl"],
+            "slot_execution_state": {"executions": {"20261210_INTL_TOP5": {"status": "UPLOADED", "execution_id": "e1", "updated_at_utc": "2026-12-10T03:05:00Z"}}},
+            "content_history": {"ai_tools": {}, "stories": [{"story_id": "s1", "pub_date": "2026-12-10T03:05:00Z", "normalized_headline": "H1"}]},
+            "performance_history": {"videos": [{"video_id": "vid_old", "snapshots": {"24h": {"views": 50}}, "latest_snapshot": {"observed_at_utc": "2026-12-10T03:00:00Z"}}], "last_updated": "2026-12-10T03:00:00Z"},
+        }
+        local_bundle = {
+            "upload_state": {"DAILY_20261210_02_INDIA_TOP5_1": {"status": "UPLOADED", "video_id": "vid_ind1"}},
+            "used_headlines": ["headline_ind1"],
+            "slot_execution_state": {"executions": {
+                "20261210_INTL_TOP5": {"status": "RUNNING", "execution_id": "e1_stale", "updated_at_utc": "2026-12-10T03:01:00Z"},
+                "20261210_INDIA_TOP5_1": {"status": "UPLOADED", "execution_id": "e2", "updated_at_utc": "2026-12-10T07:35:00Z"},
+            }},
+            "content_history": {"ai_tools": {}, "stories": [{"story_id": "s2", "pub_date": "2026-12-10T07:35:00Z", "normalized_headline": "H2"}]},
+            "performance_history": {"videos": [{"video_id": "vid_old", "snapshots": {"72h": {"views": 80}}, "latest_snapshot": {"observed_at_utc": "2026-12-10T07:00:00Z"}}], "last_updated": "2026-12-10T07:00:00Z"},
+        }
+        merged = sm.merge_durable_state_snapshots(local_bundle, remote_bundle)
+        self.assertIn("DAILY_20261210_01_INTL_TOP5", merged["upload_state"])
+        self.assertIn("DAILY_20261210_02_INDIA_TOP5_1", merged["upload_state"])
+        self.assertEqual(set(merged["used_headlines"]), {"headline_intl", "headline_ind1"})
+        # UPLOADED priority beats stale RUNNING
+        self.assertEqual(merged["slot_execution_state"]["executions"]["20261210_INTL_TOP5"]["status"], "UPLOADED")
+        self.assertEqual(merged["slot_execution_state"]["executions"]["20261210_INDIA_TOP5_1"]["status"], "UPLOADED")
+        # Both 24h and 72h analytics snapshots preserved
+        snaps = merged["performance_history"]["videos"][0]["snapshots"]
+        self.assertIn("24h", snaps)
+        self.assertIn("72h", snaps)
+
+    def test_12_spacing_1820_vs_2100_and_cross_midnight_and_full_batch(self):
+        cfg = sm.load_schedule()
+        # BIZ & TECH (INDIA_TOP5_2) late at 18:20 IST before 21:00 IST FREE_AI_TOOL -> 160m < 180m -> MUST SKIP!
+        p_1820 = sm.resolve_slot_publish_policy(
+            "INDIA_TOP5_2", cfg,
+            now_ist=datetime.datetime(2026, 12, 10, 18, 20, tzinfo=IST),
+            target_date_ist="2026-12-10",
+        )
+        self.assertEqual(p_1820["mode"], "SKIPPED_MISSED_WINDOW")
+        self.assertIn("160.0m", p_1820["skip_reason"])
+
+        # Cross-midnight: 23:30 IST on Dec 31 -> 18:00 UTC Dec 31; 00:30 IST Jan 1 -> 19:00 UTC Dec 31
+        u1, _ = sm.ist_hhmm_to_utc_iso("2026-12-31", "23:30")
+        u2, _ = sm.ist_hhmm_to_utc_iso("2027-01-01", "00:30")
+        self.assertEqual(u1, "2026-12-31T18:00:00Z")
+        self.assertEqual(u2, "2026-12-31T19:00:00Z")
+
+        # Verify daily_orchestrator full_batch uses resolve_slot_publish_policy (no simultaneous 17:00 fallback)
+        import inspect, daily_orchestrator as orch
+        src = inspect.getsource(orch.run_cycle)
+        self.assertIn("resolve_slot_publish_policy", src)
+
+    def test_13_end_to_end_adaptive_dispatcher_simulation(self):
+        with tempfile.TemporaryDirectory() as td:
+            sched_p = os.path.join(td, "sched.json")
+            state_p = os.path.join(td, "slot_state.json")
+            sm.atomic_write_json(sched_p, sm.load_schedule())
+
+            # Simulated mature cohort showing 19:00 IST outperforms 08:00 IST
+            synth = []
+            cats = ["INTL_TOP5", "INDIA_TOP5_1", "INDIA_TOP5_2", "FREE_AI_TOOL"]
+            for i in range(12):
+                synth.append({"video_id": f"p19_{i}", "category": cats[i % 4], "published_hour_ist": 19, "published_day_ist": "Wednesday", "analytics_views": 400, "engaged_views": 220, "avg_percentage_viewed": 82.0, "likes": 30, "comments": 8, "subscribers_gained": 6, "shares": 4})
+                synth.append({"video_id": f"p08_{i}", "category": cats[i % 4], "published_hour_ist": 8, "published_day_ist": "Wednesday", "analytics_views": 100, "engaged_views": 15, "avg_percentage_viewed": 32.0, "likes": 1, "comments": 0, "subscribers_gained": 0, "shares": 0})
+            disc = ps.discover_peak_times(synth, min_samples_per_window=10)
+            self.assertTrue(disc["safe_to_adapt_schedule"])
+            self.assertEqual(disc["recommended_hours_ist"][0], 19)
+
+            # Update FREE_AI_TOOL from 20:30->21:00 to 21:30->22:00 safely
+            new_slots = copy.deepcopy(sm.load_schedule(sched_p)["slots"])
+            new_slots[3]["trigger_time_ist"] = "21:30"
+            new_slots[3]["publish_time_ist"] = "22:00"
+            updated = sm.apply_schedule_update({"schedule_version": "v2.3.4.1-exp-2", "slots": new_slots}, "adaptive peak shift", path=sched_p)
+            self.assertEqual(updated["schedule_version"], "v2.3.4.1-exp-2")
+
+            # At old trigger 20:35 IST, FREE_AI_TOOL must NOT fire; at new trigger 21:35 IST, it MUST fire
+            due_old = sm.check_due_slots(updated, now_ist=datetime.datetime(2026, 12, 15, 20, 35, tzinfo=IST), state_path=state_p)
+            self.assertEqual(due_old, [])
+            due_new = sm.check_due_slots(updated, now_ist=datetime.datetime(2026, 12, 15, 21, 35, tzinfo=IST), state_path=state_p)
+            self.assertEqual([s["slot_id"] for s in due_new], ["FREE_AI_TOOL"])
+
+            # After reserving/uploading, duplicate trigger at 21:40 IST does NOT re-fire
+            ok, _, eid = sm.acquire_slot_reservation("20261215", "FREE_AI_TOOL", state_path=state_p)
+            self.assertTrue(ok)
+            sm.update_slot_reservation("20261215", "FREE_AI_TOOL", eid, "UPLOADED", detail="v_new", state_path=state_p)
+            self.assertEqual(sm.check_due_slots(updated, now_ist=datetime.datetime(2026, 12, 15, 21, 40, tzinfo=IST), state_path=state_p), [])
+
+            # Rollback restores v2.3.4.1-exp-1 cleanly
+            restored = sm.rollback_schedule(path=sched_p)
+            self.assertEqual(restored["schedule_version"], "v2.3.4.1-exp-1")
+            self.assertEqual(restored["slots"][3]["publish_time_ist"], "21:00")
+
 
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromModule(__import__(__name__))

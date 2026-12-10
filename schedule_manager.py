@@ -369,3 +369,147 @@ def check_due_slots(cfg=None, now_ist=None, state_path=SLOT_STATE_PATH):
         if trig_dt <= cur_ist <= pub_dt + datetime.timedelta(minutes=grace_min):
             due.append(s)
     return due
+
+
+_SLOT_STATUS_PRIORITY = {
+    "UPLOADED": 5,
+    "SKIPPED_MISSED_WINDOW": 4,
+    "RUNNING": 3,
+    "FAILED": 2,
+    "PENDING": 1,
+}
+
+
+def merge_durable_state_snapshots(local_bundle, remote_bundle):
+    """
+    Conflict-free field-level merge for concurrent GitHub Actions runners.
+    Never overwrites another slot's upload_state, reservation, or analytics snapshots.
+    """
+    loc = local_bundle or {}
+    rem = remote_bundle or {}
+
+    # 1. upload_state: union of episode keys; prefer UPLOADED or newer entry
+    merged_up = copy.deepcopy(rem.get("upload_state") or {})
+    for ep_id, lval in (loc.get("upload_state") or {}).items():
+        rval = merged_up.get(ep_id)
+        if not rval or (isinstance(lval, dict) and lval.get("status") == "UPLOADED" and rval.get("status") != "UPLOADED"):
+            merged_up[ep_id] = copy.deepcopy(lval)
+        elif isinstance(lval, dict) and isinstance(rval, dict) and lval.get("status") == rval.get("status"):
+            merged_up[ep_id] = copy.deepcopy(lval)
+
+    # 2. used_headlines: set union capped at 1500
+    merged_used = sorted(set(rem.get("used_headlines") or []) | set(loc.get("used_headlines") or []))[-1500:]
+
+    # 3. slot_execution_state: union by {date_compact}_{slot_id}, keeping higher-priority or newer updated_at_utc
+    rem_execs = (rem.get("slot_execution_state") or {}).get("executions") or {}
+    loc_execs = (loc.get("slot_execution_state") or {}).get("executions") or {}
+    merged_execs = copy.deepcopy(rem_execs)
+    for k, lrec in loc_execs.items():
+        rrec = merged_execs.get(k)
+        if not rrec:
+            merged_execs[k] = copy.deepcopy(lrec)
+            continue
+        lp = _SLOT_STATUS_PRIORITY.get(lrec.get("status"), 0)
+        rp = _SLOT_STATUS_PRIORITY.get(rrec.get("status"), 0)
+        if lp > rp or (lp == rp and str(lrec.get("updated_at_utc", "")) >= str(rrec.get("updated_at_utc", ""))):
+            merged_execs[k] = copy.deepcopy(lrec)
+
+    # 4. content_history: union ai_tools (latest ts) + deduplicated stories
+    rem_ch = rem.get("content_history") or {}
+    loc_ch = loc.get("content_history") or {}
+    merged_tools = copy.deepcopy(rem_ch.get("ai_tools") or {})
+    for tid, ts in (loc_ch.get("ai_tools") or {}).items():
+        if tid not in merged_tools or str(ts) > str(merged_tools[tid]):
+            merged_tools[tid] = ts
+    seen_stories = set()
+    merged_stories = []
+    for st in (rem_ch.get("stories") or []) + (loc_ch.get("stories") or []):
+        if not isinstance(st, dict):
+            continue
+        sig = (st.get("story_id") or st.get("canonical_url") or st.get("normalized_headline"), st.get("pub_date", "")[:10])
+        if sig not in seen_stories:
+            seen_stories.add(sig)
+            merged_stories.append(copy.deepcopy(st))
+
+    # 5. performance_history: union by video_id, merging snapshots dict
+    rem_ph = rem.get("performance_history") or {}
+    loc_ph = loc.get("performance_history") or {}
+    by_vid = {}
+    for v in (rem_ph.get("videos") or []) + (loc_ph.get("videos") or []):
+        if not isinstance(v, dict) or not v.get("video_id"):
+            continue
+        vid = v["video_id"]
+        if vid not in by_vid:
+            by_vid[vid] = copy.deepcopy(v)
+        else:
+            cur = by_vid[vid]
+            snaps = dict(cur.get("snapshots") or {})
+            snaps.update(v.get("snapshots") or {})
+            cur_ts = str((cur.get("latest_snapshot") or {}).get("observed_at_utc", ""))
+            new_ts = str((v.get("latest_snapshot") or {}).get("observed_at_utc", ""))
+            if new_ts >= cur_ts:
+                cur.update(copy.deepcopy(v))
+            cur["snapshots"] = snaps
+
+    return {
+        "upload_state": merged_up,
+        "used_headlines": merged_used,
+        "slot_execution_state": {"executions": merged_execs},
+        "content_history": {"ai_tools": merged_tools, "stories": merged_stories[-1000:]},
+        "performance_history": {
+            "videos": list(by_vid.values())[-500:],
+            "last_updated": max(str(rem_ph.get("last_updated") or ""), str(loc_ph.get("last_updated") or "")) or None,
+        },
+    }
+
+
+def sync_and_push_durable_state(base_dir, meta_dir, branch, max_attempts=3):
+    """Fetch remote origin/<branch>, semantically merge all 5 durable state files, commit, and push."""
+    import subprocess
+
+    paths = {
+        "upload_state": os.path.join(meta_dir, "upload_state.json"),
+        "used_headlines": os.path.join(meta_dir, "used_headlines.json"),
+        "slot_execution_state": os.path.join(meta_dir, "slot_execution_state.json"),
+        "content_history": os.path.join(meta_dir, "content_history.json"),
+        "performance_history": os.path.join(meta_dir, "performance_history.json"),
+    }
+    local_bundle = {
+        "upload_state": load_json_safe(paths["upload_state"], {}),
+        "used_headlines": load_json_safe(paths["used_headlines"], []),
+        "slot_execution_state": load_json_safe(paths["slot_execution_state"], {"executions": {}}),
+        "content_history": load_json_safe(paths["content_history"], {"ai_tools": {}, "stories": []}),
+        "performance_history": load_json_safe(paths["performance_history"], {"videos": []}),
+    }
+
+    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=base_dir, check=False)
+    subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=base_dir, check=False)
+
+    for _ in range(max_attempts):
+        subprocess.run(["git", "fetch", "origin", branch], cwd=base_dir, check=False)
+        remote_bundle = {}
+        for k, p in paths.items():
+            rel = os.path.relpath(p, base_dir).replace("\\", "/")
+            show = subprocess.run(["git", "show", f"origin/{branch}:{rel}"], cwd=base_dir, capture_output=True, text=True)
+            if show.returncode == 0 and show.stdout.strip():
+                try:
+                    remote_bundle[k] = json.loads(show.stdout)
+                except Exception:
+                    pass
+        merged = merge_durable_state_snapshots(local_bundle, remote_bundle)
+        for k, p in paths.items():
+            atomic_write_json(p, merged[k])
+        subprocess.run(["git", "add", "-f", *paths.values()], cwd=base_dir, check=False)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=base_dir)
+        if diff.returncode == 0:
+            return True
+        subprocess.run(["git", "commit", "-m", "chore: durable per-slot state merge"], cwd=base_dir, check=False)
+        rb = subprocess.run(["git", "pull", "--rebase", "origin", branch], cwd=base_dir, capture_output=True, text=True)
+        if rb.returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"], cwd=base_dir, check=False)
+            subprocess.run(["git", "reset", "--hard", f"origin/{branch}"], cwd=base_dir, check=False)
+            continue
+        push = subprocess.run(["git", "push", "origin", branch], cwd=base_dir, capture_output=True, text=True)
+        if push.returncode == 0:
+            return True
+    return False

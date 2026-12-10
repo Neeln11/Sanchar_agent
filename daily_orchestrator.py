@@ -32,6 +32,7 @@ from schedule_manager import (
     acquire_slot_reservation,
     load_schedule,
     resolve_slot_publish_policy,
+    sync_and_push_durable_state,
     update_slot_reservation,
 )
 
@@ -304,17 +305,7 @@ def persist_durable_state(upload_state, used_set, content_history=None):
         save_content_history(content_history)
     if os.environ.get("GITHUB_ACTIONS") == "true":
         branch = os.environ.get("GITHUB_REF_NAME", "main")
-        subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=BASE_DIR, check=False)
-        subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=BASE_DIR, check=False)
-        subprocess.run(["git", "add", "-f", UPLOAD_STATE_FILE, HISTORY_FILE, SLOT_STATE_PATH, os.path.join(META_DIR, "content_history.json"), os.path.join(META_DIR, "performance_history.json")], cwd=BASE_DIR, check=False)
-        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE_DIR)
-        if diff.returncode != 0:
-            subprocess.run(["git", "commit", "-m", "chore: durable per-slot upload state"], cwd=BASE_DIR, check=False)
-            rb = subprocess.run(["git", "pull", "--rebase", "origin", branch], cwd=BASE_DIR)
-            if rb.returncode != 0:
-                subprocess.run(["git", "rebase", "--abort"], cwd=BASE_DIR, check=False)
-                subprocess.run(["git", "pull", "--no-rebase", "-X", "ours", "origin", branch, "--no-edit"], cwd=BASE_DIR, check=False)
-            subprocess.run(["git", "push", "origin", branch], cwd=BASE_DIR, check=False)
+        sync_and_push_durable_state(BASE_DIR, META_DIR, branch)
 
 
 def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00", strict_eval=False, resume_slots=False, slot_filter=None, execution_mode="full_batch", slot_id=None, schedule_version=None, target_date=None):
@@ -550,7 +541,17 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                     update_slot_reservation(date_compact, slot_id, exec_id, "SKIPPED_MISSED_WINDOW", detail=sched["skip_reason"], dry_run=dry_run)
                     continue
             else:
-                sched = resolve_publish_schedule(publish_time_ist=publish_time_ist)
+                fb_cfg = schedule_cfg or load_schedule()
+                fb_slot = spec.get("slot")
+                if fb_slot in VALID_SLOT_IDS and (not publish_time_ist or publish_time_ist == "17:00"):
+                    sched = resolve_slot_publish_policy(
+                        fb_slot, fb_cfg, now_ist=now_ist, target_date_ist=now_ist.date(),
+                    )
+                    if sched["mode"] == "SKIPPED_MISSED_WINDOW":
+                        log(f"SKIPPED_MISSED_WINDOW {ep_id} (full_batch): {sched['skip_reason']}")
+                        continue
+                else:
+                    sched = resolve_publish_schedule(publish_time_ist=publish_time_ist)
             cmd = [
                 sys.executable, os.path.join(BASE_DIR, "youtube_uploader.py"),
                 "--upload", mp4_path, "--title", yt_title, "--description", yt_desc,
