@@ -254,10 +254,59 @@ def collect_channel_analytics(
     return result
 
 
+def _derive_aes_key(passphrase, salt):
+    import hashlib
+    if not passphrase or len(str(passphrase).strip()) < 8:
+        raise ValueError("TFE_ANALYTICS_ENC_KEY must be set (>= 8 chars) for analytics encryption")
+    return hashlib.pbkdf2_hmac("sha256", str(passphrase).encode("utf-8"), salt, 200_000, dklen=32)
+
+
+def encrypt_analytics_file(plain_path, enc_path, passphrase):
+    """Encrypt confidential analytics JSON using authenticated AES-256-GCM."""
+    import base64
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    with open(plain_path, "rb") as f:
+        pt = f.read()
+    salt = os.urandom(16)
+    nonce = os.urandom(12)
+    key = _derive_aes_key(passphrase, salt)
+    ct = AESGCM(key).encrypt(nonce, pt, b"tfe-analytics-v1")
+    payload = "v1:" + ":".join(base64.b64encode(x).decode("ascii") for x in (salt, nonce, ct))
+    os.makedirs(os.path.dirname(os.path.abspath(enc_path)), exist_ok=True)
+    with open(enc_path, "w", encoding="ascii") as f:
+        f.write(payload)
+
+
+def decrypt_analytics_file(enc_path, plain_path, passphrase):
+    """Decrypt and authenticate analytics JSON (fails closed on wrong key or tampering)."""
+    import base64
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    with open(enc_path, "r", encoding="ascii") as f:
+        raw = f.read().strip()
+    parts = raw.split(":")
+    if len(parts) != 4 or parts[0] != "v1":
+        raise ValueError("Unsupported encrypted analytics format")
+    salt, nonce, ct = (base64.b64decode(p) for p in parts[1:])
+    key = _derive_aes_key(passphrase, salt)
+    pt = AESGCM(key).decrypt(nonce, ct, b"tfe-analytics-v1")
+    os.makedirs(os.path.dirname(os.path.abspath(plain_path)), exist_ok=True)
+    with open(plain_path, "wb") as f:
+        f.write(pt)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Collect YouTube Data & Analytics snapshots")
     parser.add_argument("--dry-run", action="store_true", help="Fetch read-only analytics without mutating performance_history.json")
     parser.add_argument("--max-videos", type=int, default=50)
+    parser.add_argument("--decrypt-in", type=str, default=None, help="Encrypted .enc path to decrypt before collection")
+    parser.add_argument("--encrypt-out", type=str, default=None, help="Encrypted .enc path to write after collection")
     args = parser.parse_args()
+    enc_key = os.environ.get("TFE_ANALYTICS_ENC_KEY", "")
+    if args.decrypt_in and os.path.exists(args.decrypt_in):
+        decrypt_analytics_file(args.decrypt_in, HISTORY_PATH, enc_key)
     res = collect_channel_analytics(dry_run=args.dry_run, max_videos=args.max_videos)
+    if args.encrypt_out and not args.dry_run and os.path.exists(HISTORY_PATH):
+        encrypt_analytics_file(HISTORY_PATH, args.encrypt_out, enc_key)
     print(json.dumps(res, indent=2))

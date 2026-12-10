@@ -335,7 +335,13 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
             log(f"IDEMPOTENT_SKIP {date_compact}_{slot_id}: {res_msg}")
             return
         if not dry_run and os.environ.get("GITHUB_ACTIONS") == "true":
-            sync_and_push_durable_state(BASE_DIR, META_DIR, os.environ.get("GITHUB_REF_NAME", "main"))
+            won_lock = sync_and_push_durable_state(
+                BASE_DIR, META_DIR, os.environ.get("GITHUB_REF_NAME", "main"),
+                exclusive_key=f"{date_compact}_{slot_id}", expected_exec_id=exec_id,
+            )
+            if not won_lock:
+                log(f"LOST_EXCLUSIVE_RESERVATION {date_compact}_{slot_id} ({exec_id}): another runner holds active lock. Aborting.")
+                return
         slot_meta = next((s for s in schedule_cfg["slots"] if s["slot_id"] == slot_id), None)
         if not publish_time_ist or publish_time_ist == "17:00":
             if slot_meta:

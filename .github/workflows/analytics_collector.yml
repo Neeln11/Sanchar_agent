@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Read-only analytics check without updating private cache"
+        description: "Read-only analytics check without updating encrypted cache"
         required: false
         type: boolean
         default: true
@@ -32,16 +32,16 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Restore private analytics cache (never committed to public Git)
+      - name: Restore encrypted analytics cache (AES-256-GCM, never plaintext)
         uses: actions/cache@v4
         with:
-          path: Viral_Clips/Metadata/performance_history.json
-          key: tfe-private-analytics-${{ github.ref_name }}-${{ github.run_id }}
+          path: Viral_Clips/Metadata/performance_history.json.enc
+          key: tfe-enc-analytics-v1-${{ github.ref_name }}-${{ github.run_id }}
           restore-keys: |
-            tfe-private-analytics-${{ github.ref_name }}-
+            tfe-enc-analytics-v1-${{ github.ref_name }}-
 
-      - name: Install minimal Google API dependencies
-        run: pip install --no-cache-dir google-auth google-auth-oauthlib google-api-python-client
+      - name: Install minimal Google API & crypto dependencies
+        run: pip install --no-cache-dir google-auth google-auth-oauthlib google-api-python-client cryptography
 
       - name: Restore YouTube OAuth credentials from Secrets
         env:
@@ -55,10 +55,24 @@ jobs:
             printf '%s' "$YOUTUBE_TOKEN_JSON" > youtube_token.json
           fi
 
-      - name: Run Analytics Collector
+      - name: Run Analytics Collector (Encrypted Cache Persistence)
+        env:
+          TFE_ANALYTICS_ENC_KEY: ${{ secrets.TFE_ANALYTICS_ENC_KEY }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python analytics_collector.py --dry-run --max-videos "${{ inputs.max_videos || '50' }}"
           else
-            python analytics_collector.py --max-videos "${{ inputs.max_videos || '50' }}"
+            if [ -z "$TFE_ANALYTICS_ENC_KEY" ]; then
+              echo "FAIL_CLOSED: TFE_ANALYTICS_ENC_KEY secret missing"
+              exit 1
+            fi
+            python analytics_collector.py --max-videos "${{ inputs.max_videos || '50' }}" \
+              --decrypt-in Viral_Clips/Metadata/performance_history.json.enc \
+              --encrypt-out Viral_Clips/Metadata/performance_history.json.enc
           fi
+
+      - name: Scrub plaintext analytics and OAuth files
+        if: always()
+        run: |
+          rm -f Viral_Clips/Metadata/performance_history.json Viral_Clips/Metadata/analytics_api_cache.json client_secrets.json youtube_token.json
+          ls -la Viral_Clips/Metadata/performance_history.json 2>/dev/null || echo "PLAINTEXT_ANALYTICS_CLEANUP_VERIFIED_ABSENT"
