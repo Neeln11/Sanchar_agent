@@ -26,6 +26,14 @@ from content_brain import (
 from content_brain import build_news_presenter_script
 from llm_client import export_llm_consumption_report, get_llm_usage_stats, run_llm_preflight, set_llm_stage_context
 from quality_gate import evaluate_video_quality
+from schedule_manager import (
+    SLOT_STATE_PATH,
+    VALID_SLOT_IDS,
+    acquire_slot_reservation,
+    load_schedule,
+    resolve_slot_publish_policy,
+    update_slot_reservation,
+)
 
 IST_TZ = ZoneInfo("Asia/Kolkata")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -298,7 +306,7 @@ def persist_durable_state(upload_state, used_set, content_history=None):
         branch = os.environ.get("GITHUB_REF_NAME", "main")
         subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=BASE_DIR, check=False)
         subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=BASE_DIR, check=False)
-        subprocess.run(["git", "add", "-f", UPLOAD_STATE_FILE, HISTORY_FILE, os.path.join(META_DIR, "content_history.json"), os.path.join(META_DIR, "performance_history.json")], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "add", "-f", UPLOAD_STATE_FILE, HISTORY_FILE, SLOT_STATE_PATH, os.path.join(META_DIR, "content_history.json"), os.path.join(META_DIR, "performance_history.json")], cwd=BASE_DIR, check=False)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE_DIR)
         if diff.returncode != 0:
             subprocess.run(["git", "commit", "-m", "chore: durable per-slot upload state"], cwd=BASE_DIR, check=False)
@@ -309,14 +317,39 @@ def persist_durable_state(upload_state, used_set, content_history=None):
             subprocess.run(["git", "push", "origin", branch], cwd=BASE_DIR, check=False)
 
 
-def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00", strict_eval=False, resume_slots=False, slot_filter=None):
+def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_time_ist="17:00", strict_eval=False, resume_slots=False, slot_filter=None, execution_mode="full_batch", slot_id=None, schedule_version=None, target_date=None):
     now_ist = datetime.datetime.now(IST_TZ)
+    if target_date:
+        td = datetime.date.fromisoformat(str(target_date))
+        now_ist = now_ist.replace(year=td.year, month=td.month, day=td.day)
     date_str = now_ist.strftime("%b %d, %Y").upper()
     date_compact = now_ist.strftime("%Y%m%d")
     require_mandatory = (not dry_run) or bool(strict_eval)
     dev_resume = bool(dry_run and resume_slots)
-    set_llm_stage_context("global", "preflight")
-    log(f"Starting V2.3 Pipeline (dry_run={dry_run}, strict_eval={strict_eval}, plan_only={plan_only}, resume_slots={dev_resume}, publish_time_ist={publish_time_ist}) for {date_str}")
+    if execution_mode not in ("full_batch", "single_slot"):
+        raise ValueError(f"Invalid execution_mode: {execution_mode}")
+
+    schedule_cfg = None
+    exec_id = None
+    if execution_mode == "single_slot" or schedule_version:
+        schedule_cfg = load_schedule(expected_version=schedule_version)
+    if execution_mode == "single_slot":
+        if slot_id not in VALID_SLOT_IDS:
+            raise ValueError(f"Invalid slot_id for single_slot mode: {slot_id!r}. Valid: {VALID_SLOT_IDS}")
+        if schedule_cfg.get("paused"):
+            log(f"SCHEDULE_PAUSED: Emergency pause active in {schedule_cfg.get('schedule_version')}; skipping {slot_id}.")
+            return
+        ok_res, res_msg, exec_id = acquire_slot_reservation(date_compact, slot_id, dry_run=dry_run)
+        if not ok_res:
+            log(f"IDEMPOTENT_SKIP {date_compact}_{slot_id}: {res_msg}")
+            return
+        slot_meta = next((s for s in schedule_cfg["slots"] if s["slot_id"] == slot_id), None)
+        if not publish_time_ist or publish_time_ist == "17:00":
+            if slot_meta:
+                publish_time_ist = slot_meta["publish_time_ist"]
+
+    set_llm_stage_context(slot_id or "global", "preflight")
+    log(f"Starting V2.3.4.1 Pipeline (mode={execution_mode}, slot_id={slot_id}, exec_id={exec_id}, dry_run={dry_run}, strict_eval={strict_eval}, plan_only={plan_only}, resume_slots={dev_resume}, publish_time_ist={publish_time_ist}) for {date_str}")
 
     if not plan_only and require_mandatory:
         preflight = run_llm_preflight(output_path=LLM_PREFLIGHT_FILE)
@@ -330,23 +363,35 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
     content_history = load_content_history()
     day_num = now_ist.timetuple().tm_yday
 
+    want_intl = (execution_mode == "full_batch") or (slot_id == "INTL_TOP5")
+    want_nat = (execution_mode == "full_batch") or (slot_id == "INDIA_TOP5_1")
+    want_biz = (execution_mode == "full_batch") or (slot_id == "INDIA_TOP5_2")
+    want_ai = (execution_mode == "full_batch") or (slot_id == "FREE_AI_TOOL")
+
+    # Cross-slot same-day headline deduplication from durable content_history
+    same_day_selected = [
+        {"title": st.get("normalized_headline", ""), "link": st.get("canonical_url", "")}
+        for st in (content_history.get("stories") or [])
+        if str(st.get("pub_date", "")).startswith(now_ist.strftime("%Y-%m-%d")) and st.get("normalized_headline")
+    ]
+
     intl_stats, nat_stats, biz_stats = {}, {}, {}
-    intl_stories = select_focused_stories(INTL_NEWS_FEEDS, "WORLD NEWS", used_set, [], count=1, history_data=content_history, planning_stats=intl_stats)
-    nat_stories = select_focused_stories(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set, intl_stories, count=1, history_data=content_history, planning_stats=nat_stats)
-    biz_stories = select_focused_stories(INDIA_BIZ_TECH_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=1, history_data=content_history, planning_stats=biz_stats)
-    if not biz_stories:
+    intl_stories = select_focused_stories(INTL_NEWS_FEEDS, "WORLD NEWS", used_set, same_day_selected, count=1, history_data=content_history, planning_stats=intl_stats) if want_intl else []
+    nat_stories = select_focused_stories(INDIA_NATIONAL_FEEDS, "INDIA NEWS", used_set, same_day_selected + intl_stories, count=1, history_data=content_history, planning_stats=nat_stats) if want_nat else []
+    biz_stories = select_focused_stories(INDIA_BIZ_TECH_FEEDS, "BIZ & TECH", used_set, same_day_selected + intl_stories + nat_stories, count=1, history_data=content_history, planning_stats=biz_stats) if want_biz else []
+    if want_biz and not biz_stories:
         alt_stats = {}
-        biz_stories = select_focused_stories(INDIA_BIZ_ALT_FEEDS, "BIZ & TECH", used_set, intl_stories + nat_stories, count=1, history_data=content_history, planning_stats=alt_stats)
+        biz_stories = select_focused_stories(INDIA_BIZ_ALT_FEEDS, "BIZ & TECH", used_set, same_day_selected + intl_stories + nat_stories, count=1, history_data=content_history, planning_stats=alt_stats)
         if alt_stats:
             biz_stats["alternative_search"] = alt_stats
             biz_stats["verified_count"] = alt_stats.get("verified_count", 0)
             biz_stats["selected_stories"] = alt_stats.get("selected_stories", [])
 
-    ai_tool = select_verified_ai_tool(used_set, day_num, history_data=content_history, cooldown_days=30)
+    ai_tool = select_verified_ai_tool(used_set, day_num, history_data=content_history, cooldown_days=30) if want_ai else None
 
     planning_report = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "expected_categories": ["INTL_TOP5", "INDIA_TOP5_1", "INDIA_TOP5_2", "FREE_AI_TOOL"],
+        "expected_categories": [slot_id] if execution_mode == "single_slot" else ["INTL_TOP5", "INDIA_TOP5_1", "INDIA_TOP5_2", "FREE_AI_TOOL"],
         "categories": {
             "INTL_TOP5": {**intl_stats, "expected_category": "INTL_TOP5", "status": "PLANNED" if intl_stories else "FAILED_NO_VERIFIED_STORIES"},
             "INDIA_TOP5_1": {**nat_stats, "expected_category": "INDIA_TOP5_1", "status": "PLANNED" if nat_stories else "FAILED_NO_VERIFIED_STORIES"},
@@ -361,7 +406,7 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                 "status": "PLANNED" if ai_tool else "FAILED_NO_VERIFIED_TOOL",
             },
         },
-        "all_four_planned": bool(intl_stories and nat_stories and biz_stories and ai_tool),
+        "all_four_planned": bool(intl_stories or nat_stories or biz_stories or ai_tool) if execution_mode == "single_slot" else bool(intl_stories and nat_stories and biz_stories and ai_tool),
     }
     save_json_file(CATEGORY_PLANNING_FILE, planning_report)
     if not planning_report["all_four_planned"]:
@@ -389,7 +434,7 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
 
     yt_ready = os.path.exists(os.path.join(BASE_DIR, "client_secrets.json")) and os.path.exists(os.path.join(BASE_DIR, "youtube_token.json"))
     quality_reports = []
-    any_failure = len(jobs) < 4
+    any_failure = (len(jobs) < 1) if execution_mode == "single_slot" else (len(jobs) < 4)
     slot_ckpts = load_json_file(SLOT_CHECKPOINT_FILE, {}) if dry_run else {}
     filter_tokens = [s.strip().upper() for s in str(slot_filter or "").split(",") if s.strip()]
 
@@ -467,6 +512,13 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
             continue
 
         if dry_run:
+            if execution_mode == "single_slot":
+                sched_preview = resolve_slot_publish_policy(
+                    slot_id, schedule_cfg,
+                    publish_time_ist_override=publish_time_ist,
+                    now_ist=now_ist, target_date_ist=now_ist.date(),
+                )
+                log(f"DRY_RUN_SCHEDULED_METADATA {ep_id}: mode={sched_preview['mode']} publish_at_utc={sched_preview['publish_at_utc']} target_ist={sched_preview['target_ist']}")
             log(f"DRY_RUN verified {ep_id}: {mp4_path} (score {report['score']}/100)")
             continue
 
@@ -479,13 +531,26 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                 log(f"RECONCILED {ep_id} already on YouTube ({vid_id}). Skipping duplicate upload.")
                 upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str, "reconciled": True}
                 persist_durable_state(upload_state, used_set, content_history)
+                if execution_mode == "single_slot":
+                    update_slot_reservation(date_compact, slot_id, exec_id, "UPLOADED", detail=vid_id, dry_run=dry_run)
                 continue
             if rec.returncode != 0 or "RECONCILE_ERROR:" in rec.stdout or "RECONCILE_ERROR:" in rec.stderr or "RECONCILED_NONE" not in rec.stdout:
                 log(f"FAIL_CLOSED {ep_id}: Pre-upload reconciliation failed or ambiguous (rc={rec.returncode}): {rec.stdout.strip()} {rec.stderr.strip()}")
                 any_failure = True
                 continue
 
-            sched = resolve_publish_schedule(publish_time_ist=publish_time_ist)
+            if execution_mode == "single_slot":
+                sched = resolve_slot_publish_policy(
+                    slot_id, schedule_cfg,
+                    publish_time_ist_override=publish_time_ist,
+                    now_ist=now_ist, target_date_ist=now_ist.date(),
+                )
+                if sched["mode"] == "SKIPPED_MISSED_WINDOW":
+                    log(f"SKIPPED_MISSED_WINDOW {ep_id}: {sched['skip_reason']}")
+                    update_slot_reservation(date_compact, slot_id, exec_id, "SKIPPED_MISSED_WINDOW", detail=sched["skip_reason"], dry_run=dry_run)
+                    continue
+            else:
+                sched = resolve_publish_schedule(publish_time_ist=publish_time_ist)
             cmd = [
                 sys.executable, os.path.join(BASE_DIR, "youtube_uploader.py"),
                 "--upload", mp4_path, "--title", yt_title, "--description", yt_desc,
@@ -526,6 +591,8 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                             "upload_status": "UPLOADED",
                         })
                 persist_durable_state(upload_state, used_set, content_history)
+                if execution_mode == "single_slot":
+                    update_slot_reservation(date_compact, slot_id, exec_id, "UPLOADED", detail=vid_id, dry_run=dry_run)
                 hook_type = "question_curiosity" if "?" in spec["phrases"][0]["en"] else "fact_lead"
                 record_published_metadata(
                     vid_id, cat, spec["template"], spec["anim_mode"], report["technical"]["duration"],
@@ -540,6 +607,8 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                     log(f"POST_UPLOAD_RECONCILED {ep_id}: Upload landed on YouTube ({vid_id}) despite non-zero exit.")
                     upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str, "reconciled": True}
                     persist_durable_state(upload_state, used_set, content_history)
+                if execution_mode == "single_slot":
+                    update_slot_reservation(date_compact, slot_id, exec_id, "UPLOADED", detail=vid_id, dry_run=dry_run)
                 else:
                     any_failure = True
 
@@ -553,10 +622,12 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
     llm_usage = get_llm_usage_stats()
     export_llm_consumption_report(os.path.join(BASE_DIR, "reports", "v2.3.4_final_acceptance", "LLM_REQUEST_CONSUMPTION.json"))
     log(f"LLM Usage Summary: total_requests={llm_usage['total_requests']} cache_hits={llm_usage.get('cache_hits', 0)} est_tokens={llm_usage.get('est_prompt_tokens', 0) + llm_usage.get('est_completion_tokens', 0)} providers={llm_usage['providers']}")
+    if execution_mode == "single_slot" and any_failure and not dry_run:
+        update_slot_reservation(date_compact, slot_id, exec_id, "FAILED", detail="Quality gate or upload failed", dry_run=dry_run)
     if any_failure:
         log("Pipeline completed with one or more blocked/failed items.")
         sys.exit(1)
-    log("V2.3 Pipeline finished cleanly!")
+    log("V2.3.4.1 Pipeline finished cleanly!")
 
 
 if __name__ == "__main__":
@@ -566,7 +637,16 @@ if __name__ == "__main__":
     parser.add_argument("--plan-only", action="store_true", help="Preview selected stories without rendering")
     parser.add_argument("--resume-slots", action="store_true", help="Dev-mode only: reuse matching PASSED slot checkpoints")
     parser.add_argument("--slot-filter", type=str, default=None, help="Dev-mode only: comma-separated slot indices or IDs to run")
+    parser.add_argument("--execution-mode", type=str, default="full_batch", choices=["full_batch", "single_slot"], help="Run single_slot or full_batch")
+    parser.add_argument("--slot-id", type=str, default=None, help="Target slot_id when --execution-mode=single_slot")
+    parser.add_argument("--schedule-version", type=str, default=None, help="Expected publication_schedule.json version")
+    parser.add_argument("--target-date", type=str, default=None, help="Target date in Asia/Kolkata (YYYY-MM-DD)")
     parser.add_argument("--publish-offset-hours", type=float, default=0.0, help="Deprecated relative offset (use --publish-time-ist)")
     parser.add_argument("--publish-time-ist", type=str, default="17:00", help="Absolute daily target publish time in Asia/Kolkata (HH:MM)")
     args = parser.parse_args()
-    run_cycle(dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours, publish_time_ist=args.publish_time_ist, strict_eval=args.strict_eval, resume_slots=args.resume_slots, slot_filter=args.slot_filter)
+    run_cycle(
+        dry_run=args.dry_run, plan_only=args.plan_only, publish_offset_hours=args.publish_offset_hours,
+        publish_time_ist=args.publish_time_ist, strict_eval=args.strict_eval, resume_slots=args.resume_slots,
+        slot_filter=args.slot_filter, execution_mode=args.execution_mode, slot_id=args.slot_id,
+        schedule_version=args.schedule_version, target_date=args.target_date,
+    )

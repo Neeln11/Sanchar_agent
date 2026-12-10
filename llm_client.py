@@ -446,7 +446,7 @@ def call_llm_structured(prompt_text, validator_fn=None, timeout_sec=10.0, max_bu
             continue
 
         prov_cap = float(budgets.get(provider, 15.0))
-        prov_deadline = global_deadline if not next_provider else min(global_deadline, now_t + prov_cap)
+        prov_deadline = global_deadline if (provider_budgets is None and not next_provider) else min(global_deadline, now_t + prov_cap)
         api_key = keys.get(provider, "")
 
         if not api_key:

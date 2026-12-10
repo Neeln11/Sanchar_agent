@@ -14,13 +14,36 @@ on:
         type: boolean
         default: true
       publish_time_ist:
-        description: "Absolute daily target publish time in Asia/Kolkata (HH:MM)"
+        description: "Absolute target publish time in Asia/Kolkata (HH:MM)"
         required: false
         type: string
         default: "17:00"
+      execution_mode:
+        description: "Execution mode: single_slot or full_batch"
+        required: false
+        type: choice
+        options:
+          - full_batch
+          - single_slot
+        default: full_batch
+      slot_id:
+        description: "Slot ID when execution_mode=single_slot (INTL_TOP5, INDIA_TOP5_1, INDIA_TOP5_2, FREE_AI_TOOL)"
+        required: false
+        type: string
+        default: ""
+      schedule_version:
+        description: "Expected publication_schedule.json version (optional)"
+        required: false
+        type: string
+        default: ""
+      target_date:
+        description: "Target Asia/Kolkata date YYYY-MM-DD (optional)"
+        required: false
+        type: string
+        default: ""
 
 concurrency:
-  group: fact-engine-daily-pipeline
+  group: fact-engine-${{ inputs.execution_mode || 'full_batch' }}-${{ inputs.slot_id || 'all' }}-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -118,14 +141,18 @@ jobs:
           TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
           TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
         run: |
+          EXTRA_ARGS="--execution-mode ${{ inputs.execution_mode || 'full_batch' }} --publish-time-ist ${{ inputs.publish_time_ist || '17:00' }}"
+          if [ -n "${{ inputs.slot_id }}" ]; then EXTRA_ARGS="$EXTRA_ARGS --slot-id ${{ inputs.slot_id }}"; fi
+          if [ -n "${{ inputs.schedule_version }}" ]; then EXTRA_ARGS="$EXTRA_ARGS --schedule-version ${{ inputs.schedule_version }}"; fi
+          if [ -n "${{ inputs.target_date }}" ]; then EXTRA_ARGS="$EXTRA_ARGS --target-date ${{ inputs.target_date }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             if [ "${{ inputs.strict_eval }}" = "true" ]; then
-              /usr/bin/time -v python daily_orchestrator.py --dry-run --strict-eval
+              /usr/bin/time -v python daily_orchestrator.py --dry-run --strict-eval $EXTRA_ARGS
             else
-              /usr/bin/time -v python daily_orchestrator.py --dry-run
+              /usr/bin/time -v python daily_orchestrator.py --dry-run $EXTRA_ARGS
             fi
           else
-            /usr/bin/time -v python daily_orchestrator.py --publish-time-ist "${{ inputs.publish_time_ist || '17:00' }}"
+            /usr/bin/time -v python daily_orchestrator.py $EXTRA_ARGS
           fi
 
       - name: Clean up temporary reference voice from /tmp and report cache/RAM
