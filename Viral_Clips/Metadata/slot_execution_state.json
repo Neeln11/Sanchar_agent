@@ -1,0 +1,12 @@
+{
+  "executions": {
+    "20261210_INTL_TOP5": {
+      "execution_id": "20261210_INTL_TOP5_3ef2796f",
+      "date_compact": "20261210",
+      "slot_id": "INTL_TOP5",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-10T03:03:51.823169+00:00",
+      "updated_at_utc": "2026-12-10T03:03:51.823169+00:00"
+    }
+  }
+}
