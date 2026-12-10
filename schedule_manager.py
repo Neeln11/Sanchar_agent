@@ -411,7 +411,20 @@ def merge_durable_state_snapshots(local_bundle, remote_bundle):
             continue
         lp = _SLOT_STATUS_PRIORITY.get(lrec.get("status"), 0)
         rp = _SLOT_STATUS_PRIORITY.get(rrec.get("status"), 0)
-        if lp > rp or (lp == rp and str(lrec.get("updated_at_utc", "")) >= str(rrec.get("updated_at_utc", ""))):
+        if lrec.get("status") == "RUNNING" and rrec.get("status") == "RUNNING" and lrec.get("execution_id") != rrec.get("execution_id"):
+            # Exclusive lock: active non-stale remote RUNNING reservation wins over newcomer
+            is_remote_stale = False
+            if rrec.get("started_at_utc"):
+                try:
+                    rdt = datetime.datetime.fromisoformat(rrec["started_at_utc"])
+                    ldt = datetime.datetime.fromisoformat(lrec.get("started_at_utc") or rrec["started_at_utc"])
+                    if (ldt - rdt).total_seconds() > STALE_EXECUTION_MINUTES * 60:
+                        is_remote_stale = True
+                except Exception:
+                    is_remote_stale = True
+            if is_remote_stale:
+                merged_execs[k] = copy.deepcopy(lrec)
+        elif lp > rp or (lp == rp and str(lrec.get("updated_at_utc", "")) >= str(rrec.get("updated_at_utc", ""))):
             merged_execs[k] = copy.deepcopy(lrec)
 
     # 4. content_history: union ai_tools (latest ts) + deduplicated stories
@@ -463,8 +476,8 @@ def merge_durable_state_snapshots(local_bundle, remote_bundle):
     }
 
 
-def sync_and_push_durable_state(base_dir, meta_dir, branch, max_attempts=3):
-    """Fetch remote origin/<branch>, semantically merge all 5 durable state files, commit, and push."""
+def sync_and_push_durable_state(base_dir, meta_dir, branch, max_attempts=3, exclusive_key=None, expected_exec_id=None):
+    """Fetch remote origin/<branch>, semantically merge durable state files, verify exclusive lock if requested, commit, and push."""
     import subprocess
 
     paths = {
@@ -495,6 +508,10 @@ def sync_and_push_durable_state(base_dir, meta_dir, branch, max_attempts=3):
                 except Exception:
                     pass
         merged = merge_durable_state_snapshots(local_bundle, remote_bundle)
+        if exclusive_key and expected_exec_id:
+            winner = ((merged.get("slot_execution_state") or {}).get("executions") or {}).get(exclusive_key, {})
+            if winner.get("execution_id") != expected_exec_id:
+                return False
         for k, p in paths.items():
             atomic_write_json(p, merged[k])
         subprocess.run(["git", "add", "-f", *paths.values()], cwd=base_dir, check=False)

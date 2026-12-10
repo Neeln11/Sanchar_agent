@@ -1,0 +1,38 @@
+{
+  "executions": {
+    "20261210_INTL_TOP5": {
+      "execution_id": "20261210_INTL_TOP5_3ef2796f",
+      "date_compact": "20261210",
+      "slot_id": "INTL_TOP5",
+      "status": "UPLOADED",
+      "started_at_utc": "2026-12-10T03:03:51.823169+00:00",
+      "updated_at_utc": "2026-12-10T03:17:03.282110+00:00",
+      "detail": "XPLvtl-45u8"
+    },
+    "20261210_INDIA_TOP5_1": {
+      "execution_id": "20261210_INDIA_TOP5_1_83cb1b06",
+      "date_compact": "20261210",
+      "slot_id": "INDIA_TOP5_1",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-10T07:03:42.164513+00:00",
+      "updated_at_utc": "2026-12-10T07:03:42.164513+00:00"
+    },
+    "20261210_INDIA_TOP5_2": {
+      "execution_id": "20261210_INDIA_TOP5_2_4d6fe03b",
+      "date_compact": "20261210",
+      "slot_id": "INDIA_TOP5_2",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-10T12:03:49.221988+00:00",
+      "updated_at_utc": "2026-12-10T12:03:49.221988+00:00"
+    },
+    "20261210_FREE_AI_TOOL": {
+      "execution_id": "20261210_FREE_AI_TOOL_ede331c3",
+      "date_compact": "20261210",
+      "slot_id": "FREE_AI_TOOL",
+      "status": "UPLOADED",
+      "started_at_utc": "2026-12-10T15:18:12.741640+00:00",
+      "updated_at_utc": "2026-12-10T15:23:05.070538+00:00",
+      "detail": "9ZGuInMyHOs"
+    }
+  }
+}

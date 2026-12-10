@@ -78,6 +78,33 @@ def _retry_api_call(fn, max_attempts=3, base_delay=1.5):
     raise last_exc
 
 
+def get_pending_observation_video_ids(history_path=HISTORY_PATH, now_utc=None):
+    """Return video IDs from history that still have pending observation windows (< 10 days old or missing 7d snapshot)."""
+    cur_utc = now_utc or datetime.datetime.now(UTC_TZ)
+    hist = load_json_safe(history_path, {"videos": []})
+    pending = []
+    for v in hist.get("videos", []):
+        if not isinstance(v, dict) or not v.get("video_id"):
+            continue
+        if v.get("availability_status") == "DELETED_OR_INACCESSIBLE":
+            continue
+        snaps = v.get("snapshots") or {}
+        if "7d" in snaps:
+            continue
+        pub_str = v.get("published_utc")
+        if pub_str:
+            try:
+                pdt = datetime.datetime.fromisoformat(str(pub_str).replace("Z", "+00:00"))
+                if (cur_utc - pdt).total_seconds() <= 10 * 86400:
+                    pending.append(v["video_id"])
+                    continue
+            except Exception:
+                pass
+        if v.get("analytics_status") in ("PENDING", "DELAYED_OR_PENDING"):
+            pending.append(v["video_id"])
+    return pending
+
+
 def collect_channel_analytics(
     video_ids=None,
     dry_run=False,
@@ -117,15 +144,27 @@ def collect_channel_analytics(
         yt = build("youtube", "v3", credentials=creds)
         ya = build("youtubeAnalytics", "v2", credentials=creds)
 
-        # 1. Discover uploads if video_ids not explicitly provided
+        # 1. Discover uploads if video_ids not explicitly provided, plus any pending-window videos
         target_ids = list(video_ids) if video_ids else []
         if not target_ids:
             ch = _retry_api_call(lambda: yt.channels().list(part="contentDetails", mine=True).execute())
             items = ch.get("items") or []
             if items:
                 uploads_pl = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-                pl_res = _retry_api_call(lambda: yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=min(50, max_videos)).execute())
-                target_ids = [it["contentDetails"]["videoId"] for it in pl_res.get("items", [])]
+                next_pt = None
+                while len(target_ids) < max_videos:
+                    page_sz = min(50, max_videos - len(target_ids))
+                    pl_res = _retry_api_call(lambda pt=next_pt, sz=page_sz: yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=sz, pageToken=pt).execute())
+                    for it in pl_res.get("items", []):
+                        vid = it["contentDetails"]["videoId"]
+                        if vid not in target_ids:
+                            target_ids.append(vid)
+                    next_pt = pl_res.get("nextPageToken")
+                    if not next_pt:
+                        break
+            for pvid in get_pending_observation_video_ids(history_path=history_path, now_utc=cur_utc):
+                if pvid not in target_ids:
+                    target_ids.append(pvid)
 
         # 2. Fetch Data API metadata + public cumulative counters
         meta_by_vid = {}
@@ -254,10 +293,59 @@ def collect_channel_analytics(
     return result
 
 
+def _derive_aes_key(passphrase, salt):
+    import hashlib
+    if not passphrase or len(str(passphrase).strip()) < 8:
+        raise ValueError("TFE_ANALYTICS_ENC_KEY must be set (>= 8 chars) for analytics encryption")
+    return hashlib.pbkdf2_hmac("sha256", str(passphrase).encode("utf-8"), salt, 200_000, dklen=32)
+
+
+def encrypt_analytics_file(plain_path, enc_path, passphrase):
+    """Encrypt confidential analytics JSON using authenticated AES-256-GCM."""
+    import base64
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    with open(plain_path, "rb") as f:
+        pt = f.read()
+    salt = os.urandom(16)
+    nonce = os.urandom(12)
+    key = _derive_aes_key(passphrase, salt)
+    ct = AESGCM(key).encrypt(nonce, pt, b"tfe-analytics-v1")
+    payload = "v1:" + ":".join(base64.b64encode(x).decode("ascii") for x in (salt, nonce, ct))
+    os.makedirs(os.path.dirname(os.path.abspath(enc_path)), exist_ok=True)
+    with open(enc_path, "w", encoding="ascii") as f:
+        f.write(payload)
+
+
+def decrypt_analytics_file(enc_path, plain_path, passphrase):
+    """Decrypt and authenticate analytics JSON (fails closed on wrong key or tampering)."""
+    import base64
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    with open(enc_path, "r", encoding="ascii") as f:
+        raw = f.read().strip()
+    parts = raw.split(":")
+    if len(parts) != 4 or parts[0] != "v1":
+        raise ValueError("Unsupported encrypted analytics format")
+    salt, nonce, ct = (base64.b64decode(p) for p in parts[1:])
+    key = _derive_aes_key(passphrase, salt)
+    pt = AESGCM(key).decrypt(nonce, ct, b"tfe-analytics-v1")
+    os.makedirs(os.path.dirname(os.path.abspath(plain_path)), exist_ok=True)
+    with open(plain_path, "wb") as f:
+        f.write(pt)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Collect YouTube Data & Analytics snapshots")
     parser.add_argument("--dry-run", action="store_true", help="Fetch read-only analytics without mutating performance_history.json")
     parser.add_argument("--max-videos", type=int, default=50)
+    parser.add_argument("--decrypt-in", type=str, default=None, help="Encrypted .enc path to decrypt before collection")
+    parser.add_argument("--encrypt-out", type=str, default=None, help="Encrypted .enc path to write after collection")
     args = parser.parse_args()
+    enc_key = os.environ.get("TFE_ANALYTICS_ENC_KEY", "")
+    if args.decrypt_in and os.path.exists(args.decrypt_in):
+        decrypt_analytics_file(args.decrypt_in, HISTORY_PATH, enc_key)
     res = collect_channel_analytics(dry_run=args.dry_run, max_videos=args.max_videos)
+    if args.encrypt_out and not args.dry_run and os.path.exists(HISTORY_PATH):
+        encrypt_analytics_file(HISTORY_PATH, args.encrypt_out, enc_key)
     print(json.dumps(res, indent=2))

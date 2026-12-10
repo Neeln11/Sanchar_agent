@@ -299,6 +299,72 @@ class TestV2341AnalyticsAndPeakTimeEngine(unittest.TestCase):
             self.assertEqual(restored["schedule_version"], "v2.3.4.1-exp-1")
             self.assertEqual(restored["slots"][3]["publish_time_ist"], "21:00")
 
+    def test_14_analytics_authenticated_encryption_and_tamper_rejection(self):
+        with tempfile.TemporaryDirectory() as td:
+            plain_p = os.path.join(td, "perf.json")
+            enc_p = os.path.join(td, "perf.json.enc")
+            dec_p = os.path.join(td, "perf_dec.json")
+            secret_payload = {"videos": [{"video_id": "v1", "engaged_views": 42, "watch_time_minutes": 19}]}
+            sm.atomic_write_json(plain_p, secret_payload)
+            ac.encrypt_analytics_file(plain_p, enc_p, "strong_test_analytics_key_2026")
+            with open(enc_p, "r", encoding="ascii") as f:
+                enc_txt = f.read()
+            self.assertTrue(enc_txt.startswith("v1:"))
+            self.assertNotIn("engaged_views", enc_txt)
+            self.assertNotIn("watch_time_minutes", enc_txt)
+
+            # Valid key decrypts cleanly
+            ac.decrypt_analytics_file(enc_p, dec_p, "strong_test_analytics_key_2026")
+            with open(dec_p, "r", encoding="utf-8") as f:
+                self.assertEqual(json.load(f), secret_payload)
+
+            # Wrong key fails closed
+            with self.assertRaises(Exception):
+                ac.decrypt_analytics_file(enc_p, dec_p, "wrong_key_12345")
+
+    def test_15_exclusive_running_reservation_prevents_competing_runner(self):
+        remote_bundle = {
+            "slot_execution_state": {
+                "executions": {
+                    "20261210_INTL_TOP5": {
+                        "execution_id": "runner_A",
+                        "status": "RUNNING",
+                        "started_at_utc": "2026-12-10T02:30:00+00:00",
+                        "updated_at_utc": "2026-12-10T02:30:00+00:00",
+                    }
+                }
+            }
+        }
+        local_bundle = {
+            "slot_execution_state": {
+                "executions": {
+                    "20261210_INTL_TOP5": {
+                        "execution_id": "runner_B",
+                        "status": "RUNNING",
+                        "started_at_utc": "2026-12-10T02:31:00+00:00",
+                        "updated_at_utc": "2026-12-10T02:31:00+00:00",
+                    }
+                }
+            }
+        }
+        merged = sm.merge_durable_state_snapshots(local_bundle, remote_bundle)
+        winner = merged["slot_execution_state"]["executions"]["20261210_INTL_TOP5"]
+        self.assertEqual(winner["execution_id"], "runner_A")
+
+    def test_16_pending_observation_windows_never_excluded_by_max_videos(self):
+        with tempfile.TemporaryDirectory() as td:
+            hp = os.path.join(td, "perf.json")
+            now_utc = datetime.datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
+            sm.atomic_write_json(hp, {
+                "videos": [
+                    {"video_id": "v_pending_5d", "published_utc": "2026-12-05T12:00:00Z", "snapshots": {"24h": {"views": 20}}},
+                    {"video_id": "v_done_7d", "published_utc": "2026-12-01T12:00:00Z", "snapshots": {"7d": {"views": 90}}},
+                    {"video_id": "v_old_30d", "published_utc": "2026-11-01T12:00:00Z", "snapshots": {"24h": {"views": 10}}},
+                ]
+            })
+            pending = ac.get_pending_observation_video_ids(history_path=hp, now_utc=now_utc)
+            self.assertEqual(pending, ["v_pending_5d"])
+
 
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromModule(__import__(__name__))

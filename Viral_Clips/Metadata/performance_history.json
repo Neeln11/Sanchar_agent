@@ -1,0 +1,21 @@
+{
+  "videos": [
+    {
+      "video_id": "XPLvtl-45u8",
+      "category": "INTERNATIONAL",
+      "template": "SIG_INTL_NAVY",
+      "anim_mode": "SLIDE_LEFT",
+      "duration_sec": 23.6,
+      "story_count": 1,
+      "editorial_version": "v2.3",
+      "hook_type": "fact_lead",
+      "hook": "\u0938\u0941\u0928\u093f\u090f! \u090f\u0915 \u0905\u092e\u0947\u0930\u093f\u0915\u0940 \u0930\u093e\u091c\u0928\u0947\u0924\u093e \u0928\u0947 \u091c\u093c\u0947\u0932\u0947\u0902\u0938\u094d\u0915\u0940 \u0915\u094b '\u0905\u092d\u093e\u0930\u0940 \u0928\u0939\u0940\u0902' \u0915\u0939\u093e,",
+      "cta": "\u0930\u093e\u091c\u0928\u0940\u0924\u093f\u0915 \u092c\u0939\u0938 \u092e\u0947\u0902 \u0915\u0920\u094b\u0930 \u0936\u092c\u094d\u0926\u094b\u0902 \u0915\u093e \u092a\u094d\u0930\u092f\u094b\u0917 \u0905\u0915\u094d\u0938\u0930 \u0924\u0928\u093e\u0935 \u092c\u0922\u093c\u093e \u0926\u0947\u0924\u093e ",
+      "published_utc": "2026-12-10T03:17:03.282472+00:00",
+      "snapshots": {},
+      "metrics": null,
+      "analytics_status": "PENDING"
+    }
+  ],
+  "last_updated": "2026-12-10T03:17:03.282488+00:00"
+}

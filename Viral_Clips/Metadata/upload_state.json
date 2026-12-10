@@ -34,5 +34,158 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-05T11:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261206_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "jiuDRXdqMms",
+    "url": "https://youtube.com/shorts/jiuDRXdqMms",
+    "date": "DEC 06, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-06T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261206_02_INDIA_TOP5_1": {
+    "status": "UPLOADED",
+    "video_id": "M1PdHt7w7Fo",
+    "url": "https://youtube.com/shorts/M1PdHt7w7Fo",
+    "date": "DEC 06, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-06T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261206_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "gIHVihxvifg",
+    "url": "https://youtube.com/shorts/gIHVihxvifg",
+    "date": "DEC 06, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-06T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261206_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "jM2pHGjLRf0",
+    "url": "https://youtube.com/shorts/jM2pHGjLRf0",
+    "date": "DEC 06, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-06T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261207_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "XFrs4DqB1D0",
+    "url": "https://youtube.com/shorts/XFrs4DqB1D0",
+    "date": "DEC 07, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-07T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261207_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "Ac1GcG7AHB0",
+    "url": "https://youtube.com/shorts/Ac1GcG7AHB0",
+    "date": "DEC 07, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-07T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261207_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "K8FzSHMmwnI",
+    "url": "https://youtube.com/shorts/K8FzSHMmwnI",
+    "date": "DEC 07, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-07T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261208_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "OXZqfPxRVDU",
+    "url": "https://youtube.com/shorts/OXZqfPxRVDU",
+    "date": "DEC 08, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-08T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261208_02_INDIA_TOP5_1": {
+    "status": "UPLOADED",
+    "video_id": "E7DqQSF1BFc",
+    "url": "https://youtube.com/shorts/E7DqQSF1BFc",
+    "date": "DEC 08, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-08T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261208_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "ryp_c4sz68A",
+    "url": "https://youtube.com/shorts/ryp_c4sz68A",
+    "date": "DEC 08, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-08T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261208_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "ibX-hkodG88",
+    "url": "https://youtube.com/shorts/ibX-hkodG88",
+    "date": "DEC 08, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-08T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261209_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "zVnUtfCC1KA",
+    "url": "https://youtube.com/shorts/zVnUtfCC1KA",
+    "date": "DEC 09, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-09T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261209_02_INDIA_TOP5_1": {
+    "status": "UPLOADED",
+    "video_id": "UO9pHKV7-28",
+    "url": "https://youtube.com/shorts/UO9pHKV7-28",
+    "date": "DEC 09, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-09T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261209_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "CFUMdDJkyMM",
+    "url": "https://youtube.com/shorts/CFUMdDJkyMM",
+    "date": "DEC 09, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-09T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261209_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "oZ_AsQ74Md0",
+    "url": "https://youtube.com/shorts/oZ_AsQ74Md0",
+    "date": "DEC 09, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-09T11:30:00Z",
+    "late_delay_sec": 0.0
+  },
+  "DAILY_20261210_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "XPLvtl-45u8",
+    "url": "https://youtube.com/shorts/XPLvtl-45u8",
+    "date": "DEC 10, 2026",
+    "publish_mode": "late_immediate",
+    "publish_at_utc": null,
+    "late_delay_sec": 231.8
+  },
+  "DAILY_20261210_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "9ZGuInMyHOs",
+    "url": "https://youtube.com/shorts/9ZGuInMyHOs",
+    "date": "DEC 10, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-10T15:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
