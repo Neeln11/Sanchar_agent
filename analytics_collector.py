@@ -78,6 +78,33 @@ def _retry_api_call(fn, max_attempts=3, base_delay=1.5):
     raise last_exc
 
 
+def get_pending_observation_video_ids(history_path=HISTORY_PATH, now_utc=None):
+    """Return video IDs from history that still have pending observation windows (< 10 days old or missing 7d snapshot)."""
+    cur_utc = now_utc or datetime.datetime.now(UTC_TZ)
+    hist = load_json_safe(history_path, {"videos": []})
+    pending = []
+    for v in hist.get("videos", []):
+        if not isinstance(v, dict) or not v.get("video_id"):
+            continue
+        if v.get("availability_status") == "DELETED_OR_INACCESSIBLE":
+            continue
+        snaps = v.get("snapshots") or {}
+        if "7d" in snaps:
+            continue
+        pub_str = v.get("published_utc")
+        if pub_str:
+            try:
+                pdt = datetime.datetime.fromisoformat(str(pub_str).replace("Z", "+00:00"))
+                if (cur_utc - pdt).total_seconds() <= 10 * 86400:
+                    pending.append(v["video_id"])
+                    continue
+            except Exception:
+                pass
+        if v.get("analytics_status") in ("PENDING", "DELAYED_OR_PENDING"):
+            pending.append(v["video_id"])
+    return pending
+
+
 def collect_channel_analytics(
     video_ids=None,
     dry_run=False,
@@ -117,15 +144,27 @@ def collect_channel_analytics(
         yt = build("youtube", "v3", credentials=creds)
         ya = build("youtubeAnalytics", "v2", credentials=creds)
 
-        # 1. Discover uploads if video_ids not explicitly provided
+        # 1. Discover uploads if video_ids not explicitly provided, plus any pending-window videos
         target_ids = list(video_ids) if video_ids else []
         if not target_ids:
             ch = _retry_api_call(lambda: yt.channels().list(part="contentDetails", mine=True).execute())
             items = ch.get("items") or []
             if items:
                 uploads_pl = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-                pl_res = _retry_api_call(lambda: yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=min(50, max_videos)).execute())
-                target_ids = [it["contentDetails"]["videoId"] for it in pl_res.get("items", [])]
+                next_pt = None
+                while len(target_ids) < max_videos:
+                    page_sz = min(50, max_videos - len(target_ids))
+                    pl_res = _retry_api_call(lambda pt=next_pt, sz=page_sz: yt.playlistItems().list(part="contentDetails", playlistId=uploads_pl, maxResults=sz, pageToken=pt).execute())
+                    for it in pl_res.get("items", []):
+                        vid = it["contentDetails"]["videoId"]
+                        if vid not in target_ids:
+                            target_ids.append(vid)
+                    next_pt = pl_res.get("nextPageToken")
+                    if not next_pt:
+                        break
+            for pvid in get_pending_observation_video_ids(history_path=history_path, now_utc=cur_utc):
+                if pvid not in target_ids:
+                    target_ids.append(pvid)
 
         # 2. Fetch Data API metadata + public cumulative counters
         meta_by_vid = {}

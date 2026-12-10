@@ -351,6 +351,20 @@ class TestV2341AnalyticsAndPeakTimeEngine(unittest.TestCase):
         winner = merged["slot_execution_state"]["executions"]["20261210_INTL_TOP5"]
         self.assertEqual(winner["execution_id"], "runner_A")
 
+    def test_16_pending_observation_windows_never_excluded_by_max_videos(self):
+        with tempfile.TemporaryDirectory() as td:
+            hp = os.path.join(td, "perf.json")
+            now_utc = datetime.datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
+            sm.atomic_write_json(hp, {
+                "videos": [
+                    {"video_id": "v_pending_5d", "published_utc": "2026-12-05T12:00:00Z", "snapshots": {"24h": {"views": 20}}},
+                    {"video_id": "v_done_7d", "published_utc": "2026-12-01T12:00:00Z", "snapshots": {"7d": {"views": 90}}},
+                    {"video_id": "v_old_30d", "published_utc": "2026-11-01T12:00:00Z", "snapshots": {"24h": {"views": 10}}},
+                ]
+            })
+            pending = ac.get_pending_observation_video_ids(history_path=hp, now_utc=now_utc)
+            self.assertEqual(pending, ["v_pending_5d"])
+
 
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromModule(__import__(__name__))
