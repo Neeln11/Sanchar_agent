@@ -472,14 +472,12 @@ def sync_and_push_durable_state(base_dir, meta_dir, branch, max_attempts=3):
         "used_headlines": os.path.join(meta_dir, "used_headlines.json"),
         "slot_execution_state": os.path.join(meta_dir, "slot_execution_state.json"),
         "content_history": os.path.join(meta_dir, "content_history.json"),
-        "performance_history": os.path.join(meta_dir, "performance_history.json"),
     }
     local_bundle = {
         "upload_state": load_json_safe(paths["upload_state"], {}),
         "used_headlines": load_json_safe(paths["used_headlines"], []),
         "slot_execution_state": load_json_safe(paths["slot_execution_state"], {"executions": {}}),
         "content_history": load_json_safe(paths["content_history"], {"ai_tools": {}, "stories": []}),
-        "performance_history": load_json_safe(paths["performance_history"], {"videos": []}),
     }
 
     subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=base_dir, check=False)

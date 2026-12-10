@@ -334,6 +334,8 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
         if not ok_res:
             log(f"IDEMPOTENT_SKIP {date_compact}_{slot_id}: {res_msg}")
             return
+        if not dry_run and os.environ.get("GITHUB_ACTIONS") == "true":
+            sync_and_push_durable_state(BASE_DIR, META_DIR, os.environ.get("GITHUB_REF_NAME", "main"))
         slot_meta = next((s for s in schedule_cfg["slots"] if s["slot_id"] == slot_id), None)
         if not publish_time_ist or publish_time_ist == "17:00":
             if slot_meta:

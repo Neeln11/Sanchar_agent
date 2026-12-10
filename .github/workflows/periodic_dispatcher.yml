@@ -1,0 +1,47 @@
+name: The Fact Engine Autonomous Dispatcher
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview due slots without dispatching"
+        required: false
+        type: boolean
+        default: true
+      live_slots:
+        description: "When dispatching, pass dry_run=false to slots (PRODUCTION)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch-due-slots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check and dispatch due slots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python dispatcher.py --branch "${{ github.ref_name }}" --dry-run
+          else
+            if [ "${{ inputs.live_slots }}" = "true" ]; then
+              python dispatcher.py --branch "${{ github.ref_name }}" --live-slots
+            else
+              python dispatcher.py --branch "${{ github.ref_name }}"
+            fi
+          fi
