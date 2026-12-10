@@ -1,0 +1,12 @@
+# Files Changed — V2.3 Editorial Intelligence & QA Upgrade (`v2.3-editorial-intelligence`)
+
+| File | Summary of Changes |
+|---|---|
+| `content_brain.py` | Replaced raw `<p>` scraping with `extract_article_evidence()` (JSON-LD -> `<article>` -> `<main>` -> promo/paywall filter); added `verify_claim_against_evidence()` with 8 explicit statuses, relevance & numerical consistency checks; switched to 1–2 focused related stories (`select_focused_stories`); added `content_history.json` persistent deduplication & 30-day AI tool cooldown (`VERIFIED_AI_TOOLS` expanded to 7 tools, no silent fallback to tool #0); removed arbitrary `Q_AND_A` splits and `>100%` ring gauge routing. |
+| `auto_news_engine.py` | Added `EDITORIAL_CARD`, `METRIC_CARD`, and `WHY_IT_MATTERS` visual renderers; fixed `DONUT_STAT`/`RING_GAUGE` so `>100%` and `<0%` render as `METRIC_CARD` instead of clamping to `99%`; word-fitted scene headings & `UI_SPLIT_CARDS` rows via `fit_text_lines()`. |
+| `quality_gate.py` | Rebuilt with independent hard-failure gates BEFORE revised 100-pt scoring (`25` factual + `20` editorial + `15` hook [subjective] + `20` visual + `10` audio/captions + `10` metadata/technical); rejects promo evidence, `>100%` ring gauges, arbitrary Q&A splits, `bn` audio language, curly-quote cutoffs, and incomplete titles; expanded rendered-frame sampling to 8 timestamps. |
+| `youtube_uploader.py` | Added explicit `defaultAudioLanguage="hi"` & `defaultLanguage="en"`, post-upload `videos().list` read-back verification, and idempotent `upload_captions()` (`captions().insert` / `captions().list`). |
+| `daily_orchestrator.py` | Added `build_clean_yt_title()` (word-boundary `45–75` chars, zero `[:68]` slicing), `build_clean_yt_description()` (no duplicated title, no 500-char Google redirect spam), per-slot YouTube `categoryId` (`25`, `28`, `27`), and persistent `content_history.json` updates (skipped on `--dry-run`). |
+| `pronunciation.py` | Added Hindi TTS pronunciation rules for `HDFC`, `NFO`, `FII`, `S&P`, `Nifty`, `TMC`, `MEA`, `NHRC`, `UNSC`, `crore`, `lakh`, `bps`. |
+| `analytics_tracker.py` | Added `fetch_youtube_analytics_api()` (`youtubeAnalytics.reports().query`) with explicit statuses (`AVAILABLE`, `API_DISABLED`, `AUTH_REQUIRED`, `NOT_SUPPORTED`, `INSUFFICIENT_DATA`) + `story_count`, `editorial_version`, and `snapshots` fields. |
+| `run_v23_regression_tests.py` | Added 15-case V2.3 regression suite covering all confirmed Dec 5 defects. |

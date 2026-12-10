@@ -8,14 +8,52 @@ on:
         required: false
         type: boolean
         default: true
+      strict_eval:
+        description: "Require mandatory LLM & acoustic evaluations even in dry-run"
+        required: false
+        type: boolean
+        default: true
       publish_time_ist:
-        description: "Absolute daily target publish time in Asia/Kolkata (HH:MM)"
+        description: "Absolute target publish time in Asia/Kolkata (HH:MM)"
         required: false
         type: string
         default: "17:00"
+      execution_mode:
+        description: "Execution mode: single_slot or full_batch"
+        required: false
+        type: choice
+        options:
+          - full_batch
+          - single_slot
+        default: full_batch
+      slot_id:
+        description: "Slot ID when execution_mode=single_slot (INTL_TOP5, INDIA_TOP5_1, INDIA_TOP5_2, FREE_AI_TOOL)"
+        required: false
+        type: string
+        default: ""
+      schedule_version:
+        description: "Expected publication_schedule.json version (optional)"
+        required: false
+        type: string
+        default: ""
+      target_date:
+        description: "Target Asia/Kolkata date YYYY-MM-DD (optional)"
+        required: false
+        type: string
+        default: ""
+      cache_salt:
+        description: "Optional cache key suffix for isolated cold-cache testing"
+        required: false
+        type: string
+        default: ""
+      analytics_only:
+        description: "Run isolated cloud analytics collector check without video generation"
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
-  group: fact-engine-daily-pipeline
+  group: fact-engine-${{ inputs.execution_mode || 'full_batch' }}-${{ inputs.slot_id || 'all' }}-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -24,7 +62,7 @@ permissions:
 jobs:
   generate-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -36,14 +74,22 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Cache Hugging Face models (IndicF5 + IndicConformer)
+        if: ${{ inputs.analytics_only != true }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-v234-${{ runner.os }}-indicf5-conformer${{ inputs.cache_salt && format('-{0}', inputs.cache_salt) || '' }}
+
       - name: Install system dependencies (FFmpeg + Fonts)
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
 
-      - name: Install Python dependencies
+      - name: Install Python dependencies (CPU-only PyTorch + requirements)
         run: |
           python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
           pip install -r requirements.txt
 
       - name: Restore YouTube OAuth credentials from Secrets
@@ -69,16 +115,84 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: python youtube_uploader.py --check
 
+      - name: Verify required secrets availability (no values printed)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
+          TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
+        run: |
+          python -c "
+          import os
+          for k in ('HF_TOKEN','GEMINI_API_KEY','GROQ_API_KEY','TFE_REFERENCE_VOICE_TEXT','TFE_REFERENCE_VOICE_LICENSED'):
+              print(f'{k}_SET={bool(os.environ.get(k, \"\").strip())}')
+          assert os.environ.get('HF_TOKEN', '').strip(), 'HF_TOKEN missing'
+          assert os.environ.get('GEMINI_API_KEY', '').strip() or os.environ.get('GROQ_API_KEY', '').strip(), 'LLM key missing'
+          "
+
+      - name: Reconstruct authorized reference voice into /tmp (never in workspace/artifacts)
+        env:
+          TFE_REFERENCE_VOICE_B64_01: ${{ secrets.TFE_REFERENCE_VOICE_B64_01 }}
+          TFE_REFERENCE_VOICE_B64_02: ${{ secrets.TFE_REFERENCE_VOICE_B64_02 }}
+          TFE_REFERENCE_VOICE_B64_03: ${{ secrets.TFE_REFERENCE_VOICE_B64_03 }}
+          TFE_REFERENCE_VOICE_B64_04: ${{ secrets.TFE_REFERENCE_VOICE_B64_04 }}
+          TFE_REFERENCE_VOICE_B64_05: ${{ secrets.TFE_REFERENCE_VOICE_B64_05 }}
+          TFE_REFERENCE_VOICE_B64_06: ${{ secrets.TFE_REFERENCE_VOICE_B64_06 }}
+          TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
+          TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
+        run: python reconstruct_reference_voice.py --out /tmp/tfe_ref_voice.wav
+
+      - name: Run Isolated Cloud Analytics Collector Check
+        if: ${{ inputs.analytics_only == true }}
+        run: |
+          python -c "
+          import json, os, analytics_collector as ac
+          res_ro = ac.collect_channel_analytics(dry_run=True, max_videos=50)
+          print('ANALYTICS_DRY_RUN:', json.dumps(res_ro))
+          assert res_ro['status'] in ('OK', 'AUTH_REQUIRED'), res_ro
+          tmp_hist = '/tmp/test_perf_history.json'
+          res_iso = ac.collect_channel_analytics(dry_run=False, max_videos=50, history_path=tmp_hist)
+          print('ANALYTICS_ISOLATED_PERSIST:', json.dumps(res_iso))
+          assert os.path.exists(tmp_hist) or res_iso['status'] == 'AUTH_REQUIRED'
+          if os.path.exists(tmp_hist):
+              with open(tmp_hist, encoding='utf-8') as f:
+                  h = json.load(f)
+              print('ISOLATED_VIDEOS_SAVED:', len(h.get('videos', [])), 'LAST_UPDATED:', h.get('last_updated'))
+              os.remove(tmp_hist)
+          "
+
       - name: Run V2 Fact Engine Orchestrator & Quality Gate
+        if: ${{ inputs.analytics_only != true }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TFE_REFERENCE_VOICE_WAV: /tmp/tfe_ref_voice.wav
+          TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
+          TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
         run: |
+          EXTRA_ARGS="--execution-mode ${{ inputs.execution_mode || 'full_batch' }} --publish-time-ist ${{ inputs.publish_time_ist || '17:00' }}"
+          if [ -n "${{ inputs.slot_id }}" ]; then EXTRA_ARGS="$EXTRA_ARGS --slot-id ${{ inputs.slot_id }}"; fi
+          if [ -n "${{ inputs.schedule_version }}" ]; then EXTRA_ARGS="$EXTRA_ARGS --schedule-version ${{ inputs.schedule_version }}"; fi
+          if [ -n "${{ inputs.target_date }}" ]; then EXTRA_ARGS="$EXTRA_ARGS --target-date ${{ inputs.target_date }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python daily_orchestrator.py --dry-run
+            if [ "${{ inputs.strict_eval }}" = "true" ]; then
+              /usr/bin/time -v python daily_orchestrator.py --dry-run --strict-eval $EXTRA_ARGS
+            else
+              /usr/bin/time -v python daily_orchestrator.py --dry-run $EXTRA_ARGS
+            fi
           else
-            python daily_orchestrator.py --publish-time-ist "${{ inputs.publish_time_ist || '17:00' }}"
+            /usr/bin/time -v python daily_orchestrator.py $EXTRA_ARGS
           fi
+
+      - name: Clean up temporary reference voice from /tmp and report cache/RAM
+        if: always()
+        run: |
+          rm -f /tmp/tfe_ref_voice.wav
+          ls -la /tmp/tfe_ref_voice.wav 2>/dev/null || echo "REF_VOICE_CLEANUP_VERIFIED_ABSENT"
+          du -sh ~/.cache/huggingface || true
+          free -m || true
 
       - name: Print artifact sizes & run log summary
         if: always()
@@ -95,6 +209,10 @@ jobs:
           path: |
             quality_reports.json
             claim_verification.json
+            acoustic_validation.json
+            LLM_PROVIDER_PREFLIGHT.json
+            LLM_LIVE_DIAGNOSTICS.json
+            CATEGORY_PLANNING_REPORT.json
             Viral_Clips/Metadata/daily_run.log
             Viral_Clips/Metadata/v2_episode_*.json
             Viral_Clips/Auto_Daily_Shorts/*.srt
@@ -105,7 +223,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f Viral_Clips/Metadata/used_headlines.json Viral_Clips/Metadata/upload_state.json quality_reports.json claim_verification.json || true
+          git add -f Viral_Clips/Metadata/used_headlines.json Viral_Clips/Metadata/upload_state.json Viral_Clips/Metadata/content_history.json Viral_Clips/Metadata/performance_history.json quality_reports.json claim_verification.json acoustic_validation.json || true
           git diff --cached --quiet || git commit -m "chore: update pipeline state & quality reports"
           git pull --rebase origin "${{ github.ref_name }}" || (git rebase --abort && git pull --no-rebase -X ours origin "${{ github.ref_name }}" --no-edit)
           git push

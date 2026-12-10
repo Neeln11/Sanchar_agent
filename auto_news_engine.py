@@ -254,35 +254,60 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     concat_txt = f"{OUT_DIR}/{sid}_vconcat.txt"
     t_cursor = 0.0
 
+    tts_provider = os.environ.get("TFE_TTS_PROVIDER", "indicf5").strip().lower()
+    indicf5_nfe = int(os.environ.get("TFE_INDICF5_NFE", "8"))
+    require_commercial_voice = os.environ.get("TFE_ALLOW_NON_COMMERCIAL_REF", "").strip() != "1"
+
     for idx, p in enumerate(phrases):
         raw_mp3 = f"{OUT_DIR}/{sid}_seg_{idx}.mp3"
+        raw_wav = f"{OUT_DIR}/{sid}_seg_{idx}_raw.wav"
         trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
-        saved = False
-        last_err = None
-        speech_txt = clean_for_hindi_tts(p["hi"])
-        for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "hi-IN-MadhurNeural"):
-            try:
-                c = edge_tts.Communicate(speech_txt, v_try, rate="+6%")
-                await c.save(raw_mp3)
-                if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
-                    saved = True
-                    break
-            except Exception as exc:
-                last_err = exc
-                await asyncio.sleep(0.8)
-        if not saved:
-            raise last_err or RuntimeError("edge-tts failed for all fallback voices")
+        speech_txt = clean_for_hindi_tts(p.get("tts_hi") or p["hi"])
+        if tts_provider == "indicf5":
+            from indic_audio_models import synthesize_hindi_wav
+            synthesize_hindi_wav(
+                speech_txt,
+                raw_wav,
+                nfe_step=indicf5_nfe,
+                require_commercial=require_commercial_voice,
+            )
+            src_audio = raw_wav
+        elif tts_provider == "edge_tts":
+            saved = False
+            last_err = None
+            has_nums = bool(re.search(r"\d", p["hi"]))
+            tts_rate = "+0%" if has_nums else "+6%"
+            for v_try in (voice_name, voice_name, "hi-IN-SwaraNeural", "hi-IN-MadhurNeural"):
+                try:
+                    c = edge_tts.Communicate(speech_txt, v_try, rate=tts_rate)
+                    await c.save(raw_mp3)
+                    if os.path.exists(raw_mp3) and os.path.getsize(raw_mp3) > 0:
+                        saved = True
+                        break
+                except Exception as exc:
+                    last_err = exc
+                    await asyncio.sleep(0.8)
+            if not saved:
+                raise last_err or RuntimeError("edge-tts failed for all fallback voices")
+            src_audio = raw_mp3
+        else:
+            raise RuntimeError(f"Unsupported TFE_TTS_PROVIDER: {tts_provider}")
 
         subprocess.run([
-            FFMPEG, "-y", "-i", raw_mp3,
+            FFMPEG, "-y", "-i", src_audio,
             "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_silence=0.14:start_threshold=-48dB,areverse",
             "-ar", str(SR), "-ac", "1", trim_wav
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         dur = get_audio_duration(trim_wav)
         if dur < 0.4:
-            subprocess.run([FFMPEG, "-y", "-i", raw_mp3, "-ar", str(SR), "-ac", "1", trim_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run([FFMPEG, "-y", "-i", src_audio, "-ar", str(SR), "-ac", "1", trim_wav], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             dur = get_audio_duration(trim_wav)
+        if os.path.exists(raw_wav):
+            try:
+                os.remove(raw_wav)
+            except Exception:
+                pass
 
         # Punctuation-aware pause after each phrase
         pause_sec = compute_punctuation_pause(p["hi"]) if idx < len(phrases) - 1 else 0.0
@@ -309,12 +334,12 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         _cap_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))
         while segs and (
             ((dur / len(segs)) > 4.0 and any(len(s.split()) >= 3 for s in segs))
-            or any(len(" ".join(fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)).split()) < len(s.split()) and len(s.split()) >= 2 for s in segs)
+            or any(len(" ".join(fit_text_lines(_cap_d, s, 760, F["h2"], max_lines=2)).split()) < len(s.split()) and len(s.split()) >= 2 for s in segs)
         ):
             new_segs = []
             for s in segs:
                 ws = s.split()
-                wrapped = fit_text_lines(_cap_d, s, 840, F["h2"], max_lines=2)
+                wrapped = fit_text_lines(_cap_d, s, 760, F["h2"], max_lines=2)
                 too_wide = len(" ".join(wrapped).split()) < len(ws)
                 if len(ws) >= 2 and (too_wide or (len(ws) >= 3 and (dur / len(segs)) > 4.0)):
                     m = len(ws) // 2
@@ -335,8 +360,8 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
             })
 
         phrase_timings.append({
-            "start": t_cursor, "end": t_cursor + dur, "dur": dur,
-            "en": p["en"], "segments": seg_items, "scene": p["scene"]
+            "sentence_id": idx, "start": round(t_cursor, 3), "end": round(t_cursor + dur, 3), "dur": round(dur, 3),
+            "en": p["en"], "hi": p["hi"], "tts_hi": speech_txt, "segments": seg_items, "scene": p["scene"]
         })
         t_cursor += dur + pause_sec
         temp_files.append((raw_mp3, trim_wav, pause_wav))
@@ -351,10 +376,20 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     if c_res.returncode != 0 or not os.path.exists(out_voice_wav):
         raise RuntimeError(f"Voice concat failed ({c_res.returncode}): {c_res.stderr[-300:]}")
 
+    seg_meta_path = f"{OUT_DIR}/{sid}_clean_segments.json"
+    with open(seg_meta_path, "w", encoding="utf-8") as smf:
+        json.dump(
+            [{"sentence_id": pt["sentence_id"], "start": pt["start"], "end": pt["end"], "dur": pt["dur"], "hi": pt["hi"], "tts_hi": pt["tts_hi"]} for pt in phrase_timings],
+            smf, indent=2, ensure_ascii=False,
+        )
+
     for rm, tw, pw in temp_files:
         for f in (rm, tw, pw):
             if f and os.path.exists(f): os.remove(f)
     if os.path.exists(concat_txt): os.remove(concat_txt)
+    if tts_provider == "indicf5":
+        from indic_audio_models import unload_indicf5_tts
+        unload_indicf5_tts()
 
     if srt_path:
         _srt_d = ImageDraw.Draw(Image.new("RGB", (1080, 200)))
@@ -362,7 +397,7 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         idx_srt = 1
         for pt in phrase_timings:
             for seg in pt["segments"]:
-                wrapped_cue = "\n".join(fit_text_lines(_srt_d, seg["text"], 840, F["h2"], max_lines=2)) or seg["text"]
+                wrapped_cue = "\n".join(fit_text_lines(_srt_d, seg["text"], 760, F["h2"], max_lines=2)) or seg["text"]
                 srt_lines.append(f"{idx_srt}\n{format_srt_time(seg['start'])} --> {format_srt_time(seg['end'])}\n{wrapped_cue}\n")
                 idx_srt += 1
         with open(srt_path, "w", encoding="utf-8") as sf:
@@ -590,7 +625,11 @@ def draw_scene_frame(t_global, scene_starts, spec):
         d.rounded_rectangle([640, 215, 940, 275], radius=30, fill=(20, 28, 48), outline=(250, 204, 21), width=2)
         d.text((790, 245), date_lbl[:16], font=F["tag"], fill="#FDE047", anchor="mm")
 
-    d.text((540, 345), sc_cfg["heading"][:34], font=F["h2"], fill=th["text"], anchor="mm")
+    hd_raw = sc_cfg.get("heading", "")
+    hd_font = F["h2"] if d.textlength(hd_raw, font=F["h2"]) <= 880 else F["h3"]
+    hd_lines = fit_text_lines(d, hd_raw, 880, hd_font, max_lines=2)
+    for hi_idx, hln in enumerate(hd_lines):
+        d.text((540, 338 + hi_idx * 44), hln, font=hd_font, fill=th["text"], anchor="mm")
     total_sc = max(1, len(spec["scenes"]))
     d.text((940, 295), f"{active + 1:02d} / {total_sc:02d}", font=F["small"], fill="#FACC15", anchor="rm")
 
@@ -677,16 +716,74 @@ def draw_scene_frame(t_global, scene_starts, spec):
         for idx, pt in enumerate(right["points"][:3]):
             d.text((780, 650 + idx * 110), pt[:20], font=F["body"], fill="#ECFDF5", anchor="mm")
 
-    elif stype == "DONUT_STAT":
+    elif stype in ("DONUT_STAT", "RING_GAUGE"):
         cx, cy = 540, 720
-        pct = float(sc_cfg.get("percent", 85))
-        prog = ease_out_cubic(lt / 2.4)
-        d.ellipse([cx - 240, cy - 240, cx + 240, cy + 240], fill=th["card"], outline=th["grid"], width=24)
-        d.arc([cx - 240, cy - 240, cx + 240, cy + 240], -90, -90 + int(360 * (pct / 100.0) * prog), fill=th["accent"], width=24)
-        d.text((cx, cy - 20), f"{int(pct * prog)}%", font=F["huge"], fill="#FDE047", anchor="mm")
-        d.text((cx, cy + 90), sc_cfg.get("sub_label", "GLOBAL IMPACT")[:22], font=F["h3"], fill="#FFFFFF", anchor="mm")
-        d.rounded_rectangle([140, 1050, 940, 1200], radius=22, fill=th["card"], outline=th["accent"], width=4)
-        d.text((540, 1125), sc_cfg.get("bottom_text", "VERIFIED SHIFT IN 2026")[:34], font=F["h3"], fill="#FFFFFF", anchor="mm")
+        pct = float(sc_cfg.get("percent", sc_cfg.get("pct", 85)))
+        if pct < 0 or pct > 100:
+            # Never clamp >100% or negative percentages to 99%; render as clean Metric Card
+            d.rounded_rectangle([120, 480, 960, 1090], radius=28, fill=th["card"], outline=gold, width=5)
+            val_txt = str(sc_cfg.get("center_label") or f"{pct:g}%")
+            v_font = F["huge"] if d.textlength(val_txt, font=F["huge"]) <= 760 else F["title"]
+            d.text((cx, 660), val_txt, font=v_font, fill="#FDE047", anchor="mm")
+            d.text((cx, 770), sc_cfg.get("sub_label", "VERIFIED FIGURE")[:28], font=F["h3"], fill="#FFFFFF", anchor="mm")
+            ctx_lines = fit_text_lines(d, sc_cfg.get("bottom_text", "VERIFIED METRIC"), 760, F["body"], max_lines=2)
+            for ci, cln in enumerate(ctx_lines):
+                d.text((cx, 910 + ci * 42), cln, font=F["body"], fill=th["sub"], anchor="mm")
+        else:
+            prog = ease_out_cubic(lt / 2.4)
+            d.ellipse([cx - 240, cy - 240, cx + 240, cy + 240], fill=th["card"], outline=th["grid"], width=24)
+            d.arc([cx - 240, cy - 240, cx + 240, cy + 240], -90, -90 + int(360 * (pct / 100.0) * prog), fill=th["accent"], width=24)
+            disp_lbl = sc_cfg.get("center_label") if prog > 0.95 else f"{int(pct * prog)}%"
+            d.text((cx, cy - 20), disp_lbl or f"{int(pct * prog)}%", font=F["huge"], fill="#FDE047", anchor="mm")
+            d.text((cx, cy + 90), sc_cfg.get("sub_label", "VERIFIED SHARE")[:22], font=F["h3"], fill="#FFFFFF", anchor="mm")
+            d.rounded_rectangle([140, 1050, 940, 1200], radius=22, fill=th["card"], outline=th["accent"], width=4)
+            blines = fit_text_lines(d, sc_cfg.get("bottom_text", "VERIFIED METRIC"), 740, F["h3"], max_lines=2)
+            for bi, bln in enumerate(blines):
+                d.text((540, 1102 + bi * 42), bln, font=F["h3"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "METRIC_CARD":
+        d.rounded_rectangle([110, 475, 970, 1120], radius=28, fill=th["card"], outline=gold, width=5)
+        val_txt = str(sc_cfg.get("metric_value", "VERIFIED"))
+        v_font = F["huge"] if d.textlength(val_txt, font=F["huge"]) <= 780 else F["title"]
+        d.text((540, 640), val_txt, font=v_font, fill="#FDE047", anchor="mm")
+        d.text((540, 745), str(sc_cfg.get("metric_label", "VERIFIED FIGURE"))[:28], font=F["tag"], fill=th["sub"], anchor="mm")
+        d.line([(200, 790), (880, 790)], fill=th["grid"], width=3)
+        clines = fit_text_lines(d, sc_cfg.get("context_line", sc_cfg["heading"]), 780, F["h3"], max_lines=3)
+        for ci, cln in enumerate(clines):
+            d.text((540, 860 + ci * 46), cln, font=F["h3"], fill="#FFFFFF", anchor="mm")
+        d.text((540, 1055), f"Source: {sc_cfg.get('source', 'Verified')}", font=F["small"], fill="#9CA3AF", anchor="mm")
+
+    elif stype == "EDITORIAL_CARD":
+        p = ease_out_cubic(lt / 0.8)
+        d.text((170, 505), str(sc_cfg.get("num", "01"))[:3], font=F["huge"], fill=th["grid"], anchor="mm")
+        d.text((540, 505), str(sc_cfg.get("title", "WHAT HAPPENED"))[:24], font=F["title"], fill="#FFFFFF", anchor="mm")
+        d.line([(200, 570), (880, 570)], fill=gold, width=5)
+        for idx, row in enumerate(sc_cfg.get("rows", [])[:3]):
+            ry = 615 + idx * 145
+            if p > idx * 0.2:
+                d.rounded_rectangle([105, ry, 975, ry + 120], radius=18, fill=th["card"], outline=th["grid"], width=3)
+                d.text((140, ry + 60), str(row.get("k", ""))[:12], font=F["tag"], fill="#9CA3AF", anchor="lm")
+                v_txt = str(row.get("v", ""))
+                v_lines = fit_text_lines(d, v_txt, 580, F["body"], max_lines=2)
+                for vi, vln in enumerate(v_lines):
+                    d.text((940, ry + (42 if len(v_lines) == 2 else 60) + vi * 36), vln, font=F["body"], fill="#FACC15" if idx == 0 else "#FFFFFF", anchor="rm")
+        if sc_cfg.get("footer"):
+            d.rounded_rectangle([130, 1065, 950, 1185], radius=18, fill=th["card"], outline=th["accent"], width=3)
+            flines = fit_text_lines(d, sc_cfg["footer"], 760, F["body"], max_lines=2)
+            for fi, fln in enumerate(flines):
+                d.text((540, 1105 + fi * 38), fln, font=F["body"], fill="#FFFFFF", anchor="mm")
+
+    elif stype == "WHY_IT_MATTERS":
+        d.rounded_rectangle([105, 470, 975, 810], radius=24, fill=th["card"], outline=th["accent"], width=4)
+        d.text((150, 525), str(sc_cfg.get("top_label", "KEY CONTEXT"))[:24], font=F["tag"], fill=gold, anchor="lm")
+        tlines = fit_text_lines(d, sc_cfg.get("top_text", ""), 800, F["h3"], max_lines=4)
+        for ti, tln in enumerate(tlines):
+            d.text((150, 595 + ti * 46), tln, font=F["h3"], fill="#FFFFFF", anchor="lm")
+        d.rounded_rectangle([105, 850, 975, 1110], radius=24, fill=th["card"], outline=gold, width=4)
+        d.text((150, 905), str(sc_cfg.get("bottom_label", "SOURCE & IMPACT"))[:24], font=F["tag"], fill=(52, 211, 153), anchor="lm")
+        blines = fit_text_lines(d, sc_cfg.get("bottom_text", ""), 800, F["h3"], max_lines=2)
+        for bi, bln in enumerate(blines):
+            d.text((150, 975 + bi * 46), bln, font=F["h3"], fill="#FFFFFF", anchor="lm")
 
     elif stype == "LINE_CURVE":
         ox, oy, gw, gh = 150, 1020, 780, 500
@@ -1113,10 +1210,17 @@ def draw_scene_frame(t_global, scene_starts, spec):
 
     elif stype == "CTA_SUMMARY":
         d.rounded_rectangle([110, 490, 970, 1060], radius=28, fill=th["card"], outline=gold, width=5)
-        d.text((540, 620), sc_cfg.get("line1", "WHICH ONE WAS BEST?")[:28], font=F["h2"], fill="#FFFFFF", anchor="mm")
-        d.text((540, 735), sc_cfg.get("line2", "COMMENT 1 TO 5 BELOW")[:30], font=F["h3"], fill=gold, anchor="mm")
-        d.rounded_rectangle([260, 865, 820, 965], radius=24, fill=gold)
-        d.text((540, 915), "SUBSCRIBE • THE FACT ENGINE", font=F["h3"], fill="#0D0D0D", anchor="mm")
+        l1 = fit_text_lines(d, sc_cfg.get("line1", "WHAT DO YOU THINK?"), 780, F["h2"], max_lines=2)
+        for li, ln in enumerate(l1):
+            d.text((540, 600 + li * 52), ln, font=F["h2"], fill="#FFFFFF", anchor="mm")
+        l2 = fit_text_lines(d, sc_cfg.get("line2", "KEY TAKEAWAY"), 780, F["h3"], max_lines=2)
+        for li, ln in enumerate(l2):
+            d.text((540, 730 + li * 44), ln, font=F["h3"], fill=gold, anchor="mm")
+        d.rounded_rectangle([200, 865, 880, 965], radius=24, fill=gold)
+        btn_txt = sc_cfg.get("cta_btn", "SHARE YOUR VIEW BELOW")
+        b_font = F["body"] if d.textlength(btn_txt, font=F["body"]) <= 620 else F["small"]
+        b_fit = fit_text_lines(d, btn_txt, 620, b_font, max_lines=1)[0]
+        d.text((540, 915), b_fit, font=b_font, fill="#0D0D0D", anchor="mm")
 
     elif stype == "UI_APP_WINDOW":
         # Minimalist macOS browser window + floating callout pills (@TGH-tech18 + @deepoffduty inspired)
@@ -1148,14 +1252,20 @@ def draw_scene_frame(t_global, scene_starts, spec):
         for ri, row in enumerate(sc_cfg.get("left_rows", ["1M+ TOKENS", "CODE & PDF", "FAST API", "FREE TIER"])[:4]):
             ry = 605 + ri * 100
             d.rounded_rectangle([125, ry, 485, ry + 72], radius=14, fill=(237, 233, 254) if ri == 0 else (241, 245, 249))
-            d.text((305, ry + 36), str(row)[:18], font=F["body"], fill="#4C1D95" if ri == 0 else "#334155", anchor="mm")
+            r_txt = str(row)
+            r_font = F["body"] if d.textlength(r_txt, font=F["body"]) <= 325 else F["small"]
+            r_fit = fit_text_lines(d, r_txt, 325, r_font, max_lines=1)[0]
+            d.text((305, ry + 36), r_fit, font=r_font, fill="#4C1D95" if ri == 0 else "#334155", anchor="mm")
         d.rounded_rectangle([560, 470, 990, 1060], radius=24, fill=(18, 14, 40), outline=th["accent"], width=4)
         d.text((775, 535), sc_cfg.get("right_head", "ACCESS")[:16], font=F["h3"], fill="#FFFFFF", anchor="mm")
         for ri, row in enumerate(sc_cfg.get("right_rows", ["GMAIL LOGIN", "RS 0 COST", "NO WAITLIST", "2026 READY"])[:4]):
             ry = 605 + ri * 100
             if p > 0.2 + ri * 0.15:
                 d.rounded_rectangle([595, ry, 955, ry + 72], radius=14, fill=(30, 24, 66), outline=th["accent"], width=2)
-                d.text((775, ry + 36), f"{row[:16]}  OK", font=F["body"], fill="#C4B5FD", anchor="mm")
+                r_txt = f"{str(row)}  OK"
+                r_font = F["body"] if d.textlength(r_txt, font=F["body"]) <= 325 else F["small"]
+                r_fit = fit_text_lines(d, r_txt, 325, r_font, max_lines=1)[0]
+                d.text((775, ry + 36), r_fit, font=r_font, fill="#C4B5FD", anchor="mm")
 
     # Semantic phrase-level English caption segments (3-7 words, high contrast, safe-zone aligned)
     if spec.get("kinetic_captions") and spec.get("_timings"):
@@ -1421,6 +1531,8 @@ async def build_episode(spec_path):
     if m_res.returncode != 0 or not os.path.exists(final_mp4):
         raise RuntimeError(f"Final mux failed ({m_res.returncode}): {m_res.stderr[-400:]}")
 
+    clean_voice_dst = f"{os.path.splitext(final_mp4)[0]}_clean_voice.wav"
+    subprocess.run([FFMPEG, "-y", "-i", voice_wav, "-ar", "16000", "-ac", "1", clean_voice_dst], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for tmp in [silent_mp4, voice_wav, sfx_wav, ass_path]:
         if os.path.exists(tmp): os.remove(tmp)
 

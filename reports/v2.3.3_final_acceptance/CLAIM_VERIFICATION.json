@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-07T19:21:46.851141",
+  "episodes": {
+    "DAILY_20261207_01_INTL_TOP5": [
+      {
+        "claim": "OpenAI boss says US government wants closer ties with AI firms",
+        "original_publisher": "BBC News",
+        "canonical_url": "https://www.bbc.co.uk/news/articles/c60mdjxzvrero",
+        "source_url": "https://www.bbc.co.uk/news/articles/c60mdjxzvrero",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-07T10:47:52.209Z",
+        "retrieval_timestamp": "2026-12-07T13:45:17.436483+00:00",
+        "verified_at": "2026-12-07T13:45:17.436483+00:00",
+        "supporting_evidence": "OpenAI's chief executive Sam Altman has said the US government wants to oversee AI companies' work on cryptography - the practice of using codes to keep information secure.",
+        "extraction_method": "article_container",
+        "relevance_score": 0.57,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.74,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      }
+    ],
+    "DAILY_20261207_02_INDIA_TOP5_1": [
+      {
+        "claim": "'As a tribute to Indian Army'",
+        "original_publisher": "The Times Of India",
+        "canonical_url": "https://timesofindia.indiatimes.com/india/as-a-tribute-to-indian-army-ex-mp-urges-lok-sabha-speaker-birla-to-install-1971-pakistan-surrender-painting-in-parliament/articleshow/136529452.cms",
+        "source_url": "https://timesofindia.indiatimes.com/india/as-a-tribute-to-indian-army-ex-mp-urges-lok-sabha-speaker-birla-to-install-1971-pakistan-surrender-painting-in-parliament/articleshow/136529452.cms",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-07T18:05:00+05:30",
+        "retrieval_timestamp": "2026-12-07T13:45:20.751684+00:00",
+        "verified_at": "2026-12-07T13:45:20.751684+00:00",
+        "supporting_evidence": "Former Rajya Sabha MP Tarlochan Singh has urged Lok Sabha Speaker Om Birla to install the iconic portrait of the Pakistan Army's surrender in the 1971 war in Parliament, saying it would be a tribute to the glory of the Indian Army.In his",
+        "extraction_method": "jsonld",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "1971 "
+        ]
+      }
+    ],
+    "DAILY_20261207_03_INDIA_TOP5_2": [
+      {
+        "claim": "Explained: Why eMudhra, Saksoft, other cybersecurity stocks rallied up",
+        "original_publisher": "Economic Times",
+        "canonical_url": "https://m.economictimes.com/markets/stocks/news/emudhra-saksoft-other-cybersecurity-stocks-rally-up-to-15/articleshow/136519398.cms",
+        "source_url": "https://m.economictimes.com/markets/stocks/news/emudhra-saksoft-other-cybersecurity-stocks-rally-up-to-15/articleshow/136519398.cms",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-07T13:24:00+05:30",
+        "retrieval_timestamp": "2026-12-07T13:45:25.860653+00:00",
+        "verified_at": "2026-12-07T13:45:25.860653+00:00",
+        "supporting_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for cyber defence and encryption products would increase.In",
+        "extraction_method": "jsonld+article_container",
+        "relevance_score": 0.71,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.81,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "15%",
+          "15%",
+          "5.2%",
+          "5%",
+          "3.5%"
+        ]
+      }
+    ],
+    "DAILY_20261207_04_FREE_AI_TOOL": [
+      {
+        "claim": "Google AI Studio: Yes — Free tier with rate limits (RPM/TPM limits apply) (Free in browser & rate-limited API; higher volume is paid)",
+        "original_publisher": "aistudio.google.com",
+        "canonical_url": "https://aistudio.google.com",
+        "source_url": "https://aistudio.google.com",
+        "source_type": "primary_official",
+        "pub_timestamp": "",
+        "last_verified_at": "2026-12-05",
+        "retrieval_timestamp": "2026-12-07T13:46:45.240505+00:00",
+        "verified_at": "2026-12-07T13:46:45.240505+00:00",
+        "supporting_evidence": "Official docs check (HTTP 200 (https://ai.google.dev/pricing); free-plan markers: free tier, free); account: Google account (no credit card for free tier)",
+        "extraction_method": "official_url_check",
+        "relevance_score": 0.95,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "free_plan_verified": true,
+        "numerical_values": []
+      }
+    ]
+  }
+}

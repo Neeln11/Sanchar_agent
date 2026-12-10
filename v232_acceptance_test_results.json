@@ -1,0 +1,102 @@
+{
+  "total": 19,
+  "passed": 19,
+  "failed": 0,
+  "results": [
+    {
+      "test": "01_factual_0_of_5_blocked",
+      "ok": true,
+      "detail": "score=98, state=REPAIR_REQUIRED"
+    },
+    {
+      "test": "02_storytelling_1_of_5_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "03_all_material_numbers_missing_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "04_inconclusive_acoustic_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "05_unrelated_stories_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "06_bad_captions_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "07_incomplete_evidence_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "08_numerical_grouping_fixed",
+      "ok": true,
+      "detail": "['10000', '6000']"
+    },
+    {
+      "test": "09_relevance_out_of_range_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "10_http_200_alone_not_free_plan",
+      "ok": true,
+      "detail": "HTTP 200 (https://example.com); free-plan markers: NONE"
+    },
+    {
+      "test": "11_generic_hook_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "12_missing_mandatory_eval_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "13_identical_retries_prevented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "14_rate_limit_exhaustion_fails_closed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "15_dry_run_no_state_mutation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "16_concurrent_duplicate_upload_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "17_positive_hindi_numbers_normalized",
+      "ok": true,
+      "detail": "['10000', '14', '14.78', '292', '50', '6', '6000', '7', '8']"
+    },
+    {
+      "test": "18_positive_single_story_coherence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "19_positive_asr_fallback_recovery",
+      "ok": true,
+      "detail": "{'status': 'EVALUATED', 'verdict': 'PASSED', 'model': 'faster-whisper-base', 'asr_backend_used': 'faster-whisper-base', 'clean_audio_evaluated': True, 'mixed_audio_ok': True, 'fallback_used': True, 'fallback_model': 'faster-whisper-base', 'fallback_runtime_sec': 0.0, 'detected_language': 'hi', 'language_probability': 0.95, 'transcript': '\u0926\u094b \u0938\u094c \u092c\u093e\u0928\u0935\u0947 \u0905\u0924\u093f\u0915\u094d\u0930\u092e\u0923 \u0939\u091f\u093e\u090f \u0917\u090f', 'segment_count': 1, 'segment_results': [], 'numerical_manifest': [{'claim_id': 'claim_01', 'source_value': '292', 'normalized_value': 292, 'unit': 'COUNT', 'source_evidence': '', 'approved_spoken_form': '\u0926\u094b \u0938\u094c \u092c\u093e\u0928\u0935\u0947', 'expected_visual_form': '292', 'sentence_id': 0, 'audio_start_sec': None, 'audio_end_sec': None, 'materiality': 'critical', 'verification_status': 'VERIFIED'}], 'expected_numbers': ['292'], 'matched_numbers': ['292'], 'missing_numbers': [], 'duplication_detected': False, 'timing_delta_vs_srt_sec': None, 'critical_mismatch': False, 'pronunciation_note': 'Multi-stage ASR check with clean+mixed verification and Hindi/Urdu/Romanized normalization', 'runtime_sec': 0.0}"
+    }
+  ]
+}

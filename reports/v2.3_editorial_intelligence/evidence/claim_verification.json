@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-05T18:15:59.608011",
+  "episodes": {
+    "DAILY_20261205_01_INTL_TOP5": [
+      {
+        "claim": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+        "original_publisher": "BBC News",
+        "canonical_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+        "source_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+        "pub_timestamp": "2026-12-04T23:44:49.150Z",
+        "verified_at": "2026-12-05T12:43:31.864153+00:00",
+        "supporting_evidence": "An American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescued by a US drone boat.",
+        "extraction_method": "article_container",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "-16 "
+        ]
+      },
+      {
+        "claim": "South Africans voted for change and some are not happy the ANC is back",
+        "original_publisher": "BBC News",
+        "canonical_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
+        "source_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
+        "pub_timestamp": "2026-12-05T01:42:21.656Z",
+        "verified_at": "2026-12-05T12:43:32.145433+00:00",
+        "supporting_evidence": "On the streets of Gauteng, some of those who voted for the DA are disappointed that although they voted for change, the same parties remain in power.",
+        "extraction_method": "article_container",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": []
+      }
+    ],
+    "DAILY_20261205_02_INDIA_TOP5_1": [
+      {
+        "claim": "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+        "original_publisher": "The Times Of India",
+        "canonical_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
+        "source_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
+        "pub_timestamp": "2026-12-05T14:45:00+05:30",
+        "verified_at": "2026-12-05T12:43:38.114167+00:00",
+        "supporting_evidence": "All 33 Indian seafarers aboard the vessel are safe, with no injuries reported, Union minister for ports, shipping and waterways Sarbananda Sonowal said.The government is closely monitoring the situation and is in regular",
+        "extraction_method": "jsonld",
+        "relevance_score": 1.33,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.96,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "33 ",
+          "33 ",
+          "5",
+          "33 "
+        ]
+      },
+      {
+        "claim": "Small boats, big blasts: How India set Karachi Port ablaze in 1971",
+        "original_publisher": "news.google.com",
+        "canonical_url": "",
+        "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVEFUR1hoM1VOM09VSzlCaklEdTZXVi00SUxzcnY5SHc2cmMxOVVvdlFWRG8waHRJQ1JmNktQLTB6a002TDBDZTIxclhrY3J5NDlSR3JLenNLa1F5YldZaENDWlUtNFFqbEpmQ3dJZFNrSk9zbmxvUk45VVhXSzFma3BnSW1QNmZFckZWeFdWUnV4UlVvZzJtTG41Um1QZzlxZGNyNG0tdm8zcnFLVHE3TDNyMEQwSldtQWt0bDYzdS1FQklFc0JsUUY1djFYX1d10gHWAUFVX3lxTE1yWGtpWmd2ZFY4aDhjV0JCbHd4dU5sYUticzRfS282cTFIWkNmVFNNTEk2RkN5NGhJUVFKN2ViSWd1NVFEc3ktR2tsWGFWYXpPX2hRbmJEVi1GZWcteklMb0dqNFNmNGtPYlA4YlpscTM5NUFTNGg3WTNkVUlnZjIwRkhON2ExWTNDYXMxYlJSQVBNU1E2aXRjejV6TDZON2FPd040b21Rb0kyUGxEVDZZUHRkSnpMdVkzRllmdUhsQkR2aElZZExKOFVjNUdTbTYxMy0tenc?oc=5",
+        "pub_timestamp": "2026-12-05T01:00:00+00:00",
+        "verified_at": "2026-12-05T12:43:38.114431+00:00",
+        "supporting_evidence": "Small boats, big blasts: How India set Karachi Port ablaze in 1971 India Today Thousands throng RK Beach in Visakhapatnam for Navy Day ops demo The Hindu Prime Minister greets Indian Navy personnel on Navy Day NarendraMo",
+        "extraction_method": "rss_summary_only_google_redirect",
+        "relevance_score": 1.5,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.96,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "1971 ",
+          "1971 "
+        ]
+      }
+    ],
+    "DAILY_20261205_03_INDIA_TOP5_2": [
+      {
+        "claim": "RBI raises repo rate to 6%",
+        "original_publisher": "news.google.com",
+        "canonical_url": "",
+        "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQOGRwM0M2QWw4dkI5VVdQSzI4eWVleGhDc1lyWFZwVU9Eb2FwcGNON1hNdURCRWloOVZYM2I2ZFNlNGczd1E5dVNnMUdScWhzYnNVN042S0R3bTVFNk80dUFIMXBUc3lSOVRkWE9yWWFMTmFwbFNBY2VkczFZZnN6Q0VnUE9tSjBwODdUMTZMTWpaU25oRUJ0c0VYcXZMWEhMQmt3cEpNT2lrc3UyeHVUdzlmdk94VnFtRzh5a3VDQ3JqUkV6cFVLemFvQnVxdDRxSGVQeUtVRnVMd2lXTWtncFJtb3Q4M29HZXdLWS1hWGjSAfYBQVVfeXFMT1o1X3ZTYzZZeDlBSjhReGJXVDRmMGdzSjZMR2tTMDBfbGwxd0l6VF9nQnAtY3c2aU04YkxhWFZwMFZGRGVjMEFWbDhJX2lxVzBEQ3JWUGZmU3YtdTVNV3hSSFJncWp2bHllbEdxV3RPXzdXMjcxMXZDMVl3Ui15SldHa2hjVUVkS3JwZTRvUVJXUFVJNXoyTzRBc1V4dGVoNndDV3AwT29xNlI2UjJjSkRxNGFiQkVpNHhiME4tX2dHaHVOdUgzbnRvYUNMMmtfQUdlSloteWIydy1qYTdxWklubFA1bVNGMEdSWXZVSE5DaU92RDJn?oc=5",
+        "pub_timestamp": "2026-12-05T03:56:15+00:00",
+        "verified_at": "2026-12-05T12:43:39.537491+00:00",
+        "supporting_evidence": "RBI raises repo rate to 6%, liberalises foreign investment to deepen India’s debt market ET Government",
+        "extraction_method": "rss_summary_only_google_redirect",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "6%",
+          "6%"
+        ]
+      },
+      {
+        "claim": "RBI hikes repo rate by 50 bps to 6%",
+        "original_publisher": "news.google.com",
+        "canonical_url": "",
+        "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOOVRBQTBFd2VVZzJ3NjZBTEtQb0dXb01aRWhnVkt1bkpod3hxQmktamxCNl9qam82TUItRDBKcjVnMWJwRDlDVEk0cTBiZlZ2cWREWTZoMWhNSU82ZUx3ZjF4cTJnd2V0Sm1BUGdDaW9pSDF4VmxuTkNrQ280UzZNU1A0Y25abFUzSEFlOGRJUzg1RV9rRm5ZczJSTlVneldiTlg5ZEpLd1VpTDRTeGZyUUJVSGlIckVGMUd5RUxUbkI5blRFVTRpdkFWSDlwTjhLZmw2dzNfNW0wNkhsaFYyamZBblh3aHPSAe4BQVVfeXFMUGg0cDNWalgwQkdGYzRaNkpsRENhTlc3NElpN2d0RkZwUkhUeWdzVE1hVnQyakM4MEE2TDRFOWxaWTFVWUxoOEVhOWFoYno0OFcwWnFiNTMyZVRtWGVfb1BWSy1yNzdTaGltU1IxNW1GNmJkblljRTZWeUNoY2VjTDlPLVJHSWFRdlJaUm5JeVJrbEx6OTRxaXdQMHRiTG5DMmJIdF84QVVfSVlab1dlOEFzRURLWmY5RlVyaGNDc1pwSEYtSk1FcEhZZzRLa25ldDc5c3FfXzBwMllzRng2ZXVuMFNCem1Qdi1wUmwwZw?oc=5",
+        "pub_timestamp": "2026-12-05T07:27:19+00:00",
+        "verified_at": "2026-12-05T12:43:39.537761+00:00",
+        "supporting_evidence": "RBI hikes repo rate by 50 bps to 6%: What it means for your loans, EMIs and savings | Explained The Hindu",
+        "extraction_method": "rss_summary_only_google_redirect",
+        "relevance_score": 1.0,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "50 bps",
+          "6%",
+          "50 bps",
+          "6%"
+        ]
+      }
+    ],
+    "DAILY_20261205_04_FREE_AI_TOOL": [
+      {
+        "claim": "Hugging Face Spaces: Yes — Free CPU Spaces & public demos (paid GPU upgrades optional) (Shared CPU/ZeroGPU quotas apply on free public demos)",
+        "original_publisher": "huggingface.co",
+        "canonical_url": "https://huggingface.co/spaces",
+        "source_url": "https://huggingface.co/spaces",
+        "pub_timestamp": "2026-12-05T00:00:00+00:00",
+        "verified_at": "2026-12-05T12:43:42.985981+00:00",
+        "supporting_evidence": "Official docs check (HTTP 200; official markers: pricing, mit, api); account: Optional for public demos; free account to host",
+        "extraction_method": "official_url_check",
+        "relevance_score": 0.95,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "free_plan_verified": true,
+        "numerical_values": []
+      }
+    ]
+  }
+}

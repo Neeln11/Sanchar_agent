@@ -1,0 +1,5 @@
+episode_id,gate_state,passed,score,coverage_pct,mandatory_eval_complete,llm_status,acoustic_status,acoustic_verdict,asr_backend,duration_sec
+DAILY_20261207_01_INTL_TOP5,PASSED,true,94,100.0,true,EVALUATED,EVALUATED,PASSED,faster-whisper-tiny,27.73
+DAILY_20261207_02_INDIA_TOP5_1,INCONCLUSIVE,false,92,100.0,true,EVALUATED,EVALUATED,INCONCLUSIVE,faster-whisper-small,31.00
+DAILY_20261207_03_INDIA_TOP5_2,PASSED,true,94,100.0,true,EVALUATED,EVALUATED,PASSED,faster-whisper-small,28.70
+DAILY_20261207_04_FREE_AI_TOOL,PASSED,true,95,100.0,true,EVALUATED,EVALUATED,PASSED,faster-whisper-base,33.67

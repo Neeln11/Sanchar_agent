@@ -7,9 +7,10 @@
       "test": "01_incomplete_headline",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 85,
+      "score": 76,
       "critical_failures": [
-        "Incomplete sentences detected: [\"phrase[0].en: dangling trailing word 'should'\"]"
+        "Broken/incomplete sentences: [\"phrase[0].en: dangling trailing word 'should'\"]",
+        "Acoustic narration mismatch: 1.Bada Update Sam neaya hai. Kagol Vidon ne 1. Tritara Pranali ki coach ki hai, "
       ],
       "test_ok": true
     },
@@ -17,9 +18,10 @@
       "test": "02_unsupported_statistic",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 84,
       "critical_failures": [
-        "Unsupported quantitative chart in scene[0] without verified values"
+        "Unsupported quantitative chart in scene[0] without verified values",
+        "Acoustic narration mismatch: 1. Bada Update Sam neaya hae. Khaagol Vidon ne 1. Tritara Pranali ki khoj ki hee"
       ],
       "test_ok": true
     },
@@ -27,7 +29,7 @@
       "test": "03_missing_source",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 73,
+      "score": 87,
       "critical_failures": [
         "Missing claim-level verification records or source URLs"
       ],
@@ -37,9 +39,10 @@
       "test": "04_outdated_news",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 83,
+      "score": 84,
       "critical_failures": [
-        "Outdated news (>72h): ['Test verified claim']"
+        "Outdated news (>72h): ['Test verified claim']",
+        "Acoustic narration mismatch: 1.Bada Update Samu cameo. Kagol Vidon is a trittara pranaali kichhoj ki hai, whi"
       ],
       "test_ok": true
     },
@@ -47,9 +50,10 @@
       "test": "05_duplicate_story",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 84,
       "critical_failures": [
-        "Duplicate story detected against history"
+        "Duplicate story detected against history",
+        "Acoustic narration mismatch: \u4e00\u4e2a bada Update is sam. kegol widonhe ek tri tada pranali ki koj ki h roads which"
       ],
       "test_ok": true
     },
@@ -57,9 +61,10 @@
       "test": "06_misleading_hook",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 77,
       "critical_failures": [
-        "Misleading/exaggerated hook flagged"
+        "Misleading/exaggerated hook flagged",
+        "Acoustic narration mismatch: 1. Bada Update Sam\u4f3deda. KhaGol Vidhu ne 1. Tritara Pranali khi khoj khi he, jis "
       ],
       "test_ok": true
     },
@@ -67,9 +72,10 @@
       "test": "07_caption_overflow",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 88,
+      "score": 79,
       "critical_failures": [
-        "Caption alignment/timing failure: ['cue[1] word count 15 > 9', 'cue[1] line width overflow']"
+        "Caption alignment/timing failure: ['cue[1] word count > 9', 'cue[1] line width overflow']",
+        "Acoustic narration mismatch: 1. Bada Update Sam neaya hai. KhaGol Vidon ne 1. Tritara Pranali ki coach ki hai"
       ],
       "test_ok": true
     },
@@ -77,9 +83,10 @@
       "test": "08_excessively_long_cue",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 88,
+      "score": 79,
       "critical_failures": [
-        "Caption alignment/timing failure: ['cue[1] duration 8.5s > 5.5s']"
+        "Caption alignment/timing failure: ['cue[1] duration 8.5s > 5.5s']",
+        "Acoustic narration mismatch: \u4e00\u4e2aada \uc5c5dini saam feather. Khaagol Vidur aunaggi 1 tripodra Pranaali's coach this"
       ],
       "test_ok": true
     },
@@ -87,9 +94,10 @@
       "test": "09_overlapping_timestamps",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 88,
+      "score": 79,
       "critical_failures": [
-        "Caption alignment/timing failure: ['cue[2] overlaps cue[1]']"
+        "Caption alignment/timing failure: ['cue[2] overlaps cue[1]']",
+        "Acoustic narration mismatch: 1. Bada update Samu came. Kagol Vidon is a trittara pranali kichhoj ki hai, whic"
       ],
       "test_ok": true
     },
@@ -97,9 +105,9 @@
       "test": "10_incorrect_resolution",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 74,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 640, 'height': 480, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 6}",
+        "Technical stream/frame failure: {'ok': False, 'width': 640, 'height': 480, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 8}",
         "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS"
       ],
       "test_ok": true
@@ -108,10 +116,10 @@
       "test": "11_missing_audio",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 74,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': '', 'sr': 0, 'duration': 16.0, 'lufs': -99.0, 'true_peak': 0.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 6}",
-        "Missing audio stream",
+        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': '', 'sr': 0, 'duration': 16.0, 'lufs': -99.0, 'true_peak': 0.0, 'black_frames': 0, 'frozen': False, 'sampled_count': 8}",
+        "Missing narration audio stream",
         "Audio loudness/clipping violation: -99.0 LUFS, peak 0.0 dBFS"
       ],
       "test_ok": true
@@ -120,9 +128,9 @@
       "test": "12_black_frames",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 74,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 6, 'frozen': True, 'sampled_count': 6}",
+        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 8, 'frozen': True, 'sampled_count': 8}",
         "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS"
       ],
       "test_ok": true
@@ -131,9 +139,9 @@
       "test": "13_frozen_video",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 84,
+      "score": 74,
       "critical_failures": [
-        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': True, 'sampled_count': 6}",
+        "Technical stream/frame failure: {'ok': False, 'width': 1080, 'height': 1920, 'fps': 30.0, 'vcodec': 'h264', 'acodec': 'aac', 'sr': 48000, 'duration': 16.0, 'lufs': -35.7, 'true_peak': -28.0, 'black_frames': 0, 'frozen': True, 'sampled_count': 8}",
         "Audio loudness/clipping violation: -35.7 LUFS, peak -28.0 dBFS"
       ],
       "test_ok": true
@@ -142,9 +150,10 @@
       "test": "14_audio_clipping",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 94,
+      "score": 82,
       "critical_failures": [
-        "Audio loudness/clipping violation: -21.9 LUFS, peak -13.4 dBFS"
+        "Audio loudness/clipping violation: -21.9 LUFS, peak -13.4 dBFS",
+        "Acoustic narration mismatch: "
       ],
       "test_ok": true
     },
@@ -152,9 +161,10 @@
       "test": "15_incorrect_free_plan_claim",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 84,
       "critical_failures": [
-        "Unverified or incorrect Free AI tool plan claim"
+        "Unverified or incorrect Free AI tool plan claim",
+        "Acoustic narration mismatch: 1. \u041e\u0431datesame nyaaya hai. Khaagol Vidho ne 1. Tritara Pranali ki koj ki hai, whi"
       ],
       "test_ok": true
     },
@@ -162,7 +172,7 @@
       "test": "16_duplicate_upload_attempt",
       "expected_passed": false,
       "actual_passed": false,
-      "score": 98,
+      "score": 87,
       "critical_failures": [
         "Duplicate upload attempt blocked"
       ],

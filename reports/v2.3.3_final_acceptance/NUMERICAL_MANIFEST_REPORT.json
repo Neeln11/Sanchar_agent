@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-07T19:21:46.849711",
+  "manifests": {
+    "DAILY_20261207_01_INTL_TOP5": [],
+    "DAILY_20261207_02_INDIA_TOP5_1": [
+      {
+        "claim_id": "claim_01",
+        "source_value": "16",
+        "normalized_value": 16,
+        "unit": "COUNT",
+        "source_evidence": "Former Rajya Sabha MP Tarlochan Singh has urged Lok Sabha Speaker Om Birla to install the iconic portrait of the Pakistan Army's surrender in the 1971 war in Parliament, saying it ",
+        "approved_spoken_form": "सोलह",
+        "expected_visual_form": "16",
+        "sentence_id": 2,
+        "audio_start_sec": null,
+        "audio_end_sec": null,
+        "materiality": "critical",
+        "verification_status": "VERIFIED"
+      },
+      {
+        "claim_id": "claim_02",
+        "source_value": "1971",
+        "normalized_value": 1971,
+        "unit": "COUNT",
+        "source_evidence": "Former Rajya Sabha MP Tarlochan Singh has urged Lok Sabha Speaker Om Birla to install the iconic portrait of the Pakistan Army's surrender in the 1971 war in Parliament, saying it ",
+        "approved_spoken_form": "एक हजार नौ सौ इकहत्तर",
+        "expected_visual_form": "1971",
+        "sentence_id": 2,
+        "audio_start_sec": null,
+        "audio_end_sec": null,
+        "materiality": "critical",
+        "verification_status": "MISSING"
+      }
+    ],
+    "DAILY_20261207_03_INDIA_TOP5_2": [
+      {
+        "claim_id": "claim_01",
+        "source_value": "15",
+        "normalized_value": 15,
+        "unit": "INR",
+        "source_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for ",
+        "approved_spoken_form": "पंद्रह",
+        "expected_visual_form": "15",
+        "sentence_id": 0,
+        "audio_start_sec": null,
+        "audio_end_sec": null,
+        "materiality": "critical",
+        "verification_status": "VERIFIED"
+      },
+      {
+        "claim_id": "claim_02",
+        "source_value": "2024",
+        "normalized_value": 2024,
+        "unit": "INR",
+        "source_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for ",
+        "approved_spoken_form": "दो हजार चौबीस",
+        "expected_visual_form": "2024",
+        "sentence_id": 0,
+        "audio_start_sec": null,
+        "audio_end_sec": null,
+        "materiality": "critical",
+        "verification_status": "VERIFIED"
+      },
+      {
+        "claim_id": "claim_03",
+        "source_value": "15",
+        "normalized_value": 15,
+        "unit": "PERCENT",
+        "source_evidence": "Shares of cybersecurity companies such as eMudhra, Saksoft, Quick Heal, and Expleo Solutions rallied up to 15% after a host of AI-powered cyberattacks lifted hopes that demand for ",
+        "approved_spoken_form": "पंद्रह",
+        "expected_visual_form": "15",
+        "sentence_id": 1,
+        "audio_start_sec": null,
+        "audio_end_sec": null,
+        "materiality": "critical",
+        "verification_status": "VERIFIED"
+      }
+    ],
+    "DAILY_20261207_04_FREE_AI_TOOL": [
+      {
+        "claim_id": "claim_01",
+        "source_value": "1000000",
+        "normalized_value": 1000000,
+        "unit": "MILLION",
+        "source_evidence": "Official docs check (HTTP 200 (https://ai.google.dev/pricing); free-plan markers: free tier, free); account: Google account (no credit card for free tier)",
+        "approved_spoken_form": "दस लाख",
+        "expected_visual_form": "1000000",
+        "sentence_id": 1,
+        "audio_start_sec": null,
+        "audio_end_sec": null,
+        "materiality": "critical",
+        "verification_status": "VERIFIED"
+      }
+    ]
+  }
+}

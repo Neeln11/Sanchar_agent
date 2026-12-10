@@ -1,0 +1,202 @@
+{
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "results": [
+    {
+      "test": "01_missing_api_key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "02_invalid_api_key",
+      "ok": true,
+      "detail": "[('gemini', 'gemini-flash-lite-latest')]"
+    },
+    {
+      "test": "03_unsupported_model_id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "04_gemini_429_groq_fallback",
+      "ok": true,
+      "detail": "groq"
+    },
+    {
+      "test": "05_provider_timeout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "06_http_5xx_retry_success",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "07_empty_llm_response",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "08_malformed_json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "09_invalid_evaluation_schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "10_both_providers_unavailable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "11_successful_structured_eval",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "12_strict_dry_run_mandatory_blocking",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "13_secret_redaction",
+      "ok": true,
+      "detail": "GET https://x?key=[REDACTED] Authorization: Bearer [REDACTED]"
+    },
+    {
+      "test": "14_unverified_rss_fallback_rejected",
+      "ok": true,
+      "detail": "UNSUPPORTED"
+    },
+    {
+      "test": "15_gemini_404_groq_succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "16_gemini_timeout_groq_succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "17_gemini_auth_fail_groq_succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "18_gemini_cannot_starve_groq",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "19_actual_provider_transition_logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "20_tts_models_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "21_embedding_models_excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "22_incompatible_model_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "23_global_deadline_enforced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "24_request_timeout_respects_budget",
+      "ok": true,
+      "detail": "[1.899984599999152]"
+    },
+    {
+      "test": "25_both_providers_fail_preflight_closed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "26_http_400_accurate_classification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "27_valid_structured_json_accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "28_no_credentials_in_diagnostics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "29_prerender_incomplete_sentence_repaired",
+      "ok": true,
+      "detail": "Opposition targets government over the winter session's length."
+    },
+    {
+      "test": "30_valid_caption_fragments_accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "31_post_gate_repair_changes_hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "32_identical_retry_abort_guard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "33_missing_business_category_detected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "34_alternative_business_feeds_configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "35_four_category_strict_acceptance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "36_safe_failure_when_no_verified_stories",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "37_groq_to_gemini_fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "38_rate_limit_cooldown_enforced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "39_permanent_model_failure_cached",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

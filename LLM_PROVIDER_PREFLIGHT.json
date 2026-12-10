@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-07T13:45:14Z",
+  "available": true,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "error_category": "OK",
+  "diagnostics": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "attempt": 1,
+      "http_status": 200,
+      "error_category": "OK",
+      "duration_sec": 2.15,
+      "total_elapsed_sec": 2.15,
+      "remaining_global_budget_sec": 32.85,
+      "remaining_provider_budget_sec": 15.85,
+      "retry_decision": "none",
+      "fallback_transition": "none",
+      "response_validation_status": "VALID"
+    }
+  ]
+}

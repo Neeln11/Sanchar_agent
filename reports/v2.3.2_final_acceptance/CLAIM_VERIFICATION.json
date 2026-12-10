@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-06T18:26:21.839246",
+  "episodes": {
+    "DAILY_20261206_01_INTL_TOP5": [
+      {
+        "claim": "People who live to 100 share a surprising gut bacteria trait",
+        "original_publisher": "sciencedaily.com",
+        "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261202080902.htm",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261202080902.htm",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-05T20:51:29+00:00",
+        "retrieval_timestamp": "2026-12-06T12:50:49.741904+00:00",
+        "verified_at": "2026-12-06T12:50:49.741904+00:00",
+        "supporting_evidence": "The gut bacteria of people who live to 100 and beyond may offer valuable clues to healthier aging.",
+        "extraction_method": "main_container",
+        "relevance_score": 0.67,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.78,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "100 ",
+          "100 "
+        ]
+      }
+    ],
+    "DAILY_20261206_02_INDIA_TOP5_1": [
+      {
+        "claim": "Indian Oil approves projects worth ₹16",
+        "original_publisher": "The Hindu",
+        "canonical_url": "https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16649-crore-for-green-ammonia-petrochemicals/article71783573.ece",
+        "source_url": "https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16649-crore-for-green-ammonia-petrochemicals/article71783573.ece",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-06T17:29:19+05:30",
+        "retrieval_timestamp": "2026-12-06T12:50:51.945052+00:00",
+        "verified_at": "2026-12-06T12:50:51.945052+00:00",
+        "supporting_evidence": "Expanding their push in green fuels space and in petrochemicals, Indian Oil on Saturday (December 5, 2026) approved projects spanning across their Paradip refinery in Odisha, Gujarat refinery, Haldia refinery in West Bengal and in Tamil",
+        "extraction_method": "jsonld+body_paragraphs",
+        "relevance_score": 0.8,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.85,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "₹16 ",
+          "5",
+          "2026",
+          "16,649 crore"
+        ]
+      }
+    ],
+    "DAILY_20261206_03_INDIA_TOP5_2": [
+      {
+        "claim": "Seven IPOs to hit primary market next week to raise ₹6,000 crore",
+        "original_publisher": "The Hindu",
+        "canonical_url": "https://www.thehindu.com/business/markets/seven-ipos-to-hit-primary-market-next-week-to-raise-6000-crore/article71783224.ece",
+        "source_url": "https://www.thehindu.com/business/markets/seven-ipos-to-hit-primary-market-next-week-to-raise-6000-crore/article71783224.ece",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-06T12:26:57+05:30",
+        "retrieval_timestamp": "2026-12-06T12:50:54.613454+00:00",
+        "verified_at": "2026-12-06T12:50:54.613454+00:00",
+        "supporting_evidence": "New Delhi Seven companies, including InCred Holdings and Veritas Finance, are set to launch their initial public offerings (IPOs) next week to raise nearly 6,000 crore amid sustained fundraising activity in the primary market.",
+        "extraction_method": "jsonld+body_paragraphs",
+        "relevance_score": 0.9,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.9,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "₹6,000 crore",
+          "6,000 crore"
+        ]
+      }
+    ],
+    "DAILY_20261206_04_FREE_AI_TOOL": [
+      {
+        "claim": "Google AI Studio: Yes — Free tier with rate limits (RPM/TPM limits apply) (Free in browser & rate-limited API; higher volume is paid)",
+        "original_publisher": "aistudio.google.com",
+        "canonical_url": "https://aistudio.google.com",
+        "source_url": "https://aistudio.google.com",
+        "source_type": "primary_official",
+        "pub_timestamp": "",
+        "last_verified_at": "2026-12-05",
+        "retrieval_timestamp": "2026-12-06T12:51:17.927805+00:00",
+        "verified_at": "2026-12-06T12:51:17.927805+00:00",
+        "supporting_evidence": "Official docs check (HTTP 200 (https://ai.google.dev/pricing); free-plan markers: free tier, free); account: Google account (no credit card for free tier)",
+        "extraction_method": "official_url_check",
+        "relevance_score": 0.95,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "free_plan_verified": true,
+        "numerical_values": []
+      }
+    ]
+  }
+}

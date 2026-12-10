@@ -1,0 +1,152 @@
+{
+  "id": "DAILY_20261205_01_INTL_TOP5",
+  "yt_title": "Pilot rescued after US fighter jet downed in Strait of Hormuz #Shorts",
+  "yt_category_id": "25",
+  "default_audio_language": "hi",
+  "editorial_version": "v2.3",
+  "date_label": "DEC 05, 2026",
+  "template": "SIG_INTL_NAVY",
+  "anim_mode": "SLIDE_LEFT",
+  "flow_style": "TOP_BAR",
+  "kinetic_captions": true,
+  "hide_hook_banner": true,
+  "show_mascot": false,
+  "hook_banner": "WORLD NEWS (DEC 05)",
+  "voice": "hi-IN-SwaraNeural",
+  "bgm": "editorial",
+  "source_urls": [
+    "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+    "https://www.bbc.co.uk/news/articles/c893rn6153qdo"
+  ],
+  "claim_verifications": [
+    {
+      "claim": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+      "original_publisher": "BBC News",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+      "source_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+      "pub_timestamp": "2026-12-04T23:44:49.150Z",
+      "verified_at": "2026-12-05T12:50:02.839018+00:00",
+      "supporting_evidence": "An American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescued by a US drone boat.",
+      "extraction_method": "article_container",
+      "relevance_score": 1.0,
+      "entailment": "SUPPORTS",
+      "numerical_consistency": "MATCHED",
+      "confidence": 0.95,
+      "status": "VERIFIED",
+      "corroborated_by": [],
+      "numerical_values": [
+        "-16 "
+      ]
+    },
+    {
+      "claim": "South Africans voted for change and some are not happy the ANC is back",
+      "original_publisher": "BBC News",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
+      "source_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo",
+      "pub_timestamp": "2026-12-05T01:42:21.656Z",
+      "verified_at": "2026-12-05T12:50:03.084912+00:00",
+      "supporting_evidence": "On the streets of Gauteng, some of those who voted for the DA are disappointed that although they voted for change, the same parties remain in power.",
+      "extraction_method": "article_container",
+      "relevance_score": 1.0,
+      "entailment": "SUPPORTS",
+      "numerical_consistency": "MATCHED",
+      "confidence": 0.95,
+      "status": "VERIFIED",
+      "corroborated_by": [],
+      "numerical_values": []
+    }
+  ],
+  "hook_candidates": [
+    "Did you see this? Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "Key verified update: Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "Why this matters now: Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "Pilot rescued after US fighter jet downed in Strait of Hormuz"
+  ],
+  "story_titles_raw": [
+    "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "South Africans voted for change and some are not happy the ANC is back"
+  ],
+  "phrases": [
+    {
+      "hi": "क्या आपने ये अपडेट देखा? होर्मुज जलडमरूमध्य में अमेरिकी लड़ाकू विमान गिरने के बाद पायलट को बचाया गया।",
+      "en": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+      "en_segments": [
+        "Pilot rescued after US fighter jet",
+        "downed in Strait of Hormuz"
+      ],
+      "scene": 0,
+      "source_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o"
+    },
+    {
+      "hi": "एक अमेरिकी एफ-16 लड़ाकू विमान शुक्रवार को होर्मुज जलडमरूमध्य में गिर गया और उसके पायलट को अमेरिकी ड्रोन नाव ने बचा लिया।",
+      "en": "An American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescued by a US drone boat.",
+      "en_segments": [
+        "An American F-16 fighter jet went",
+        "down in the Strait of Hormuz",
+        "on Friday and its pilot was",
+        "rescued by a US drone boat."
+      ],
+      "scene": 1,
+      "source_url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o"
+    },
+    {
+      "hi": "दक्षिण अफ्रीकियों ने बदलाव के लिए मतदान किया और कुछ लोग एएनसी की वापसी से खुश नहीं हैं। गौतेंग की सड़कों पर, डीए के लिए मतदान करने वालों में से कुछ निराश हैं कि हालांकि उन्होंने बदलाव के लिए मतदान किया, वही पार्टियां सत्ता में बनी हुई हैं। इस पर आपकी क्या राय है, कमेंट में बताएं।",
+      "en": "South Africans voted for change and some are not happy the ANC is back. On the streets of Gauteng, some of those who voted for the DA are disappointed that although they voted for change, the same parties remain in power.",
+      "en_segments": [
+        "South Africans voted for change",
+        "and some are not happy",
+        "the ANC is back.",
+        "On the streets of Gauteng, some",
+        "of those who voted",
+        "for the DA are disappointed that",
+        "although they voted for change,",
+        "the same parties remain in power."
+      ],
+      "scene": 2,
+      "source_url": "https://www.bbc.co.uk/news/articles/c893rn6153qdo"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "EDITORIAL_CARD",
+      "pill": "WORLD NEWS #1",
+      "heading": "Pilot rescued after US fighter jet downed",
+      "num": "01",
+      "title": "WHAT HAPPENED",
+      "rows": [
+        {
+          "k": "EVENT",
+          "v": "Pilot rescued after US fighter jet downed"
+        },
+        {
+          "k": "SOURCE",
+          "v": "bbc.co.uk"
+        },
+        {
+          "k": "DATE",
+          "v": "DEC 05, 2026"
+        }
+      ],
+      "footer": "An American F-16 fighter jet went down in the St"
+    },
+    {
+      "type": "WHY_IT_MATTERS",
+      "pill": "WHY IT MATTERS",
+      "heading": "Pilot rescued after US fighter jet downed",
+      "top_label": "KEY CONTEXT",
+      "top_text": "An American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescu",
+      "bottom_label": "SOURCE & STATUS",
+      "bottom_text": "bbc.co.uk • Verified DEC 05, 2026"
+    },
+    {
+      "type": "WHY_IT_MATTERS",
+      "pill": "WHY IT MATTERS",
+      "heading": "South Africans voted for change and some",
+      "top_label": "KEY CONTEXT",
+      "top_text": "On the streets of Gauteng, some of those who voted for the DA are disappointed that although the",
+      "bottom_label": "SOURCE & STATUS",
+      "bottom_text": "bbc.co.uk • Verified DEC 05, 2026"
+    }
+  ]
+}

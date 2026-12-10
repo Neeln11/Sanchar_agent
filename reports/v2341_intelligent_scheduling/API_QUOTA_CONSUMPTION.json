@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-10T01:12:00+05:30",
+  "commit_sha": "15e5997",
+  "single_slot_cloud_runs": {
+    "INTL_TOP5": {"run_id": 48443550511, "attempts": 3, "llm_requests": 13, "cache_hits": 2, "est_tokens": 5268},
+    "INDIA_TOP5_1": {"run_id": 48443556522, "attempts": 2, "llm_requests": 14, "cache_hits": 2, "est_tokens": 6930},
+    "INDIA_TOP5_2": {"run_id": 48443562636, "attempts": 3, "llm_requests": 13, "cache_hits": 2, "est_tokens": 5206},
+    "FREE_AI_TOOL": {"run_id": 48443569160, "attempts": 1, "llm_requests": 3, "cache_hits": 0, "est_tokens": 970}
+  },
+  "daily_4_slot_total": {
+    "llm_requests": 43,
+    "llm_cache_hits": 6,
+    "est_tokens": 18374,
+    "youtube_data_api_units_est": {
+      "4_uploads_plus_reconcile_and_srt": "~6,600 units/day (quota: 10,000/day)",
+      "analytics_collector_queries": "~15 units/run (quota: 10,000/day Data API + Analytics API v2)"
+    }
+  }
+}

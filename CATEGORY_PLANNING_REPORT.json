@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-07T13:45:29.870981+00:00",
+  "expected_categories": [
+    "INTL_TOP5",
+    "INDIA_TOP5_1",
+    "INDIA_TOP5_2",
+    "FREE_AI_TOOL"
+  ],
+  "categories": {
+    "INTL_TOP5": {
+      "candidate_count": 69,
+      "verified_count": 1,
+      "rejected_count": 68,
+      "rejection_reasons": {
+        "filtered_low_score_or_old": 25,
+        "duplicate_used_set": 4
+      },
+      "selected_stories": [
+        "OpenAI boss says US government wants closer ties with AI firms"
+      ],
+      "expected_category": "INTL_TOP5",
+      "status": "PLANNED"
+    },
+    "INDIA_TOP5_1": {
+      "candidate_count": 69,
+      "verified_count": 1,
+      "rejected_count": 68,
+      "rejection_reasons": {},
+      "selected_stories": [
+        "'As a tribute to Indian Army'"
+      ],
+      "expected_category": "INDIA_TOP5_1",
+      "status": "PLANNED"
+    },
+    "INDIA_TOP5_2": {
+      "candidate_count": 149,
+      "verified_count": 1,
+      "rejected_count": 148,
+      "rejection_reasons": {
+        "filtered_low_score_or_old": 55
+      },
+      "selected_stories": [
+        "Explained: Why eMudhra, Saksoft, other cybersecurity stocks rallied up"
+      ],
+      "expected_category": "INDIA_TOP5_2",
+      "status": "PLANNED"
+    },
+    "FREE_AI_TOOL": {
+      "expected_category": "FREE_AI_TOOL",
+      "candidate_count": 1,
+      "verified_count": 1,
+      "rejected_count": 0,
+      "rejection_reasons": {},
+      "selected_stories": [
+        "Google AI Studio"
+      ],
+      "status": "PLANNED"
+    }
+  },
+  "all_four_planned": true
+}

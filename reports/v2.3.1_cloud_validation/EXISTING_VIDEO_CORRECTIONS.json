@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-05T18:38:00+05:30",
+  "policy": "No existing public videos modified. Requires separate user approval before execution.",
+  "videos": [
+    {
+      "video_id": "i_W3xot6sbY",
+      "slot_id": "DAILY_20261205_03_INDIA_TOP5_2",
+      "priority": 1,
+      "recommended_action": "TEMPORARILY_UNLIST",
+      "reason": "Displays 99% ring chart above 110.66% figure; 4 of 5 claims in Dec 5 run used Economic Times promo text as supporting evidence; title truncated mid-word ('Long-Short F').",
+      "proposed_metadata": {
+        "title": "11 US Stocks Up 759% in 2026 + FIIs Sell Rs 1,552 Cr! #Shorts",
+        "defaultAudioLanguage": "hi",
+        "defaultLanguage": "en",
+        "description": "2026 में 11 अमेरिकी स्टॉक्स ने दिया 759% तक रिटर्न और FIIs ने 2 दिनों में ₹1,552 करोड़ की बिकवाली की — आज की प्रमुख बिजनेस खबरें।\n\nVerified Sources (DEC 05, 2026):\n- Economic Times (Markets & MF Updates)\n\nNote: Original procedural animations with AI-assisted Hindi narration.\n#Shorts #TheFactEngine #HindiNews #BIZTECH\n[TFE_ID:DAILY_20261205_03_INDIA_TOP5_2]"
+      }
+    },
+    {
+      "video_id": "m_05DOGgB2A",
+      "slot_id": "DAILY_20261205_01_INTL_TOP5",
+      "priority": 2,
+      "recommended_action": "UPDATE_METADATA",
+      "reason": "Title truncated mid-word ('investor w'), defaultAudioLanguage tagged 'bn' instead of 'hi', and Story 5 ('just 28') incomplete.",
+      "proposed_metadata": {
+        "title": "Anthropic Investor Warns: Keep AI Under Human Control! #Shorts",
+        "defaultAudioLanguage": "hi",
+        "defaultLanguage": "en",
+        "description": "Anthropic के एक प्रमुख निवेशक ने AI को मानव नियंत्रण में रखने की चेतावनी दी है — साथ ही आज की अंतरराष्ट्रीय और विज्ञान खबरें (हिंदी में)।\n\nVerified Sources (DEC 05, 2026):\n- BBC News: https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o\n- BBC News: https://www.bbc.co.uk/news/articles/ck987p066nllo\n- BBC News: https://www.bbc.co.uk/news/articles/c3zxv7r15wpno\n- ScienceDaily: https://www.sciencedaily.com/releases/2026/12/261201200715.htm\n\nNote: Original procedural animations with AI-assisted Hindi narration.\n#Shorts #TheFactEngine #HindiNews #INTERNATIONAL\n[TFE_ID:DAILY_20261205_01_INTL_TOP5]"
+      }
+    },
+    {
+      "video_id": "uSGK5CVWlPI",
+      "slot_id": "DAILY_20261205_02_INDIA_TOP5_1",
+      "priority": 3,
+      "recommended_action": "UPDATE_METADATA",
+      "reason": "Title truncated mid-word ('if it ‘a'), defaultAudioLanguage tagged 'bn' instead of 'hi', and 4 raw 500-char Google News redirect URLs in description.",
+      "proposed_metadata": {
+        "title": "Mamata Banerjee Warns TMC Could Exit INDIA Bloc! #Shorts",
+        "defaultAudioLanguage": "hi",
+        "defaultLanguage": "en",
+        "description": "ममता बनर्जी ने INDIA ब्लॉक को लेकर बड़ा बयान दिया है, साथ ही उज्बेकिस्तान में फंसे 71 भारतीय मजदूरों और MEA की प्रमुख खबरें।\n\nVerified Sources (DEC 05, 2026):\n- The Hindu / Times of India: https://timesofindia.indiatimes.com/india/71-indian-workers-stranded-in-uzbekistan-nhrc-seeks-mea-report-within-a-week/articleshow/136477443.cms\n\nNote: Original procedural animations with AI-assisted Hindi narration.\n#Shorts #TheFactEngine #HindiNews #INDIANEWS\n[TFE_ID:DAILY_20261205_02_INDIA_TOP5_1]"
+      }
+    },
+    {
+      "video_id": "JOIcFtxZsdQ",
+      "slot_id": "DAILY_20261205_04_FREE_AI_TOOL",
+      "priority": 4,
+      "recommended_action": "UPDATE_METADATA",
+      "reason": "defaultAudioLanguage tagged 'bn' instead of 'hi'; description should state official 50-source-per-notebook limit accurately (not 'reads 50 PDFs in seconds').",
+      "proposed_metadata": {
+        "title": "Google NotebookLM Free Plan: Up to 50 Sources per Notebook! #Shorts",
+        "defaultAudioLanguage": "hi",
+        "defaultLanguage": "en",
+        "description": "Google का फ्री AI टूल NotebookLM स्टैंडर्ड फ्री टियर पर प्रति नोटबुक अधिकतम 50 सोर्स (PDF, Docs, वेब लिंक, YouTube URL) सपोर्ट करता है और सोर्स-ग्राउंडेड समरी व ऑडियो ओवरव्यू देता है। (Plus टियर में उच्च सीमाएं लागू होती हैं।)\n\nOfficial Tool: https://notebooklm.google.com\n\nNote: Original procedural animations with AI-assisted Hindi narration.\n#Shorts #TheFactEngine #FreeAITools #NotebookLM\n[TFE_ID:DAILY_20261205_04_FREE_AI_TOOL]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "results": [
+    {
+      "test": "01_promo_text_rejection",
+      "ok": true,
+      "detail": "UNSUPPORTED"
+    },
+    {
+      "test": "02_unsupported_claim_rejection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "03_claim_evidence_entailment",
+      "ok": true,
+      "detail": "VERIFIED"
+    },
+    {
+      "test": "04_canonical_url_tracking_strip",
+      "ok": true,
+      "detail": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o"
+    },
+    {
+      "test": "05_incomplete_headline_rejection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "06_word_boundary_title_generation",
+      "ok": true,
+      "detail": "NFO Update: HDFC Mutual Fund launches Equity Ex-Top 100 #Shorts"
+    },
+    {
+      "test": "07_numerical_consistency",
+      "ok": true,
+      "detail": "MISMATCH"
+    },
+    {
+      "test": "08_percentage_bounds_and_gt100_metric_card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "09_arbitrary_qa_split_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "10_long_word_overflow_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "11_audio_language_bn_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "12_subtitle_sync_valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "13_semantic_duplicate_and_30d_ai_cooldown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "14_reconciliation_schedule_late_and_dup_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "15_analytics_explicit_auth_status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "16_missing_llm_and_acoustic_no_full_marks",
+      "ok": true,
+      "detail": "score=84, cov=80.0%"
+    },
+    {
+      "test": "17_critical_narration_mismatch_blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "18_excessive_duration_flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "19_cta_button_overflow_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "20_dry_run_external_write_prevention",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "21_persistent_state_and_concurrency_protection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "22_cloud_api_403_handled_gracefully",
+      "ok": true,
+      "detail": "Verified via HttpError 403 -> API_DISABLED branch in analytics_tracker.py"
+    },
+    {
+      "test": "23_mandatory_eval_incomplete_blocks_publish",
+      "ok": true,
+      "detail": "score=84, passed=False"
+    },
+    {
+      "test": "24_fail_closed_reconciliation_on_error",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

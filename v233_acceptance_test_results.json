@@ -1,0 +1,77 @@
+{
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "test": "01_structured_numerical_manifest",
+      "ok": true,
+      "detail": "['100', '6000']"
+    },
+    {
+      "test": "02_hindi_number_verbalization",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "03_urdu_devanagari_normalization",
+      "ok": true,
+      "detail": "['10000', '10071', '71'] | ['6000'] | ['2026', '43000']"
+    },
+    {
+      "test": "04_unit_preservation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "05_incorrect_spoken_value_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "06_missing_critical_number_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "07_segment_level_verification",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "08_clean_vs_mixed_audio_check",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "09_no_prompt_leakage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "10_no_false_match_1600_for_16649",
+      "ok": true,
+      "detail": "['16', '1600', '49']"
+    },
+    {
+      "test": "11_multistage_asr_fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "12_retry_exhaustion_guarded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "13_dry_run_safety",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "14_state_immutability_in_dry_run",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

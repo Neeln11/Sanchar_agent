@@ -1,0 +1,50 @@
+{
+  "schedule_version": "v2.3.4.1-exp-1",
+  "timezone": "Asia/Kolkata",
+  "paused": false,
+  "min_spacing_minutes": 180,
+  "grace_period_minutes": 20,
+  "generation_lead_time_minutes": 30,
+  "experiment_start_date_ist": "2026-12-10",
+  "slots": [
+    {
+      "slot_index": 1,
+      "slot_id": "INTL_TOP5",
+      "category": "WORLD NEWS",
+      "trigger_time_ist": "08:00",
+      "publish_time_ist": "08:30",
+      "time_sensitive": true,
+      "enabled": true
+    },
+    {
+      "slot_index": 2,
+      "slot_id": "INDIA_TOP5_1",
+      "category": "INDIA NEWS",
+      "trigger_time_ist": "12:30",
+      "publish_time_ist": "13:00",
+      "time_sensitive": true,
+      "enabled": true
+    },
+    {
+      "slot_index": 3,
+      "slot_id": "INDIA_TOP5_2",
+      "category": "BIZ & TECH",
+      "trigger_time_ist": "17:30",
+      "publish_time_ist": "18:00",
+      "time_sensitive": true,
+      "enabled": true
+    },
+    {
+      "slot_index": 4,
+      "slot_id": "FREE_AI_TOOL",
+      "category": "FREE AI TOOLS",
+      "trigger_time_ist": "20:30",
+      "publish_time_ist": "21:00",
+      "time_sensitive": false,
+      "enabled": true
+    }
+  ],
+  "weekday_overrides": {},
+  "weekend_overrides": {},
+  "rollback_history": []
+}

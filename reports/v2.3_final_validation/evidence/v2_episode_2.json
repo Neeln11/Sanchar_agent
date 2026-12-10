@@ -1,0 +1,161 @@
+{
+  "id": "DAILY_20261205_02_INDIA_TOP5_1",
+  "yt_title": "India-flagged oil tanker targeted in projectile attack near UAE's #Shorts",
+  "yt_category_id": "25",
+  "default_audio_language": "hi",
+  "editorial_version": "v2.3",
+  "date_label": "DEC 05, 2026",
+  "template": "SIG_INDIA_SAFFRON",
+  "anim_mode": "CROSSFADE",
+  "flow_style": "TOP_BAR",
+  "kinetic_captions": true,
+  "hide_hook_banner": true,
+  "show_mascot": false,
+  "hook_banner": "INDIA NEWS (DEC 05)",
+  "voice": "hi-IN-SwaraNeural",
+  "bgm": "editorial",
+  "source_urls": [
+    "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVEFUR1hoM1VOM09VSzlCaklEdTZXVi00SUxzcnY5SHc2cmMxOVVvdlFWRG8waHRJQ1JmNktQLTB6a002TDBDZTIxclhrY3J5NDlSR3JLenNLa1F5YldZaENDWlUtNFFqbEpmQ3dJZFNrSk9zbmxvUk45VVhXSzFma3BnSW1QNmZFckZWeFdWUnV4UlVvZzJtTG41Um1QZzlxZGNyNG0tdm8zcnFLVHE3TDNyMEQwSldtQWt0bDYzdS1FQklFc0JsUUY1djFYX1d10gHWAUFVX3lxTE1yWGtpWmd2ZFY4aDhjV0JCbHd4dU5sYUticzRfS282cTFIWkNmVFNNTEk2RkN5NGhJUVFKN2ViSWd1NVFEc3ktR2tsWGFWYXpPX2hRbmJEVi1GZWcteklMb0dqNFNmNGtPYlA4YlpscTM5NUFTNGg3WTNkVUlnZjIwRkhON2ExWTNDYXMxYlJSQVBNU1E2aXRjejV6TDZON2FPd040b21Rb0kyUGxEVDZZUHRkSnpMdVkzRllmdUhsQkR2aElZZExKOFVjNUdTbTYxMy0tenc?oc=5"
+  ],
+  "claim_verifications": [
+    {
+      "claim": "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+      "original_publisher": "The Times Of India",
+      "canonical_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
+      "source_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms",
+      "pub_timestamp": "2026-12-05T14:45:00+05:30",
+      "verified_at": "2026-12-05T12:50:10.643476+00:00",
+      "supporting_evidence": "All 33 Indian seafarers aboard the vessel are safe, with no injuries reported, Union minister for ports, shipping and waterways Sarbananda Sonowal said.The government is closely monitoring the situation and is in regular",
+      "extraction_method": "jsonld",
+      "relevance_score": 1.33,
+      "entailment": "SUPPORTS",
+      "numerical_consistency": "MATCHED",
+      "confidence": 0.96,
+      "status": "VERIFIED",
+      "corroborated_by": [],
+      "numerical_values": [
+        "33 ",
+        "33 ",
+        "5",
+        "33 "
+      ]
+    },
+    {
+      "claim": "Small boats, big blasts: How India set Karachi Port ablaze in 1971",
+      "original_publisher": "news.google.com",
+      "canonical_url": "",
+      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVEFUR1hoM1VOM09VSzlCaklEdTZXVi00SUxzcnY5SHc2cmMxOVVvdlFWRG8waHRJQ1JmNktQLTB6a002TDBDZTIxclhrY3J5NDlSR3JLenNLa1F5YldZaENDWlUtNFFqbEpmQ3dJZFNrSk9zbmxvUk45VVhXSzFma3BnSW1QNmZFckZWeFdWUnV4UlVvZzJtTG41Um1QZzlxZGNyNG0tdm8zcnFLVHE3TDNyMEQwSldtQWt0bDYzdS1FQklFc0JsUUY1djFYX1d10gHWAUFVX3lxTE1yWGtpWmd2ZFY4aDhjV0JCbHd4dU5sYUticzRfS282cTFIWkNmVFNNTEk2RkN5NGhJUVFKN2ViSWd1NVFEc3ktR2tsWGFWYXpPX2hRbmJEVi1GZWcteklMb0dqNFNmNGtPYlA4YlpscTM5NUFTNGg3WTNkVUlnZjIwRkhON2ExWTNDYXMxYlJSQVBNU1E2aXRjejV6TDZON2FPd040b21Rb0kyUGxEVDZZUHRkSnpMdVkzRllmdUhsQkR2aElZZExKOFVjNUdTbTYxMy0tenc?oc=5",
+      "pub_timestamp": "2026-12-05T01:00:00+00:00",
+      "verified_at": "2026-12-05T12:50:10.643806+00:00",
+      "supporting_evidence": "Small boats, big blasts: How India set Karachi Port ablaze in 1971 India Today Thousands throng RK Beach in Visakhapatnam for Navy Day ops demo The Hindu Prime Minister greets Indian Navy personnel on Navy Day NarendraMo",
+      "extraction_method": "rss_summary_only_google_redirect",
+      "relevance_score": 1.5,
+      "entailment": "SUPPORTS",
+      "numerical_consistency": "MATCHED",
+      "confidence": 0.96,
+      "status": "VERIFIED",
+      "corroborated_by": [],
+      "numerical_values": [
+        "1971 ",
+        "1971 "
+      ]
+    }
+  ],
+  "hook_candidates": [
+    "Did you see this? India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+    "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+    "Key verified update: India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+    "Why this matters now: India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+    "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah"
+  ],
+  "story_titles_raw": [
+    "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+    "Small boats, big blasts: How India set Karachi Port ablaze in 1971"
+  ],
+  "phrases": [
+    {
+      "hi": "क्या आपने ये अपडेट देखा? संयुक्त अरब अमीरात के फुजैराह के पास प्रक्षेप्य हमले में भारत-ध्वजांकित तेल टैंकर को निशाना बनाया गया।",
+      "en": "India-flagged oil tanker targeted in projectile attack near UAE's Fujairah",
+      "en_segments": [
+        "India-flagged oil tanker targeted in projectile",
+        "attack near UAE's Fujairah"
+      ],
+      "scene": 0,
+      "source_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms"
+    },
+    {
+      "hi": "केंद्रीय बंदरगाह, जहाजरानी और जलमार्ग मंत्री सर्बानंद सोनोवाल ने कहा कि जहाज पर सवार सभी 33 भारतीय नाविक सुरक्षित हैं, किसी के घायल होने की खबर नहीं है। सरकार स्थिति पर बारीकी से नजर रख रही है और नियमित रूप से निगरानी कर रही है।",
+      "en": "All 33 Indian seafarers aboard the vessel are safe, with no injuries reported, Union minister for ports, shipping and waterways Sarbananda Sonowal said.The government is closely monitoring the situation and is in regular",
+      "en_segments": [
+        "All 33 Indian seafarers aboard",
+        "the vessel are safe, with no",
+        "injuries reported, Union minister for ports,",
+        "shipping and waterways Sarbananda Sonowal said.The",
+        "government is closely monitoring the situation",
+        "and is in regular"
+      ],
+      "scene": 1,
+      "source_url": "https://timesofindia.indiatimes.com/india/india-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-all-33-crew-members-safe/articleshow/136475735.cms"
+    },
+    {
+      "hi": "छोटी नावें, बड़े विस्फोट: कैसे भारत ने 1971 में कराची बंदरगाह को आग लगा दी थी। छोटी नावें, बड़े विस्फोट: कैसे भारत ने 1971 में कराची बंदरगाह को आग लगा दी थी। इंडिया टुडे नेवी डे ऑप्स डेमो के लिए विशाखापत्तनम में आरके बीच पर हजारों की भीड़ उमड़ी। नौसेना दिवस पर हिंदू प्रधान मंत्री ने भारतीय नौसेना कर्मियों को बधाई दी। नरेंद्रमो इस पर आपकी क्या राय है, कमेंट में बताएं।",
+      "en": "Small boats, big blasts: How India set Karachi Port ablaze in 1971. Small boats, big blasts: How India set Karachi Port ablaze in 1971 India Today Thousands throng RK Beach in Visakhapatnam for Navy Day ops demo The Hindu Prime Minister greets Indian Navy personnel on Navy Day NarendraMo",
+      "en_segments": [
+        "Small boats, big blasts: How India",
+        "set Karachi Port ablaze in 1971.",
+        "Small boats, big blasts: How India",
+        "set Karachi Port ablaze in 1971",
+        "India Today Thousands throng RK Beach",
+        "in Visakhapatnam for Navy Day ops",
+        "demo The Hindu Prime Minister greets",
+        "Indian Navy personnel",
+        "on Navy Day NarendraMo"
+      ],
+      "scene": 2,
+      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVEFUR1hoM1VOM09VSzlCaklEdTZXVi00SUxzcnY5SHc2cmMxOVVvdlFWRG8waHRJQ1JmNktQLTB6a002TDBDZTIxclhrY3J5NDlSR3JLenNLa1F5YldZaENDWlUtNFFqbEpmQ3dJZFNrSk9zbmxvUk45VVhXSzFma3BnSW1QNmZFckZWeFdWUnV4UlVvZzJtTG41Um1QZzlxZGNyNG0tdm8zcnFLVHE3TDNyMEQwSldtQWt0bDYzdS1FQklFc0JsUUY1djFYX1d10gHWAUFVX3lxTE1yWGtpWmd2ZFY4aDhjV0JCbHd4dU5sYUticzRfS282cTFIWkNmVFNNTEk2RkN5NGhJUVFKN2ViSWd1NVFEc3ktR2tsWGFWYXpPX2hRbmJEVi1GZWcteklMb0dqNFNmNGtPYlA4YlpscTM5NUFTNGg3WTNkVUlnZjIwRkhON2ExWTNDYXMxYlJSQVBNU1E2aXRjejV6TDZON2FPd040b21Rb0kyUGxEVDZZUHRkSnpMdVkzRllmdUhsQkR2aElZZExKOFVjNUdTbTYxMy0tenc?oc=5"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "EDITORIAL_CARD",
+      "pill": "INDIA NEWS #1",
+      "heading": "India-flagged oil tanker targeted in projectile",
+      "num": "01",
+      "title": "WHAT HAPPENED",
+      "rows": [
+        {
+          "k": "EVENT",
+          "v": "India-flagged oil tanker targeted"
+        },
+        {
+          "k": "SOURCE",
+          "v": "timesofindia.indiatimes.com"
+        },
+        {
+          "k": "DATE",
+          "v": "DEC 05, 2026"
+        }
+      ],
+      "footer": "All 33 Indian seafarers aboard the vessel are sa"
+    },
+    {
+      "type": "WHY_IT_MATTERS",
+      "pill": "WHY IT MATTERS",
+      "heading": "India-flagged oil tanker targeted",
+      "top_label": "KEY CONTEXT",
+      "top_text": "All 33 Indian seafarers aboard the vessel are safe, with no injuries reported, Union minister fo",
+      "bottom_label": "SOURCE & STATUS",
+      "bottom_text": "timesofindia.indiatimes.com • Verified DEC 05, 2026"
+    },
+    {
+      "type": "WHY_IT_MATTERS",
+      "pill": "WHY IT MATTERS",
+      "heading": "How India set Karachi Port ablaze in 1971",
+      "top_label": "KEY CONTEXT",
+      "top_text": "Small boats, big blasts: How India set Karachi Port ablaze in 1971 India Today Thousands throng ",
+      "bottom_label": "SOURCE & STATUS",
+      "bottom_text": "news.google.com • Verified DEC 05, 2026"
+    }
+  ]
+}

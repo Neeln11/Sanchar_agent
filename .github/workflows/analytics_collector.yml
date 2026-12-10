@@ -1,0 +1,64 @@
+name: The Fact Engine Analytics Collector
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read-only analytics check without updating private cache"
+        required: false
+        type: boolean
+        default: true
+      max_videos:
+        description: "Maximum recent channel videos to inspect"
+        required: false
+        type: string
+        default: "50"
+
+permissions:
+  contents: read
+
+jobs:
+  collect-analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Restore private analytics cache (never committed to public Git)
+        uses: actions/cache@v4
+        with:
+          path: Viral_Clips/Metadata/performance_history.json
+          key: tfe-private-analytics-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            tfe-private-analytics-${{ github.ref_name }}-
+
+      - name: Install minimal Google API dependencies
+        run: pip install --no-cache-dir google-auth google-auth-oauthlib google-api-python-client
+
+      - name: Restore YouTube OAuth credentials from Secrets
+        env:
+          CLIENT_SECRETS_JSON: ${{ secrets.CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          if [ -n "$CLIENT_SECRETS_JSON" ]; then
+            printf '%s' "$CLIENT_SECRETS_JSON" > client_secrets.json
+          fi
+          if [ -n "$YOUTUBE_TOKEN_JSON" ]; then
+            printf '%s' "$YOUTUBE_TOKEN_JSON" > youtube_token.json
+          fi
+
+      - name: Run Analytics Collector
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python analytics_collector.py --dry-run --max-videos "${{ inputs.max_videos || '50' }}"
+          else
+            python analytics_collector.py --max-videos "${{ inputs.max_videos || '50' }}"
+          fi
