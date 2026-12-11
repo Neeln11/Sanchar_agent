@@ -187,5 +187,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-10T15:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261211_02_INDIA_TOP5_1": {
+    "status": "UPLOADED",
+    "video_id": "moKIJXFDuQE",
+    "url": "https://youtube.com/shorts/moKIJXFDuQE",
+    "date": "DEC 11, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-11T07:30:00Z",
+    "late_delay_sec": 0.0
   }
 }

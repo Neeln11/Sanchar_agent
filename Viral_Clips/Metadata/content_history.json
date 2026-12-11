@@ -13,6 +13,17 @@
       "video_id": "XPLvtl-45u8",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "fe51d82b520d1de7",
+      "canonical_url": "https://www.thehindu.com/news/national/karnataka/aimed-at-rss-bill-to-make-registration-mandatory-for-groups-with-over-100-members-tabled/article71796941.ece",
+      "normalized_headline": "Aimed at RSS?: Bill to make registration mandatory for groups",
+      "semantic_fingerprint": "fe51d82b520d1de7",
+      "category": "INDIA NEWS",
+      "pub_date": "2026-12-11T07:10:05.753212+00:00",
+      "video_id": "moKIJXFDuQE",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
