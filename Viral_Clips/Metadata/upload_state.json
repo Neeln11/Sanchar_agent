@@ -205,5 +205,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-11T12:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261211_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "WAjT1_SLvRE",
+    "url": "https://youtube.com/shorts/WAjT1_SLvRE",
+    "date": "DEC 11, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-11T15:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
