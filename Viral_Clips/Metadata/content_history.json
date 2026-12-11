@@ -24,6 +24,17 @@
       "video_id": "moKIJXFDuQE",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "781a8179d39d92da",
+      "canonical_url": "https://www.thehindu.com/business/Industry/indias-voice-ai-market-set-to-touch-7000-crore-by-2030-everest-group/article71800654.ece",
+      "normalized_headline": "India’s voice AI market set to touch ₹7,000 crore by 2030: Everest Group",
+      "semantic_fingerprint": "781a8179d39d92da",
+      "category": "BIZ & TECH",
+      "pub_date": "2026-12-11T12:19:30.227004+00:00",
+      "video_id": "jp_VHfqdwGU",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
