@@ -33,6 +33,14 @@
       "started_at_utc": "2026-12-10T15:18:12.741640+00:00",
       "updated_at_utc": "2026-12-10T15:23:05.070538+00:00",
       "detail": "9ZGuInMyHOs"
+    },
+    "20261211_INTL_TOP5": {
+      "execution_id": "20261211_INTL_TOP5_6877441b",
+      "date_compact": "20261211",
+      "slot_id": "INTL_TOP5",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-11T02:33:48.565538+00:00",
+      "updated_at_utc": "2026-12-11T02:33:48.565538+00:00"
     }
   }
 }
