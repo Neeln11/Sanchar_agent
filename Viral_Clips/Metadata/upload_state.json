@@ -232,5 +232,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-12T07:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261212_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "ua3sz86-nGE",
+    "url": "https://youtube.com/shorts/ua3sz86-nGE",
+    "date": "DEC 12, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-12T15:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
