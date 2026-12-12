@@ -68,6 +68,14 @@
       "started_at_utc": "2026-12-11T15:04:00.941179+00:00",
       "updated_at_utc": "2026-12-11T15:08:17.729975+00:00",
       "detail": "WAjT1_SLvRE"
+    },
+    "20261212_INTL_TOP5": {
+      "execution_id": "20261212_INTL_TOP5_f73ca05c",
+      "date_compact": "20261212",
+      "slot_id": "INTL_TOP5",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-12T02:33:31.893152+00:00",
+      "updated_at_utc": "2026-12-12T02:33:31.893152+00:00"
     }
   }
 }
