@@ -36,6 +36,17 @@
       "video_id": "jp_VHfqdwGU",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "6875b01968135751",
+      "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm",
+      "normalized_headline": "AI beats humans at creative writing but has one surprising weakness",
+      "semantic_fingerprint": "6875b01968135751",
+      "category": "INTERNATIONAL",
+      "pub_date": "2026-12-12T02:43:27.506711+00:00",
+      "video_id": "btwDtHOWXB4",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
