@@ -47,6 +47,17 @@
       "video_id": "btwDtHOWXB4",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "d81816dadde54785",
+      "canonical_url": "https://timesofindia.indiatimes.com/india/you-must-be-missing-masala-chai-filter-coffee-pm-modi-addresses-indian-diaspora-in-toronto-top-quotes/articleshow/136670329.cms",
+      "normalized_headline": "'You must be missing masala chai, filter coffee'",
+      "semantic_fingerprint": "d81816dadde54785",
+      "category": "INDIA NEWS",
+      "pub_date": "2026-12-12T07:07:04.055450+00:00",
+      "video_id": "_ZABFKB9c-w",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
