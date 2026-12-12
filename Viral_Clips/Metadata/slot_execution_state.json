@@ -82,9 +82,10 @@
       "execution_id": "20261212_INDIA_TOP5_1_4f8973b5",
       "date_compact": "20261212",
       "slot_id": "INDIA_TOP5_1",
-      "status": "RUNNING",
+      "status": "UPLOADED",
       "started_at_utc": "2026-12-12T07:03:54.733223+00:00",
-      "updated_at_utc": "2026-12-12T07:03:54.733223+00:00"
+      "updated_at_utc": "2026-12-12T07:07:06.030567+00:00",
+      "detail": "_ZABFKB9c-w"
     }
   }
 }
