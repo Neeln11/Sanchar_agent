@@ -103,6 +103,14 @@
       "started_at_utc": "2026-12-12T15:03:13.148072+00:00",
       "updated_at_utc": "2026-12-12T15:12:44.500949+00:00",
       "detail": "ua3sz86-nGE"
+    },
+    "20261213_INTL_TOP5": {
+      "execution_id": "20261213_INTL_TOP5_f40a1a34",
+      "date_compact": "20261213",
+      "slot_id": "INTL_TOP5",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-13T02:33:08.154372+00:00",
+      "updated_at_utc": "2026-12-13T02:33:08.154372+00:00"
     }
   }
 }
