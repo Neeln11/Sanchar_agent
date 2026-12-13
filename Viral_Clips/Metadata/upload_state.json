@@ -241,5 +241,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-12T15:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261213_01_INTL_TOP5": {
+    "status": "UPLOADED",
+    "video_id": "aFzT5UTzFC8",
+    "url": "https://youtube.com/shorts/aFzT5UTzFC8",
+    "date": "DEC 13, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-13T03:00:00Z",
+    "late_delay_sec": 0.0
   }
 }

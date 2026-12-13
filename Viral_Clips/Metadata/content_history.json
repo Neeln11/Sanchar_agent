@@ -59,6 +59,17 @@
       "video_id": "_ZABFKB9c-w",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "28cc0e724aa8e6d0",
+      "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261209235649.htm",
+      "normalized_headline": "A vitamin B2 compound could unlock a hidden immune defense against cancer",
+      "semantic_fingerprint": "28cc0e724aa8e6d0",
+      "category": "INTERNATIONAL",
+      "pub_date": "2026-12-13T02:38:49.698109+00:00",
+      "video_id": "aFzT5UTzFC8",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
