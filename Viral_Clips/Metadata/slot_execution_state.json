@@ -134,9 +134,10 @@
       "execution_id": "20261213_FREE_AI_TOOL_07587901",
       "date_compact": "20261213",
       "slot_id": "FREE_AI_TOOL",
-      "status": "RUNNING",
+      "status": "UPLOADED",
       "started_at_utc": "2026-12-13T15:04:00.061073+00:00",
-      "updated_at_utc": "2026-12-13T15:04:00.061073+00:00"
+      "updated_at_utc": "2026-12-13T15:07:08.407607+00:00",
+      "detail": "wJnoVFXq1jw"
     }
   }
 }
