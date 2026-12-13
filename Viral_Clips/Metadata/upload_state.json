@@ -259,5 +259,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-13T12:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261213_04_FREE_AI_TOOL": {
+    "status": "UPLOADED",
+    "video_id": "wJnoVFXq1jw",
+    "url": "https://youtube.com/shorts/wJnoVFXq1jw",
+    "date": "DEC 13, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-13T15:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
