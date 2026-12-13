@@ -70,6 +70,17 @@
       "video_id": "aFzT5UTzFC8",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "7eafa95c43adeaa6",
+      "canonical_url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-carlsberg-svatantra-microfin-to-lead-rs-5000-crore-plus-fundraising-week/articleshow/136695430.cms",
+      "normalized_headline": "Carlsberg, Svatantra Microfin to lead Rs 5,000 crore-plus fundraising week",
+      "semantic_fingerprint": "7eafa95c43adeaa6",
+      "category": "BIZ & TECH",
+      "pub_date": "2026-12-13T12:11:01.051382+00:00",
+      "video_id": "XIszPR1A29g",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }

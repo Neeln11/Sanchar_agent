@@ -250,5 +250,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-13T03:00:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261213_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "XIszPR1A29g",
+    "url": "https://youtube.com/shorts/XIszPR1A29g",
+    "date": "DEC 13, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-13T12:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
