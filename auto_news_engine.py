@@ -232,12 +232,11 @@ def format_srt_time(sec):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 def normalize_render_text(text):
-    """Replace unsupported Unicode punctuation (e.g. U+2011 non-breaking hyphen) before PIL/ASS rendering."""
+    """Replace unsupported Unicode hyphen variants (e.g. U+2011) while preserving U+2212 minus and Hindi shaping."""
     return (
         str(text or "")
         .replace("\u2011", "-")
         .replace("\u2010", "-")
-        .replace("\u2212", "-")
         .replace("\u200b", "")
         .replace("\ufeff", "")
     )

@@ -208,7 +208,11 @@ def main():
                 "dup_detected": res.get("dup_detected"),
                 "unexpected_trailing_speech": res.get("unexpected_trailing_speech"),
             },
-            "narration_metrics": res.get("narration_metrics"),
+            "full_script_similarity": res.get("full_script_similarity"),
+            "full_script_wer": res.get("full_script_wer"),
+            "full_script_cer": res.get("full_script_cer"),
+            "duplication_detected": res.get("duplication_detected"),
+            "segment_results": res.get("segment_results"),
             "runtime_sec": res.get("runtime_sec"),
         })
         print(f"[POS] {cid}: {res.get('verdict')}", flush=True)
@@ -248,7 +252,11 @@ def main():
                 "dup_detected": res.get("dup_detected"),
                 "unexpected_trailing_speech": res.get("unexpected_trailing_speech"),
             },
-            "narration_metrics": res.get("narration_metrics"),
+            "full_script_similarity": res.get("full_script_similarity"),
+            "full_script_wer": res.get("full_script_wer"),
+            "full_script_cer": res.get("full_script_cer"),
+            "duplication_detected": res.get("duplication_detected"),
+            "segment_results": res.get("segment_results"),
         })
         print(f"[NEG:{category}] {nid}: {res.get('verdict')} (rejected={rejected})", flush=True)
 

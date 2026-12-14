@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import platform
+import sys
 import time
 import wave
 import numpy as np
@@ -178,6 +179,7 @@ def main():
     parser.add_argument("--cases", default="sci_60s,facts_60s,moral_180s,adv_180s")
     parser.add_argument("--tag", default="local")
     parser.add_argument("--save-wavs", action="store_true")
+    parser.add_argument("--allow-failures", action="store_true")
     args = parser.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -232,6 +234,8 @@ def main():
         asr_sec = round(time.time() - t_asr0, 2)
         peak_ram_mb = max(peak_ram_mb, _get_peak_rss_mb() or 0.0)
         dur = wstats["duration_sec"]
+        seg_results = res.get("segment_results") or []
+        nm = av.compute_narration_metrics(exp_script, res.get("transcript", "")) if not seg_results else None
         row = {
             "case_id": cid,
             "title": title,
@@ -245,12 +249,19 @@ def main():
             "synthesis_rtf": round(synth_sec / max(0.1, dur), 2),
             "peak_ram_mb": peak_ram_mb,
             "verdict": res.get("verdict"),
+            "full_script_similarity": res.get("full_script_similarity"),
+            "full_script_wer": res.get("full_script_wer"),
+            "full_script_cer": res.get("full_script_cer"),
             "similarity": res.get("full_script_similarity"),
             "wer": res.get("full_script_wer"),
             "cer": res.get("full_script_cer"),
-            "unintelligible_segments": res.get("unintelligible_segments"),
             "duplication_detected": res.get("duplication_detected"),
+            "unintelligible_segments": res.get("unintelligible_segments"),
+            "missing_numbers": res.get("missing_numbers"),
+            "unexpected_numbers": res.get("unexpected_numbers"),
+            "negation_mismatches": res.get("negation_mismatches"),
             "unexpected_trailing_speech": res.get("unexpected_trailing_speech"),
+            "segment_results": seg_results,
             "clipped_samples": wstats["clipped_samples"],
             "max_silence_sec": wstats["max_silence_sec"],
             "wav_path": full_wav if args.save_wavs else None,
@@ -262,6 +273,7 @@ def main():
 
     iam.unload_indic_conformer_asr()
     out_json = os.path.join(OUT_DIR, f"LONGFORM_BENCHMARK_{args.tag}.json")
+    all_passed = all(r.get("verdict") == "PASSED" for r in results)
     payload = {
         "tag": args.tag,
         "cpu_count": os.cpu_count(),
@@ -270,11 +282,14 @@ def main():
         "tts_load_sec": tts_load_sec,
         "asr_load_sec": asr_load_sec,
         "peak_ram_mb": peak_ram_mb,
+        "all_passed": all_passed,
         "cases": results,
     }
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print("Saved", out_json, flush=True)
+    print("Saved", out_json, "all_passed=", all_passed, flush=True)
+    if not all_passed and not args.allow_failures:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

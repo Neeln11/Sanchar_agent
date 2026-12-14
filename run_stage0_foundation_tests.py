@@ -53,10 +53,13 @@ class TestStage0Foundation(unittest.TestCase):
         self.assertTrue(res["preserved"])
 
     def test_04_u2011_normalized_and_hindi_conjuncts_fit_safe_area(self):
-        raw = "one\u2011way year\u2011on\u2011year क्ष त्र ज्ञ श्र प्र क्र स्त कि की कु कू के कै को कौ कं कँ"
+        raw = "one\u2011way 5\u22123=2 क्ष त्र ज्ञ श्र प्र क्र स्त कि की कु कू के कै को कौ कं कँ श\u200dर क\u200cष"
         norm = ane.normalize_render_text(raw)
         self.assertNotIn("\u2011", norm)
         self.assertIn("one-way", norm)
+        self.assertIn("5\u22123=2", norm)
+        self.assertIn("श\u200dर", norm)
+        self.assertIn("क\u200cष", norm)
         img = Image.new("RGB", (1080, 1920))
         d = ImageDraw.Draw(img)
         lines = ane.fit_text_lines(d, norm, 840, ane.F["h2"], max_lines=2)
@@ -64,6 +67,12 @@ class TestStage0Foundation(unittest.TestCase):
         word_fit = ane.fit_text_word(d, "one\u2011way domestic airfares rose sharply", 320, ane.F["h3"])
         self.assertNotIn("\u2011", word_fit)
         self.assertLessEqual(d.textlength(word_fit, font=ane.F["h3"]), 320)
+
+    def test_07_benchmark_failure_propagation_and_metric_serialization(self):
+        with open(os.path.join(os.path.dirname(__file__), "run_stage0_longform_benchmark.py"), "r", encoding="utf-8") as f:
+            src = f.read()
+        for key in ("full_script_similarity", "full_script_wer", "full_script_cer", "duplication_detected", "segment_results", "sys.exit(1)"):
+            self.assertIn(key, src)
 
     def test_05_concurrent_reservation_and_terminal_state_transitions(self):
         with tempfile.TemporaryDirectory() as td:
