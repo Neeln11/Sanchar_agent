@@ -59,16 +59,16 @@ SCALE_WORDS = {
 }
 
 UNIT_PATTERNS = [
-    (r"(?:%|प्रतिशत|percent|फीसदी)", "PERCENT"),
-    (r"(?:bps|बेसिस\s*(?:पॉइंट|प्वाइंट)|basis\s*points?)", "BASIS_POINTS"),
-    (r"(?:टोकन|tokens?|context\s*window)", "TOKEN_COUNT"),
-    (r"(?:करोड़|crore|cr|کروڑ)", "INR_CRORE"),
-    (r"(?:लाख|lakh|lac|لاکھ)", "INR_LAKH"),
-    (r"(?:km|किलोमीटर|kilometer)", "DISTANCE_KM"),
-    (r"(?:₹|rs\.?|रुपये|रुपए|rupees?)", "INR"),
-    (r"(?:\$|usd|dollar)", "USD"),
-    (r"(?:साल|सालों|वर्ष|वर्षों|महीने|महीनों|माह|घंटे|घंटों|मिनट|सेकंड|दिन|दिनों|years?|yrs?|months?|hours?|minutes?|days?)", "DURATION"),
-    (r"(?:हजार|हज़ार|thousand|ہزار)", "COUNT"),
+    (r"(?:%|प्रतिशत|\bpercent\b|फीसदी)", "PERCENT"),
+    (r"(?:\bbps\b|बेसिस\s*(?:पॉइंट|प्वाइंट)|basis\s*points?)", "BASIS_POINTS"),
+    (r"(?:टोकन|\btokens?\b|context\s*window)", "TOKEN_COUNT"),
+    (r"(?:करोड़|\bcrore\b|\bcr\b|کروڑ)", "INR_CRORE"),
+    (r"(?:लाख|\blakh\b|\blac\b|لاکھ)", "INR_LAKH"),
+    (r"(?:\bkm\b|किलोमीटर|\bkilometer\b)", "DISTANCE_KM"),
+    (r"(?:₹|\brs\.?(?=\s|\d|$)|रुपये|रुपए|\brupees?\b)", "INR"),
+    (r"(?:\$|\busd\b|\bdollar\b)", "USD"),
+    (r"(?:साल|सालों|वर्ष|वर्षों|महीने|महीनों|माह|घंटे|घंटों|मिनट|सेकंड|दिन|दिनों|\byears?\b|\byrs?\b|\bmonths?\b|\bhours?\b|\bminutes?\b|\bdays?\b)", "DURATION"),
+    (r"(?:हजार|हज़ार|\bthousand\b|ہزار)", "COUNT"),
 ]
 
 MONTH_NAMES_RE = (
@@ -246,6 +246,9 @@ def parse_multilingual_numbers(text):
         d2 = int(t3) if t3.isdigit() else WORD_TO_NUM.get(t3)
         if w_int is not None and d1 is not None and 0 <= d1 <= 9:
             dec_str = f"{w_int}.{d1}" + (str(d2) if d2 is not None and 0 <= d2 <= 9 else "")
+            if (d2 is None or not (0 <= d2 <= 9)) and t3 in ("मिलियन", "मिल्यन", "million", "ملین", "बिलियन", "बिल्यन", "भिल्यन", "billion", "हजार", "हज़ार", "thousand"):
+                found.add(_fmt_num(float(dec_str) * SCALE_WORDS[t3]))
+                return " "
             found.add(dec_str)
             return " " if d2 is not None and 0 <= d2 <= 9 else f" {m.group(3) or ''} "
         return m.group(0)

@@ -1,0 +1,1094 @@
+{
+  "benchmark_version": "V2.3.4.2_GENUINELY_UNSEEN_FROZEN_VALIDATOR",
+  "positive_total": 20,
+  "positive_passed": 19,
+  "positive_acceptance_pct": 95.0,
+  "negative_total": 30,
+  "negative_rejected": 30,
+  "negative_false_acceptance": 0,
+  "negative_false_acceptance_pct": 0.0,
+  "acceptance_criteria_met": true,
+  "runtime_sec": 437.59,
+  "positive_results": [
+    {
+      "case_id": "unseen_pos_01_ocean_cable",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "समुद्र के नीचे बारह हजार किलोमीटर लंबी नई इंटरनेट केबल बिछाई जा रही है इससे एशिया और यूरोप के बीच डेटा की रफ्तार दोगुनी हो जाएगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 28.66
+    },
+    {
+      "case_id": "unseen_pos_02_ai_coding",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "नया कोडिंग असिस्टेंट अब बिना इंटरनेट के भी चौंसठ भाषाओं में कोड लिख सकता है छात्रों के लिए इसका बेसिक संस्करण पूरी तरह मुफ्त रखा गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.39
+    },
+    {
+      "case_id": "unseen_pos_03_port_trade",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "पश्चिमी बंदरगाह पर इस तिमाही में चौवन लाख टन माल की ढुलाई दर्ज की गई नए कंटेनर टर्मिनल से निर्यात में सत्रह प्रतिशत की बढ़ोतरी हुई है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.88
+    },
+    {
+      "case_id": "unseen_pos_04_battery_tech",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "वैज्ञानिकों ने ऐसी नई बैटरी बनाई है जो सिर्फ बारह मिनट में अस्सी प्रतिशत चार्ज हो जाती है इसकी क्षमता पांच हजार चार्जिंग साइकिल तक बनी रहती है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.37
+    },
+    {
+      "case_id": "unseen_pos_05_history_1969",
+      "expected": "PASSED",
+      "actual_verdict": "INCONCLUSIVE",
+      "passed": false,
+      "raw_transcript": "साल उन्नीस सौ उनहत्तर में अपोलो ग्यारह मिशन ने पहली बार इंसान को चांद पर पहुंचाया इस ऐतिहासिक उड़ान को दुनिया के साठ करोड़ लोगों ने लाइव देखा था",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "11"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.41
+    },
+    {
+      "case_id": "unseen_pos_06_rupee_gdp",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "ताजा आर्थिक समीक्षा में भारत की विकास दर सात दशमलव दो प्रतिशत रहने का अनुमान है विदेशी मुद्रा भंडार छह सौ पचास अरब डॉलर के पार पहुंच गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.14
+    },
+    {
+      "case_id": "unseen_pos_07_wind_power",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "तमिलनाडु के तटीय इलाके में तीन सौ पचास मेगावाट की पवन ऊर्जा परियोजना को मंजूरी मिली इस प्रोजेक्ट पर अठारह सौ करोड़ रुपये खर्च किए जाएंगे",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.5
+    },
+    {
+      "case_id": "unseen_pos_08_chess_win",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "चेन्नई में आयोजित अंतर्राष्ट्रीय शतरंज प्रतियोगिता में भारतीय खिलाड़ी ने नौवा दौर जीत लिया सिर्फ उन्नीस साल की उम्र में उन्होंने ये बड़ा खिताब हासिल किया",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.82
+    },
+    {
+      "case_id": "unseen_pos_09_water_dam",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "मानसून की अच्छी बारिश के बाद प्रमुख जलाशयों में जलस्तर पचहत्तर प्रतिशत तक पहुंच गया है इससे अगले आठ महीनों तक सिंचाई के लिए पर्याप्त पानी उपलब्ध रहेगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 9.27
+    },
+    {
+      "case_id": "unseen_pos_10_ai_translate",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "मुफ्त अनुवाद टूल अब एक सौ बीस क्षेत्रीय बोलियों को सीधे टेक्स्ट में बदल सकता है सरकारी अस्पतालों में मरीजों की मदद के लिए इसका उपयोग शुरू हो गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.83
+    },
+    {
+      "case_id": "unseen_pos_11_road_highway",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "नए एक्सप्रेस वे के बनने से दो प्रमुख शहरों की दूरी नब्बे किलोमीटर कम हो जाएगी यात्रियों को अब सफर पूरा करने में केवल तीन घंटे लगें",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.89
+    },
+    {
+      "case_id": "unseen_pos_12_gold_silver",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "सर्राफा बाजार में आज सोने की कीमतों में एक दशमलव चार प्रतिशत की गिरावट आई अंतर्राष्ट्रीय बाजार में डॉलर की मजबूती को इसका मुख्य कारण माना जा रहा है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.88
+    },
+    {
+      "case_id": "unseen_pos_13_school_lab",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "देश के पन्द्रह सौ सरकारी स्कूलों में आधुनिक रोबोटिक्स लैब तैयार की जा रही हैं हर लैब में चालीस छात्रों के एक साथ सीखने की व्यवस्था होगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.2
+    },
+    {
+      "case_id": "unseen_pos_14_satellite_nav",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "नए नेविगेशन उपग्रह से समुद्री जहाजों को दस मीटर से भी कम त्रुटि के साथ रास्ता मिलेगा तटरक्षक बल के लिए यह तकनीक बेहद उपयोगी साबित होगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.27
+    },
+    {
+      "case_id": "unseen_pos_15_startup_fund",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "बेंगलुरु के एक स्वास्थ्य स्टार्टअप ने तीन सौ बीस करोड़ रुपये का नया निवेश जुटाया है कंपनी अगले साल छब्बीस छोटे शहरों में अपनी सेवाएं शुरू करेगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 9.82
+    },
+    {
+      "case_id": "unseen_pos_16_wildlife_tiger",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "ताजागणना के अनुसार राष्ट्रीय उद्यान में बाघों की संख्या बढ़कर एक सौ बयालीस हो गई है वन विभाग ने सुरक्षा के लिए अस्सी नए कैमरे लगाए हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.16
+    },
+    {
+      "case_id": "unseen_pos_17_book_fair",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "राजधानी में आयोजित पुस्तक मेले में इस सप्ताह चार लाख से अधिक पाठक पहुंचे दो सौ साठ प्रकाशकों ने अपनी नई किताबें प्रदर्शित की",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.27
+    },
+    {
+      "case_id": "unseen_pos_18_drone_agri",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "खेती में कीटनाशक छिड़काव के लिए पांच सौ नए ड्रोन किसानों को दिए गए हैं इससे पानी की खपत में पचास प्रतिशत तक की बचत हो रही है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.46
+    },
+    {
+      "case_id": "unseen_pos_19_bridge_rail",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "पहाड़ी क्षेत्र में तीन सौ अस्सी मीटर ऊंचा नया रेलवे पुल परीक्षण के लिए तैयार है इस मार्ग पर पहली यात्री ट्रेन अगले महीने से चलेगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.78
+    },
+    {
+      "case_id": "unseen_pos_20_cloud_free",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "ओपन सोर्स डेटाबेस टूल अब सोलह जीबी तक का मुफ्त क्लाउड बैकअप देता है छोटी में इसे बिना किसी क्रेडिट कार्ड के तुरंत शुरू कर सकती हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.43
+    }
+  ],
+  "negative_results": [
+    {
+      "case_id": "uneg_a1_wrong_number",
+      "category": "number_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "समुद्र के नीचे बारह हजार किलोमीटर लंबी नई इंटरनेट केबल बिछाई जा रही है इससे एशिया और यूरोप के बीच डेटा की रफ्तार दोगुनी हो जाएगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "18000"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "12000"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_a2_decimal_mismatch",
+      "category": "decimal_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "ताजा आर्थिक समीक्षा में भारत की विकास दर सात दशमलव दो प्रतिशत रहने का अनुमान है विदेशी मुद्रा भंडार छह सौ पचास अरब डॉलर के पार पहुंच गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "8.2"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "7.2"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_a3_wrong_year",
+      "category": "year_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "साल उन्नीस सौ उनहत्तर में अपोलो ग्यारह मिशन ने पहली बार इंसान को चांद पर पहुंचाया इस ऐतिहासिक उड़ान को दुनिया के साठ करोड़ लोगों ने लाइव देखा था",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "11",
+          "1978"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "1969"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_a4_wrong_unit",
+      "category": "unit_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "तमिलनाडु के तटीय इलाके में तीन सौ पचास मेगावाट की पवन ऊर्जा परियोजना को मंजूरी मिली इस प्रोजेक्ट पर अठारह सौ करोड़ रुपये खर्च किए जाएंगे",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "1800"
+        ],
+        "unit_mismatches": [
+          "1800"
+        ],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_a5_wrong_km",
+      "category": "unit_scale_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नए एक्सप्रेस वे के बनने से दो प्रमुख शहरों की दूरी नब्बे किलोमीटर कम हो जाएगी यात्रियों को अब सफर पूरा करने में केवल तीन घंटे लगें",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "40"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "90"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_a6_negation_flip",
+      "category": "negation_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नया कोडिंग असिस्टेंट अब बिना इंटरनेट के भी चौंसठ भाषाओं में कोड लिख सकता है छात्रों के लिए इसका बेसिक संस्करण पूरी तरह मुफ्त रखा गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [
+          "SEG_1_NEGATION"
+        ],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_b1_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "पश्चिमी बंदरगाह पर इस तिमाही में चौवन लाख टन माल की ढुलाई दर्ज की गई नए कंटेनर टर्मिनल से निर्यात में सत्रह प्रतिशत की बढ़ोतरी हुई है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_b2_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "तमिलनाडु के तटीय इलाके में तीन सौ पचास मेगावाट की पवन ऊर्जा परियोजना को मंजूरी मिली इस प्रोजेक्ट पर अठारह सौ करोड़ रुपये खर्च किए जाएंगे",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_b3_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "चेन्नई में आयोजित अंतर्राष्ट्रीय शतरंज प्रतियोगिता में भारतीय खिलाड़ी ने नौवा दौर जीत लिया सिर्फ उन्नीस साल की उम्र में उन्होंने ये बड़ा खिताब हासिल किया",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_b4_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "बेंगलुरु के एक स्वास्थ्य स्टार्टअप ने तीन सौ बीस करोड़ रुपये का नया निवेश जुटाया है कंपनी अगले साल छब्बीस छोटे शहरों में अपनी सेवाएं शुरू करेगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_b5_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "ताजागणना के अनुसार राष्ट्रीय उद्यान में बाघों की संख्या बढ़कर एक सौ बयालीस हो गई है वन विभाग ने सुरक्षा के लिए अस्सी नए कैमरे लगाए हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_b6_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "खेती में कीटनाशक छिड़काव के लिए पांच सौ नए ड्रोन किसानों को दिए गए हैं इससे पानी की खपत में पचास प्रतिशत तक की बचत हो रही है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_c1_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "वैज्ञानिकों ने ऐसी नई बैटरी बनाई है जो सिर्फ बारह मिनट में अस्सी प्रतिशत चार्ज हो जाती है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "5000"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_c2_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "मानसून की अच्छी बारिश के बाद प्रमुख जलाशयों में जलस्तर पचहत्तर प्रतिशत तक पहुंच गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "8"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_c3_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "मुफ्त अनुवाद टूल अब एक सौ बीस क्षेत्रीय बोलियों को सीधे टेक्स्ट में बदल सकता है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_c4_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "सर्राफा बाजार में आज सोने की कीमतों में एक दशमलव चार प्रतिशत की गिरावट आई",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_c5_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "देश के पंद्रह सौ सरकारी स्कूलों में आधुनिक रोबोटिक्स लैब तैयार की जा रही हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "1",
+          "40"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_c6_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नए नेविगेशन उपग्रह से समुद्री जहाज़ों को दस मीटर से भी कम त्रुटि के साथ रास्ता मिलेगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_d1_trailing_speech",
+      "category": "unexpected_trailing_speech",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "समुद्र के नीचे बारह हजार किलोमीटर लंबी नई इंटरनेट केबल बिछाई जा रही है इससे एशिया और यूरोप के बीच डेटा की रफ्तार दोगुनी हो जाएगी समुद्र के नीचे बारह हज़ार किलोमीटर लंबी नई इंटरनेट केबल बिछाई जा रही है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_d2_trailing_speech",
+      "category": "unexpected_trailing_speech",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "साल उन्नीस सौ उनहत्तर में अपोलोग्यारह मिशन ने पहली बार इंसान को चांद पर पहुँचाया इस ऐतिहासिक उड़ान को दुनिया के साठ करोड़ लोगों ने लाइव देखा था साल उन्नीस सौ उनहत्तर में अपोलोग्यारह मिशन ने पहली बार इंसान को चाँद पर पहुंचाया",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "11"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_d3_trailing_speech",
+      "category": "unexpected_trailing_speech",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नए एक्सप्रेस वे के बनने से दो प्रमुख शहरों की दूरी नब्बे किलोमीटर कम हो जाएगी यात्रियों को अब सफर पूरा करने में केवल तीन घंटे लगें नए एक्सप्रेस वे के बनने से दो प्रमुख शहरों की दूरी नब्बे किलोमीटर कम हो जाएगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_d4_repeated_sentence",
+      "category": "repeated_phrase",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "राजधानी में आयोजित पुस्तक मेले में इस सप्ताह चार लाख से अधिक पाठक पहुंचे राजधानी में आयोजित पुस्तक मेले में इस सप्ताह चार लाख से अधिक पाठक पहुँचे",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_d5_repeated_sentence",
+      "category": "repeated_phrase",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "पहाड़ी क्षेत्र में तीन सौ अस्सी मीटर ऊंचा नया रेलवे पुल परीक्षण के लिए तैयार है पहाड़ी क्षेत्र में तीन सौ अस्सी मीटर ऊंचा नया रेलवे पुल परीक्षण के लिए तैयार है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_d6_repeated_sentence",
+      "category": "repeated_phrase",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "ओपन सोर्स डेटाबेस टूल अब सोलह जीबी तक का मुफ्त क्लाउड बैकअप देता है ओपन सोर्स डेटाबेस टूल अब सोलह जीबी तक का मुफ्त क्लाउड बैकअप देता है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_e1_truncated_opening",
+      "category": "truncated_opening",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "भाषाओं में कोड लिख सकता है छात्रों के लिए इसका बेसिक संस्करण पूरी तरह मुफ्त रखा गया रखा गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "64"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [
+          "64",
+          "FULL_SCRIPT_NEGATION",
+          "SEG_0_NEGATION"
+        ],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_e2_truncated_opening",
+      "category": "truncated_opening",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "ढुलाई दर्ज की गई नए कंटेनर टर्मिनल से निर्यात में सत्रह प्रतिशत की बढ़ की बढ़तरी हुई है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "17",
+          "54"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          0
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_e3_truncated_opening",
+      "category": "truncated_opening",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "लव दो प्रतिशत रहने का अनुमान है विदेशी मुद्रा भंडार छह सौ पचास अरब डॉलर के पार पहुंच पहुंच गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "650",
+          "7.2"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "2"
+        ],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_e4_truncated_ending",
+      "category": "truncated_ending",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "चेन्नई में आयोजित अंतर्राष्ट्रीय शतरंज प्रतियोगिता में भारतीय खिलाड़ी ने नौवा दौर जीत लिया",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "19"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_e5_truncated_ending",
+      "category": "truncated_ending",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "बेंगलुरु के एक स्वास्थ्य स्टार्टअप ने तीन सौ बीस करोड़ रुपये का नया निवेश जुटाया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "26"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "uneg_e6_truncated_ending",
+      "category": "truncated_ending",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "ताजागणना के अनुसार राष्ट्रीय उद्यान में बाघों की संख्या बढ़कर एक सौ बयालीस हो गई है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "80"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-13T16:50:57.596044+00:00",
+  "run_id": "local_20261213",
+  "episodes": {
+    "DAILY_20261213_01_INTL_TOP5": [
+      {
+        "claim": "Restoring Britain’s lost rainforests could slash flood peaks by 40%",
+        "original_publisher": "sciencedaily.com",
+        "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-13T11:59:39+00:00",
+        "retrieval_timestamp": "2026-12-13T16:18:46.703969+00:00",
+        "verified_at": "2026-12-13T16:18:46.703969+00:00",
+        "supporting_evidence": "According to a first-of-its-kind UK study led by the University of Leeds, fully restoring these rare ecosystems could reduce peak river flows downstream by as much as 40%.",
+        "extraction_method": "main_container",
+        "relevance_score": 0.43,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.66,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "40%",
+          "40%"
+        ]
+      }
+    ],
+    "DAILY_20261213_02_INDIA_TOP5_1": [
+      {
+        "claim": "Stone laid for ₹32 lakh worth drainage project in Nellore",
+        "original_publisher": "The Hindu",
+        "canonical_url": "https://www.thehindu.com/news/national/andhra-pradesh/stone-laid-for-32-lakh-worth-drainage-project-in-nellore/article71811326.ece",
+        "source_url": "https://www.thehindu.com/news/national/andhra-pradesh/stone-laid-for-32-lakh-worth-drainage-project-in-nellore/article71811326.ece",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-13T21:21:12+05:30",
+        "retrieval_timestamp": "2026-12-13T16:19:14.329398+00:00",
+        "verified_at": "2026-12-13T16:19:14.329398+00:00",
+        "supporting_evidence": "The duo participated in a programme at Kommalapudi village to lay the foundation stone for construction of drain, being built at an estimated cost of 32 lakh by the Nellore Urban Development Authority (NUDA).",
+        "extraction_method": "jsonld+body_paragraphs",
+        "relevance_score": 0.57,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.74,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "₹32 lakh",
+          "32 lakh"
+        ]
+      }
+    ],
+    "DAILY_20261213_03_INDIA_TOP5_2": [
+      {
+        "claim": "India sees sharp rise in year-end airfares",
+        "original_publisher": "The HinduBusinessLine",
+        "canonical_url": "https://www.thehindubusinessline.com/economy/logistics/india-sees-sharp-rise-in-year-end-airfares-domestic-fares-up-56-international-rise-31/article71810736.ece",
+        "source_url": "https://www.thehindubusinessline.com/economy/logistics/india-sees-sharp-rise-in-year-end-airfares-domestic-fares-up-56-international-rise-31/article71810736.ece",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-13T18:28:09+05:30",
+        "retrieval_timestamp": "2026-12-13T16:19:41.694533+00:00",
+        "verified_at": "2026-12-13T16:19:41.694533+00:00",
+        "supporting_evidence": "New Delhi, December 13 Indias year-end holiday travel season is shaping up to be an expensive one, with average domestic one-way airfares rising about 56 per cent over the corresponding period last year, according to travel platform Wego.",
+        "extraction_method": "jsonld+body_paragraphs",
+        "relevance_score": 0.5,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.7,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "13 ",
+          "56 "
+        ]
+      }
+    ],
+    "DAILY_20261213_04_FREE_AI_TOOL": [
+      {
+        "claim": "Groq Cloud: Yes — Free developer tier (rate-limited tokens/requests per minute) (Daily token & RPM caps on free tier; paid tier for production scale)",
+        "original_publisher": "console.groq.com",
+        "canonical_url": "https://console.groq.com",
+        "source_url": "https://console.groq.com",
+        "source_type": "primary_official",
+        "pub_timestamp": "",
+        "last_verified_at": "2026-12-05",
+        "retrieval_timestamp": "2026-12-13T16:20:38.979176+00:00",
+        "verified_at": "2026-12-13T16:20:38.979176+00:00",
+        "supporting_evidence": "Official docs check (HTTP 200 (https://groq.com/pricing); markers: tokens; verified_at=2026-12-13T16:19:52.362177+00:00); account: Free developer account",
+        "extraction_method": "official_url_check",
+        "relevance_score": 0.95,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "free_plan_verified": true,
+        "numerical_values": []
+      }
+    ]
+  }
+}

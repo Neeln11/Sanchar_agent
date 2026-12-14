@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-12-14T03:49:15.829053+00:00",
+  "run_id": "local_20261214",
+  "episodes": {
+    "DAILY_20261214_01_INTL_TOP5": [
+      {
+        "claim": "Restoring Britain’s lost rainforests could slash flood peaks by 40%",
+        "original_publisher": "sciencedaily.com",
+        "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-13T11:59:39+00:00",
+        "retrieval_timestamp": "2026-12-13T19:59:57.827823+00:00",
+        "verified_at": "2026-12-13T19:59:57.827823+00:00",
+        "supporting_evidence": "According to a first-of-its-kind UK study led by the University of Leeds, fully restoring these rare ecosystems could reduce peak river flows downstream by as much as 40%.",
+        "extraction_method": "main_container",
+        "relevance_score": 0.43,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.66,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "40%",
+          "40%"
+        ]
+      }
+    ],
+    "DAILY_20261214_02_INDIA_TOP5_1": [
+      {
+        "claim": "Four new wheat varieties offer hope against rising temperatures",
+        "original_publisher": "The Times Of India",
+        "canonical_url": "https://timesofindia.indiatimes.com/india/four-new-wheat-varieties-offer-hope-against-rising-temperatures-water-stress-in-central-and-peninsular-india/articleshow/136705265.cms",
+        "source_url": "https://timesofindia.indiatimes.com/india/four-new-wheat-varieties-offer-hope-against-rising-temperatures-water-stress-in-central-and-peninsular-india/articleshow/136705265.cms",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-13T22:00:00+05:30",
+        "retrieval_timestamp": "2026-12-13T20:00:38.918670+00:00",
+        "verified_at": "2026-12-13T20:00:38.918670+00:00",
+        "supporting_evidence": "Four new climate-resilient wheat varieties have been developed to address key challenges confronting farmers in Peninsular and Central India, including terminal heat stress, water scarcity and delayed sowing.Developed by Pune-based",
+        "extraction_method": "jsonld",
+        "relevance_score": 0.75,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.82,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "8 "
+        ]
+      }
+    ],
+    "DAILY_20261214_03_INDIA_TOP5_2": [
+      {
+        "claim": "India sees sharp rise in year-end airfares",
+        "original_publisher": "The HinduBusinessLine",
+        "canonical_url": "https://www.thehindubusinessline.com/economy/logistics/india-sees-sharp-rise-in-year-end-airfares-domestic-fares-up-56-international-rise-31/article71810736.ece",
+        "source_url": "https://www.thehindubusinessline.com/economy/logistics/india-sees-sharp-rise-in-year-end-airfares-domestic-fares-up-56-international-rise-31/article71810736.ece",
+        "source_type": "publisher_article",
+        "pub_timestamp": "2026-12-13T18:28:09+05:30",
+        "retrieval_timestamp": "2026-12-13T20:01:20.350561+00:00",
+        "verified_at": "2026-12-13T20:01:20.350561+00:00",
+        "supporting_evidence": "New Delhi, December 13 Indias year-end holiday travel season is shaping up to be an expensive one, with average domestic one-way airfares rising about 56 per cent over the corresponding period last year, according to travel platform Wego.",
+        "extraction_method": "jsonld+body_paragraphs",
+        "relevance_score": 0.5,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.7,
+        "status": "VERIFIED",
+        "corroborated_by": [],
+        "numerical_values": [
+          "13 ",
+          "56 "
+        ]
+      }
+    ],
+    "DAILY_20261214_04_FREE_AI_TOOL": [
+      {
+        "claim": "NotebookLM: Yes — Free with standard Google account (Plus tier has higher limits) (Free tier allows 50 separate sources per notebook)",
+        "original_publisher": "notebooklm.google.com",
+        "canonical_url": "https://notebooklm.google.com",
+        "source_url": "https://notebooklm.google.com",
+        "source_type": "primary_official",
+        "pub_timestamp": "",
+        "last_verified_at": "2026-12-05",
+        "retrieval_timestamp": "2026-12-13T20:01:35.481032+00:00",
+        "verified_at": "2026-12-13T20:01:35.481032+00:00",
+        "supporting_evidence": "Official docs check (HTTP 200 (https://notebooklm.google.com); markers: gemini; verified_at=2026-12-13T20:01:35.442239+00:00); account: Google account",
+        "extraction_method": "official_url_check",
+        "relevance_score": 0.95,
+        "entailment": "SUPPORTS",
+        "numerical_consistency": "MATCHED",
+        "confidence": 0.95,
+        "status": "VERIFIED",
+        "free_plan_verified": true,
+        "numerical_values": []
+      }
+    ]
+  }
+}

@@ -248,6 +248,20 @@ def fit_text_lines(d, text, max_w, font, max_lines=2):
         lines.append(" ".join(cur))
     return lines or [""]
 
+def fit_text_word(d, text, max_w, font):
+    """Trim at word boundaries using pixel width measurement (never cuts mid-word)."""
+    words = (text or "").split()
+    if not words:
+        return ""
+    cur = []
+    for w in words:
+        cand = " ".join(cur + [w])
+        if d.textlength(cand, font=font) <= max_w or not cur:
+            cur.append(w)
+        else:
+            break
+    return " ".join(cur)
+
 async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_path, out_voice_wav, srt_path=None):
     temp_files = []
     phrase_timings = []
@@ -371,6 +385,10 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
             cf.write(f"file '{os.path.abspath(tw).replace(chr(92), '/')}'\n")
             if pw:
                 cf.write(f"file '{os.path.abspath(pw).replace(chr(92), '/')}'\n")
+        tail_sil_wav = f"{OUT_DIR}/{sid}_tail_sil.wav"
+        subprocess.run([FFMPEG, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35", "-acodec", "pcm_s16le", tail_sil_wav], capture_output=True)
+        if os.path.exists(tail_sil_wav):
+            cf.write(f"file '{os.path.abspath(tail_sil_wav).replace(chr(92), '/')}'\n")
 
     c_res = subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", concat_txt, "-c:a", "pcm_s16le", out_voice_wav], capture_output=True, text=True)
     if c_res.returncode != 0 or not os.path.exists(out_voice_wav):
@@ -386,6 +404,7 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     for rm, tw, pw in temp_files:
         for f in (rm, tw, pw):
             if f and os.path.exists(f): os.remove(f)
+    if os.path.exists(f"{OUT_DIR}/{sid}_tail_sil.wav"): os.remove(f"{OUT_DIR}/{sid}_tail_sil.wav")
     if os.path.exists(concat_txt): os.remove(concat_txt)
     if tts_provider == "indicf5":
         from indic_audio_models import unload_indicf5_tts
@@ -814,12 +833,12 @@ def draw_scene_frame(t_global, scene_starts, spec):
             p = ease_out_cubic((lt - idx * 0.35) / 0.5)
             if p > 0:
                 d.rounded_rectangle([110, ry, 970, ry + 115], radius=18, fill=th["card"], outline=th["grid"], width=3)
-                d.text((150, ry + 58), str(row.get("k", ""))[:14], font=F["tag"], fill="#9CA3AF", anchor="lm")
-                d.text((935, ry + 58), str(row.get("v", ""))[:26], font=F["h3"], fill="#FFFFFF" if idx != 1 else "#FACC15", anchor="rm")
+                d.text((150, ry + 58), fit_text_word(d, str(row.get("k", "")), 220, F["tag"]), font=F["tag"], fill="#9CA3AF", anchor="lm")
+                d.text((935, ry + 58), fit_text_word(d, str(row.get("v", "")), 520, F["h3"]), font=F["h3"], fill="#FFFFFF" if idx != 1 else "#FACC15", anchor="rm")
         badge = sc_cfg.get("badge", "")
         if badge:
-            d.rounded_rectangle([320, 1110, 760, 1185], radius=20, fill=gold)
-            d.text((540, 1148), badge[:22], font=F["h3"], fill="#0D0D0D", anchor="mm")
+            d.rounded_rectangle([300, 1110, 780, 1185], radius=20, fill=gold)
+            d.text((540, 1148), fit_text_word(d, badge, 440, F["h3"]), font=F["h3"], fill="#0D0D0D", anchor="mm")
 
     elif stype == "GRID_2X2":
         cards = sc_cfg.get("cards", [])[:4]
@@ -1231,18 +1250,18 @@ def draw_scene_frame(t_global, scene_starts, spec):
         for di, dc in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
             d.ellipse([125 + di * 30, 472, 145 + di * 30, 492], fill=dc)
         d.rounded_rectangle([240, 466, 940, 500], radius=12, fill=(255, 255, 255))
-        d.text((590, 483), sc_cfg.get("url", "aistudio.google.com")[:34], font=F["small"], fill="#475569", anchor="mm")
-        d.text((540, 600), sc_cfg.get("app_title", "FREE AI WORKSPACE")[:26], font=F["h2"], fill="#0F172A", anchor="mm")
+        d.text((590, 483), fit_text_word(d, sc_cfg.get("url", "aistudio.google.com"), 640, F["small"]), font=F["small"], fill="#475569", anchor="mm")
+        d.text((540, 600), fit_text_word(d, sc_cfg.get("app_title", "FREE AI WORKSPACE"), 720, F["h2"]), font=F["h2"], fill="#0F172A", anchor="mm")
         d.rounded_rectangle([145, 655, 935, 800], radius=16, fill=(255, 255, 255), outline=(203, 213, 225), width=2)
-        d.text((180, 728), sc_cfg.get("prompt_txt", "Prompt: Build & test AI in browser...")[:38], font=F["body"], fill="#334155", anchor="lm")
+        d.text((180, 728), fit_text_word(d, sc_cfg.get("prompt_txt", "Prompt: Build & test AI in browser"), 710, F["body"]), font=F["body"], fill="#334155", anchor="lm")
         d.rounded_rectangle([145, 830, 935, 960], radius=16, fill=(238, 242, 255), outline=th["accent"], width=2)
-        d.text((180, 895), sc_cfg.get("out_txt", "Output: Instant Gemini response at Rs 0!")[:38], font=F["body"], fill="#312E81", anchor="lm")
+        d.text((180, 895), fit_text_word(d, sc_cfg.get("out_txt", "Output: Instant free local run"), 710, F["body"]), font=F["body"], fill="#312E81", anchor="lm")
         pills = sc_cfg.get("pills", ["RUNS IN BROWSER", "RS 0 FREE TIER", "NO CARD"])[:3]
         for pi, pl in enumerate(pills):
             if p > 0.3 + pi * 0.2:
                 px = 120 + pi * 290
                 d.rounded_rectangle([px, 1055, px + 265, 1118], radius=22, fill=(20, 16, 44), outline=th["accent"], width=3)
-                d.text((px + 132, 1086), str(pl)[:18], font=F["small"], fill="#FFFFFF", anchor="mm")
+                d.text((px + 132, 1086), fit_text_word(d, str(pl), 235, F["small"]), font=F["small"], fill="#FFFFFF", anchor="mm")
 
     elif stype == "UI_SPLIT_CARDS":
         # Side-by-side light/dark SaaS feature mockup cards (@deepoffduty inspired)

@@ -993,10 +993,87 @@ SENSITIVE_TOPIC_MARKERS = (
 )
 
 
+_TECH_TRANSLIT_MAP = [
+    (r"\bollama\.com\b", "ओलामा की आधिकारिक वेबसाइट"),
+    (r"\baistudio\.google\.com\b", "गूगल ए आई स्टूडियो वेबसाइट"),
+    (r"\bchatgpt\.com\b", "चैट जी पी टी वेबसाइट"),
+    (r"\bhuggingface\.co\b", "हगिंग फेस वेबसाइट"),
+    (r"\bnotebooklm\.google\.com\b", "नोटबुक एल एम वेबसाइट"),
+    (r"\bperplexity\.ai\b", "परप्लेक्सिटी वेबसाइट"),
+    (r"\bclaude\.ai\b", "क्लॉड वेबसाइट"),
+    (r"\bgemini\.google\.com\b", "जेमिनी वेबसाइट"),
+    (r"\bOpenAI\b", "ओपन ए आई"),
+    (r"\bOllama\b", "ओलामा"),
+    (r"\bDeepSeek\b", "डीपसीक"),
+    (r"\bLlama\b", "लामा"),
+    (r"\bGemini\b", "जेमिनी"),
+    (r"\bClaude\b", "क्लॉड"),
+    (r"\bNVIDIA\b", "एनवीडिया"),
+    (r"\bCLI\b", "सी एल आई"),
+    (r"\bAPI\b", "ए पी आई"),
+    (r"\bGPU\b", "जी पी यू"),
+    (r"\bCPU\b", "सी पी यू"),
+    (r"\bRAM\b", "रैम"),
+    (r"\bLLM(?:s)?\b", "एल एल एम"),
+    (r"\bAI\b", "ए आई"),
+    (r"\bPC\b", "पी सी"),
+    (r"\bZeroGPU\b", "जीरो जी पी यू"),
+    (r"\bHugging\s*Face\b", "हगिंग फेस"),
+    (r"\bCloud\b", "क्लाउड"),
+    (r"\bWego\b", "वीगो"),
+    (r"\bSpaces\b", "स्पेसेस"),
+    (r"\bTier\b", "टियर"),
+    (r"\bFree\s+tier\b", "फ्री टियर"),
+    (r"\bFree\b", "फ्री"),
+    (r"\bNotebookLM\b", "नोटबुक एल एम"),
+    (r"\bNotebooks?\b", "नोटबुक"),
+    (r"\bSources?\b", "सोर्सेस"),
+    (r"\bAccount\b", "अकाउंट"),
+    (r"\bGoogle\b", "गूगल"),
+]
+
+
+def sanitize_tts_hindi(text):
+    """Prepare Hindi/Hinglish text for clean IndicF5 speech: no raw URLs, ellipses, diagnostic text, or raw multi-word ASCII English."""
+    out = str(text or "").strip()
+    # Strip spoken source URLs / ellipses (including parenthesized (स्रोत: https://...))
+    out = re.sub(r"\(\s*(?:स्रोत|source)\s*:[^)]*\)", "", out, flags=re.IGNORECASE)
+    out = re.sub(r"(?:स्रोत|source)\s*:\s*\S+", "", out, flags=re.IGNORECASE)
+    out = re.sub(r"https?://\S+", "", out)
+    out = re.sub(r"\S*\.(?:com|org|co\.uk|co|net|app|in|dev|io|ai)(?:/\S*)?", "", out, flags=re.IGNORECASE)
+    out = out.replace("…", "").replace("...", "")
+    # Strip raw ASCII-only parentheticals like (depends only on your PC RAM/GPU)
+    out = re.sub(r"\([A-Za-z0-9\s/,.:;+\-]+\)", "", out)
+    # Strip dangling unmatched trailing '('
+    out = re.sub(r"\(\s*$", "", out)
+    for pat, rep in _TECH_TRANSLIT_MAP:
+        out = re.sub(pat, rep, out, flags=re.IGNORECASE)
+    _LETTER_HI = {
+        "A": "ए", "B": "बी", "C": "सी", "D": "डी", "E": "ई", "F": "एफ", "G": "जी",
+        "H": "एच", "I": "आई", "J": "जे", "K": "के", "L": "एल", "M": "एम", "N": "एन",
+        "O": "ओ", "P": "पी", "Q": "क्यू", "R": "आर", "S": "एस", "T": "टी", "U": "यू",
+        "V": "वी", "W": "डब्ल्यू", "X": "एक्स", "Y": "वाई", "Z": "जेड",
+    }
+    out = re.sub(r"\b([A-Z]{2,5})\b", lambda m: " ".join(_LETTER_HI[c] for c in m.group(1)), out)
+    # Fix common Hindi spelling/punctuation glitches observed in production
+    out = out.replace("अभारी", "आभारी").replace("एआई", "ए आई")
+    out = re.sub(r"!।+", "!", out)
+    out = re.sub(r"\?।+", "?", out)
+    out = re.sub(r"।{2,}", "।", out)
+    # Add slight prosodic pause before standalone Hindi tens/hundreds so IndicF5 articulates numbers cleanly
+    out = re.sub(r"(?<=[\u0900-\u097F])\s+(?=(?:बीस|तीस|चालीस|पचास|साठ|सत्तर|अस्सी|नब्बे)\s+(?:प्रतिशत|%|करोड़|लाख|हजार|हज़ार|मिलियन|बिलियन))", ", ", out)
+    out = re.sub(r"\s+", " ", out).strip()
+    return out
+
+
 def apply_pronunciation_dictionary(text):
     out = text or ""
     for pat, rep in PRONUNCIATION_DICT.items():
         out = re.sub(pat, rep, out, flags=re.IGNORECASE)
+    out = out.replace("अभारी", "आभारी")
+    out = re.sub(r"!।+", "!", out)
+    out = re.sub(r"\?।+", "?", out)
+    out = re.sub(r"।{2,}", "।", out)
     return out
 
 
@@ -1053,10 +1130,17 @@ def _validate_script_json(raw_text, allowed_years=None, evidence_text=""):
     for b in beats:
         if not isinstance(b, dict):
             return False, None, "INVALID_SCHEMA"
-        hi = (b.get("hi") or "").strip()
-        en = (b.get("en") or "").strip()
+        hi = re.sub(r"\(\s*(?:स्रोत|source)\s*:[^)]*\)", "", (b.get("hi") or ""), flags=re.IGNORECASE)
+        hi = re.sub(r"https?://\S+", "", hi).strip()
+        en = re.sub(r"https?://\S+", "", (b.get("en") or "")).strip()
+        b["hi"] = hi
+        b["en"] = en
         if not hi or not en or is_incomplete_text(en) or len(hi.split()) > 26:
             return False, None, "INVALID_SCHEMA"
+        letters = [c for c in hi if c.isalpha()]
+        dev_chars = [c for c in letters if "\u0900" <= c <= "\u097F"]
+        if letters and (len(dev_chars) / len(letters)) < 0.45:
+            return False, None, "ROMANIZED_OR_NON_DEVANAGARI_HINDI"
         low_both = f"{hi} {en}".lower()
         if any(bp in low_both for bp in _BANNED_SCRIPT_PHRASES):
             return False, None, "BANNED_PHRASE_OR_ADVICE"
@@ -1083,10 +1167,10 @@ def generate_coherent_hindi_script(lead, ev_sents, cat_label):
         "You are a senior Hindi YouTube Shorts news editor. Write a cohesive, non-repetitive 4-beat script for ONE verified story.\n"
         "Rules:\n"
         "1. Every beat MUST add new verified information (Beat 1: specific curiosity/impact hook; Beat 2: core fact + source attribution; Beat 3: background/explanation; Beat 4: why it matters / takeaway).\n"
-        "2. Never invent numbers, dates, years, names, or facts outside the evidence below. Preserve all exact numbers and attribution. NEVER translate English 'no' (meaning none/zero) as Hindi 'नौ' (9); write 'कोई ... नहीं'.\n"
+        "2. Never invent numbers, dates, years, names, roles, or unverified details (e.g. never invent scholarships, sports, health, or extra perks not explicitly stated in the evidence). Preserve exact entity roles (do NOT mix Senator vs Secretary of State) and never translate English 'no' (none/zero) as 'नौ'.\n"
         "3. Never use generic hooks like 'Kya aap jante hain', 'Kya aapko pata hai', 'Kya aapne ye update dekha', or 'Aaj ki badi khabar'.\n"
         "4. Never give financial or investment advice (never say 'nivesh badhane ka samay', 'buy now', or 'time to invest').\n"
-        "5. Each 'hi' field: natural conversational Devanagari Hindi/Hinglish, 12-20 words, end with ।\n"
+        "5. Each 'hi' field: natural conversational Devanagari Hindi/Hinglish, 12-20 words, end with ।. NEVER include raw URLs, domain names, ellipses, or multi-word English phrases in 'hi'.\n"
         "6. Each 'en' field: complete grammatical English sentence (8-18 words, no ellipses or dangling words).\n"
         f"7. {cta_rule}\n"
         'Return ONLY valid JSON: {"beats": [{"hi": "...", "en": "..."}, ...]}\n\n'
@@ -1227,7 +1311,10 @@ def _repair_sentence_from_evidence(bad_text, claim_verifications, story_titles_r
     for t in titles:
         cand_pool.append(t)
     for cand in cand_pool:
-        cleaned = smart_trim(cand or "", 140)
+        cs = str(cand or "")
+        if any(bad in cs.lower() for bad in ("official docs check", "http 200", "http://", "https://")):
+            continue
+        cleaned = smart_trim(cs, 140)
         if cleaned and not is_incomplete_text(cleaned):
             return cleaned if cleaned.endswith((".", "!", "?")) else f"{cleaned}."
     return txt
@@ -1278,13 +1365,15 @@ def validate_and_repair_episode_spec(spec, report=None):
                 if not hi_b.endswith(("।", ".", "!", "?")):
                     hi_b += "।"
                 en_b = b["en"].strip()
+                hi_b = re.sub(r"\(\s*(?:स्रोत|source)\s*:[^)]*\)", "", hi_b, flags=re.IGNORECASE)
+                hi_b = re.sub(r"https?://\S+", "", hi_b).strip()
                 if bi < len(phrases):
                     phrases[bi]["hi"] = hi_b
-                    phrases[bi]["tts_hi"] = verbalize_hindi_text(hi_b)
+                    phrases[bi]["tts_hi"] = sanitize_tts_hindi(verbalize_hindi_text(hi_b))
                     phrases[bi]["en"] = en_b
                     phrases[bi]["en_segments"] = make_caption_chunks(en_b, 3, 6)
                 else:
-                    phrases.append({"hi": hi_b, "tts_hi": verbalize_hindi_text(hi_b), "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": min(bi, max(0, len(spec.get("scenes", [])) - 1))})
+                    phrases.append({"hi": hi_b, "tts_hi": sanitize_tts_hindi(verbalize_hindi_text(hi_b)), "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": min(bi, max(0, len(spec.get("scenes", [])) - 1))})
                 if bi < len(spec.get("scenes", [])):
                     spec["scenes"][bi]["heading"] = smart_trim(en_b, 48)
             spec["numerical_manifest"] = build_numerical_manifest(phrases, claims)
@@ -1330,7 +1419,9 @@ def validate_and_repair_episode_spec(spec, report=None):
                         new_tts = re.sub(r"\b(उन्नीस सौ|दो हजार)\b", r"सन \1", new_tts, count=1)
                     if new_tts == old_tts:
                         # Add slight prosodic pause around numerical words so IndicF5 articulates clearly
-                        new_tts = re.sub(r"\s+(करोड़|लाख|हजार|हज़ार|प्रतिशत|रुपये|सौ)\b", r", \1", new_tts)
+                        new_tts = re.sub(r"\s+(करोड़|लाख|हजार|हज़ार|मिलियन|बिलियन|प्रतिशत|रुपये|सौ)\b", r", \1", new_tts)
+                        if new_tts == old_tts:
+                            new_tts = sanitize_tts_hindi(new_tts)
                         if new_tts == old_tts:
                             new_tts = new_tts.rstrip("।.") + "।"
                     if new_tts != old_tts:

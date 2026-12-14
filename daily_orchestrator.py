@@ -1,5 +1,6 @@
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import subprocess
@@ -16,11 +17,14 @@ from content_brain import (
     load_content_history,
     make_caption_chunks,
     rewrite_complete_headline,
+    sanitize_tts_hindi,
     save_content_history,
     select_focused_stories,
     select_verified_ai_tool,
+    smart_trim,
     spec_content_hash,
     strip_tracking_params,
+    translate_en_to_hi,
     validate_and_repair_episode_spec,
 )
 from content_brain import build_news_presenter_script
@@ -193,18 +197,32 @@ def build_verified_ai_episode(tool, date_str, date_compact):
         ], claim_records),
         "story_titles_raw": [tname],
         "phrases": [
-            {"hi": apply_pronunciation_dictionary(tool["hi_hook"]), "tts_hi": verbalize_hindi_text(apply_pronunciation_dictionary(tool["hi_hook"])), "en": tool["en_hook"], "en_segments": make_caption_chunks(tool["en_hook"]), "scene": 0},
-            {"hi": apply_pronunciation_dictionary(tool["hi_demo"]), "tts_hi": verbalize_hindi_text(apply_pronunciation_dictionary(tool["hi_demo"])), "en": tool["en_demo"], "en_segments": make_caption_chunks(tool["en_demo"]), "scene": 1},
+            {"hi": apply_pronunciation_dictionary(tool["hi_hook"]), "tts_hi": sanitize_tts_hindi(verbalize_hindi_text(apply_pronunciation_dictionary(tool["hi_hook"]))), "en": tool["en_hook"], "en_segments": make_caption_chunks(tool["en_hook"]), "scene": 0},
+            {"hi": apply_pronunciation_dictionary(tool["hi_demo"]), "tts_hi": sanitize_tts_hindi(verbalize_hindi_text(apply_pronunciation_dictionary(tool["hi_demo"]))), "en": tool["en_demo"], "en_segments": make_caption_chunks(tool["en_demo"]), "scene": 1},
             {
-                "hi": apply_pronunciation_dictionary(f"फ्री प्लान में शामिल है, {tool['free_limits']}। और इसके लिए {tool['account_req']} की जरूरत होती है।"),
-                "tts_hi": verbalize_hindi_text(apply_pronunciation_dictionary(f"फ्री प्लान में शामिल है, {tool['free_limits']}। और इसके लिए {tool['account_req']} की जरूरत होती है।")),
+                "hi": apply_pronunciation_dictionary(
+                    tool.get("hi_limits")
+                    or (
+                        "फ्री प्लान में लोकल उपयोग पूरी तरह मुफ्त है, बस आपके सिस्टम की रैम और जीपीयू क्षमता पर निर्भर करता है। लोकल सीएलआई के लिए अकाउंट की जरूरत नहीं होती।"
+                        if tool.get("open_source")
+                        else f"फ्री प्लान में {translate_en_to_hi(tool['free_limits'])} शामिल है। इसके लिए {translate_en_to_hi(tool['account_req'])} की जरूरत होती है।"
+                    )
+                ),
+                "tts_hi": sanitize_tts_hindi(verbalize_hindi_text(apply_pronunciation_dictionary(
+                    tool.get("hi_limits")
+                    or (
+                        "फ्री प्लान में लोकल उपयोग पूरी तरह मुफ्त है, बस आपके सिस्टम की रैम और जी पी यू क्षमता पर निर्भर करता है। लोकल सी एल आई के लिए अकाउंट की जरूरत नहीं होती।"
+                        if tool.get("open_source")
+                        else f"फ्री प्लान में {translate_en_to_hi(tool['free_limits'])} शामिल है। इसके लिए {translate_en_to_hi(tool['account_req'])} की जरूरत होती है।"
+                    )
+                ))),
                 "en": f"Free limits: {tool['free_limits']}",
                 "en_segments": make_caption_chunks(f"Free limits: {tool['free_limits']}"),
                 "scene": 2,
             },
             {
                 "hi": apply_pronunciation_dictionary("क्या आप इस एआई टूल को अपने वर्कफ़्लो में आज़माएंगे?"),
-                "tts_hi": apply_pronunciation_dictionary("क्या आप इस एआई टूल को अपने वर्कफ़्लो में आज़माएंगे?"),
+                "tts_hi": sanitize_tts_hindi(apply_pronunciation_dictionary("क्या आप इस एआई टूल को अपने वर्कफ़्लो में आज़माएंगे?")),
                 "en": "Will you try this free AI tool in your workflow?",
                 "en_segments": make_caption_chunks("Will you try this free AI tool in your workflow?"),
                 "scene": 3,
@@ -216,17 +234,17 @@ def build_verified_ai_episode(tool, date_str, date_compact):
                 "watermark": "01", "hero": tname,
                 "rows": [
                     {"k": "FREE PLAN", "v": "YES (WITH LIMITS)" if not tool.get("open_source") else "100% FREE / OSS"},
-                    {"k": "ACCOUNT", "v": tool["account_req"][:26]},
+                    {"k": "ACCOUNT", "v": smart_trim(tool["account_req"], 26)},
                     {"k": "OFFICIAL URL", "v": tool["domain"]},
                 ],
-                "badge": f"VERIFIED {tool['verified_date']}",
+                "badge": f"VERIFIED {date_str}",
             },
             {
                 "type": "UI_APP_WINDOW", "pill": "CONCEPTUAL DEMO", "heading": f"HOW {tname} WORKS",
                 "url": tool["domain"], "app_title": tname,
-                "prompt_txt": tool["purpose"][:40],
-                "out_txt": tool["free_plan"][:40],
-                "pills": [free_status[:16], tool["domain"][:18], "CHECK DOCS"],
+                "prompt_txt": smart_trim(tool["purpose"], 38),
+                "out_txt": smart_trim(tool["free_plan"], 38),
+                "pills": [smart_trim(free_status, 16), smart_trim(tool["domain"], 18), "CHECK DOCS"],
             },
             {
                 "type": "UI_SPLIT_CARDS", "pill": "VERIFIED LIMITS", "heading": "FREE PLAN DETAILS",
@@ -236,7 +254,7 @@ def build_verified_ai_episode(tool, date_str, date_compact):
                 "right_rows": [
                     "OPEN SOURCE" if tool.get("open_source") else "FREEMIUM TIER",
                     tool["domain"],
-                    tool["verified_date"],
+                    date_str,
                     "OFFICIAL DOCS",
                 ],
             },
@@ -616,23 +634,45 @@ def run_cycle(dry_run=False, plan_only=False, publish_offset_hours=0.0, publish_
                     log(f"POST_UPLOAD_RECONCILED {ep_id}: Upload landed on YouTube ({vid_id}) despite non-zero exit.")
                     upload_state[ep_id] = {"status": "UPLOADED", "video_id": vid_id, "url": vid_url, "date": date_str, "reconciled": True}
                     persist_durable_state(upload_state, used_set, content_history)
-                if execution_mode == "single_slot":
-                    update_slot_reservation(date_compact, slot_id, exec_id, "UPLOADED", detail=vid_id, dry_run=dry_run)
+                    if execution_mode == "single_slot":
+                        update_slot_reservation(date_compact, slot_id, exec_id, "UPLOADED", detail=vid_id, dry_run=dry_run)
                 else:
                     any_failure = True
 
-    save_json_file(QUALITY_REPORTS_FILE, {"generated_at": datetime.datetime.now().isoformat(), "reports": quality_reports})
-    save_json_file(ACOUSTIC_VALIDATION_FILE, {"generated_at": datetime.datetime.now().isoformat(), "reports": [{"id": r.get("id"), "acoustic": r.get("acoustic")} for r in quality_reports]})
+    def _sha256_file(fpath):
+        if not fpath or not os.path.exists(fpath):
+            return None
+        h = hashlib.sha256()
+        with open(fpath, "rb") as hf:
+            for chunk in iter(lambda: hf.read(65536), b""):
+                h.update(chunk)
+        return h.hexdigest()
+
+    commit_sha = os.environ.get("GITHUB_SHA") or subprocess.run(["git", "rev-parse", "HEAD"], cwd=BASE_DIR, capture_output=True, text=True).stdout.strip()
+    run_id = os.environ.get("GITHUB_RUN_ID") or exec_id or f"local_{date_compact}"
+    now_iso_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    for qr_item in quality_reports:
+        ep = qr_item.get("id")
+        mp4_p = os.path.join(BASE_DIR, "Viral_Clips", "Auto_Daily_Shorts", f"{ep}.mp4")
+        wav_p = os.path.join(BASE_DIR, "Viral_Clips", "Auto_Daily_Shorts", f"{ep}_clean_voice.wav")
+        qr_item["run_id"] = run_id
+        qr_item["commit_sha"] = commit_sha
+        qr_item["evaluated_at_utc"] = now_iso_utc
+        qr_item["video_hash"] = _sha256_file(mp4_p)
+        qr_item["audio_hash"] = _sha256_file(wav_p)
+
+    save_json_file(QUALITY_REPORTS_FILE, {"generated_at": now_iso_utc, "run_id": run_id, "commit_sha": commit_sha, "reports": quality_reports})
+    save_json_file(ACOUSTIC_VALIDATION_FILE, {"generated_at": now_iso_utc, "run_id": run_id, "commit_sha": commit_sha, "reports": [{"id": r.get("id"), "run_id": run_id, "commit_sha": commit_sha, "audio_hash": r.get("audio_hash"), "acoustic": r.get("acoustic")} for r in quality_reports]})
     all_claims = {spec["id"]: spec.get("claim_verifications", []) for spec, _, _, _ in jobs}
-    save_json_file(CLAIM_VERIFICATION_FILE, {"generated_at": datetime.datetime.now().isoformat(), "episodes": all_claims})
+    save_json_file(CLAIM_VERIFICATION_FILE, {"generated_at": now_iso_utc, "run_id": run_id, "episodes": all_claims})
+    if execution_mode == "single_slot" and any_failure and not dry_run:
+        update_slot_reservation(date_compact, slot_id, exec_id, "FAILED", detail="Quality gate or upload failed", dry_run=dry_run)
     if not dry_run:
         persist_durable_state(upload_state, used_set, content_history)
 
     llm_usage = get_llm_usage_stats()
     export_llm_consumption_report(os.path.join(BASE_DIR, "reports", "v2.3.4_final_acceptance", "LLM_REQUEST_CONSUMPTION.json"))
     log(f"LLM Usage Summary: total_requests={llm_usage['total_requests']} cache_hits={llm_usage.get('cache_hits', 0)} est_tokens={llm_usage.get('est_prompt_tokens', 0) + llm_usage.get('est_completion_tokens', 0)} providers={llm_usage['providers']}")
-    if execution_mode == "single_slot" and any_failure and not dry_run:
-        update_slot_reservation(date_compact, slot_id, exec_id, "FAILED", detail="Quality gate or upload failed", dry_run=dry_run)
     if any_failure:
         log("Pipeline completed with one or more blocked/failed items.")
         sys.exit(1)

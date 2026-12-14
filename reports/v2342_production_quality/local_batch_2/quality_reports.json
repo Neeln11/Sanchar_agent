@@ -1,0 +1,1118 @@
+{
+  "generated_at": "2026-12-14T03:49:15.829053+00:00",
+  "run_id": "local_20261214",
+  "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+  "reports": [
+    {
+      "id": "DAILY_20261214_01_INTL_TOP5",
+      "passed": true,
+      "gate_state": "PASSED",
+      "mandatory_gates": {
+        "overall_score_ge_85": true,
+        "mandatory_eval_complete": true,
+        "llm_factual_ge_4": true,
+        "llm_storytelling_ge_3": true,
+        "llm_originality_ge_3": true,
+        "llm_hook_ge_3": true,
+        "acoustic_passed": true,
+        "claims_supported": true,
+        "single_story_or_thematic": true
+      },
+      "score": 95,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 21,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1 claims, 1 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 19,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED",
+          "story_count": 1
+        },
+        "opening_hook_engagement": {
+          "score": 15,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 5,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "4 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.6 LUFS, 11 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 28.3,
+        "lufs": -14.6,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "ब्रिटेन के खोए हुए प्राचीन जंगलों की पुनर्स्थापना से बाढ़ नियंत्रण में क्रांति लीड्स विश्वविद्यालय के अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के प्रवास शिखर चालीस प्रतिशत तक घट सकते हैं पर मॉडल सभी उपलब्ध भूमि को पुनर्स्थापित मानता है जबकि जमीन सीमित है विश्वभर में समान प्रभाव देखे गए हैं इसलिए बाढ़रोधी योजना में पुनर्स्थापना को विकल्प माने पर स्थानीय जमीन की उपलब्धता को ध्यान में रखें",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 5.18,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "ब्रिटेन के खोए हुए प्राचीन जंगलों की पुनर्स्थापना से बाढ़ नियंत्रण में क्रांति।",
+            "transcript": "ब्रिटेन के खोए हुए प्राचीन जंगलों की पुनर्स्थापना से बाढ़ नियंत्रण में क्रांति",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 5.52,
+            "audio_end_sec": 13.32,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "लीड्स विश्वविद्यालय के अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के प्रवाह शिखर, चालीस प्रतिशत तक घट सकते हैं।",
+            "transcript": "लीड्स विश्वविद्यालय के अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के प्रवास शिखर चालीस प्रतिशत तक घट सकते हैं",
+            "similarity": 0.97,
+            "wer": 0.05,
+            "cer": 0.009,
+            "found_numbers": [
+              "40"
+            ],
+            "found_pairs": [
+              {
+                "value": "40",
+                "unit": "PERCENT"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 13.66,
+            "audio_end_sec": 20.9,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "पर मॉडल सभी उपलब्ध भूमि को पुनर्स्थापित मानता है, जबकि जमीन सीमित है; विश्व‑भर में समान प्रभाव देखे गये हैं।",
+            "transcript": "पर मॉडल सभी उपलब्ध भूमि को पुनर्स्थापित मानता है जबकि जमीन सीमित है विश्वभर में समान प्रभाव देखे गए हैं",
+            "similarity": 0.939,
+            "wer": 0.1,
+            "cer": 0.019,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 21.24,
+            "audio_end_sec": 28.29,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "इसलिए, बाढ़‑रोधी योजना में पुनर्स्थापना को विकल्प मानें, पर स्थानीय जमीन की उपलब्धता को ध्यान में रखें।",
+            "transcript": "इसलिए बाढ़रोधी योजना में पुनर्स्थापना को विकल्प माने पर स्थानीय जमीन की उपलब्धता को ध्यान में रखें",
+            "similarity": 0.933,
+            "wer": 0.118,
+            "cer": 0.01,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "40",
+            "normalized_value": 40,
+            "unit": "PERCENT",
+            "source_evidence": "According to a first-of-its-kind UK study led by the University of Leeds, fully restoring these rare ecosystems could reduce peak river flows downstream by as much as 40%.",
+            "approved_spoken_form": "चालीस",
+            "approved_spoken_text": "लीड्स विश्वविद्यालय के अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के प्रवाह शिखर 40% तक घट सकते हैं।",
+            "tts_spoken_text": "लीड्स विश्वविद्यालय के अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के प्रवाह शिखर, चालीस प्रतिशत तक घट सकते हैं।",
+            "expected_visual_form": "40",
+            "sentence_id": 1,
+            "audio_start_sec": 5.52,
+            "audio_end_sec": 13.32,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "लीड्स विश्वविद्यालय के अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के प्रवास शिखर चालीस प्रतिशत तक घट सकते हैं",
+            "recognized_value": "40",
+            "recognized_unit": "PERCENT"
+          }
+        ],
+        "expected_numbers": [
+          "40"
+        ],
+        "matched_numbers": [
+          "40"
+        ],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.902,
+        "full_script_wer": 0.071,
+        "full_script_cer": 0.116,
+        "audio_duration_sec": 28.48,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 17.01
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "editorial_pts": 4,
+        "hook_pts": 5,
+        "hook_engagement_0_5": 5,
+        "editorial_originality_0_5": 4,
+        "storytelling_0_5": 5,
+        "factual_consistency_0_5": 5,
+        "weaknesses": [
+          "The visual cards repeat the same phrasing as the narration, offering little additional visual storytelling.",
+          "The claim about \"similar flood reductions appear worldwide\" is not present in the supporting evidence and could be seen as unsupported extrapolation.",
+          "Mixing Hindi and English captions may reduce accessibility for monolingual viewers."
+        ],
+        "supporting_reasoning": "The short opens with a specific, attention‑grabbing hook that directly references the core claim. The narration follows a clear progression: hook → Leeds study finding (fact + source) → contextual limitation about land availability → actionable takeaway. All factual statements about a 40% reduction in peak river flow align with the ScienceDaily article, and no contradictory information is presented. Minor issues relate to visual redundancy, an unsupported global comparison, and bilingual captioning, but they do not undermine the core factual integrity.",
+        "issue": "The visual cards repeat the same phrasing as the narration, offering little additional visual storytelling.; The claim about \"similar flood reductions appear worldwide\" is not present in the supporting evidence and could be seen as unsupported extrapolation."
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ],
+      "run_id": "local_20261214",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "evaluated_at_utc": "2026-12-14T03:49:15.829053+00:00",
+      "video_hash": "f53a56bb0af1ff6c4b58dc8091a5001f1825749c5755f4bd2a9dc8580b00ed8a",
+      "audio_hash": "4e1f1232ce60fe881028d746912866556bbd51e36629fa60e137576e655c25ef"
+    },
+    {
+      "id": "DAILY_20261214_02_INDIA_TOP5_1",
+      "passed": true,
+      "gate_state": "PASSED",
+      "mandatory_gates": {
+        "overall_score_ge_85": true,
+        "mandatory_eval_complete": true,
+        "llm_factual_ge_4": true,
+        "llm_storytelling_ge_3": true,
+        "llm_originality_ge_3": true,
+        "llm_hook_ge_3": true,
+        "acoustic_passed": true,
+        "claims_supported": true,
+        "single_story_or_thematic": true
+      },
+      "score": 96,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 21,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1 claims, 1 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 20,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 5,
+          "llm_review": "EVALUATED",
+          "story_count": 1
+        },
+        "opening_hook_engagement": {
+          "score": 15,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 5,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "4 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-13.8 LUFS, 12 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 28.07,
+        "lufs": -13.8,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "महाराष्ट्र और मध्य भारत के किसानों के लिए चार नई जलवायु अनुकूल गेहूं की किस्में विकसित की गई हैं विज्ञान और प्रौद्योगिकी मंत्रालय के अधीन पुणे स्थित आघात कर रिसर्च इंस्टीट्यूट ने इन किस्मों को तैयार किया है इन किस्मों का नाम महाबल शिवनेरी विंध्य और तामिणी है जो बढ़ते तापमान और पानी की कमी से बचाती हैं इनमें से तीन किस्मों को केंद्रीय कृषि मंत्रालय ने रबी बुआई के सीजन से पहले अधिसूचित कर दिया है",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 6.56,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "महाराष्ट्र और मध्य भारत के किसानों के लिए चार नई जलवायु-अनुकूल गेहूं की किस्में विकसित की गई हैं।",
+            "transcript": "महाराष्ट्र और मध्य भारत के किसानों के लिए चार नई जलवायु अनुकूल गेहूं की किस्में विकसित की गई हैं",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [
+              "4"
+            ],
+            "found_pairs": [
+              {
+                "value": "4",
+                "unit": "COUNT"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 6.9,
+            "audio_end_sec": 14.34,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "विज्ञान और प्रौद्योगिकी मंत्रालय के अधीन पुणे स्थित आघारकर रिसर्च इंस्टीट्यूट ने इन किस्मों को तैयार किया है।",
+            "transcript": "विज्ञान और प्रौद्योगिकी मंत्रालय के अधीन पुणे स्थित आघात कर रिसर्च इंस्टीट्यूट ने इन किस्मों को तैयार किया है",
+            "similarity": 0.958,
+            "wer": 0.081,
+            "cer": 0.014,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 14.68,
+            "audio_end_sec": 21.4,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "इन किस्मों का नाम महाबल, शिवनेरी, विंध्य और ताम्हिणी है जो बढ़ते तापमान और पानी की कमी से बचाती हैं।",
+            "transcript": "इन किस्मों का नाम महाबल शिवनेरी विंध्य और तामिणी है जो बढ़ते तापमान और पानी की कमी से बचाती हैं",
+            "similarity": 0.969,
+            "wer": 0.05,
+            "cer": 0.01,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 21.74,
+            "audio_end_sec": 28.05,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "इनमें से तीन किस्मों को केंद्रीय कृषि मंत्रालय ने रबी बुवाई के सीजन से पहले अधिसूचित कर दिया है।",
+            "transcript": "इनमें से तीन किस्मों को केंद्रीय कृषि मंत्रालय ने रबी बुआई के सीजन से पहले अधिसूचित कर दिया है",
+            "similarity": 0.965,
+            "wer": 0.053,
+            "cer": 0.016,
+            "found_numbers": [
+              "3"
+            ],
+            "found_pairs": [
+              {
+                "value": "3",
+                "unit": "COUNT"
+              }
+            ],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "4",
+            "normalized_value": 4,
+            "unit": "COUNT",
+            "source_evidence": "Four new climate-resilient wheat varieties have been developed to address key challenges confronting farmers in Peninsular and Central India, including terminal heat stress, water ",
+            "approved_spoken_form": "चार",
+            "approved_spoken_text": "महाराष्ट्र और मध्य भारत के किसानों के लिए चार नई जलवायु-अनुकूल गेहूं की किस्में विकसित की गई हैं।",
+            "tts_spoken_text": "महाराष्ट्र और मध्य भारत के किसानों के लिए चार नई जलवायु-अनुकूल गेहूं की किस्में विकसित की गई हैं।",
+            "expected_visual_form": "4",
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 6.56,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "महाराष्ट्र और मध्य भारत के किसानों के लिए चार नई जलवायु अनुकूल गेहूं की किस्में विकसित की गई हैं",
+            "recognized_value": "4",
+            "recognized_unit": "COUNT"
+          },
+          {
+            "claim_id": "claim_02",
+            "source_value": "3",
+            "normalized_value": 3,
+            "unit": "COUNT",
+            "source_evidence": "Four new climate-resilient wheat varieties have been developed to address key challenges confronting farmers in Peninsular and Central India, including terminal heat stress, water ",
+            "approved_spoken_form": "तीन",
+            "approved_spoken_text": "इनमें से तीन किस्मों को केंद्रीय कृषि मंत्रालय ने रबी बुवाई के सीजन से पहले अधिसूचित कर दिया है।",
+            "tts_spoken_text": "इनमें से तीन किस्मों को केंद्रीय कृषि मंत्रालय ने रबी बुवाई के सीजन से पहले अधिसूचित कर दिया है।",
+            "expected_visual_form": "3",
+            "sentence_id": 3,
+            "audio_start_sec": 21.74,
+            "audio_end_sec": 28.05,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "इनमें से तीन किस्मों को केंद्रीय कृषि मंत्रालय ने रबी बुआई के सीजन से पहले अधिसूचित कर दिया है",
+            "recognized_value": "3",
+            "recognized_unit": "COUNT"
+          }
+        ],
+        "expected_numbers": [
+          "3",
+          "4"
+        ],
+        "matched_numbers": [
+          "3",
+          "4"
+        ],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.971,
+        "full_script_wer": 0.046,
+        "full_script_cer": 0.01,
+        "audio_duration_sec": 28.23,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 16.87
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "gemini",
+        "model": "gemini-flash-lite-latest",
+        "editorial_pts": 5,
+        "hook_pts": 5,
+        "hook_engagement_0_5": 5,
+        "editorial_originality_0_5": 5,
+        "storytelling_0_5": 5,
+        "factual_consistency_0_5": 5,
+        "weaknesses": [],
+        "supporting_reasoning": "The YouTube Short follows a coherent single-story progression (Hook -> Fact+Source -> Context -> Takeaway) with a specific, engaging hook. The narration, captions, and visual scenes directly align with the provided live-verified supporting evidence from The Times of India regarding the four new wheat varieties developed by the Agharkar Research Institute for central and peninsular India.",
+        "issue": ""
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ],
+      "run_id": "local_20261214",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "evaluated_at_utc": "2026-12-14T03:49:15.829053+00:00",
+      "video_hash": "70a0a8819f4d1c350d463046fe93f76ae1737903272c5be59e24815ccb4676e1",
+      "audio_hash": "33df86d91fa117d047672baaaa561c590f18388abbafaa148b9a588d570638cc"
+    },
+    {
+      "id": "DAILY_20261214_03_INDIA_TOP5_2",
+      "passed": true,
+      "gate_state": "PASSED",
+      "mandatory_gates": {
+        "overall_score_ge_85": true,
+        "mandatory_eval_complete": true,
+        "llm_factual_ge_4": true,
+        "llm_storytelling_ge_3": true,
+        "llm_originality_ge_3": true,
+        "llm_hook_ge_3": true,
+        "acoustic_passed": true,
+        "claims_supported": true,
+        "single_story_or_thematic": true
+      },
+      "score": 95,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 21,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1 claims, 1 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 19,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED",
+          "story_count": 1
+        },
+        "opening_hook_engagement": {
+          "score": 15,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 5,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "4 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-14.8 LUFS, 8 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 21.1,
+        "lufs": -14.8,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "छुट्टियों की तैयारी करें यात्रियों इस साल की हवाई टिकटें बहुत महंगी होंगी वेजों के अनुसार घरेलू एक तरफा औसत किराया पिछले साल से छप्पन प्रतिशत बढ़ा है छुट्टियों के मौसम में यात्रा मांग बढ़ती है जिससे एयरलाइनों को कीमतें बढ़ानी पड़ती हैं अगर आप बचत चाहते हैं तो भी टिकट बुक करें या वैकल्पिक यात्रा विकल्प देखें",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 4.71,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "छुट्टियों की तैयारी कर रहे यात्रियों, इस साल की हवाई टिकटें बहुत महंगी होंगी।",
+            "transcript": "छुट्टियों की तैयारी करे यात्रियों इस साल की हवाई टिकटें बहुत महंगी होंगी",
+            "similarity": 0.926,
+            "wer": 0.111,
+            "cer": 0.02,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 5.05,
+            "audio_end_sec": 10.2,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "वेजो के अनुसार, घरेलू एक‑तरफ़ा औसत किराया पिछले साल से छप्पन प्रतिशत बढ़ा है।",
+            "transcript": "वेजों के अनुसार घरेलू एकतरफा औसत किराया पिछले साल से छप्पन प्रतिशत बढ़ा है",
+            "similarity": 0.919,
+            "wer": 0.143,
+            "cer": 0.02,
+            "found_numbers": [
+              "56"
+            ],
+            "found_pairs": [
+              {
+                "value": "56",
+                "unit": "PERCENT"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 10.54,
+            "audio_end_sec": 16.08,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "छुट्टियों के मौसम में यात्रा मांग बढ़ती है, जिससे एयरलाइनों को कीमतें बढ़ानी पड़ती हैं।",
+            "transcript": "छुट्टियों के मौसम में यात्रा मांग बढ़ती है जिससे एयरलाइनों को कीमतें बढ़ानी पड़ती हैं",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 16.42,
+            "audio_end_sec": 21.1,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "अगर आप बचत चाहते हैं, तो अभी टिकट बुक करें या वैकल्पिक यात्रा विकल्प देखें।",
+            "transcript": "अगर आप बचत चाहते हैं तो भी टिकट बुक करें या वैकल्पिक यात्रा विकल्प देखें",
+            "similarity": 0.963,
+            "wer": 0.067,
+            "cer": 0.007,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "56",
+            "normalized_value": 56,
+            "unit": "PERCENT",
+            "source_evidence": "New Delhi, December 13 Indias year-end holiday travel season is shaping up to be an expensive one, with average domestic one-way airfares rising about 56 per cent over the correspo",
+            "approved_spoken_form": "छप्पन",
+            "approved_spoken_text": "वेजो के अनुसार, घरेलू एक‑तरफ़ा औसत किराया पिछले साल से 56 % बढ़ा है।",
+            "tts_spoken_text": "वेजो के अनुसार, घरेलू एक‑तरफ़ा औसत किराया पिछले साल से छप्पन प्रतिशत बढ़ा है।",
+            "expected_visual_form": "56",
+            "sentence_id": 1,
+            "audio_start_sec": 5.05,
+            "audio_end_sec": 10.2,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "वेजों के अनुसार घरेलू एकतरफा औसत किराया पिछले साल से छप्पन प्रतिशत बढ़ा है",
+            "recognized_value": "56",
+            "recognized_unit": "PERCENT"
+          }
+        ],
+        "expected_numbers": [
+          "56"
+        ],
+        "matched_numbers": [
+          "56"
+        ],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.946,
+        "full_script_wer": 0.086,
+        "full_script_cer": 0.018,
+        "audio_duration_sec": 21.29,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 13.35
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "editorial_pts": 4,
+        "hook_pts": 5,
+        "hook_engagement_0_5": 5,
+        "editorial_originality_0_5": 4,
+        "storytelling_0_5": 5,
+        "factual_consistency_0_5": 5,
+        "weaknesses": [
+          "Visuals are limited to simple editorial cards; no dynamic data visualisation of the 56% rise.",
+          "The short does not display the source (The Hindu BusinessLine) on screen, relying only on narration.",
+          "International fare increase mentioned in the article URL is omitted, which could be seen as incomplete coverage.",
+          "Advice to book now is not supported by the source and appears as editorial filler."
+        ],
+        "supporting_reasoning": "The narration accurately reflects the supporting evidence: it cites Wego's report of a ~56% year‑on‑year increase in domestic one‑way fares, which matches the article's claim. The hook is specific and relevant, and the story follows a clear progression from hook to fact, context, and actionable takeaway, satisfying the rubric for coherent storytelling. Minor originality and visual execution issues prevent a perfect score in editorial originality.",
+        "issue": "Visuals are limited to simple editorial cards; no dynamic data visualisation of the 56% rise.; The short does not display the source (The Hindu BusinessLine) on screen, relying only on narration."
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ],
+      "run_id": "local_20261214",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "evaluated_at_utc": "2026-12-14T03:49:15.829053+00:00",
+      "video_hash": "0baff756f04912593a6a7fa2afc2a0d736c079353828479114e92b27629b821c",
+      "audio_hash": "d0a875cd7e1d8aa33c50e41a5048ab678425e744e59ffbbee6a8664bb35d3a4e"
+    },
+    {
+      "id": "DAILY_20261214_04_FREE_AI_TOOL",
+      "passed": true,
+      "gate_state": "PASSED",
+      "mandatory_gates": {
+        "overall_score_ge_85": true,
+        "mandatory_eval_complete": true,
+        "llm_factual_ge_4": true,
+        "llm_storytelling_ge_3": true,
+        "llm_originality_ge_3": true,
+        "llm_hook_ge_3": true,
+        "acoustic_passed": true,
+        "claims_supported": true,
+        "single_story_or_thematic": true
+      },
+      "score": 95,
+      "threshold": 85,
+      "evaluation_coverage_pct": 100.0,
+      "mandatory_eval_complete": true,
+      "pillars": {
+        "factual_accuracy_evidence": {
+          "score": 21,
+          "max": 25,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1 claims, 1 sources"
+        },
+        "editorial_originality_storytelling": {
+          "score": 19,
+          "max": 20,
+          "deterministic_pts": 15,
+          "llm_pts": 4,
+          "llm_review": "EVALUATED",
+          "story_count": 1
+        },
+        "opening_hook_engagement": {
+          "score": 15,
+          "max": 15,
+          "subjective": true,
+          "predicts_viral": false,
+          "deterministic_pts": 10,
+          "llm_pts": 5,
+          "llm_review": "EVALUATED"
+        },
+        "visual_clarity_semantic": {
+          "score": 20,
+          "max": 20,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "4 scenes measured"
+        },
+        "audio_and_captions": {
+          "score": 10,
+          "max": 10,
+          "deterministic_pts": 7,
+          "acoustic_pts": 3,
+          "acoustic_stt": "EVALUATED",
+          "measurement": "-15.1 LUFS, 10 SRT cues"
+        },
+        "metadata_and_technical": {
+          "score": 10,
+          "max": 10,
+          "deterministic": true,
+          "status": "PASSED",
+          "measurement": "1080x1920@30.0fps"
+        }
+      },
+      "technical": {
+        "ok": true,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "sr": 48000,
+        "duration": 25.6,
+        "lufs": -15.1,
+        "true_peak": -1.0,
+        "black_frames": 0,
+        "frozen": false,
+        "sampled_count": 8
+      },
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "पचास अलग अलग सोर्स या रिसर्च नोट पढ़ने घंटे लगते हैं लेकिन नोटबुक एलम उन्हें मिनटों में समरी बना देता है पर पीडीएफ डॉक्स या लिंक अपलोड करें यह सिर्फ आपके सोच से सटीक जवाब देता है फ्री प्लान में फ्री टीयर में हर नोटबुक के लिए पचास अलग अलग सोर्सेस मिलते हैं शामिल हैं इसके लिए गूगल अकाउंट की जरूरत होती क्या आप इससे आई टूल को अपने वर्कफ्लो में आजमाएंगे",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 7.6,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "पचास अलग-अलग सोर्स या रिसर्च नोट्स पढ़ने में घंटे लगते हैं, लेकिन नोटबुक एलएम उन्हें मिनटों में समरी बना देता है!",
+            "transcript": "पचास अलग अलग सोर्स या रिसर्च नोट पढ़ने घंटे लगते हैं लेकिन नोटबुक एलम उन्हें मिनटों में समरी बना देता है",
+            "similarity": 0.929,
+            "wer": 0.116,
+            "cer": 0.033,
+            "found_numbers": [
+              "50"
+            ],
+            "found_pairs": [
+              {
+                "value": "50",
+                "unit": "COUNT"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 8.02,
+            "audio_end_sec": 13.3,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "पर पीडीएफ, डॉक्स या लिंक अपलोड करें। यह सिर्फ आपके सोर्स से सटीक जवाब देता है।",
+            "transcript": "पर पीडीएफ डॉक्स या लिंक अपलोड करें यह सिर्फ आपके सोच से सटीक जवाब देता है",
+            "similarity": 0.955,
+            "wer": 0.062,
+            "cer": 0.027,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 13.64,
+            "audio_end_sec": 22.05,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "फ्री प्लान में फ्री टियर में हर नोटबुक के लिए पचास अलग-अलग सोर्सेस मिलते हैं। शामिल है। इसके लिए गूगल अकाउंट। की जरूरत होती है।",
+            "transcript": "फ्री प्लान में फ्री टीयर में हर नोटबुक के लिए पचास अलग अलग सोर्सेस मिलते हैं शामिल हैं इसके लिए गूगल अकाउंट की जरूरत होती",
+            "similarity": 0.939,
+            "wer": 0.098,
+            "cer": 0.025,
+            "found_numbers": [
+              "50"
+            ],
+            "found_pairs": [
+              {
+                "value": "50",
+                "unit": "COUNT"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 22.39,
+            "audio_end_sec": 25.58,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "क्या आप इस ए आई टूल को अपने वर्कफ़्लो में आज़माएंगे?",
+            "transcript": "क्या आप इससे आई टूल को अपने वर्कफ्लो में आजमाएंगे",
+            "similarity": 0.797,
+            "wer": 0.333,
+            "cer": 0.06,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "50",
+            "normalized_value": 50,
+            "unit": "COUNT",
+            "source_evidence": "Official docs check (HTTP 200 (https://notebooklm.google.com); markers: gemini; verified_at=2026-12-13T20:01:35.442239+00:00); account: Google account",
+            "approved_spoken_form": "पचास",
+            "approved_spoken_text": "पचास अलग-अलग सोर्स या रिसर्च नोट्स पढ़ने में घंटे लगते हैं, लेकिन नोटबुक एलएम उन्हें मिनटों में समरी बना देता है!",
+            "tts_spoken_text": "पचास अलग-अलग सोर्स या रिसर्च नोट्स पढ़ने में घंटे लगते हैं, लेकिन नोटबुक एलएम उन्हें मिनटों में समरी बना देता है!",
+            "expected_visual_form": "50",
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 7.6,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "पचास अलग अलग सोर्स या रिसर्च नोट पढ़ने घंटे लगते हैं लेकिन नोटबुक एलम उन्हें मिनटों में समरी बना देता है",
+            "recognized_value": "50",
+            "recognized_unit": "COUNT"
+          },
+          {
+            "claim_id": "claim_02",
+            "source_value": "50",
+            "normalized_value": 50,
+            "unit": "COUNT",
+            "source_evidence": "Official docs check (HTTP 200 (https://notebooklm.google.com); markers: gemini; verified_at=2026-12-13T20:01:35.442239+00:00); account: Google account",
+            "approved_spoken_form": "पचास",
+            "approved_spoken_text": "फ्री प्लान में शामिल है, Free tier allows 50 separate sources per notebook।",
+            "tts_spoken_text": "फ्री प्लान में शामिल है, Free tier allows पचास separate sources per notebook।",
+            "expected_visual_form": "50",
+            "sentence_id": 2,
+            "audio_start_sec": 13.64,
+            "audio_end_sec": 22.05,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "फ्री प्लान में फ्री टीयर में हर नोटबुक के लिए पचास अलग अलग सोर्सेस मिलते हैं शामिल हैं इसके लिए गूगल अकाउंट की जरूरत होती",
+            "recognized_value": "50",
+            "recognized_unit": "COUNT"
+          }
+        ],
+        "expected_numbers": [
+          "50"
+        ],
+        "matched_numbers": [
+          "50"
+        ],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.912,
+        "full_script_wer": 0.129,
+        "full_script_cer": 0.049,
+        "audio_duration_sec": 25.78,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 14.04
+      },
+      "llm_eval": {
+        "status": "EVALUATED",
+        "evaluation_status": "EVALUATED",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "editorial_pts": 4,
+        "hook_pts": 5,
+        "hook_engagement_0_5": 5,
+        "editorial_originality_0_5": 4,
+        "storytelling_0_5": 5,
+        "factual_consistency_0_5": 5,
+        "weaknesses": [
+          "Captions are almost identical to the hook, offering little new information.",
+          "The short does not mention any limitations of the free tier beyond the source count (e.g., usage caps, lack of audio output).",
+          "Visual scene descriptions are repetitive and do not illustrate distinct steps of the workflow."
+        ],
+        "supporting_reasoning": "The narration and captions accurately reflect the official documentation that NotebookLM’s free tier permits up to 50 separate sources per notebook and requires a standard Google account. The hook is specific and attention‑grabbing, and the sequence (hook → upload instruction → free‑tier limits → call‑to‑action) follows a clear single‑story arc. Minor editorial issues stem from repetitive phrasing and lack of deeper context, but factual alignment is spot‑on.",
+        "issue": "Captions are almost identical to the hook, offering little new information.; The short does not mention any limitations of the free tier beyond the source count (e.g., usage caps, lack of audio output)."
+      },
+      "critical_failures": [],
+      "weaknesses": [
+        "Single-source claims only (no cross-source corroboration)"
+      ],
+      "run_id": "local_20261214",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "evaluated_at_utc": "2026-12-14T03:49:15.829053+00:00",
+      "video_hash": "889507bfdc25a2d37a481f61b42fa3016eb47ccea349ac27c1da4041ea8e88cb",
+      "audio_hash": "ba97ef8fc227ed61c087fc6b81406e3c513b5235b003ae5f4af93465612d768b"
+    }
+  ]
+}

@@ -1,0 +1,1100 @@
+{
+  "benchmark_version": "V2.3.4.2_INDEPENDENT",
+  "positive_total": 20,
+  "positive_passed": 19,
+  "positive_acceptance_pct": 95.0,
+  "negative_total": 30,
+  "negative_rejected": 30,
+  "negative_false_acceptance": 0,
+  "negative_false_acceptance_pct": 0.0,
+  "acceptance_criteria_met": true,
+  "runtime_sec": 1087.35,
+  "positive_results": [
+    {
+      "case_id": "pos_01_world_summit",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "आज जिनेवा में पंद्रह देशों के प्रतिनिधि एक महत्वपूर्ण बैठक में शामिल हुए इस सम्मेलन में जलवायु सुरक्षा पर तीन नए समझौते किए गए",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 24.72
+    },
+    {
+      "case_id": "pos_02_india_rail",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "भारतीय रेलवे ने इस साल अड़तीस नए रूट पर तेज ट्रेनें शुरू की हैं इससे रोजाना दो लाख यात्रियों का समय बचेगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.01
+    },
+    {
+      "case_id": "pos_03_ai_tool",
+      "expected": "PASSED",
+      "actual_verdict": "FAILED",
+      "passed": false,
+      "raw_transcript": "नया ए आई मॉडल अब एक सौ अट्ठाईस हजार टोकन तक का टैक्स पड़ सकता है डेवलपर्स इसे बिना किसी मासिक शुल्क के इस्तेमाल कर सकते हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "28100"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [
+          "28100"
+        ],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.26
+    },
+    {
+      "case_id": "pos_04_market_rbi",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "भारतीय रिजर्व बैंक ने बोरेटो को छह दशमलव पांच प्रतिशत पर स्थिर रखा है बैंकिंग सेक्टर के शेयरों में आज दो प्रतिशत की तेजी देखी गई",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.67
+    },
+    {
+      "case_id": "pos_05_space_isro",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "इसरो ने श्रीहरिकोटा से तीन सौ साठ किलोग्राम का नया उपग्रह लॉन्च किया यही मिशन अगले पांच वर्षों तक मौसम की सटीक जानकारी देगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.53
+    },
+    {
+      "case_id": "pos_06_history_year",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "साल उन्नीस सौ सैंतालीस में भारत को आज़ादी मिली थी देशभर में हर साल पन्द्रह अगस्त को स्वतंत्रता दिवस मनाया जाता है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.02
+    },
+    {
+      "case_id": "pos_07_tech_chip",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "नई सेमी कंडक्टर फैक्ट्री में पैंतालीस हजार करोड़ रुपये का निवेश किया जाएगा इससे दस हजार इंजीनियरों को सीधा रोजगार मिलेगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.76
+    },
+    {
+      "case_id": "pos_08_sports_cricket",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "भारतीय टीम ने दूसरे मैच में दो सौ बयासी रन बनाए कप्तान ने सिर्फ छियासठ गेंदों में शानदार शतक पूरा किया",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.47
+    },
+    {
+      "case_id": "pos_09_health_survey",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "ताज़ा रिपोर्ट के अनुसार भारत में डिजिटल स्वास्थ्य सेवाएं चालीस प्रतिशत बढ़ी हैं अट्ठासी जिलों में नए टेली मेडिसिन केंद्र खोले गए हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.5
+    },
+    {
+      "case_id": "pos_10_energy_solar",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "राजस्थान में पांच सौ मेगावाट का नया सौर ऊर्जा संयंत्र शुरू हो गया है इससे तीन लाख घरों को स्वच्छ बिजली मिल सकेगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.47
+    },
+    {
+      "case_id": "pos_11_edu_scholarship",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "सरकार ने विज्ञान के छात्रों के लिए पच्चीस हजार नई छात्रवृत्तियों की घोषणा की है ऑनलाइन आवेदन की अंतिम तारीख तीस नवंबर रखी गई है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.01
+    },
+    {
+      "case_id": "pos_12_cyber_alert",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "पिछले महीने ऑनलाइन धोखाधड़ी के उनतीस नए मामले दर्ज किए गए विशेषज्ञों ने सभी यूजर्स को टू फैक्टर सुरक्षा चालू करने की सलाह दी है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.49
+    },
+    {
+      "case_id": "pos_13_auto_ev",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "इलेक्ट्रिक वाहनों की बिक्री इस तिमाही में चौंतीस प्रतिशत बढ़ गई है शहरों में एक हज़ार दो सौ नए चार्जिंग स्टेशन लगाए गए हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.24
+    },
+    {
+      "case_id": "pos_14_ai_voice",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "ओपन सोर्स ए आई टूल की मदद से अब चौबीस भाषाओं में आवाज बनाई जा सकती है इसे चलाने के लिए आठ जी बी रैम वाला कंप्यूटर काफी है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.98
+    },
+    {
+      "case_id": "pos_15_agri_export",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "इस वर्ष भारत का मसाला निर्यात अठारह प्रतिशत बढ़कर नए स्तर पर पहुंच गया यूरोप और एशिया के बाईस देशों में भारतीय उत्पादों की मांग बढ़ी है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.51
+    },
+    {
+      "case_id": "pos_16_telecom_5g",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "देश के सात सौ चालीस जिलों में अब तेज फाइव जी नेटवर्क उपलब्ध है औसत डाउनलोड स्पीड दो सौ पचास एमबीपीएस तक पहुंच चुकी है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.77
+    },
+    {
+      "case_id": "pos_17_metro_expand",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "दिल्ली मेट्रो के नए कॉरिडोर की लंबाई बाईस किलोमीटर होगी इस रूट पर कुल सत्रह नए स्टेशन बनाए जाएंगे",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 6.83
+    },
+    {
+      "case_id": "pos_18_fintech_upi",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "पिछले महीने यूपीआई के जरिए सोलह अरब से अधिक लेन देन दर्ज किए गए यह डिजिटल भुगतान का अब तक का सबसे बड़ा रिकॉर्ड है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.03
+    },
+    {
+      "case_id": "pos_19_climate_forest",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "नए अभियान के तहत हिमालयी क्षेत्र में पचपन लाख पौधे लगाए गए हैं स्थानीय समुदायों के बारह सौ स्वयंसेवक इसमें शामिल हुए",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 7.75
+    },
+    {
+      "case_id": "pos_20_aviation_fleet",
+      "expected": "PASSED",
+      "actual_verdict": "PASSED",
+      "passed": true,
+      "raw_transcript": "घरेलू विमानन कंपनियों ने अगले चार वर्षों में दो सौ चालीस नए विमान खरीदने का फ़ैसला किया है इससे छोटे शहरों के लिए उड़ानें सस्ती और आसान होंगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null,
+      "runtime_sec": 8.29
+    }
+  ],
+  "negative_results": [
+    {
+      "case_id": "neg_a1_wrong_number",
+      "category": "number_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "आज जिनेवा में पंद्रह देशों के प्रतिनिधि एक महत्वपूर्ण बैठक में शामिल हुए इस सम्मेलन में जलवायु सुरक्षा पर तीन नए समझौते किए गए",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "25"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "15"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_a2_decimal_mismatch",
+      "category": "decimal_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "भारतीय रिजर्व बैंक ने बोरेटो को छह दशमलव पांच प्रतिशत पर स्थिर रखा है बैंकिंग सेक्टर के शेयरों में आज दो प्रतिशत की तेजी देखी गई",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "7.5"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "6.5"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_a3_wrong_year",
+      "category": "year_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "साल उन्नीस सौ सैंतालीस में भारत को आज़ादी मिली थी देशभर में हर साल पन्द्रह अगस्त को स्वतंत्रता दिवस मनाया जाता है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "1977"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "1947"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_a4_wrong_unit",
+      "category": "unit_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नई सेमी कंडक्टर फैक्ट्री में पैंतालीस हजार करोड़ रुपये का निवेश किया जाएगा इससे दस हजार इंजीनियरों को सीधा रोजगार मिलेगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "45000"
+        ],
+        "unit_mismatches": [
+          "45000"
+        ],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_a5_wrong_km",
+      "category": "unit_scale_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "दिल्ली मेट्रो के नए कॉरिडोर की लंबाई बाईस किलोमीटर होगी इस रूट पर कुल सत्रह नए स्टेशन बनाए जाएंगे",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "52"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [
+          "22"
+        ],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_a6_negation_flip",
+      "category": "negation_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नया ए आई मॉडल अब एक सौ अट्ठाईस हजार टोकन तक का टैक्स पड़ सकता है डेवलपर्स इसे बिना किसी मासिक शुल्क के इस्तेमाल कर सकते हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "28100"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [
+          "28100"
+        ],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_b1_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "भारतीय रेलवे ने इस साल अड़तीस नए रूट पर तेज ट्रेनें शुरू की हैं इससे रोजाना दो लाख यात्रियों का समय बचेगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_b2_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "इसरो ने श्रीहरिकोटा से तीन सौ साठ किलोग्राम का नया उपग्रह लॉन्च किया यही मिशन अगले पांच वर्षों तक मौसम की सटीक जानकारी देगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_b3_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "भारतीय टीम ने दूसरे मैच में दो सौ बयासी रन बनाए कप्तान ने सिर्फ छियासठ गेंदों में शानदार शतक पूरा किया",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_b4_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "राजस्थान में पांच सौ मेगावाट का नया सौर ऊर्जा संयंत्र शुरू हो गया है इससे तीन लाख घरों को स्वच्छ बिजली मिल सकेगी",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_b5_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "पिछले महीने ऑनलाइन धोखाधड़ी के उनतीस नए मामले दर्ज किए गए विशेषज्ञों ने सभी यूजर्स को टू फैक्टर सुरक्षा चालू करने की सलाह दी है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_b6_entity_role",
+      "category": "entity_role_mismatch",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नए अभियान के तहत हिमालयी क्षेत्र में पचपन लाख पौधे लगाए गए हैं स्थानीय समुदायों के बारह सौ स्वयंसेवक इसमें शामिल हुए",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_c1_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "ताज़ा रिपोर्ट के अनुसार भारत में डिजिटल स्वास्थ्य सेवाएं चालीस प्रतिशत बढ़ी हैं",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "88"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_c2_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "सरकार ने विज्ञान के छात्रों के लिए पच्चीस हजार नई छात्रवृत्तियों की घोषणा की है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "30"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_c3_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "इलेक्ट्रिक वाहनों की बिक्री इस तिमाही में चौंतीस प्रतिशत बढ़ गई है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "1200"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_c4_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "ओपन सोर्स ए आई टूल की मदद से अब चौबीस भाषाओं में आवाज बनाई जा सकती है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "8"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_c5_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "इस वर्ष भारत का मसाला निर्यात अठारह प्रतिशत बढ़कर नए स्तर पर पहुंच गया",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "22"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_c6_corrupt_seg",
+      "category": "corrupted_unintelligible_segment",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "देश के सात सौ चालीस जिलों में अब तेज फाइव जी नेटवर्क उपलब्ध है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "250"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_d1_trailing_speech",
+      "category": "unexpected_trailing_speech",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "आज जिनेवा में पंद्रह देशों के प्रतिनिधि एक महत्वपूर्ण बैठक में शामिल हुए इस सम्मेलन में जलवायु सुरक्षा पर तीन नए समझौते किए गए आज जिनेवा में पंद्रह देशों के प्रतिनिधि एक महत्वपूर्ण बैठक में शामिल हुए",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_d2_trailing_speech",
+      "category": "unexpected_trailing_speech",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नया ए आई मॉडल अब एक सौ अट्ठाईस हजार टोकन तक का टैक्स पड़ सकता है डेवलपर्स इसे बिना किसी मासिक शुल्क के इस्तेमाल कर सकते हैं नया ए आई मॉडल अब एक सौ अट्ठाईस हजार टोकन तक का टैक्स पड़ सकता है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "28100"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [
+          "28100"
+        ],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_d3_trailing_speech",
+      "category": "unexpected_trailing_speech",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "भारतीय रिजर्व बैंक ने पोरेटवो को छह दशमलव पाँच प्रतिशत पर स्थिर रखा है बैंकिंग सेक्टर के शेयरों में आज दो प्रतिशत की तेजी देखी गई भारतीय रिजर्व बैंक ने पोरेटवो को छह दशमलव पाँच प्रतिशत पर स्थिर रखा है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_d4_repeated_sentence",
+      "category": "repeated_phrase",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नई सेमी कंडक्टर फैक्ट्री में पैंतालीस हजार करोड़ रुपये का निवेश किया जाएगा नई सेमी कंडक्टर फैक्ट्री में पैंतालीस हजार करोड़ रुपये का निवेश किया जाएगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_d5_repeated_sentence",
+      "category": "repeated_phrase",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "पिछले महीने यूपीआई के जरिए सोलह अरब से अधिक लेन देन दर्ज किए गए पिछले महीने यूपीआई के जरिए सोलह अरब से अधिक लेनदेन दर्ज किए गए",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_d6_repeated_sentence",
+      "category": "repeated_phrase",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "घरेलू विमानन कंपनियों ने अगले चार वर्षों में दो सौ चालीस नए विमान खरीदने का फैसला किया है घरेलू विमानन कंपनियों ने अगले चार वर्षों में दो सौ चालीस नए विमान खरीदने का फैसला किया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_e1_truncated_opening",
+      "category": "truncated_opening",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "तेज ट्रेनें शुरू की हैं इससे रोजाना दो लाख यात्रियों का समय बचेगा का",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "2",
+          "38"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_e2_truncated_opening",
+      "category": "truncated_opening",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "नया उपग्रह लॉन्च किया यही मिशन अगले पांच वर्षों तक मौसम की सटीक जानकारी देगा करी देगा",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "360",
+          "5"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          0,
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_e3_truncated_opening",
+      "category": "truncated_opening",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "थी देशभर में हर साल पंद्रह अगस्त को स्वतंत्रता दिन दिवस मनाया जाता है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "15",
+          "1947"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          0
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_e4_truncated_ending",
+      "category": "truncated_ending",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "भारतीय टीम ने दूसरे मैच में दो सौ बयासी रन बनाए कप्तान ने कहा कि",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "66"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_e5_truncated_ending",
+      "category": "truncated_ending",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "राजस्थान में पांच सौ मेगावाट का नया सौर ऊर्जा संयंत्र शुरू हो गया है",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "3"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    },
+    {
+      "case_id": "neg_e6_truncated_ending",
+      "category": "truncated_ending",
+      "expected": "FAILED",
+      "actual_verdict": "FAILED",
+      "rejected_correctly": true,
+      "raw_transcript": "दिल्ली मेट्रो के नए कॉरिडोर की लंबाई बाईस किलोमीटर हुई हम्म",
+      "failure_reasons": {
+        "reason": null,
+        "missing_numbers": [
+          "17"
+        ],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "unexpected_numbers": [],
+        "unintelligible_segments": [
+          1
+        ],
+        "entity_role_mismatches": null,
+        "dup_detected": null,
+        "unexpected_trailing_speech": false
+      },
+      "narration_metrics": null
+    }
+  ]
+}

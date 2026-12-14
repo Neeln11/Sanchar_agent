@@ -378,7 +378,25 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
     if caption_issues:
         critical_failures.append(f"Caption alignment/timing failure: {caption_issues[:3]}")
 
-    expected_hi = " ".join(p.get("hi", "") for p in phrases)
+    # V2.3.4.2 Hard Gates: Diagnostic text leakage, entity/role consistency, and tts_hi purity
+    all_vis_texts = [spec.get("yt_title", "")]
+    for p in phrases:
+        all_vis_texts.extend([p.get("en", ""), p.get("hi", "")])
+        tts_v = str(p.get("tts_hi") or "")
+        if "स्रोत:" in tts_v or "…" in tts_v or re.search(r"\b[A-Za-z]{3,}\s+[A-Za-z]{3,}\s+[A-Za-z]{3,}\b", tts_v):
+            critical_failures.append(f"Unsanitized multi-word English or URL in tts_hi: {tts_v[:60]}")
+            break
+    for sc in spec.get("scenes") or []:
+        for fld in ("heading", "pill", "top_text", "bottom_text", "context_line", "line1", "line2", "prompt_txt", "out_txt"):
+            if sc.get(fld):
+                all_vis_texts.append(str(sc[fld]))
+    joined_vis = " ".join(all_vis_texts).lower()
+    if any(leak in joined_vis for leak in ("official docs check", "http 200", "http://", "https://")):
+        critical_failures.append("Diagnostic text or raw URL leaked into visual/spoken spec")
+    if "senator" in joined_vis and "secretary of state" in joined_vis:
+        critical_failures.append("Entity/role inconsistency (Senator vs Secretary of State)")
+
+    expected_hi = " ".join((p.get("tts_hi") or p.get("hi") or "") for p in phrases)
     acoustic = validate_rendered_audio(mp4_path, expected_hi, srt_cues=cues, numerical_manifest=spec.get("numerical_manifest")) if (run_acoustic and tech["ok"]) else {"status": "NOT_EVALUATED", "verdict": "NOT_EVALUATED", "reason": "Skipped or stream invalid"}
     acoustic_verdict = acoustic.get("verdict") or ("FAILED" if acoustic.get("critical_mismatch") else ("PASSED" if acoustic.get("status") == "EVALUATED" else "NOT_EVALUATED"))
     if acoustic.get("status") == "EVALUATED" and (acoustic.get("critical_mismatch") or acoustic_verdict == "FAILED"):

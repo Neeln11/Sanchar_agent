@@ -1,0 +1,93 @@
+[
+  {
+    "artifact": "art_48461142443",
+    "episode_id": "DAILY_20261210_01_INTL_TOP5",
+    "orig_passed": true,
+    "orig_score": 94,
+    "orig_critical_failures": [],
+    "v2342_on_orig": {
+      "passed": false,
+      "score": 92,
+      "critical_failures": [
+        "Unsanitized multi-word English or URL in tts_hi: बीबीसी रिपोर्ट के अनुसार, सीनेटर मारको रूबियो ने ज़ेलेंस्की ",
+        "Entity/role inconsistency (Senator vs Secretary of State)",
+        "Acoustic narration mismatch: सुनिए एक अमेरिकी राजनेता ने जेलेंसकी को आभारी नहीं कहा यह विवादित टिप्पणी है बीब"
+      ],
+      "acoustic_verdict": "FAILED"
+    },
+    "replayed": {
+      "passed": false,
+      "score": 95,
+      "critical_failures": [
+        "Entity/role inconsistency (Senator vs Secretary of State)"
+      ],
+      "acoustic_verdict": "PASSED",
+      "narration_metrics": null,
+      "out_mp4": "D:\\GTA 6\\Viral_Clips\\Auto_Daily_Shorts/DAILY_20261210_01_INTL_TOP5_REPLAY.mp4",
+      "contact_sheet": "D:\\GTA 6\\Viral_Clips\\Auto_Daily_Shorts\\replay_dec10\\DAILY_20261210_01_INTL_TOP5_REPLAY_contact_sheet.jpg"
+    }
+  },
+  {
+    "artifact": "art_48492117438",
+    "episode_id": "DAILY_20261210_02_INDIA_TOP5_1",
+    "orig_passed": true,
+    "orig_score": 94,
+    "orig_critical_failures": [],
+    "v2342_on_orig": {
+      "passed": false,
+      "score": 88,
+      "critical_failures": [
+        "Acoustic narration mismatch: जब हमारे वीरों के बच्चों को मिला बैंक की अनोखी मदद तो सब चीनगर में रक्षा मंत्री ",
+        "LLM factual consistency 2/5 < 4/5",
+        "LLM editorial originality 2/5 < 3/5",
+        "LLM hook quality 2/5 < 3/5"
+      ],
+      "acoustic_verdict": "FAILED"
+    },
+    "replayed": null
+  },
+  {
+    "artifact": "art_48541277660",
+    "episode_id": "DAILY_20261210_03_INDIA_TOP5_2",
+    "orig_passed": true,
+    "orig_score": 94,
+    "orig_critical_failures": [],
+    "v2342_on_orig": {
+      "passed": false,
+      "score": 92,
+      "critical_failures": [
+        "Acoustic narration mismatch: सत्रह मिलियन से अधिक खिलाड़ी पहले ही इजय एयर के लिए साइन अप कर चुके हैं एस का एन"
+      ],
+      "acoustic_verdict": "FAILED"
+    },
+    "replayed": null
+  },
+  {
+    "artifact": "art_48578083013",
+    "episode_id": "DAILY_20261210_04_FREE_AI_TOOL",
+    "orig_passed": true,
+    "orig_score": 94,
+    "orig_critical_failures": [],
+    "v2342_on_orig": {
+      "passed": false,
+      "score": 92,
+      "critical_failures": [
+        "Unsanitized multi-word English or URL in tts_hi: फ्री प्लान में शामिल है, Unlimited local usage (depends only",
+        "Diagnostic text or raw URL leaked into visual/spoken spec",
+        "Acoustic narration mismatch: बिना इंटरनेट और बिना किसी मासिक फीस के आप अपने लैपटॉप पर खुद का या चला सकते हैं "
+      ],
+      "acoustic_verdict": "FAILED"
+    },
+    "replayed": {
+      "passed": false,
+      "score": 94,
+      "critical_failures": [
+        "Diagnostic text or raw URL leaked into visual/spoken spec"
+      ],
+      "acoustic_verdict": "PASSED",
+      "narration_metrics": null,
+      "out_mp4": "D:\\GTA 6\\Viral_Clips\\Auto_Daily_Shorts/DAILY_20261210_04_FREE_AI_TOOL_REPLAY.mp4",
+      "contact_sheet": "D:\\GTA 6\\Viral_Clips\\Auto_Daily_Shorts\\replay_dec10\\DAILY_20261210_04_FREE_AI_TOOL_REPLAY_contact_sheet.jpg"
+    }
+  }
+]

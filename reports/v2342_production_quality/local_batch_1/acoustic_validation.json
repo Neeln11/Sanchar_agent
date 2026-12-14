@@ -1,0 +1,667 @@
+{
+  "generated_at": "2026-12-13T16:50:57.596044+00:00",
+  "run_id": "local_20261213",
+  "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+  "reports": [
+    {
+      "id": "DAILY_20261213_01_INTL_TOP5",
+      "run_id": "local_20261213",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "audio_hash": "840b4d188ab8655bfb42173e1b745618f5727717fd0c84700d863951444125a9",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "ब्रिटेन के खोए हुए रेनफॉरेस्ट को फिर से लगाना बाढ़ को रोक सकता है लीड्स विश्वविद्यालय के यूके अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के पीक प्रवाह चालीस प्रतिशत घट सकते हैं वृक्षों की जड़ें और वनस्ती बारिश को धरती में सोख लेती हैं जिससे जलप्रवाह धीमा होता है इसलिए सरकार और समुदायों को इन रेन फॉरेस्ट को पुनर्स्थापित करने में निवेश करना चाहिए ताकि बाढ़ जोखिम घटे",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 3.85,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "ब्रिटेन के खोए हुए रेनफॉरेस्ट को फिर से लगाना बाढ़ को रोक सकता है।",
+            "transcript": "ब्रिटेन के खोए हुए रेनफॉरेस्ट को फिर से लगाना बाढ़ को रोक सकता है",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 4.19,
+            "audio_end_sec": 12.09,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "लीड्स विश्वविद्यालय के यूके अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के पीक प्रवाह, चालीस प्रतिशत घट सकते हैं।",
+            "transcript": "लीड्स विश्वविद्यालय के यूके अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के पीक प्रवाह चालीस प्रतिशत घट सकते हैं",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [
+              "40"
+            ],
+            "found_pairs": [
+              {
+                "value": "40",
+                "unit": "PERCENT"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 12.43,
+            "audio_end_sec": 17.98,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "वृक्षों की जड़ें और वनस्पति बारिश को धरती में सोख लेती हैं, जिससे जल प्रवाह धीमा होता है।",
+            "transcript": "वृक्षों की जड़ें और वनस्ती बारिश को धरती में सोख लेती हैं जिससे जलप्रवाह धीमा होता है",
+            "similarity": 0.912,
+            "wer": 0.143,
+            "cer": 0.023,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 18.32,
+            "audio_end_sec": 25.41,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "इसलिए सरकार और समुदायों को इन रेनफॉरेस्ट को पुनर्स्थापित करने में निवेश करना चाहिए, ताकि बाढ़ जोखिम घटे।",
+            "transcript": "इसलिए सरकार और समुदायों को इन रेन फॉरेस्ट को पुनर्स्थापित करने में निवेश करना चाहिए ताकि बाढ़ जोखिम घटे",
+            "similarity": 0.961,
+            "wer": 0.081,
+            "cer": 0.005,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "40",
+            "normalized_value": 40,
+            "unit": "PERCENT",
+            "source_evidence": "According to a first-of-its-kind UK study led by the University of Leeds, fully restoring these rare ecosystems could reduce peak river flows downstream by as much as 40%.",
+            "approved_spoken_form": "चालीस",
+            "approved_spoken_text": "लीड्स विश्वविद्यालय के यूके अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के पीक प्रवाह 40 % घट सकते हैं।",
+            "tts_spoken_text": "लीड्स विश्वविद्यालय के यूके अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के पीक प्रवाह, चालीस प्रतिशत घट सकते हैं।",
+            "expected_visual_form": "40",
+            "sentence_id": 1,
+            "audio_start_sec": 4.19,
+            "audio_end_sec": 12.09,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "लीड्स विश्वविद्यालय के यूके अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के पीक प्रवाह चालीस प्रतिशत घट सकते हैं",
+            "recognized_value": "40",
+            "recognized_unit": "PERCENT"
+          }
+        ],
+        "expected_numbers": [
+          "40"
+        ],
+        "matched_numbers": [
+          "40"
+        ],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.971,
+        "full_script_wer": 0.057,
+        "full_script_cer": 0.009,
+        "audio_duration_sec": 25.61,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 19.19
+      }
+    },
+    {
+      "id": "DAILY_20261213_02_INDIA_TOP5_1",
+      "run_id": "local_20261213",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "audio_hash": "1244511a752eebeac4199d5ac2f58593fda4a25fd779aebef34aede167ceab03",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "आंध्र प्रदेश के नेल्लोर में छत्तीस लाख रुपये की लागत से बनने वाली नई ड्रेनेज परियोजना की आधारशिला रखी गई द हिंदू की रिपोर्ट के मुताबिक नेल्लोर अर्बन डेवलपमेंट अथॉरिटी ने कोमलापुरी गाँव में इस कार्यक्रम का आयोजन किया इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया स्थानीय जनप्रतिनिधियों से अपने अपने ग्रामीण क्षेत्रों में तेजी से विकास कार्यों को सुनिश्चित करने की अपील की गई",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 6.95,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "आंध्र प्रदेश के नेल्लोर में छत्तीस लाख रुपये की लागत से बनने वाली नई ड्रेनेज परियोजना की आधारशिला रखी गई।",
+            "transcript": "आंध्र प्रदेश के नेल्लोर में छत्तीस लाख रुपए की लागत से बनने वाली नई ड्रेनेज परियोजना की आधारशिला रखी गई",
+            "similarity": 0.967,
+            "wer": 0.05,
+            "cer": 0.014,
+            "found_numbers": [
+              "36"
+            ],
+            "found_pairs": [
+              {
+                "value": "36",
+                "unit": "INR_LAKH"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 7.29,
+            "audio_end_sec": 14.9,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "द हिंदू की रिपोर्ट के मुताबिक नेल्लोर अर्बन डेवलपमेंट अथॉरिटी ने कोम्मलापुडी गांव में इस कार्यक्रम का आयोजन किया।",
+            "transcript": "द हिंदू की रिपोर्ट के मुताबिक नेल्लोर अर्बन डेवलपमेंट अथॉरिटी ने कोमलापुड़ी गांव में इस कार्यक्रम का आयोजन किया",
+            "similarity": 0.967,
+            "wer": 0.053,
+            "cer": 0.013,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 15.24,
+            "audio_end_sec": 22.92,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया।",
+            "transcript": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [
+              "42",
+              "80"
+            ],
+            "found_pairs": [
+              {
+                "value": "42",
+                "unit": "INR_LAKH"
+              },
+              {
+                "value": "80",
+                "unit": "INR_LAKH"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 23.26,
+            "audio_end_sec": 30.73,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "स्थानीय जनप्रतिनिधियों से अपने अपने ग्रामीण क्षेत्रों में तेजी से विकास कार्यों को सुनिश्चित करने की अपील की गई।",
+            "transcript": "स्थानीय जनप्रतिनिधियों से अपने अपने ग्रामीण क्षेत्रों में तेजी से विकास कार्यों को सुनिश्चित करने की अपील की गई",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "36",
+            "normalized_value": 36,
+            "unit": "INR_LAKH",
+            "source_evidence": "The duo participated in a programme at Kommalapudi village to lay the foundation stone for construction of drain, being built at an estimated cost of 32 lakh by the Nellore Urban D",
+            "approved_spoken_form": "छत्तीस",
+            "approved_spoken_text": "आंध्र प्रदेश के नेल्लोर में छत्तीस लाख रुपये की लागत से बनने वाली नई ड्रेनेज परियोजना की आधारशिला रखी गई।",
+            "tts_spoken_text": "आंध्र प्रदेश के नेल्लोर में छत्तीस लाख रुपये की लागत से बनने वाली नई ड्रेनेज परियोजना की आधारशिला रखी गई।",
+            "expected_visual_form": "36",
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 6.95,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "आंध्र प्रदेश के नेल्लोर में छत्तीस लाख रुपए की लागत से बनने वाली नई ड्रेनेज परियोजना की आधारशिला रखी गई",
+            "recognized_value": "36",
+            "recognized_unit": "INR_LAKH"
+          },
+          {
+            "claim_id": "claim_02",
+            "source_value": "42",
+            "normalized_value": 42,
+            "unit": "INR_LAKH",
+            "source_evidence": "The duo participated in a programme at Kommalapudi village to lay the foundation stone for construction of drain, being built at an estimated cost of 32 lakh by the Nellore Urban D",
+            "approved_spoken_form": "बयालीस",
+            "approved_spoken_text": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया।",
+            "tts_spoken_text": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया।",
+            "expected_visual_form": "42",
+            "sentence_id": 2,
+            "audio_start_sec": 15.24,
+            "audio_end_sec": 22.92,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया",
+            "recognized_value": "42",
+            "recognized_unit": "INR_LAKH"
+          },
+          {
+            "claim_id": "claim_03",
+            "source_value": "80",
+            "normalized_value": 80,
+            "unit": "INR_LAKH",
+            "source_evidence": "The duo participated in a programme at Kommalapudi village to lay the foundation stone for construction of drain, being built at an estimated cost of 32 lakh by the Nellore Urban D",
+            "approved_spoken_form": "अस्सी",
+            "approved_spoken_text": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया।",
+            "tts_spoken_text": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया।",
+            "expected_visual_form": "80",
+            "sentence_id": 2,
+            "audio_start_sec": 15.24,
+            "audio_end_sec": 22.92,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया",
+            "recognized_value": "80",
+            "recognized_unit": "INR_LAKH"
+          }
+        ],
+        "expected_numbers": [
+          "36",
+          "42",
+          "80"
+        ],
+        "matched_numbers": [
+          "36",
+          "42",
+          "80"
+        ],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.978,
+        "full_script_wer": 0.025,
+        "full_script_cer": 0.016,
+        "audio_duration_sec": 30.93,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 23.79
+      }
+    },
+    {
+      "id": "DAILY_20261213_03_INDIA_TOP5_2",
+      "run_id": "local_20261213",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "audio_hash": "00419a0cfe5dcd0c5213f5efd452ad575853d213fbf49990cd8f707ce5013538",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "छुट्टियों का मौसम आया लेकिन हवाई टिकटों की कीमतें आसमान छू रही हैं वीगो के अनुसार घरेलू एक तरवा एयरफेयर पिछले साल की तुलना में छप्पन प्रतिशत बढ़ा है इस तेज बढ़ोतरी से सभी एयरलाइनों के टिकट महंगे हो गए छुट्टियों की यात्रा खर्चीली बन गई यात्रियों को बेहतर दरों के लिए बुकिंग जल्दी करनी चाहिए और विकल्पों की तुलना करनी चाहिए",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 4.43,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "छुट्टियों का मौसम आया, लेकिन हवाई टिकटों की कीमतें आसमान छू रही हैं।",
+            "transcript": "छुट्टियों का मौसम आया लेकिन हवाई टिकटों की कीमतें आसमान छू रही हैं",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 4.77,
+            "audio_end_sec": 10.53,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "वीगो के अनुसार, घरेलू एक‑तरफ़ा एयरफेयर पिछले साल की तुलना में छप्पन प्रतिशत बढ़ा है।",
+            "transcript": "वीगो के अनुसार घरेलू एक तरवा एयरफेयर पिछले साल की तुलना में छप्पन प्रतिशत बढ़ा है",
+            "similarity": 0.942,
+            "wer": 0.097,
+            "cer": 0.031,
+            "found_numbers": [
+              "1",
+              "56"
+            ],
+            "found_pairs": [
+              {
+                "value": "1",
+                "unit": "COUNT"
+              },
+              {
+                "value": "56",
+                "unit": "PERCENT"
+              }
+            ],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 10.87,
+            "audio_end_sec": 16.71,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "इस तेज़ बढ़ोतरी से सभी एयरलाइनों के टिकट महंगे हो गए, छुट्टियों की यात्रा खर्चीली बन गई।",
+            "transcript": "इस तेज बढ़ोतरी से सभी एयरलाइनों के टिकट महंगे हो गए छुट्टियों की यात्रा खर्चीली बन गई",
+            "similarity": 0.968,
+            "wer": 0.059,
+            "cer": 0.006,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 17.05,
+            "audio_end_sec": 22.6,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "यात्रियों को बेहतर दरों के लिए बुकिंग जल्दी करनी चाहिए और विकल्पों की तुलना करनी चाहिए।",
+            "transcript": "यात्रियों को बेहतर दरों के लिए बुकिंग जल्दी करनी चाहिए और विकल्पों की तुलना करनी चाहिए",
+            "similarity": 1.0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [
+          {
+            "claim_id": "claim_01",
+            "source_value": "56",
+            "normalized_value": 56,
+            "unit": "PERCENT",
+            "source_evidence": "New Delhi, December 13 Indias year-end holiday travel season is shaping up to be an expensive one, with average domestic one-way airfares rising about 56 per cent over the correspo",
+            "approved_spoken_form": "छप्पन",
+            "approved_spoken_text": "Wego के अनुसार, घरेलू एक‑तरफ़ा एयरफेयर पिछले साल की तुलना में 56 % बढ़ा है।",
+            "tts_spoken_text": "वीगो के अनुसार, घरेलू एक‑तरफ़ा एयरफेयर पिछले साल की तुलना में छप्पन प्रतिशत बढ़ा है।",
+            "expected_visual_form": "56",
+            "sentence_id": 1,
+            "audio_start_sec": 4.77,
+            "audio_end_sec": 10.53,
+            "materiality": "critical",
+            "verification_status": "VERIFIED",
+            "verification_verdict": "VERIFIED",
+            "repair_history": [],
+            "backend": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "raw_asr_transcript": "वीगो के अनुसार घरेलू एक तरवा एयरफेयर पिछले साल की तुलना में छप्पन प्रतिशत बढ़ा है",
+            "recognized_value": "56",
+            "recognized_unit": "PERCENT"
+          }
+        ],
+        "expected_numbers": [
+          "56"
+        ],
+        "matched_numbers": [
+          "56"
+        ],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.972,
+        "full_script_wer": 0.041,
+        "full_script_cer": 0.016,
+        "audio_duration_sec": 22.79,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 18.49
+      }
+    },
+    {
+      "id": "DAILY_20261213_04_FREE_AI_TOOL",
+      "run_id": "local_20261213",
+      "commit_sha": "f6ece3cf6b33e13076883c46532d07cb226a2459",
+      "audio_hash": "6c84af19638cbc327be1e6e822bbafd4cb01938068040a25adce276736c28a54",
+      "acoustic": {
+        "status": "EVALUATED",
+        "verdict": "PASSED",
+        "model": "indic-conformer-600m-multilingual-rnnt",
+        "asr_backend_used": "indic-conformer-600m-multilingual-rnnt",
+        "clean_audio_evaluated": true,
+        "mixed_audio_ok": true,
+        "fallback_used": false,
+        "fallback_model": null,
+        "fallback_runtime_sec": 0.0,
+        "detected_language": "hi",
+        "language_probability": 1.0,
+        "transcript": "क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज़ और फ्री है आई पी आई चाहिए ग्रो क्लाउड देखें पर फ्री एपीआई की बनाएं और लामा व विस्पर मॉडल्स बहुत कम लेटेंसी में टेस्ट करें फ्री प्लान में फ्री टीयर पर डेली टोकन और आरपीएम कैप प्रोडक्शन स्केल के लिए पेड टीयर इसके लिए मुफ्त टेबल पर खाता की जरूरत होती है क्या आप इस एआई टूल को अपने वर्कफ्लो में आजमाएंगे",
+        "segment_count": 4,
+        "segment_results": [
+          {
+            "sentence_id": 0,
+            "audio_start_sec": 0.0,
+            "audio_end_sec": 5.7,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज और फ्री ए आई एपीआई चाहिए? ग्रोक क्लाउड देखें!",
+            "transcript": "क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज़ और फ्री है आई पी आई चाहिए ग्रो क्लाउड देखें",
+            "similarity": 0.856,
+            "wer": 0.257,
+            "cer": 0.04,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 1,
+            "audio_start_sec": 6.12,
+            "audio_end_sec": 11.28,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "पर फ्री एपीआई की बनाएं और लामा व व्हिस्पर मॉडल्स बहुत कम लेटेंसी में टेस्ट करें।",
+            "transcript": "पर फ्री एपीआई की बनाएं और लामा व विस्पर मॉडल्स बहुत कम लेटेंसी में टेस्ट करें",
+            "similarity": 0.962,
+            "wer": 0.062,
+            "cer": 0.013,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 2,
+            "audio_start_sec": 11.62,
+            "audio_end_sec": 21.17,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "फ्री प्लान में फ्री टियर पर डेली टोकन और आरपीएम कैप; प्रोडक्शन स्केल के लिए पेड टियर। शामिल है। इसके लिए मुफ्त डेवलपर खाता। की जरूरत होती है।",
+            "transcript": "फ्री प्लान में फ्री टीयर पर डेली टोकन और आरपीएम कैप प्रोडक्शन स्केल के लिए पेड टीयर इसके लिए मुफ्त टेबल पर खाता की जरूरत होती है",
+            "similarity": 0.892,
+            "wer": 0.164,
+            "cer": 0.068,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          },
+          {
+            "sentence_id": 3,
+            "audio_start_sec": 21.51,
+            "audio_end_sec": 24.7,
+            "model": "indic-conformer-600m-multilingual-rnnt",
+            "decoding_config": {
+              "decoder": "rnnt",
+              "lang": "hi",
+              "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+            },
+            "expected_text": "क्या आप इस ए आई टूल को अपने वर्कफ़्लो में आज़माएंगे?",
+            "transcript": "क्या आप इस एआई टूल को अपने वर्कफ्लो में आजमाएंगे",
+            "similarity": 0.812,
+            "wer": 0.333,
+            "cer": 0.03,
+            "found_numbers": [],
+            "found_pairs": [],
+            "verdict": "PASSED"
+          }
+        ],
+        "numerical_manifest": [],
+        "expected_numbers": [],
+        "matched_numbers": [],
+        "missing_numbers": [],
+        "unexpected_numbers": [],
+        "unit_mismatches": [],
+        "negation_mismatches": [],
+        "duplication_detected": false,
+        "unintelligible_segments": [],
+        "full_script_similarity": 0.472,
+        "full_script_wer": 0.189,
+        "full_script_cer": 0.874,
+        "audio_duration_sec": 24.89,
+        "unexpected_trailing_speech": false,
+        "timing_delta_vs_srt_sec": null,
+        "critical_mismatch": false,
+        "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
+        "runtime_sec": 19.57
+      }
+    }
+  ]
+}

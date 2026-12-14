@@ -5,6 +5,8 @@ import subprocess
 import tempfile
 import time
 import wave
+from difflib import SequenceMatcher
+import wave
 import numpy as np
 
 from hindi_numbers import (
@@ -142,6 +144,72 @@ def _transcribe_wav(model, wav_path, start_sec=None, end_sec=None, beam_size=2, 
         raise
 
 
+def _normalize_for_narration_compare(text):
+    t = re.sub(r"https?://\S+", " ", str(text or ""))
+    t = re.sub(r"[।.,!?\"'()\[\]{}:;/\\\-…]+", " ", t.lower())
+    # Common Hinglish tech terms -> Devanagari approximations for fair WER/CER comparison
+    repl = {
+        "ai": "एआई", "ollama": "ओलामा", "llama": "लामा", "deepseek": "डीपसीक",
+        "api": "एपीआई", "cli": "सीएलआई", "gpu": "जीपीयू", "cpu": "सीपीयू",
+        "ram": "रैम", "pc": "पीसी", "llm": "एलएलएम", "bbc": "बीबीसी",
+        "trump": "ट्रम्प", "zelensky": "जेलेंस्की", "rubio": "रूबियो",
+        "krafton": "क्राफ्टन", "india": "इंडिया", "android": "एंड्रॉयड", "ios": "आईओएस",
+    }
+    words = [repl.get(w, w) for w in t.split() if w]
+    return " ".join(words)
+
+
+def compute_narration_metrics(expected_text, observed_text):
+    """Compute character similarity, approximate WER/CER, and word overlap for Hindi/Hinglish narration."""
+    exp_n = _normalize_for_narration_compare(expected_text)
+    obs_n = _normalize_for_narration_compare(observed_text)
+    if not exp_n:
+        return {"similarity": 1.0, "wer": 0.0, "cer": 0.0, "word_overlap": 1.0}
+    if not obs_n:
+        return {"similarity": 0.0, "wer": 1.0, "cer": 1.0, "word_overlap": 0.0}
+    char_sim = SequenceMatcher(None, exp_n, obs_n).ratio()
+    ew = exp_n.split()
+    ow = obs_n.split()
+    word_sim = SequenceMatcher(None, ew, ow).ratio()
+    overlap = len(set(ew) & set(ow)) / max(1, len(set(ew)))
+    blended = round(0.5 * char_sim + 0.3 * word_sim + 0.2 * overlap, 3)
+
+    # Detect localized gibberish/dropped clause (>= 6 consecutive expected words missing/corrupted)
+    # and entity/role/noun substitutions (1-2 content words replaced by unrelated words)
+    _STOP = {
+        "में", "ने", "को", "से", "का", "की", "के", "है", "हैं", "था", "थी", "थे", "और", "पर",
+        "लिए", "तक", "इस", "उस", "अब", "ही", "भी", "एक", "यह", "वह", "गए", "गया", "गई",
+        "रहा", "रही", "रहे", "किया", "होगा", "होगी", "होंगे", "सकते", "सकती", "चुके", "चुकी",
+        "आज", "कल", "हर", "साल", "नए", "नई", "नया", "कुछ", "सभी", "तो", "कि", "जो", "कर",
+    }
+    max_bad_run = 0
+    entity_role_mismatches = []
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, ew, ow).get_opcodes():
+        if tag in ("delete", "replace") and (i2 - i1) >= 6:
+            exp_span = " ".join(ew[i1:i2])
+            obs_span = " ".join(ow[j1:j2])
+            if SequenceMatcher(None, exp_span, obs_span).ratio() < 0.35:
+                max_bad_run = max(max_bad_run, i2 - i1)
+        if tag == "replace" and 1 <= (i2 - i1) <= 5 and 1 <= (j2 - j1) <= 5:
+            exp_toks = [w for w in ew[i1:i2] if w not in _STOP and len(w) >= 3]
+            if exp_toks:
+                exp_span = " ".join(ew[i1:i2])
+                obs_span = " ".join(ow[j1:j2])
+                if SequenceMatcher(None, exp_span, obs_span).ratio() < 0.40:
+                    best_anywhere = max((SequenceMatcher(None, exp_toks[0], w).ratio() for w in ow), default=0.0)
+                    if best_anywhere < 0.72:
+                        entity_role_mismatches.append(f"{exp_span}->{obs_span}")
+
+    return {
+        "similarity": blended,
+        "wer": round(1.0 - word_sim, 3),
+        "cer": round(1.0 - char_sim, 3),
+        "word_overlap": round(overlap, 3),
+        "max_corrupted_word_run": max_bad_run,
+        "entity_role_mismatches": entity_role_mismatches,
+    }
+
+
 def _units_compatible(expected_unit, recognized_unit):
     if not expected_unit:
         return True
@@ -261,16 +329,31 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
                         end_sec=st["end"] + 0.25,
                         decoder="rnnt",
                     )
+                    if len(s_txt.strip()) < 3:
+                        ctc_txt = transcribe_hindi_wav(
+                            primary_wav,
+                            start_sec=max(0.0, st["start"] - 0.25),
+                            end_sec=st["end"] + 0.25,
+                            decoder="ctc",
+                        )
+                        if len(ctc_txt.strip()) > len(s_txt.strip()):
+                            s_txt = ctc_txt
                     s_pairs = extract_numbers_with_units(s_txt)
                     s_got = sorted({p["value"] for p in s_pairs})
                     got_nums |= set(s_got)
+                    exp_seg_txt = st.get("tts_hi") or st.get("hi") or st.get("text") or ""
+                    nm = compute_narration_metrics(exp_seg_txt, s_txt) if exp_seg_txt else {"similarity": 1.0, "wer": 0.0, "cer": 0.0, "word_overlap": 1.0}
                     seg_by_sid[sid] = {
                         "sentence_id": sid,
                         "audio_start_sec": st["start"],
                         "audio_end_sec": st["end"],
                         "model": backend_label,
                         "decoding_config": default_dec_cfg,
+                        "expected_text": exp_seg_txt,
                         "transcript": s_txt,
+                        "similarity": nm["similarity"],
+                        "wer": nm["wer"],
+                        "cer": nm["cer"],
                         "found_numbers": s_got,
                         "found_pairs": s_pairs,
                     }
@@ -299,14 +382,15 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             sv = str(claim["source_value"])
             eu = claim.get("unit")
             sid = claim.get("sentence_id")
-            exp_txt = claim.get("approved_spoken_text") or exp_clean
             if seg_timings and sid in seg_by_sid:
                 seg = seg_by_sid[sid]
                 seg_txt = seg["transcript"]
+                exp_txt = claim.get("approved_spoken_text") or seg.get("expected_text") or ""
                 if exp_txt and has_negation_cue(exp_txt) != has_negation_cue(seg_txt):
                     return None, "NEGATION_MISMATCH"
                 pairs = seg.get("found_pairs") or extract_numbers_with_units(seg_txt)
             else:
+                exp_txt = claim.get("approved_spoken_text") or exp_clean
                 if exp_txt and has_negation_cue(exp_txt) != has_negation_cue(transcript):
                     return None, "NEGATION_MISMATCH"
                 pairs = extract_numbers_with_units(transcript)
@@ -445,7 +529,15 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
 
         words = transcript.lower().split()
         dup_detected = False
-        if len(words) >= 30:
+        if len(words) >= 16:
+            ngram_5 = {}
+            for i in range(len(words) - 4):
+                ng5 = " ".join(words[i:i + 5])
+                ngram_5[ng5] = ngram_5.get(ng5, 0) + 1
+                if ngram_5[ng5] >= 2:
+                    dup_detected = True
+                    break
+        if not dup_detected and len(words) >= 30:
             ngram_counts = {}
             for i in range(len(words) - 9):
                 ng = " ".join(words[i:i + 10])
@@ -453,6 +545,45 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
                 if ngram_counts[ng] >= 3:
                     dup_detected = True
                     break
+
+        unintelligible_segments = []
+        for sid, seg_info in sorted(seg_by_sid.items()):
+            exp_seg = (seg_info.get("expected_text") or "").strip()
+            obs_seg = (seg_info.get("transcript") or "").strip()
+            sim = seg_info.get("similarity", 1.0)
+            if len(exp_seg) >= 12 and (len(obs_seg) < 3 or sim < 0.35):
+                unintelligible_segments.append(sid)
+                seg_info["verdict"] = "UNINTELLIGIBLE"
+            else:
+                seg_info["verdict"] = "PASSED"
+
+        full_metrics = compute_narration_metrics(exp_clean, transcript) if len(exp_clean) >= 25 else {"similarity": 1.0, "wer": 0.0, "cer": 0.0, "word_overlap": 1.0, "max_corrupted_word_run": 0, "entity_role_mismatches": []}
+        low_full_similarity = (len(exp_clean) >= 25) and (full_metrics["similarity"] < 0.42 or full_metrics.get("max_corrupted_word_run", 0) >= 6)
+        entity_mismatch_fail = (len(exp_clean) >= 25) and bool(full_metrics.get("entity_role_mismatches"))
+        # Also verify negation parity on non-numerical sentences and full script
+        if len(exp_clean) >= 25 and has_negation_cue(exp_clean) != has_negation_cue(transcript):
+            if "FULL_SCRIPT_NEGATION" not in negation_mismatches:
+                negation_mismatches.append("FULL_SCRIPT_NEGATION")
+        for sid, seg_info in sorted(seg_by_sid.items()):
+            exp_s = (seg_info.get("expected_text") or "").strip()
+            obs_s = (seg_info.get("transcript") or "").strip()
+            if len(exp_s) >= 12 and has_negation_cue(exp_s) != has_negation_cue(obs_s):
+                tag = f"SEG_{sid}_NEGATION"
+                if tag not in negation_mismatches:
+                    negation_mismatches.append(tag)
+
+        audio_duration_sec = None
+        unexpected_trailing_speech = False
+        try:
+            with wave.open(primary_wav, "rb") as wf:
+                audio_duration_sec = round(wf.getnframes() / float(wf.getframerate()), 2)
+        except Exception:
+            pass
+        if use_indic_conformer and audio_duration_sec and srt_cues and (audio_duration_sec - srt_cues[-1]["end"] > 2.5):
+            from indic_audio_models import transcribe_hindi_wav
+            tail_txt = transcribe_hindi_wav(primary_wav, start_sec=srt_cues[-1]["end"] + 0.5, end_sec=audio_duration_sec, decoder="rnnt")
+            if len(tail_txt.strip()) >= 6:
+                unexpected_trailing_speech = True
 
         timing_delta = None
         if seg_list and srt_cues:
@@ -467,6 +598,10 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             or bool(unit_mismatches)
             or bool(negation_mismatches)
             or bool(unexpected_numbers)
+            or bool(unintelligible_segments)
+            or low_full_similarity
+            or entity_mismatch_fail
+            or unexpected_trailing_speech
             or (not mixed_audio_ok)
         )
 
@@ -500,6 +635,12 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             "unit_mismatches": unit_mismatches,
             "negation_mismatches": negation_mismatches,
             "duplication_detected": dup_detected,
+            "unintelligible_segments": unintelligible_segments,
+            "full_script_similarity": full_metrics["similarity"],
+            "full_script_wer": full_metrics["wer"],
+            "full_script_cer": full_metrics["cer"],
+            "audio_duration_sec": audio_duration_sec,
+            "unexpected_trailing_speech": unexpected_trailing_speech,
             "timing_delta_vs_srt_sec": timing_delta,
             "critical_mismatch": critical_mismatch,
             "pronunciation_note": "IndicConformer / multi-stage ASR check with unit, negation, and unexpected-number validation",
