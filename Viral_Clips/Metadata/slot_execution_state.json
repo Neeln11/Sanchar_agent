@@ -161,9 +161,10 @@
       "execution_id": "20261214_INDIA_TOP5_2_ebd3f61e",
       "date_compact": "20261214",
       "slot_id": "INDIA_TOP5_2",
-      "status": "RUNNING",
+      "status": "UPLOADED",
       "started_at_utc": "2026-12-14T12:03:35.693831+00:00",
-      "updated_at_utc": "2026-12-14T12:03:35.693831+00:00"
+      "updated_at_utc": "2026-12-14T12:10:36.926738+00:00",
+      "detail": "Kfmhpx-yjAs"
     }
   }
 }
