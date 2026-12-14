@@ -1,0 +1,2190 @@
+{
+  "stage": "Stage 0.1 - Cloud Narration Reliability",
+  "branch": "v2.3-editorial-intelligence",
+  "frozen_commit_sha": "56c2e69327fdee5384ab889bc84430c78e348fc1",
+  "main_commit_sha": "494e646bb90247c784f06a46532d07cb226a2459",
+  "runner": "ubuntu-latest (4 vCPU, CPU-only)",
+  "all_6_cases_passed": true,
+  "batches": [
+    {
+      "batch_label": "cold_batch1",
+      "run_id": 49231357120,
+      "html_url": "https://github.com/Neeln11/Sanchar_agent/actions/runs/49231357120",
+      "cache_salt": "s01cold1",
+      "cpu_count": 4,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "nfe_step": 8,
+      "peak_ram_mb": 5606.0,
+      "all_passed": true,
+      "ref_voice_cleanup_verified": true,
+      "cases": [
+        {
+          "case_id": "sci_60s",
+          "title": "समुद्र के नीचे इंटरनेट कैसे काम करता है?",
+          "segment_count": 9,
+          "actual_duration_sec": 66.31,
+          "first_attempt_passed": false,
+          "initial_failed_segments": 1,
+          "repaired_segments": 1,
+          "remaining_failed_segments": 0,
+          "retry_count": 1,
+          "synthesis_sec": 499.61,
+          "validation_sec": 67.07,
+          "repair_sec": 58.8,
+          "total_sec": 625.97,
+          "synthesis_rtf": 7.53,
+          "peak_ram_mb": 4030.9,
+          "verdict": "PASSED",
+          "passed": true,
+          "full_script_similarity": 0.988,
+          "full_script_wer": 0.022,
+          "full_script_cer": 0.008,
+          "duplication_detected": false,
+          "unintelligible_segments": [],
+          "negation_mismatches": [],
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "critical_mismatch_details": "OK",
+          "segment_results": [
+            {
+              "sentence_id": 0,
+              "audio_start_sec": 0.0,
+              "audio_end_sec": 6.475,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "क्या आपने कभी सोचा है कि दूसरे देश की वेबसाइट आपके फोन पर एक सेकंड में कैसे खुल जाती है?",
+              "transcript": "क्या आपने कभी सोचा है कि दूसरे देश की वेबसाइट आपके आपके फोन एक सेकंड में कैसे खुल जाती है",
+              "similarity": 0.952,
+              "wer": 0.05,
+              "cer": 0.045,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 1,
+              "audio_start_sec": 6.625,
+              "audio_end_sec": 14.539,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दुनिया का लगभग सारा इंटरनेट डेटा अंतरिक्ष के उपग्रहों से नहीं बल्कि समुद्र के नीचे बिछी केबल से जाता है।",
+              "transcript": "दुनिया का लगभग सारा इंटरनेट डाटा अंतरिक्ष के उपग्रहों से नहीं बल्कि समुद्र के नीचे बिछी केबल से जाता है",
+              "similarity": 0.969,
+              "wer": 0.05,
+              "cer": 0.01,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 2,
+              "audio_start_sec": 14.689,
+              "audio_end_sec": 21.217,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इन खास तारों को सबमरीन फाइबर ऑप्टिक केबल कहा जाता है जो हजारों किलोमीटर लंबी होती हैं।",
+              "transcript": "इन खास तारों को सबमरीन फाइबर ऑप्टिक केवल कहा जाता है जो हजारों किलोमीटर लंबी होती हैं",
+              "similarity": 0.965,
+              "wer": 0.059,
+              "cer": 0.012,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 3,
+              "audio_start_sec": 21.367,
+              "audio_end_sec": 28.621,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तांबे के तारों के बजाय इनके अंदर बाल जितने पतले कांच के रेशे होते हैं जो रोशनी से डेटा भेजते हैं।",
+              "transcript": "तांबे के तारों के बजाय इनके अंदर बाल जितने पतले कांच के रेशे होते हैं जो रोशनी से डेटा भेजते हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 4,
+              "audio_start_sec": 28.771,
+              "audio_end_sec": 36.803,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "प्रकाश की किरणें इन रेशों के भीतर बिना रुके लाखों संकेतों को एक महाद्वीप से दूसरे महाद्वीप तक ले जाती हैं।",
+              "transcript": "प्रकाश की किरणें इन रेशों के भीतर बिना रुके लाखों संकेतों को एक महाद्वीप से दूसरे महाद्वीप तक ले जाती हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 5,
+              "audio_start_sec": 36.953,
+              "audio_end_sec": 44.462,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "समुद्र की गहराई में आठ किलोमीटर नीचे इन केबलों को कई सुरक्षा परतों और स्टील के तारों से ढका जाता है।",
+              "transcript": "समुद्र की गहराई में आठ किलोमीटर नीचे इन केबलों को कई सुरक्षा परतों और स्टील के तारों से ढका जाता है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "8"
+              ],
+              "found_pairs": [
+                {
+                  "value": "8",
+                  "unit": "DISTANCE_KM"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 6,
+              "audio_start_sec": 44.612,
+              "audio_end_sec": 51.833,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "खास जहाज महीनों तक समुद्र में रहकर इन केबलों को बिछाते हैं और खराब होने पर उनकी मरम्मत करते हैं।",
+              "transcript": "खास जहाज़ महीनों तक समुद्र में रहकर इन केबलों को बिछाते हैं और खराब होने पर उनकी मरम्मत करते हैं",
+              "similarity": 0.972,
+              "wer": 0.05,
+              "cer": 0.005,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 7,
+              "audio_start_sec": 51.983,
+              "audio_end_sec": 58.767,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "हर कुछ किलोमीटर पर लगे रिपीटर प्रकाश के संकेतों को फिर से मजबूत बनाते हैं ताकि गति कम न हो।",
+              "transcript": "हर कुछ किलोमीटर पर लगे रिपीटर प्रकाश के संकेतों को फिर से मजबूत बनाते हैं ताकि गति कम न हो",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 8,
+              "audio_start_sec": 58.917,
+              "audio_end_sec": 65.957,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इसी अद्भुत तकनीक की वजह से हम घर बैठे दुनिया भर के वीडियो, खबरें और ज्ञान तुरंत देख पाते हैं।",
+              "transcript": "इसी अद्भुत तकनीक की वजह से हम घर बैठे दुनिया भर के वीडियो खबरें और ज्ञान तुरंत देख पाते हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            }
+          ],
+          "wav_path": null
+        },
+        {
+          "case_id": "moral_180s",
+          "title": "मिट्टी का घड़ा और दो नन्हे बीज (मूल हिंदी बाल कथा)",
+          "segment_count": 23,
+          "actual_duration_sec": 157.42,
+          "first_attempt_passed": false,
+          "initial_failed_segments": 3,
+          "repaired_segments": 3,
+          "remaining_failed_segments": 0,
+          "retry_count": 3,
+          "synthesis_sec": 1165.1,
+          "validation_sec": 117.49,
+          "repair_sec": 166.39,
+          "total_sec": 1449.47,
+          "synthesis_rtf": 7.4,
+          "peak_ram_mb": 5606.0,
+          "verdict": "PASSED",
+          "passed": true,
+          "full_script_similarity": 0.97,
+          "full_script_wer": 0.037,
+          "full_script_cer": 0.017,
+          "duplication_detected": false,
+          "unintelligible_segments": [],
+          "negation_mismatches": [],
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "critical_mismatch_details": "OK",
+          "segment_results": [
+            {
+              "sentence_id": 0,
+              "audio_start_sec": 0.0,
+              "audio_end_sec": 7.019,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "सुंदरपुर गांव के किनारे एक शांत बगीचे में बूढ़े माली काका अपने दो नन्हे पोतों के साथ रहते थे।",
+              "transcript": "सुंदरपुर गांव के किनारे एक शांत बगीचे में बूढ़ी मालिक काका अपने दो नन्हे पोतों के साथ रहते थे",
+              "similarity": 0.933,
+              "wer": 0.105,
+              "cer": 0.027,
+              "found_numbers": [
+                "1",
+                "2"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                },
+                {
+                  "value": "2",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 1,
+              "audio_start_sec": 7.169,
+              "audio_end_sec": 13.057,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "एक सुबह काका ने दोनों बच्चों को मिट्टी के दो छोटे घड़े और आम के दो ताजे बीज दिए।",
+              "transcript": "एक सुबह काका ने दोनों बच्चों को मिट्टी के दो छोटे घड़े और आम के दो ताज़े बीज दिए",
+              "similarity": 0.969,
+              "wer": 0.053,
+              "cer": 0.006,
+              "found_numbers": [
+                "1",
+                "2"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                },
+                {
+                  "value": "2",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 2,
+              "audio_start_sec": 13.207,
+              "audio_end_sec": 19.745,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "बड़े भाई का नाम, आरव, था जो हर काम में बहुत जल्दबाजी करता था और तुरंत फल देखना चाहता था।",
+              "transcript": "बड़े भाई का नाम आरव था जो हर काम में बहुत जल्दबाजी करता था और तुरंत फल देखना चाहता था",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 3,
+              "audio_start_sec": 19.895,
+              "audio_end_sec": 26.167,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "छोटी बहन मीरा शांत स्वभाव की थी और हर बात को ध्यान से सुनकर धैर्य के साथ काम करती थी।",
+              "transcript": "छोटी बहन मीरा शांत स्वभाव की थी और हर बात को ध्यान से सुनकर धैर्य के साथ काम करती थी",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 4,
+              "audio_start_sec": 26.317,
+              "audio_end_sec": 32.845,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "काका ने कहा कि जो बच्चा अपने बीज की सही देखभाल करेगा, उसके आंगन में सबसे मीठे आम लगेंगे।",
+              "transcript": "काका ने कहा कि जो बच्चा अपने बीज की सही देखभाल करेगा उसके आमदन में सबसे मीठे आम लगेंगे",
+              "similarity": 0.962,
+              "wer": 0.053,
+              "cer": 0.023,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 5,
+              "audio_start_sec": 32.995,
+              "audio_end_sec": 39.491,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दोनों बच्चों ने अपने घड़ों में नरम मिट्टी भरी और बड़े उत्साह से आम के बीज अंदर दबा दिए।",
+              "transcript": "दोनों बच्चों ने अपने घड़ों में नरम मिट्टी भरी और बड़े उत्साह से आम के बीज अंदर दबा दिए",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 6,
+              "audio_start_sec": 39.641,
+              "audio_end_sec": 46.116,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "अगले ही दिन आरव ने देखा कि मिट्टी के ऊपर कोई पौधा नहीं निकला है तो वह बहुत निराश हो गया।",
+              "transcript": "अगले ही दिन आरव ने देखा कि मिट्टी के ऊपर कोई पौधा नहीं निकला है तो वे बहुत निराश हो गया",
+              "similarity": 0.97,
+              "wer": 0.048,
+              "cer": 0.011,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 7,
+              "audio_start_sec": 46.266,
+              "audio_end_sec": 53.455,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "उसने सोचा कि शायद बीज को और ज्यादा पानी और धूप की जरूरत है, इसलिए उसने पूरा लोटा पानी उड़ेल दिया।",
+              "transcript": "उसने सोचा कि शायद बीज को और ज्यादा पानी और धूप की जरूरत है इसलिए उसने पूरा लोटा पानी उड़ेल दिया",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 8,
+              "audio_start_sec": 53.605,
+              "audio_end_sec": 61.211,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तीसरे दिन भी जब अंकुर, नहीं फूटा तो आरव ने गुस्से में आकर उंगली से मिट्टी खोदकर बीज बाहर निकाल दिया।",
+              "transcript": "तीसरे दिन भी जब अंकुर नहीं फूटा तो आरव ने गुस्से में आकर उंगली से मिट्टी खोदकर बीज बाहर निकाल दिया",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 9,
+              "audio_start_sec": 61.361,
+              "audio_end_sec": 68.379,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "बार-बार मिट्टी खोदने और ज्यादा पानी डालने से बेचारे बीज की नन्ही जड़ टूट गई और वह मुरझा गया।",
+              "transcript": "बार बार मिट्टी खोदने और ज्यादा पानी डालने से बेचारे बीज की नन्हही जड़ टूट गई और वह मुरझा गया",
+              "similarity": 0.971,
+              "wer": 0.05,
+              "cer": 0.005,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 10,
+              "audio_start_sec": 68.529,
+              "audio_end_sec": 75.431,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दूसरी तरफ मीरा हर सुबह केवल दो चम्मच ताजा पानी देती और घड़े को हल्की सुबह की धूप में रखती थी।",
+              "transcript": "दूसरी तरफ मीरा हर सुबह केवल दो चम्मच ताज़ा पानी देती और घड़े को हल्की सुबह की धूप में रखती थी",
+              "similarity": 0.973,
+              "wer": 0.048,
+              "cer": 0.005,
+              "found_numbers": [
+                "2"
+              ],
+              "found_pairs": [
+                {
+                  "value": "2",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 11,
+              "audio_start_sec": 75.581,
+              "audio_end_sec": 82.482,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "एक सप्ताह बीतने के बाद मीरा ने देखा कि मिट्टी को चीरकर एक छोटा सा हरा अंकुर बाहर झांक रहा है।",
+              "transcript": "एक सप्ताह बीतने के बाद मीरा ने देखा कि मिट्टी को चिर एक छोटा सा हरा अंकूर बाहर झांक रहा है",
+              "similarity": 0.935,
+              "wer": 0.095,
+              "cer": 0.033,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 12,
+              "audio_start_sec": 82.632,
+              "audio_end_sec": 88.605,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "मीरा खुशी से उछल पड़ी और उसने दादाजी को बुलाकर वह नन्हा सा चमकदार पत्ता दिखाया।",
+              "transcript": "मीरा खुशी से उछल पड़ी और उसने दादाजी को बुलाकर वह नन्हासा चमदार पत्ता दिखाया",
+              "similarity": 0.908,
+              "wer": 0.161,
+              "cer": 0.013,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 13,
+              "audio_start_sec": 88.755,
+              "audio_end_sec": 95.891,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "काका मुस्कुराए और बोले कि प्रकृति कभी जल्दबाजी नहीं करती, वह समय आने पर ही अपना जादू दिखाती है।",
+              "transcript": "काका मुस्कुराए और बोले कि प्रकृति कभी जल्दबाजी नहीं करती वह समय आने पर ही अपना जादू दिखाती है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 14,
+              "audio_start_sec": 96.041,
+              "audio_end_sec": 102.601,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "आरव को अपनी गलती का अहसास हुआ और उसने बहन से पूछा कि वह अब दोबारा शुरुआत कैसे कर सकता है।",
+              "transcript": "आरव को अपनी गलती का एहसास हुआ और उसने बहन से पूछा कि वह अब दोबारा शुरुआत कैसे कर सकता है",
+              "similarity": 0.971,
+              "wer": 0.048,
+              "cer": 0.011,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 15,
+              "audio_start_sec": 102.751,
+              "audio_end_sec": 109.45,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "मीरा ने प्यार से अपना दूसरा सुरक्षित रखा हुआ बीज भाई को दिया और उसे धैर्य रखने की सलाह दी।",
+              "transcript": "मीरा ने प्यार से अपना दूसरा सुरक्षित रखा हुआ बीज भाई को दिया और उसे धैर्य रखने की सलाह दी",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 16,
+              "audio_start_sec": 109.6,
+              "audio_end_sec": 116.011,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इस बार आरव ने कोई जल्दबाजी नहीं की और रोज नियमित रूप से सीमित पानी और देखभाल करता रहा।",
+              "transcript": "इस बार आरव ने कोई जल्दबाजी नहीं की और रोज नियमित रूप से सीमित पानी और देखभाल करता रहा",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 17,
+              "audio_start_sec": 116.161,
+              "audio_end_sec": 122.369,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "कुछ महीनों बाद दोनों बच्चों के आंगन में दो मजबूत और हरे-भरे आम के पौधे लहलहाने लगे।",
+              "transcript": "कुछ महीनों बाद दोनों बच्चों के आंगन में दो मजबूत और हरे भरे आम के पौधे लहलाने लगे",
+              "similarity": 0.969,
+              "wer": 0.056,
+              "cer": 0.006,
+              "found_numbers": [
+                "2"
+              ],
+              "found_pairs": [
+                {
+                  "value": "2",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 18,
+              "audio_start_sec": 122.519,
+              "audio_end_sec": 129.505,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "गर्मियों के मौसम में जब उन पेड़ों पर पहली बार पीले मीठे आम लगे तो पूरा परिवार खुशी से झूम उठा।",
+              "transcript": "गर्मियों के मौसम में जब उन पेड़ों पर पहली बार पीले मीठे आम लगे तो पूरा परिवार खुशी से झूम उठा",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 19,
+              "audio_start_sec": 129.655,
+              "audio_end_sec": 136.621,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दादाजी ने समझाया कि जीवन में सफलता भी बीज की तरह होती है जिसे रोज थोड़ी मेहनत और धैर्य चाहिए।",
+              "transcript": "दादाजी ने समझाया कि जीवन में सफलता भी बीच की तरह होती है जिसे रोज थोड़ी मेहनत और धैर्य चाहिए",
+              "similarity": 0.97,
+              "wer": 0.05,
+              "cer": 0.011,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 20,
+              "audio_start_sec": 136.771,
+              "audio_end_sec": 143.245,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "अगर हम बिना रुके ईमानदारी से काम करते रहें तो एक दिन बड़े से बड़ा सपना भी सच हो सकता है।",
+              "transcript": "अगर हम बिना रुके ईमानदारी से काम करते रहें तो एक दिन बड़े से बड़ा सपना भी सच हो सकता है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 21,
+              "audio_start_sec": 143.395,
+              "audio_end_sec": 149.027,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तब से गांव के सभी बच्चे मीरा और आरव की तरह धैर्य और लगन से अपने काम करने लगे।",
+              "transcript": "तब से गांव के सभी बच्चे मीरा और आरव की तरह धैर्य और लगन से अपने काम करने लगे",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 22,
+              "audio_start_sec": 149.177,
+              "audio_end_sec": 157.071,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इस प्यारी कहानी से हमें सीख मिलती है कि धैर्य और निरंतर प्रयास ही किसी भी बड़े लक्ष्य की सच्ची कुंजी हैं।",
+              "transcript": "इस प्यारी कहानी से हमें सीख मिलती है कि धैर्य और निरन्तर प्रयासी किसी भी बड़े लक्ष्य की सच्ची कुंजी हैं",
+              "similarity": 0.926,
+              "wer": 0.116,
+              "cer": 0.024,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            }
+          ],
+          "wav_path": null
+        }
+      ]
+    },
+    {
+      "batch_label": "warm_batch2",
+      "run_id": 49249800413,
+      "html_url": "https://github.com/Neeln11/Sanchar_agent/actions/runs/49249800413",
+      "cache_salt": "",
+      "cpu_count": 4,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "nfe_step": 8,
+      "peak_ram_mb": 5584.1,
+      "all_passed": true,
+      "ref_voice_cleanup_verified": true,
+      "cases": [
+        {
+          "case_id": "facts_60s",
+          "title": "प्रकृति के तीन अद्भुत वैज्ञानिक रहस्य",
+          "segment_count": 9,
+          "actual_duration_sec": 67.46,
+          "first_attempt_passed": false,
+          "initial_failed_segments": 1,
+          "repaired_segments": 1,
+          "remaining_failed_segments": 0,
+          "retry_count": 2,
+          "synthesis_sec": 339.77,
+          "validation_sec": 60.49,
+          "repair_sec": 101.38,
+          "total_sec": 502.15,
+          "synthesis_rtf": 5.04,
+          "peak_ram_mb": 3862.2,
+          "verdict": "PASSED",
+          "passed": true,
+          "full_script_similarity": 0.987,
+          "full_script_wer": 0.022,
+          "full_script_cer": 0.003,
+          "duplication_detected": false,
+          "unintelligible_segments": [],
+          "negation_mismatches": [],
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "critical_mismatch_details": "OK",
+          "segment_results": [
+            {
+              "sentence_id": 0,
+              "audio_start_sec": 0.0,
+              "audio_end_sec": 7.861,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "हमारी पृथ्वी और अंतरिक्ष में ऐसी कई अद्भुत बातें छिपी हैं जिन पर पहली बार में विश्वास करना कठिन लगता है।",
+              "transcript": "हमारी पृथ्वी और अंतरिक्ष में ऐसी कई अद्भुत बातें छिपी हैं जिन पर पहली बार में विश्वास करना कठिन लगता है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 1,
+              "audio_start_sec": 8.011,
+              "audio_end_sec": 14.305,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "सबसे पहले बात करते हैं शुक्र ग्रह की, जहां एक दिन उसके अपने एक साल से भी बड़ा होता है।",
+              "transcript": "सबसे पहले बात करते हैं शुक्र ग्रह की जहां एक दिन उसे अपने एक साल से भी बड़ा होता है",
+              "similarity": 0.971,
+              "wer": 0.05,
+              "cer": 0.006,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 2,
+              "audio_start_sec": 14.455,
+              "audio_end_sec": 21.335,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "शुक्र ग्रह सूर्य की परिक्रमा करने में कम समय लेता है, लेकिन अपनी धुरी पर बहुत धीरे घूमता है।",
+              "transcript": "शुक्र ग्रह सूर्य की परिक्रमा करने में कम समय लेता है लेकिन अपनी धूरी पर बहुत धीरे घूमता है",
+              "similarity": 0.968,
+              "wer": 0.053,
+              "cer": 0.011,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 3,
+              "audio_start_sec": 21.485,
+              "audio_end_sec": 29.463,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दूसरा रोचक तथ्य समुद्र में रहने वाले ऑक्टोपस के बारे में है जिसके शरीर में एक नहीं बल्कि तीन दिल होते हैं।",
+              "transcript": "दूसरा रोचक तथ्य समुद्र में रहने वाले ऑक्टोपस के बारे में है जिसके शरीर में एक नहीं बल्कि तीन दिल होते हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1",
+                "3"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                },
+                {
+                  "value": "3",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 4,
+              "audio_start_sec": 29.613,
+              "audio_end_sec": 37.709,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इनमें से दो दिल उसके गलफड़ों तक खून पहुंचाते हैं और तीसरा दिल पूरे शरीर में रक्त का प्रवाह संभालता है।",
+              "transcript": "इनमें से दो दिल उसके गल्फड़ों तक खून पहुंचाते हैं और तीसरा दिल पूरे शरीर में रक्त का प्रवास संभालता है",
+              "similarity": 0.944,
+              "wer": 0.095,
+              "cer": 0.015,
+              "found_numbers": [
+                "2"
+              ],
+              "found_pairs": [
+                {
+                  "value": "2",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 5,
+              "audio_start_sec": 37.859,
+              "audio_end_sec": 45.027,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इतना ही नहीं, ऑक्टोपस के खून का रंग भी लाल नहीं बल्कि तांबे आधारित प्रोटीन के कारण नीला होता है।",
+              "transcript": "इतना ही नहीं ऑक्टोपस के खून का रंग भी लाल नहीं बल्कि तांबे आधारित प्रोटीन के कारण नीला होता है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 6,
+              "audio_start_sec": 45.177,
+              "audio_end_sec": 52.569,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तीसरा आश्चर्य पेड़ों की दुनिया से जुड़ा है जहां जंगल के पेड़ जमीन के नीचे जड़ों से जुड़े रहते हैं।",
+              "transcript": "तीसरा आश्चर्य पेड़ों की दुनिया से जुड़ा है जहां जंगल के पेड़ जमीन के नीचे जड़ों से जुड़े रहते हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 7,
+              "audio_start_sec": 52.719,
+              "audio_end_sec": 59.973,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "सूक्ष्म कवक के इस जाल के जरिए बड़े पेड़ कमजोर पौधों को पोषक तत्व और पानी भेजकर उनकी मदद करते हैं।",
+              "transcript": "सूक्ष्म कवक के इस जाल के जरिए बड़े पेड़ कमजोर पौधों को पोषक तत्व और पानी भेजकर उनकी मदद करते हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 8,
+              "audio_start_sec": 60.123,
+              "audio_end_sec": 67.109,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "विज्ञान हमें हर दिन सिखाता है कि प्रकृति की हर रचना के पीछे एक गहरा और सुंदर नियम काम करता है।",
+              "transcript": "विज्ञान हमें हर दिन सिखाता है कि प्रकृति की हर रचना के पीछे एक गहरा और सुंदर नियम काम करता है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            }
+          ],
+          "wav_path": null
+        },
+        {
+          "case_id": "adv_180s",
+          "title": "तारा और नीले जंगल की सौर नाव (मूल शैक्षिक साहसिक कथा)",
+          "segment_count": 22,
+          "actual_duration_sec": 160.92,
+          "first_attempt_passed": true,
+          "initial_failed_segments": 0,
+          "repaired_segments": 0,
+          "remaining_failed_segments": 0,
+          "retry_count": 0,
+          "synthesis_sec": 783.64,
+          "validation_sec": 131.44,
+          "repair_sec": 0.0,
+          "total_sec": 915.57,
+          "synthesis_rtf": 4.87,
+          "peak_ram_mb": 5584.1,
+          "verdict": "PASSED",
+          "passed": true,
+          "full_script_similarity": 0.981,
+          "full_script_wer": 0.03,
+          "full_script_cer": 0.008,
+          "duplication_detected": false,
+          "unintelligible_segments": [],
+          "negation_mismatches": [],
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "critical_mismatch_details": "OK",
+          "segment_results": [
+            {
+              "sentence_id": 0,
+              "audio_start_sec": 0.0,
+              "audio_end_sec": 7.627,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "हिमालय की तलहटी में बसे नीलपुर गांव की ग्यारह साल की तारा को विज्ञान के नए प्रयोग करने का बहुत शौक था।",
+              "transcript": "हिमालय की तलहटी में बसे नीलीलपुर गांव की ग्यारह साल की तारा को विज्ञान के नए प्रयोग करने का बहुत शौक था",
+              "similarity": 0.971,
+              "wer": 0.045,
+              "cer": 0.01,
+              "found_numbers": [
+                "11"
+              ],
+              "found_pairs": [
+                {
+                  "value": "11",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 1,
+              "audio_start_sec": 7.777,
+              "audio_end_sec": 14.187,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "उसके गांव के पास एक चौड़ी नीली नदी बहती थी जिसके उस पार पुराने औषधीय पौधों का जंगल था।",
+              "transcript": "उसके गांव के पास एक चौड़ी नीली नदी बहती थी जिसके उस पार पुराने औषधीय पौधों का जंगल था",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 2,
+              "audio_start_sec": 14.337,
+              "audio_end_sec": 21.441,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "बरसात के दिनों में लकड़ी का छोटा पुल टूट जाने से गांव के लोगों का उस पार जाना मुश्किल हो गया था।",
+              "transcript": "बरसात के दिनों में लकड़ी का छोटा पुल टूट जाने से गांव के लोगों का उस पार जाना मुश्किल हो गया था",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 3,
+              "audio_start_sec": 21.591,
+              "audio_end_sec": 28.727,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तारा ने अपने स्कूल के विज्ञान शिक्षक की मदद से एक छोटी सौर ऊर्जा चालित नाव बनाने का फैसला किया।",
+              "transcript": "तारा ने अपने स्कूल के विज्ञान शिक्षक की मदद से एक छोटी सौ ऊर्जाचालित नाव बनाने का फैसला किया",
+              "similarity": 0.926,
+              "wer": 0.128,
+              "cer": 0.011,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 4,
+              "audio_start_sec": 28.877,
+              "audio_end_sec": 35.373,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "उसने सबसे पहले पुराने डिब्बों और हल्की लकड़ी को जोड़कर नाव का मजबूत ढांचा तैयार किया।",
+              "transcript": "उसने सबसे पहले पुराने डिब्बों डिब्बों और हल्की लकड़ी को जोड़कर नाव का मजबूत ढांचा तैयार किया",
+              "similarity": 0.968,
+              "wer": 0.03,
+              "cer": 0.045,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 5,
+              "audio_start_sec": 35.523,
+              "audio_end_sec": 42.457,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इसके बाद उसने छत पर रखे एक छोटे सौर पैनल को पुरानी मोटर और छोटे पंखे से सावधानीपूर्वक जोड़ा।",
+              "transcript": "इसके बाद उसने छत पर रखे एक छोटे सौर पैनल को पुरानी मोटर और छोटे पंखे से सावधानीपूर्वक जोड़ा",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 6,
+              "audio_start_sec": 42.607,
+              "audio_end_sec": 49.508,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "पहले परीक्षण में जब तारा ने नाव को तालाब में उतारा तो वह सीधी चलने के बजाय गोल-गोल घूमने लगी।",
+              "transcript": "पहले परीक्षण में जब तारा ने नाव को तालाब में उतारा तो हज सीधी चलने के बजाय गोल गोल घूमने लगी",
+              "similarity": 0.97,
+              "wer": 0.048,
+              "cer": 0.011,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 7,
+              "audio_start_sec": 49.658,
+              "audio_end_sec": 56.847,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तारा घबराई नहीं, उसने ध्यान से देखा कि नाव के पीछे संतुलन रखने वाली पतवार सही कोण पर नहीं लगी थी।",
+              "transcript": "तारा घबराई नहीं उसने ध्यान से देखा कि नाव के पीछे संतुलन रखने वाली पतवार सही कोण पर नहीं लगी थी",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 8,
+              "audio_start_sec": 56.997,
+              "audio_end_sec": 63.611,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "उसने गणित के कोण मापकर पतवार को बिल्कुल बीच में लगाया और मोटर के तारों की दिशा भी ठीक की।",
+              "transcript": "उसने गणित के कोण मापकर पतवार को बिल्कुल बीच में लगाया और मोटर के तारों की दिशा भी ठीक की",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 9,
+              "audio_start_sec": 63.761,
+              "audio_end_sec": 70.694,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "अगली सुबह जब सूरज की तेज किरणें सौर पैनल पर पड़ीं तो नाव बिना किसी ईंधन या शोर के आगे बढ़ चली।",
+              "transcript": "अगली सुबह जब सूरज की तेजकिणे सौर पैनल पर पड़ीं तो नाव बिना किसी ईंधन या शोर के आगे बढ़ चली",
+              "similarity": 0.953,
+              "wer": 0.07,
+              "cer": 0.016,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 10,
+              "audio_start_sec": 70.844,
+              "audio_end_sec": 77.255,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "नदी के बीच में तेज बहाव आया, लेकिन तारा ने पहले से ही संतुलन के लिए नीचे वजन लगा रखा था।",
+              "transcript": "नदी के बीच में तेज भाव आया लेकिन तारा ने पहले से ही संतुलन के लिए नीचे वजन लगा रखा था",
+              "similarity": 0.967,
+              "wer": 0.048,
+              "cer": 0.018,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 11,
+              "audio_start_sec": 77.405,
+              "audio_end_sec": 84.103,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "यह देखकर नदी किनारे खड़े सभी गांव वाले और बच्चे तालियां बजाकर तारा का उत्साह बढ़ाने लगे।",
+              "transcript": "यह देखकर नदी किनारे खड़े सभी गांव वाले और बच्चे तालियां बजाकर तारा का उत्साह बढ़ाने लगे",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 12,
+              "audio_start_sec": 84.253,
+              "audio_end_sec": 92.083,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "नदी के उस पार पहुंचकर तारा और उसके मित्रों ने दुर्लभ जड़ी-बूटियों के नमूने और सूखी पत्तियां इकट्ठी कीं।",
+              "transcript": "नदी के उस पार पहुंचकर तारा और उसके मित्रों ने दुर्लभ जड़ी बूटियों के नमूने और सूखी पत्तियां इकट्ठी की",
+              "similarity": 0.971,
+              "wer": 0.05,
+              "cer": 0.005,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 13,
+              "audio_start_sec": 92.233,
+              "audio_end_sec": 98.323,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "वापसी में अचानक काले बादल छा गए और धूप कम होने से नाव की गति धीरे-धीरे कम होने लगी।",
+              "transcript": "वापसी में अचानक काले बादल छा गए और धूप कम होने से नाव की गति धीरे धीरे कम होने लगी",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 14,
+              "audio_start_sec": 98.473,
+              "audio_end_sec": 106.793,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तभी तारा ने अपनी पहले से चार्ज की हुई छोटी बैकअप बैटरी का स्विच चालू कर दिया जो उसने आपात स्थिति के लिए लगाई थी।",
+              "transcript": "तभी तारा ने अपनी पहले से चार्ज की हुई छोटी बैकअप बैटरी का स्विच चालू कर दिया जो उसने आपात स्थिति के लिए लगाई थी",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 15,
+              "audio_start_sec": 106.943,
+              "audio_end_sec": 113.322,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "बैटरी की मदद से नाव सुरक्षित रूप से वापस गांव के किनारे आ गई और सभी ने राहत की सांस ली।",
+              "transcript": "बैटरी की मदद से नाव सुरक्षित रूप से वापस गांव के किनारे आ गई और सभी ने राहत की सांस ली",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 16,
+              "audio_start_sec": 113.472,
+              "audio_end_sec": 120.896,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "शाम को स्कूल में तारा ने समझाया कि सौर ऊर्जा और बैटरी भंडारण मिलकर बिना प्रदूषण के काम कर सकते हैं।",
+              "transcript": "शाम को स्कूल में तारा ने समझाया कि सौर ऊर्जा और बैटरी भंडारण मिलकर बिना प्रदूषण के काम कर सकते हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 17,
+              "audio_start_sec": 121.046,
+              "audio_end_sec": 129.11,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "गांव के मुखिया ने तारा की सूझबूझ की सराहना की और बच्चों के लिए एक नई विज्ञान प्रयोगशाला बनवाने की घोषणा की।",
+              "transcript": "गांव के मुखिया ने तारा की सूझबूझ की सराहना की और बच्चों के लिए एक नई विज्ञान प्रयोगशाला बनवाने की घोषणा की",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 18,
+              "audio_start_sec": 129.26,
+              "audio_end_sec": 137.207,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तारा ने सीखा कि असफलता केवल एक संकेत है जो हमें अपनी गलती सुधारकर बेहतर डिजाइन बनाने का रास्ता दिखाती है।",
+              "transcript": "तारा ने सीखा की असफलता केवल एक संकेत है जो हमें अपनी गलती सुधार कर बेहतर डिजाइन बनाने का रास्ता दिखाती है",
+              "similarity": 0.938,
+              "wer": 0.116,
+              "cer": 0.014,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 19,
+              "audio_start_sec": 137.357,
+              "audio_end_sec": 144.813,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "सही प्रश्न पूछने, नाप-तौल करने और बार-बार प्रयोग करने से कठिन से कठिन समस्या का समाधान निकल सकता है।",
+              "transcript": "सही प्रश्न पूछने नापतौल करने और बार बार प्रयोग लेने से कठिन से कठिन समस्या का समाधान निकल सकता है",
+              "similarity": 0.927,
+              "wer": 0.122,
+              "cer": 0.026,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 20,
+              "audio_start_sec": 144.963,
+              "audio_end_sec": 152.76,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "आज नीलपुर गांव के बच्चे कचरे से नई मशीनें बनाते हैं और अपने आसपास की समस्याओं को विज्ञान से हल करते हैं।",
+              "transcript": "आज नीलपुर गांव के बच्चे कचरे से नई मशीनें बनाते हैं और अपने आसपास की समस्याओं को विज्ञान से हल करते हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 21,
+              "audio_start_sec": 152.91,
+              "audio_end_sec": 160.569,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "तारा की यह सौर नाव हमें याद दिलाती है कि जिज्ञासा और वैज्ञानिक सोच से हर चुनौती एक नया अवसर बन सकती है।",
+              "transcript": "तारा की यह सौर नाव हमें याद दिलाती है कि जिज्ञासा और वैज्ञानिक सोच से हर चुनौती एक नया अवसर बन सकती है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            }
+          ],
+          "wav_path": null
+        }
+      ]
+    },
+    {
+      "batch_label": "unseen_batch3",
+      "run_id": 49254378029,
+      "html_url": "https://github.com/Neeln11/Sanchar_agent/actions/runs/49254378029",
+      "cache_salt": "",
+      "cpu_count": 4,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "nfe_step": 8,
+      "peak_ram_mb": 5329.7,
+      "all_passed": true,
+      "ref_voice_cleanup_verified": true,
+      "cases": [
+        {
+          "case_id": "unseen_60s",
+          "title": "मधुमक्खियां रास्ता और दिशा कैसे याद रखती हैं?",
+          "segment_count": 8,
+          "actual_duration_sec": 62.63,
+          "first_attempt_passed": true,
+          "initial_failed_segments": 0,
+          "repaired_segments": 0,
+          "remaining_failed_segments": 0,
+          "retry_count": 0,
+          "synthesis_sec": 547.94,
+          "validation_sec": 51.91,
+          "repair_sec": 0.0,
+          "total_sec": 600.46,
+          "synthesis_rtf": 8.75,
+          "peak_ram_mb": 3956.0,
+          "verdict": "PASSED",
+          "passed": true,
+          "full_script_similarity": 0.987,
+          "full_script_wer": 0.021,
+          "full_script_cer": 0.004,
+          "duplication_detected": false,
+          "unintelligible_segments": [],
+          "negation_mismatches": [],
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "critical_mismatch_details": "OK",
+          "segment_results": [
+            {
+              "sentence_id": 0,
+              "audio_start_sec": 0.0,
+              "audio_end_sec": 7.979,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "सुबह की पहली किरण निकलते ही एक नन्ही मधुमक्खी फूलों की तलाश में अपने छत्ते से कई किलोमीटर दूर उड़ जाती है।",
+              "transcript": "सुबह की पहली किरण निकलते ही एक नन्ही मधुमक्खी फूलों की तलाश में अपने छत्ते से कई किलोमीटर दूर उड़ जाती है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 1,
+              "audio_start_sec": 8.129,
+              "audio_end_sec": 15.435,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "ताज्जुब की बात यह है कि शाम ढलने से पहले वह बिना किसी नक्शे के बिल्कुल सही रास्ते से घर लौट आती है।",
+              "transcript": "ताज्जुब की बात यह है कि शाम ढलने से पहले वह बिना किसी नक्शे के बिल्कुल सही रास्ते से घर लौट आती है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 2,
+              "audio_start_sec": 15.585,
+              "audio_end_sec": 23.681,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "वैज्ञानिकों के अनुसार मधुमक्खियां आसमान में सूरज की स्थिति को अपना प्राकृतिक कंपास बनाकर उड़ान भरती हैं।",
+              "transcript": "वैज्ञानिकों के अनुसार मधुमक्खियाँ आसमान में सूरज की स्थिति को अपना प्राकृतिक कंपास बनाकर उड़ान भरती हैं",
+              "similarity": 0.966,
+              "wer": 0.059,
+              "cer": 0.01,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 3,
+              "audio_start_sec": 23.831,
+              "audio_end_sec": 31.255,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "अगर बादल छा जाएं तब भी उनकी खास आंखें पराबैंगनी रोशनी के पैटर्न से दिशा का सही अंदाजा लगा लेती हैं।",
+              "transcript": "अगर बादल छा जाएं तब भी उनकी खास आंखें पराबैंगनी रोशनी के पैटर्न से दिशा का सही अंदाजा लगा लेती हैं",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 4,
+              "audio_start_sec": 31.405,
+              "audio_end_sec": 40.109,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "रास्ते में पड़ने वाले बड़े पेड़ों, तालाबों और रंगीन फूलों को वे अपनी छोटी याददाश्त में तस्वीर की तरह सहेज लेती हैं।",
+              "transcript": "रास्ते में पड़ने वाले बड़े पेड़ों तालाबों और रंगीन फूलों को वे अपनी छोटी याददाश्त में तस्वीर की तरह सहज लेती हैं",
+              "similarity": 0.975,
+              "wer": 0.045,
+              "cer": 0.004,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 5,
+              "audio_start_sec": 40.259,
+              "audio_end_sec": 47.651,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "जब किसी मधुमक्खी को मीठे रस से भरा नया बगीचा मिलता है तो वह छत्ते पर लौटकर एक अनोखा गोल नाच करती है।",
+              "transcript": "जब किसी मधुमक्खी को मीठे रस से भरा नया बगीचा मिलता है तो वह छत्ते पर लौटकर एक अनोखा गोल नाच करती है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 6,
+              "audio_start_sec": 47.801,
+              "audio_end_sec": 54.991,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "इस नाच की दिशा और गति से बाकी सभी मधुमक्खियां तुरंत समझ जाती हैं कि भोजन कितनी दूर और किस तरफ है।",
+              "transcript": "इस नाच की दिशा और गति से बाकी सभी मधुमक्खियां तुरंत समझ जाती हैं कि भोजन कितनी दूर और किस तरफ है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 7,
+              "audio_start_sec": 55.141,
+              "audio_end_sec": 62.277,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "प्रकृति ने इतने छोटे से जीव के दिमाग में दिशा, समय और संवाद की अद्भुत वैज्ञानिक प्रणाली भरी है।",
+              "transcript": "प्रकृति ने इतने छोटे से जीव के दिमाग में दिशा समय और संवाद की अद्भुत वैज्ञानिक प्रणाली भरी है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            }
+          ],
+          "wav_path": null
+        },
+        {
+          "case_id": "unseen_180s",
+          "title": "सोनापुर का पुराना पुस्तकालय और जादुई घड़ी (मौलिक हिंदी कथा)",
+          "segment_count": 20,
+          "actual_duration_sec": 145.5,
+          "first_attempt_passed": true,
+          "initial_failed_segments": 0,
+          "repaired_segments": 0,
+          "remaining_failed_segments": 0,
+          "retry_count": 0,
+          "synthesis_sec": 1242.58,
+          "validation_sec": 113.06,
+          "repair_sec": 0.0,
+          "total_sec": 1356.2,
+          "synthesis_rtf": 8.54,
+          "peak_ram_mb": 5329.7,
+          "verdict": "PASSED",
+          "passed": true,
+          "full_script_similarity": 0.969,
+          "full_script_wer": 0.04,
+          "full_script_cer": 0.016,
+          "duplication_detected": false,
+          "unintelligible_segments": [],
+          "negation_mismatches": [],
+          "missing_numbers": [],
+          "unexpected_numbers": [],
+          "critical_mismatch_details": "OK",
+          "segment_results": [
+            {
+              "sentence_id": 0,
+              "audio_start_sec": 0.0,
+              "audio_end_sec": 6.784,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "पहाड़ियों से घिरे सोनापुर कस्बे के बीचों-बीच एक सौ साल पुराना पत्थर का पुस्तकालय खड़ा था।",
+              "transcript": "पहाड़ियों से घिरे सोनापुर कस्बे के बिचोंबी एक सौ साल पुराना पत्थर का पुस्तकालय खड़ा था",
+              "similarity": 0.938,
+              "wer": 0.091,
+              "cer": 0.023,
+              "found_numbers": [
+                "100"
+              ],
+              "found_pairs": [
+                {
+                  "value": "100",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 1,
+              "audio_start_sec": 6.934,
+              "audio_end_sec": 13.75,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "उस पुस्तकालय की ऊपरी दीवार पर पीतल की एक बड़ी घड़ी लगी थी जो पिछले दस वर्षों से बंद पड़ी थी।",
+              "transcript": "उस पुस्तकालय की ऊपरी दीवार पर पीतल की एक बड़ी घड़ी लगी थी जो पिछले दस वर्षों से बंद पड़ी थी",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1",
+                "10"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                },
+                {
+                  "value": "10",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 2,
+              "audio_start_sec": 13.9,
+              "audio_end_sec": 20.887,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दस साल का कबीर हर शनिवार को वहां नई किताबें पढ़ने जाता था और हमेशा उस शांत घड़ी को निहारता था।",
+              "transcript": "दस साल का कबीर हर शनिवार को वहां नई किताबें पढ़ने जाता था और हमेशा उस शांत घड़ी को निहारता था",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "10"
+              ],
+              "found_pairs": [
+                {
+                  "value": "10",
+                  "unit": "DURATION"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 3,
+              "audio_start_sec": 21.037,
+              "audio_end_sec": 28.727,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "पुस्तकालय के बूढ़े रखवाले माधव चाचा ने बताया कि समय की कद्र करने वाला बच्चा ही इसे दोबारा चला सकता है।",
+              "transcript": "पुस्तकालय के बूढ़े रख वाले माधव चाचा ने बताया कि समय की कद करने वाला बच्चा ही इसे दोबारा चला सकता है",
+              "similarity": 0.939,
+              "wer": 0.116,
+              "cer": 0.015,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 4,
+              "audio_start_sec": 28.877,
+              "audio_end_sec": 35.928,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "कबीर ने अपने मित्र अमन के साथ मिलकर घड़ी की पुरानी सफाई करने और उसके पुर्जों को समझने की ठानी।",
+              "transcript": "कबीर ने अपने मित्र अमन के साथ मिलकर घड़ी की पुरानी सफाई करने और उसके पुर्जों को समझने की ठानी",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 5,
+              "audio_start_sec": 36.078,
+              "audio_end_sec": 43.907,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दोनों बच्चों ने पहले पुरानी किताबों से यांत्रिक घड़ियों के पहियों और स्प्रिंग के सिद्धांत पढ़कर सीखे।",
+              "transcript": "दोनों बच्चों ने पहले पुरानी किताबों से यांत्रिक घड़ियों के पहियों और स्प्रिंग के सिद्धांत पढ़कर सीखे",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 6,
+              "audio_start_sec": 44.057,
+              "audio_end_sec": 51.044,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "अगले रविवार वे एक छोटा ब्रश, सूती कपड़ा और मशीन का तेल लेकर माधव चाचा की अनुमति से ऊपर पहुंचे।",
+              "transcript": "अगले रविवार वे एक छोटा ब्रश सूती कपड़ा और मशीन का तेल लेकर माधव चाचा की अनुमति से ऊपर पहुंचे",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 7,
+              "audio_start_sec": 51.194,
+              "audio_end_sec": 57.807,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "जब उन्होंने घड़ी का पिछला ढक्कन खोला तो अंदर धूल की मोटी परत और मकड़ी के जाले जमे हुए थे।",
+              "transcript": "जब उन्होंने घड़ी का पिछला ढक्कन खोला तो अंदर धूल की मोटी परत और मगड़ी के जाले जमे हुए थे",
+              "similarity": 0.969,
+              "wer": 0.05,
+              "cer": 0.011,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 8,
+              "audio_start_sec": 57.957,
+              "audio_end_sec": 64.485,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "कबीर ने बड़े धैर्य से हर छोटे पहिये को साफ किया ताकि कोई नाजुक तार या दांता टूटने न पाए।",
+              "transcript": "कबीर ने बड़े धैर्य से हर छोटे पहिए को साफ किया ताकि कोई नाजुक तार या दांता टूटने न पाए",
+              "similarity": 0.966,
+              "wer": 0.05,
+              "cer": 0.017,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 9,
+              "audio_start_sec": 64.635,
+              "audio_end_sec": 70.641,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "सफाई के बाद अमन ने देखा कि एक छोटा सा पेंच अपनी जगह से ढीला होकर नीचे अटका हुआ था।",
+              "transcript": "सफाई के बाद अमन ने देखा कि एक छोटा सा पेंच अपनी जगह से ढीला होकर नीचे अटका हुआ था",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 10,
+              "audio_start_sec": 70.791,
+              "audio_end_sec": 77.372,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "दोनों ने मिलकर उस पेंच को सावधानी से वापस कसा और चाबी भरने वाले हैंडल को धीरे से घुमाया।",
+              "transcript": "दोनों ने मिलकर उस पेंच को सावधानी से वापस कसा और चाबी भरने वाले हैंडल को धीरे से घुमाया",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 11,
+              "audio_start_sec": 77.522,
+              "audio_end_sec": 83.933,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "अचानक पूरी इमारत में टिक-टिक की मधुर आवाज गूंज उठी और घड़ी की सुइयां फिर से चलने लगीं।",
+              "transcript": "अचानक पूरी इमारत में टिकटिकी मधुर आजबाज गूठी और घड़ी की सुइयां फिर से चलने लगीं",
+              "similarity": 0.845,
+              "wer": 0.257,
+              "cer": 0.061,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 12,
+              "audio_start_sec": 84.083,
+              "audio_end_sec": 90.781,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "नीचे बैठे सभी पाठक हैरानी से ऊपर देखने लगे और तालियां बजाकर दोनों बच्चों का स्वागत किया।",
+              "transcript": "नीचे बैठे सभी पाठक हैरानी से ऊपर देखने लगे और तालियां बजाकर दोनों बच्चों का स्वागत किया",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 13,
+              "audio_start_sec": 90.931,
+              "audio_end_sec": 98.099,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "माधव चाचा की आंखें खुशी से चमक उठीं और उन्होंने कबीर को समय के महत्व पर एक पुरानी डायरी भेंट की।",
+              "transcript": "माधव चाचा की आंखें खुशी से चमक उठीं और उन्होंने कभी को समय के महत्व पर एक पुरानी डायरी भेंट की",
+              "similarity": 0.968,
+              "wer": 0.048,
+              "cer": 0.016,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 14,
+              "audio_start_sec": 98.249,
+              "audio_end_sec": 106.345,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "उस दिन के बाद कस्बे के दूसरे बच्चे भी केवल खेलने के बजाय पुरानी चीजों को सीखने और सुधारने में रुचि लेने लगे।",
+              "transcript": "उस दिन के बाद कस्बे के दूसरे बच्चे भी केवल खेलने के बजाय पुरानी चीजों को सीखने और सुधारने में रुचि लेने लगे",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 15,
+              "audio_start_sec": 106.495,
+              "audio_end_sec": 114.357,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "कबीर ने पुस्तकालय में हर हफ्ते एक बाल विज्ञान और मरम्मत क्लब शुरू किया जहां सभी मिलकर नए प्रयोग करते थे।",
+              "transcript": "कबीर ने पुस्तकालय में हर हफ्ते एक बाल विज्ञान और मम्मत का शुरू किया जहां सभी मिलकर नए प्रयोग करते थे",
+              "similarity": 0.94,
+              "wer": 0.095,
+              "cer": 0.025,
+              "found_numbers": [
+                "1"
+              ],
+              "found_pairs": [
+                {
+                  "value": "1",
+                  "unit": "COUNT"
+                }
+              ],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 16,
+              "audio_start_sec": 114.507,
+              "audio_end_sec": 122.048,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "कुछ महीनों में बच्चों ने स्कूल की टूटी मेजें, पुराने रेडियो और पानी की टंकी का अलार्म भी ठीक कर दिया।",
+              "transcript": "कुछ महीनों में बच्चों ने स्कूल की टूटी मेजें पुराने रेडियो और पानी की टंकी का अलार्म भी ठीक कर दिया",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 17,
+              "audio_start_sec": 122.198,
+              "audio_end_sec": 129.995,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "सोनापुर के लोगों ने समझा कि सच्चा जादू किसी मंत्र में नहीं बल्कि ज्ञान, धैर्य और मेहनत में छिपा होता है।",
+              "transcript": "सोनापुर के लोगों ने समझत सच्चा जादू किसी मंत्र में नहीं बल्कि ज्ञान धैर्य और मेहनत में छिपा होता है",
+              "similarity": 0.946,
+              "wer": 0.073,
+              "cer": 0.025,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 18,
+              "audio_start_sec": 130.145,
+              "audio_end_sec": 137.719,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "आज भी उस पत्थर के पुस्तकालय की पीतल की घड़ी हर घंटे मधुर आवाज देकर पूरे कस्बे को समय की याद दिलाती है।",
+              "transcript": "आज भी उस पत्थर के पुस्तकालय की पीतल की घड़ी हर घंटे मधुर आवाज देकर पूरे कस्बे को समय की याद दिलाती है",
+              "similarity": 1.0,
+              "wer": 0.0,
+              "cer": 0.0,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            },
+            {
+              "sentence_id": 19,
+              "audio_start_sec": 137.869,
+              "audio_end_sec": 145.154,
+              "model": "indic-conformer-600m-multilingual-rnnt",
+              "decoding_config": {
+                "decoder": "rnnt",
+                "lang": "hi",
+                "revision": "2a77d305038dfc502fd9464e7d028b90381976cb"
+              },
+              "expected_text": "यह कहानी हमें सिखाती है कि जिज्ञासा और लगन से हम बंद पड़ी उम्मीदों को भी फिर से जीवित कर सकते हैं।",
+              "transcript": "ये कहानी हमें सिखाती है कि जिज्ञासा और लगन से हम बंद पड़ी उम्मीदों को भी फिर से जीवित कर सकते हैं",
+              "similarity": 0.972,
+              "wer": 0.045,
+              "cer": 0.01,
+              "found_numbers": [],
+              "found_pairs": [],
+              "verdict": "PASSED"
+            }
+          ],
+          "wav_path": null
+        }
+      ]
+    }
+  ]
+}
