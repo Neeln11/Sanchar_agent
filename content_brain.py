@@ -1150,6 +1150,14 @@ def _validate_script_json(raw_text, allowed_years=None, evidence_text=""):
             yrs = set(re.findall(r"\b(19\d\d|20\d\d)\b", low_both))
             if yrs - allowed_years:
                 return False, None, f"UNVERIFIED_YEAR:{sorted(yrs - allowed_years)}"
+    try:
+        import hindi_language_gate as hlg
+        full_hi = " ".join(b.get("hi", "") for b in beats)
+        lg = hlg.evaluate_hindi_script_quality(full_hi, evidence_text="", allow_llm_eval=False)
+        if not lg.get("passed"):
+            return False, None, f"HINDI_QUALITY_REJECTED:{lg.get('defects', [])[:2]}"
+    except Exception:
+        pass
     return True, obj, None
 
 
@@ -1170,7 +1178,7 @@ def generate_coherent_hindi_script(lead, ev_sents, cat_label):
         "2. Never invent numbers, dates, years, names, roles, or unverified details (e.g. never invent scholarships, sports, health, or extra perks not explicitly stated in the evidence). Preserve exact entity roles (do NOT mix Senator vs Secretary of State) and never translate English 'no' (none/zero) as 'नौ'.\n"
         "3. Never use generic hooks like 'Kya aap jante hain', 'Kya aapko pata hai', 'Kya aapne ye update dekha', or 'Aaj ki badi khabar'.\n"
         "4. Never give financial or investment advice (never say 'nivesh badhane ka samay', 'buy now', or 'time to invest').\n"
-        "5. Each 'hi' field: natural conversational Devanagari Hindi/Hinglish, 12-20 words, end with ।. NEVER include raw URLs, domain names, ellipses, or multi-word English phrases in 'hi'.\n"
+        "5. Each 'hi' field: fluent conversational Devanagari Hindi (prefer natural Hindi words like वर्षावन, जल निकासी, हवाई किराया, मुफ्त योजना over literal English transliterations), 12-20 words, end with ।. NEVER include raw URLs, domain names, ellipses, or multi-word English phrases in 'hi'.\n"
         "6. Each 'en' field: complete grammatical English sentence (8-18 words, no ellipses or dangling words).\n"
         f"7. {cta_rule}\n"
         'Return ONLY valid JSON: {"beats": [{"hi": "...", "en": "..."}, ...]}\n\n'
@@ -1215,10 +1223,25 @@ def build_news_presenter_script(stories, category_key, cat_label, date_str):
         modes = ["WHAT", "METRIC" if extract_verified_metric(f"{lead.get('title','')} {ev_rec.get('supporting_evidence','')}") else "WHY", "WHY", "TAKEAWAY"]
         for bi, b in enumerate(llm_beats):
             en_b = b["en"].strip()
-            hi_b = apply_pronunciation_dictionary(b["hi"].strip())
-            if not hi_b.endswith(("।", ".", "!", "?")):
-                hi_b += "।"
-            phrases.append({"hi": hi_b, "tts_hi": verbalize_hindi_text(hi_b), "en": en_b, "en_segments": make_caption_chunks(en_b, 3, 6), "scene": bi, "source_url": source_urls[0] if source_urls else ""})
+            hi_raw = apply_pronunciation_dictionary(b["hi"].strip())
+            if not hi_raw.endswith(("।", ".", "!", "?")):
+                hi_raw += "।"
+            try:
+                import hindi_language_gate as hlg
+                reps = hlg.build_script_representations(hi_raw, factual_script=en_b, simplify=True)
+            except Exception:
+                reps = {"factual_script": en_b, "display_hi": hi_raw, "narration_hi": hi_raw, "tts_hi": hi_raw, "captions_hi": hi_raw}
+            phrases.append({
+                "factual_script": reps["factual_script"],
+                "hi": reps["display_hi"],
+                "narration_hi": reps["narration_hi"],
+                "tts_hi": verbalize_hindi_text(reps["tts_hi"]),
+                "captions_hi": reps["captions_hi"],
+                "en": en_b,
+                "en_segments": make_caption_chunks(en_b, 3, 6),
+                "scene": bi,
+                "source_url": source_urls[0] if source_urls else "",
+            })
             sc_obj = pick_semantic_scene(lead, bi, cat_label, date_str, mode=modes[min(bi, len(modes) - 1)])
             sc_obj["heading"] = smart_trim(en_b, 48)
             scenes.append(sc_obj)

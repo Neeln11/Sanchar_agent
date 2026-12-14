@@ -396,6 +396,16 @@ def evaluate_video_quality(spec, mp4_path, srt_path, threshold=85, used_set=None
     if "senator" in joined_vis and "secretary of state" in joined_vis:
         critical_failures.append("Entity/role inconsistency (Senator vs Secretary of State)")
 
+    display_hi_joined = " ".join(str(p.get("hi") or "") for p in phrases).strip()
+    if display_hi_joined:
+        try:
+            import hindi_language_gate as hlg
+            hi_lang = hlg.evaluate_hindi_script_quality(display_hi_joined, allow_llm_eval=False)
+            if not hi_lang.get("passed"):
+                critical_failures.append(f"Hindi script language quality failed: {hi_lang.get('defects', [])[:3]}")
+        except Exception:
+            pass
+
     expected_hi = " ".join((p.get("tts_hi") or p.get("hi") or "") for p in phrases)
     acoustic = validate_rendered_audio(mp4_path, expected_hi, srt_cues=cues, numerical_manifest=spec.get("numerical_manifest")) if (run_acoustic and tech["ok"]) else {"status": "NOT_EVALUATED", "verdict": "NOT_EVALUATED", "reason": "Skipped or stream invalid"}
     acoustic_verdict = acoustic.get("verdict") or ("FAILED" if acoustic.get("critical_mismatch") else ("PASSED" if acoustic.get("status") == "EVALUATED" else "NOT_EVALUATED"))

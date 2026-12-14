@@ -205,7 +205,7 @@ def build_verified_ai_episode(tool, date_str, date_compact):
                     or (
                         "फ्री प्लान में लोकल उपयोग पूरी तरह मुफ्त है, बस आपके सिस्टम की रैम और जीपीयू क्षमता पर निर्भर करता है। लोकल सीएलआई के लिए अकाउंट की जरूरत नहीं होती।"
                         if tool.get("open_source")
-                        else f"फ्री प्लान में {translate_en_to_hi(tool['free_limits'])} शामिल है। इसके लिए {translate_en_to_hi(tool['account_req'])} की जरूरत होती है।"
+                        else f"मुफ्त योजना में {translate_en_to_hi(tool['free_limits'])} की सुविधा मिलती है और इसके लिए {translate_en_to_hi(tool['account_req'])} बनाना होता है।"
                     )
                 ),
                 "tts_hi": sanitize_tts_hindi(verbalize_hindi_text(apply_pronunciation_dictionary(
@@ -213,7 +213,7 @@ def build_verified_ai_episode(tool, date_str, date_compact):
                     or (
                         "फ्री प्लान में लोकल उपयोग पूरी तरह मुफ्त है, बस आपके सिस्टम की रैम और जी पी यू क्षमता पर निर्भर करता है। लोकल सी एल आई के लिए अकाउंट की जरूरत नहीं होती।"
                         if tool.get("open_source")
-                        else f"फ्री प्लान में {translate_en_to_hi(tool['free_limits'])} शामिल है। इसके लिए {translate_en_to_hi(tool['account_req'])} की जरूरत होती है।"
+                        else f"मुफ्त योजना में {translate_en_to_hi(tool['free_limits'])} की सुविधा मिलती है और इसके लिए {translate_en_to_hi(tool['account_req'])} बनाना होता है।"
                     )
                 ))),
                 "en": f"Free limits: {tool['free_limits']}",

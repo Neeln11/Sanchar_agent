@@ -1,0 +1,292 @@
+{
+  "version": "1.0.0",
+  "description": "Versioned context-aware Hindi pronunciation and natural-simplification lexicon for The Fact Engine.",
+  "policy": {
+    "no_unsafe_global_substring_replacement": true,
+    "preserve_proper_nouns_and_brands": true,
+    "separate_display_hi_and_tts_hi": true,
+    "human_approval_required_before_auto_promotion": true
+  },
+  "entries": [
+    {
+      "id": "lex_001_janpratinidhiyon",
+      "category": "complex_hindi_compound",
+      "display_text": "जनप्रतिनिधियों",
+      "spoken_text": "जन प्रतिनिधियों",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["जन प्रतिनिधियों", "स्थानीय जन प्रतिनिधियों"],
+      "semantic_preservation_requirements": "Must retain exact plural agentive meaning (elected representatives).",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_002_nellore",
+      "category": "indian_place_name",
+      "display_text": "नेल्लोर",
+      "spoken_text": "नेल्लोर,",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:आंध्र|शहर|जिले|में|के|अर्बन|विकास)"
+      },
+      "approved_alternatives": ["नेल्लोर"],
+      "semantic_preservation_requirements": "Never rename place name; only add prosodic boundary pause in tts_hi.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_003_kommalapudi",
+      "category": "indian_place_name",
+      "display_text": "कोम्मलापुडी",
+      "spoken_text": "कोम्मलापुड़ी",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:गांव|गाँव|जिले|में|नेल्लोर)"
+      },
+      "approved_alternatives": ["कोम्मलापुडी", "कोम्मलापुड़ी"],
+      "semantic_preservation_requirements": "Display must keep standard Devanagari कोम्मलापुडी; tts_hi may use retroflex ड़ी for clearer IndicF5 articulation.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_004_whisper_models",
+      "category": "product_and_tech_term",
+      "display_text": "व्हिस्पर मॉडल्स",
+      "spoken_text": "व्हिस्पर मॉडल",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["व्हिस्पर मॉडल"],
+      "semantic_preservation_requirements": "Preserve product name Whisper; avoid awkward Hindi-English plural cluster मॉडल्स.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_005_developer",
+      "category": "english_technical_term",
+      "display_text": "डेवलपर",
+      "spoken_text": "डेवलपर,",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:खाता|समुदाय|टूल|मुफ्त|योजना)"
+      },
+      "approved_alternatives": ["डेवलपर"],
+      "semantic_preservation_requirements": "Preserve technical role 'developer'; gentle prosodic pause helps IndicF5.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_006_punarsthapana",
+      "category": "difficult_consonant_cluster",
+      "display_text": "पुनर्स्थापना",
+      "spoken_text": "फिर से बसाने",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:जंगल|वन|वर्षावन|इलाके|पूर्ण)"
+      },
+      "approved_alternatives": ["फिर से बसाने", "पुनर्स्थापना"],
+      "semantic_preservation_requirements": "Simple Hindi equivalent allowed in narration_hi/tts_hi only when restoring ecosystems/forests.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_007_punarsthapit",
+      "category": "difficult_consonant_cluster",
+      "display_text": "पुनर्स्थापित",
+      "spoken_text": "फिर से तैयार",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:जंगल|वन|वर्षावन|जमीन|करने|किया)"
+      },
+      "approved_alternatives": ["फिर से तैयार", "फिर से बसाने"],
+      "semantic_preservation_requirements": "Preserve restoration meaning without changing factual scope.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_008_rainforest",
+      "category": "english_technical_term",
+      "display_text": "रेनफॉरेस्ट",
+      "spoken_text": "वर्षावन",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["वर्षावन"],
+      "semantic_preservation_requirements": "Natural Hindi equivalent वर्षावन preserves exact ecological meaning.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_009_drainage",
+      "category": "english_technical_term",
+      "display_text": "ड्रेनेज परियोजना",
+      "spoken_text": "जल निकासी परियोजना",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["जल निकासी परियोजना"],
+      "semantic_preservation_requirements": "Natural Hindi equivalent जल निकासी preserves exact civic project meaning.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_010_dev_authority",
+      "category": "organization_terminology",
+      "display_text": "डेवलपमेंट अथॉरिटी",
+      "spoken_text": "विकास प्राधिकरण",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:नेल्लोर|शहरी|अर्बन)"
+      },
+      "approved_alternatives": ["विकास प्राधिकरण", "शहरी विकास प्राधिकरण"],
+      "semantic_preservation_requirements": "Preserve the city/region qualifier (e.g. नेल्लोर शहरी विकास प्राधिकरण).",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_011_airfare",
+      "category": "english_technical_term",
+      "display_text": "एयरफेयर",
+      "spoken_text": "हवाई किराया",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["हवाई किराया", "हवाई यात्रा का किराया"],
+      "semantic_preservation_requirements": "Must retain air travel fare meaning.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_012_latency",
+      "category": "english_technical_term",
+      "display_text": "कम लेटेंसी में",
+      "spoken_text": "बहुत कम समय में",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["बहुत कम समय में", "कम देरी में"],
+      "semantic_preservation_requirements": "Only simplify 'low latency' when referring to response time/delay.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_013_production_scale",
+      "category": "english_technical_term",
+      "display_text": "प्रोडक्शन स्केल",
+      "spoken_text": "बड़े पैमाने पर उपयोग",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["बड़े पैमाने पर उपयोग", "व्यावसायिक उपयोग"],
+      "semantic_preservation_requirements": "Preserve distinction between free developer testing and production-scale paid usage.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_014_groq",
+      "category": "company_and_product_name",
+      "display_text": "ग्रोक",
+      "spoken_text": "ग्रॉक",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:क्लाउड|एपीआई|मॉडल|टूल|एआई)"
+      },
+      "approved_alternatives": ["ग्रॉक"],
+      "semantic_preservation_requirements": "Display Groq/ग्रोक accurately in display_hi; use ग्रॉक in tts_hi for accurate English /ɡrɒk/ vowel.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_015_ai_api",
+      "category": "acronym",
+      "display_text": "ए आई एपीआई",
+      "spoken_text": "एआई ए पी आई",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["एआई ए पी आई", "एआई सेवा"],
+      "semantic_preservation_requirements": "Display as 'एआई API' or 'एआई एपीआई'; space letters in tts_hi only so IndicF5 articulates cleanly.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_016_rpm",
+      "category": "acronym",
+      "display_text": "आरपीएम कैप",
+      "spoken_text": "प्रति मिनट अनुरोधों की सीमा",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["प्रति मिनट अनुरोधों की सीमा", "हर मिनट अनुरोध की सीमा"],
+      "semantic_preservation_requirements": "Must retain 'requests per minute limit' meaning.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_017_free_tier",
+      "category": "english_technical_term",
+      "display_text": "फ्री टियर",
+      "spoken_text": "मुफ्त योजना",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["मुफ्त योजना", "फ्री प्लान"],
+      "semantic_preservation_requirements": "Must preserve free-tier scope and limits accurately.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_018_aarav_proper_name",
+      "category": "personal_name",
+      "display_text": "आरव",
+      "spoken_text": "आरव,",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:नाम|भाई)"
+      },
+      "approved_alternatives": ["आरव"],
+      "semantic_preservation_requirements": "Never alter personal name; add gentle prosodic pause when preceded by नाम.",
+      "pronunciation_verification_status": "VERIFIED_TTS_ASR",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_019_financial_units",
+      "category": "financial_and_scientific_unit",
+      "display_text": "लाख रुपये",
+      "spoken_text": "लाख रुपये",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:बत्तीस|चालीस|बयालीस|अस्सी|छप्पन|[0-9]+)"
+      },
+      "approved_alternatives": ["लाख रुपये", "करोड़ रुपये"],
+      "semantic_preservation_requirements": "Never alter numerical value or unit.",
+      "pronunciation_verification_status": "VERIFIED_TTS_ASR",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_020_numbers_and_dates",
+      "category": "numbers_and_dates",
+      "display_text": "प्रतिशत",
+      "spoken_text": "प्रतिशत",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["प्रतिशत"],
+      "semantic_preservation_requirements": "Convert '%' symbol to 'प्रतिशत' in narration_hi/tts_hi; keep exact numerical value.",
+      "pronunciation_verification_status": "VERIFIED_TTS_ASR",
+      "human_approval_status": "PENDING"
+    }
+  ]
+}
