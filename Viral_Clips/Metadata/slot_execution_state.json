@@ -156,6 +156,14 @@
       "started_at_utc": "2026-12-14T07:04:00.516227+00:00",
       "updated_at_utc": "2026-12-14T07:07:45.416805+00:00",
       "detail": "orfRulcv69o"
+    },
+    "20261214_INDIA_TOP5_2": {
+      "execution_id": "20261214_INDIA_TOP5_2_ebd3f61e",
+      "date_compact": "20261214",
+      "slot_id": "INDIA_TOP5_2",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-14T12:03:35.693831+00:00",
+      "updated_at_utc": "2026-12-14T12:03:35.693831+00:00"
     }
   }
 }
