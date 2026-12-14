@@ -51,6 +51,11 @@ on:
         required: false
         type: boolean
         default: false
+      longform_cases:
+        description: "Stage 0 long-form Hindi CPU benchmark cases (comma-separated, optional)"
+        required: false
+        type: string
+        default: ""
 
 concurrency:
   group: fact-engine-${{ inputs.execution_mode || 'full_batch' }}-${{ inputs.slot_id || 'all' }}-${{ github.ref_name }}
@@ -162,8 +167,22 @@ jobs:
               os.remove(tmp_hist)
           "
 
+      - name: Run Stage 0 Long-Form Hindi CPU Benchmark
+        if: ${{ inputs.longform_cases != '' }}
+        env:
+          TFE_FORCE_CPU: "1"
+          TFE_TTS_PROVIDER: "indicf5"
+          TFE_INDICF5_NFE: "8"
+          TFE_REFERENCE_VOICE_WAV: /tmp/tfe_ref_voice.wav
+          TFE_REFERENCE_VOICE_TEXT: ${{ secrets.TFE_REFERENCE_VOICE_TEXT }}
+          TFE_REFERENCE_VOICE_LICENSED: ${{ secrets.TFE_REFERENCE_VOICE_LICENSED }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          /usr/bin/time -v python -u run_stage0_longform_benchmark.py --cases "${{ inputs.longform_cases }}" --tag "cloud_${{ inputs.cache_salt || 'warm' }}"
+          rm -rf .cache/longform_tmp
+
       - name: Run V2 Fact Engine Orchestrator & Quality Gate
-        if: ${{ inputs.analytics_only != true }}
+        if: ${{ inputs.analytics_only != true && inputs.longform_cases == '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -217,6 +236,7 @@ jobs:
             Viral_Clips/Metadata/v2_episode_*.json
             Viral_Clips/Auto_Daily_Shorts/*.srt
             Viral_Clips/Auto_Daily_Shorts/*.mp4
+            reports/v3_stage0_final_acceptance/LONGFORM_BENCHMARK_*.json
 
       - name: Save used_headlines.json & upload_state.json back to repo
         if: ${{ always() && !inputs.dry_run }}
