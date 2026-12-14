@@ -143,9 +143,10 @@
       "execution_id": "20261214_INTL_TOP5_51ee9091",
       "date_compact": "20261214",
       "slot_id": "INTL_TOP5",
-      "status": "RUNNING",
+      "status": "UPLOADED",
       "started_at_utc": "2026-12-14T02:33:43.489132+00:00",
-      "updated_at_utc": "2026-12-14T02:33:43.489132+00:00"
+      "updated_at_utc": "2026-12-14T02:39:58.145548+00:00",
+      "detail": "6diwa8z1Vyo"
     }
   }
 }
