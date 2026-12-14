@@ -93,6 +93,17 @@
       "video_id": "6diwa8z1Vyo",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "dca1597d76b71ef8",
+      "canonical_url": "https://www.thehindu.com/news/national/gujarats-drive-against-drugs-2-more-suspects-shot-in-legs-tally-reaches-25/article71812939.ece",
+      "normalized_headline": "Gujarat's drive against drugs",
+      "semantic_fingerprint": "dca1597d76b71ef8",
+      "category": "INDIA NEWS",
+      "pub_date": "2026-12-14T07:07:43.167493+00:00",
+      "video_id": "orfRulcv69o",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
