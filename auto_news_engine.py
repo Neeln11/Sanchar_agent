@@ -231,9 +231,21 @@ def format_srt_time(sec):
     h, m, s = tot // 3600, (tot % 3600) // 60, tot % 60
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
+def normalize_render_text(text):
+    """Replace unsupported Unicode punctuation (e.g. U+2011 non-breaking hyphen) before PIL/ASS rendering."""
+    return (
+        str(text or "")
+        .replace("\u2011", "-")
+        .replace("\u2010", "-")
+        .replace("\u2212", "-")
+        .replace("\u200b", "")
+        .replace("\ufeff", "")
+    )
+
+
 def fit_text_lines(d, text, max_w, font, max_lines=2):
     """Measure text bounding box via textlength and wrap cleanly without mid-word clipping."""
-    words = (text or "").split()
+    words = normalize_render_text(text).split()
     lines, cur = [], []
     for w in words:
         cand = " ".join(cur + [w])
@@ -250,7 +262,7 @@ def fit_text_lines(d, text, max_w, font, max_lines=2):
 
 def fit_text_word(d, text, max_w, font):
     """Trim at word boundaries using pixel width measurement (never cuts mid-word)."""
-    words = (text or "").split()
+    words = normalize_render_text(text).split()
     if not words:
         return ""
     cur = []
@@ -1332,6 +1344,17 @@ def draw_scene_frame(t_global, scene_starts, spec):
 async def build_episode(spec_path):
     with open(spec_path, "r", encoding="utf-8") as f:
         spec = json.load(f)
+
+    def _norm_obj(o):
+        if isinstance(o, str):
+            return normalize_render_text(o)
+        if isinstance(o, list):
+            return [_norm_obj(x) for x in o]
+        if isinstance(o, dict):
+            return {k: _norm_obj(v) for k, v in o.items()}
+        return o
+
+    spec = _norm_obj(spec)
 
     sid = spec["id"]
     tpl_name = spec.get("template", "CYBER_GRID")

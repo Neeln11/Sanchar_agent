@@ -32,5 +32,6 @@ venv/
 # Private reference voice recordings (NEVER commit)
 *.m4a
 assets/reference_voice*
+reports/v3_stage0_final_acceptance/private_audio/
 
 .env
