@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>The Fact Engine — Stage 0.2.1 Final Owner Hindi Review</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0b1120; color: #e2e8f0; }
+  .banner { background: #78350f; border: 1px solid #f59e0b; padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .btn { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .card, .word-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+  .grid2, .ctx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+  .col { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; }
+  .col.bad { border-color: #ef4444; }
+  .col.good { border-color: #22c55e; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .badge.fail { background: #7f1d1d; color: #fecaca; }
+  .badge.pass { background: #14532d; color: #bbf7d0; }
+  .badge.warn { background: #78350f; color: #fde68a; }
+  video { width: 100%; max-height: 400px; margin-top: 8px; border-radius: 8px; background: #000; }
+  audio { width: 100%; margin-top: 6px; }
+  .decision-row { margin-top: 12px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .notes { flex: 1; min-width: 220px; padding: 6px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+  .meta, .tts, .asr { font-size: 13px; color: #cbd5e1; }
+</style>
+</head>
+<body>
+  <h1>Stage 0.2.1 — Final Owner Hindi Quality &amp; Pronunciation Review</h1>
+  <div class="banner">
+    <div><strong>Human Review Status:</strong> PENDING OWNER APPROVAL &nbsp;|&nbsp; <strong>Branch:</strong> v2.3-editorial-intelligence &nbsp;|&nbsp; <strong>Privacy:</strong> Local-only, gitignored</div>
+    <button class="btn" onclick="exportReview()">Export Owner Review JSON</button>
+  </div>
+  
+        <section class="card" data-item-id="01_INTL_TOP5">
+          <h2>01_INTL_TOP5 — ब्रिटेन के वर्षावन और बाढ़ से बचाव</h2>
+          <p class="meta"><strong>Source Evidence:</strong> According to a first-of-its-kind UK study led by the University of Leeds, fully restoring these rare ecosystems could reduce peak river flows downstream by as much as 40%.</p>
+          <div class="grid2">
+            <div class="col bad">
+              <h3>Before (Original)</h3>
+              <p class="badge fail">FAILED (UNNATURAL_COMMA_BEFORE_METRIC)</p>
+              <p>ब्रिटेन के खोए हुए रेनफॉरेस्ट को फिर से लगाना बाढ़ को रोक सकता है। लीड्स विश्वविद्यालय के यूके अध्ययन ने दिखाया कि पूर्ण पुनर्स्थापना से नदी के पीक प्रवाह, चालीस प्रतिशत घट सकते हैं। वृक्षों की जड़ें और वनस्पति बारिश को धरती में सोख लेती हैं, जिससे जल प्रवाह धीमा होता है। इसलिए सरकार और समुदायों को इन रेनफॉरेस्ट को पुनर्स्थापित करने में निवेश करना चाहिए, ताकि बाढ़ जोखिम घटे।</p>
+              <video controls preload="metadata" src="../v2342_production_quality/local_batch_1/DAILY_20261213_01_INTL_TOP5.mp4"></video>
+            </div>
+            <div class="col good">
+              <h3>After (Hardened Natural Hindi)</h3>
+              <p class="badge pass">Boundaries: 5/5 PASSED (idempotent=True) | Acoustic: PASSED (sim=0.977, wer=0.036, crit=[])</p>
+              <p><strong>display_hi / captions_hi:</strong> ब्रिटेन के खोए हुए वर्षावनों को फिर से बसाना बाढ़ के खतरे को कम कर सकता है। लीड्स विश्वविद्यालय के अध्ययन में पाया गया कि वर्षावनों को पूरी तरह बहाल करने से नदी का तेज बहाव चालीस प्रतिशत तक घट सकता है। पेड़ों की जड़ें और घनी वनस्पति बारिश के पानी को मिट्टी में सोख लेती हैं, जिससे पानी का बहाव धीमा हो जाता है। इसलिए बाढ़ का जोखिम घटाने के लिए सरकार और स्थानीय लोगों को वर्षावन बचाने में निवेश करना चाहिए।</p>
+              <p class="tts"><strong>tts_hi:</strong> ब्रिटेन के खोए हुए वर्षावनों को फिर से बसाना बाढ़ के खतरे को कम कर सकता है। लीड्स विश्वविद्यालय के अध्ययन में पाया गया कि वर्षावनों को पूरी तरह बहाल करने से नदी का तेज बहाव, चालीस प्रतिशत तक घट सकता है। पेड़ों की जड़ें और घनी वनस्पति बारिश के पानी को मिट्टी में सोख लेती हैं, जिससे पानी का बहाव धीमा हो जाता है। इसलिए बाढ़ का जोखिम घटाने के लिए सरकार और स्थानीय लोगों को वर्षावन बचाने में निवेश करना चाहिए।</p>
+              <p class="asr"><strong>ASR Transcript:</strong> ब्रिटेन के खोए हुए वर्षावनों को फिर से बसाना बाढ़ के खतरे को कम कर सकता है लीड्स विश्वविद्यालय के अध्ययन में पाया गया की वर्षावनों को पूरी तरह बहाल करने से नदी का तेज बहाव चालीस प्रतिशत तक घट सकता है पेड़ों की जड़े और घनी वनस्पति बारिश के पानी को मिट्टी में सोख लेती है जिससे पानी का बहाव धीमा हो जाता है इसलिए बाढ़ का जोखिम घटाने के लिए सरकार और स्थानीय लोगों को वर्षावन बचाने में निवेश करना चाहिए</p>
+              <audio controls preload="metadata" src="private_audio/01_INTL_TOP5_corrected.wav"></audio>
+              <video controls preload="metadata" src="private_videos/01_INTL_TOP5_corrected.mp4"></video>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="ep_01_INTL_TOP5" value="APPROVE"> Approve Episode</label>
+            <label><input type="radio" name="ep_01_INTL_TOP5" value="REJECT"> Reject Episode</label>
+            <input type="text" class="notes" id="note_ep_01_INTL_TOP5" placeholder="Owner listening/visual notes...">
+          </div>
+        </section>
+        
+        <section class="card" data-item-id="02_INDIA_TOP5_1">
+          <h2>02_INDIA_TOP5_1 — नेल्लोर में नई जल निकासी परियोजना</h2>
+          <p class="meta"><strong>Source Evidence:</strong> Stone laid for ₹32 lakh worth drainage project in Nellore. The duo participated in a programme at Kommalapudi village to lay the foundation stone for construction of drain, being built at an estimated cost of 32 lakh by the Nellore Urban Development Authority (NUDA).</p>
+          <div class="grid2">
+            <div class="col bad">
+              <h3>Before (Original)</h3>
+              <p class="badge fail">FAILED (MACHINE_TRANSLATION_CALQUE, DUPLICATED_ADJACENT_WORD, DUPLICATED_WORD:अपने)</p>
+              <p>आंध्र प्रदेश के नेल्लोर में छत्तीस लाख रुपये की लागत से बनने वाली नई ड्रेनेज परियोजना की आधारशिला रखी गई। द हिंदू की रिपोर्ट के मुताबिक नेल्लोर अर्बन डेवलपमेंट अथॉरिटी ने कोम्मलापुडी गांव में इस कार्यक्रम का आयोजन किया। इस दौरान नेताओं ने बयालीस लाख रुपये के पंचायत कार्यालय भवन और अस्सी लाख रुपये की पेयजल योजनाओं का भी उद्घाटन किया। स्थानीय जनप्रतिनिधियों से अपने अपने ग्रामीण क्षेत्रों में तेजी से विकास कार्यों को सुनिश्चित करने की अपील की गई।</p>
+              <video controls preload="metadata" src="../v2342_production_quality/local_batch_1/DAILY_20261213_02_INDIA_TOP5_1.mp4"></video>
+            </div>
+            <div class="col good">
+              <h3>After (Hardened Natural Hindi)</h3>
+              <p class="badge pass">Boundaries: 5/5 PASSED (idempotent=True) | Acoustic: PASSED (sim=0.935, wer=0.107, crit=[])</p>
+              <p><strong>display_hi / captions_hi:</strong> आंध्र प्रदेश के नेल्लोर में बत्तीस लाख रुपये की अनुमानित लागत से बनने वाली नई जल निकासी परियोजना की नींव रखी गई। द हिंदू की रिपोर्ट के अनुसार नेल्लोर शहरी विकास प्राधिकरण ने कोम्मलापुडी गांव में इस कार्यक्रम का आयोजन किया। इस पहल का उद्देश्य गांव में जलभराव की समस्या को दूर करना और बुनियादी सुविधाएं मजबूत करना है। साथ ही स्थानीय जन प्रतिनिधियों से ग्रामीण क्षेत्रों के विकास कार्यों को तेजी से पूरा करने की अपील की गई।</p>
+              <p class="tts"><strong>tts_hi:</strong> आंध्र प्रदेश के नेल्लोर, में बत्तीस लाख रुपये की अनुमानित लागत से बनने वाली नई जल निकासी परियोजना की नींव रखी गई। द हिंदू की रिपोर्ट के अनुसार नेल्लोर, शहरी विकास प्राधिकरण ने कोम्मलापुडी, गांव में इस कार्यक्रम का आयोजन किया। इस पहल का उद्देश्य गांव में जलभराव की समस्या को दूर करना और बुनियादी सुविधाएं मजबूत करना है। साथ ही स्थानीय जन प्रतिनिधियों से ग्रामीण क्षेत्रों के विकास कार्यों को तेजी से पूरा करने की अपील की गई।</p>
+              <p class="asr"><strong>ASR Transcript:</strong> आंध्र प्रदेश के नेल्लोर में बत्तीस लाख रूपए की अनुमानित लागत से बनने वाली नई जल निकासी परियोजना की नींव रखी गयी द हिंदू की रिपोर्ट के अनुसार नेल्लोर शहरी विकास प्राधिकरण ने कोमलापोडी गाँव में इस कार्यक्रम का आयोजन किया इस पहल का उद्देश्य गाँव में जल भराव की समस्या को दूर करना और बुनियादी सुविधाएं मजबूत करना है साथ ही स्थानीय जन प्रतिनिधियों से ग्रामीण क्षेत्रों के विकास कार्यो को तेजी से पूरा करने की अपील की गयी</p>
+              <audio controls preload="metadata" src="private_audio/02_INDIA_TOP5_1_corrected.wav"></audio>
+              <video controls preload="metadata" src="private_videos/02_INDIA_TOP5_1_corrected.mp4"></video>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="ep_02_INDIA_TOP5_1" value="APPROVE"> Approve Episode</label>
+            <label><input type="radio" name="ep_02_INDIA_TOP5_1" value="REJECT"> Reject Episode</label>
+            <input type="text" class="notes" id="note_ep_02_INDIA_TOP5_1" placeholder="Owner listening/visual notes...">
+          </div>
+        </section>
+        
+        <section class="card" data-item-id="03_INDIA_TOP5_2">
+          <h2>03_INDIA_TOP5_2 — देश में औसत हवाई किराए में बढ़ोतरी</h2>
+          <p class="meta"><strong>Source Evidence:</strong> Indias year-end holiday travel season is shaping up to be an expensive one, with average domestic one-way airfares rising about 56 per cent over the corresponding period last year, according to travel platform Wego.</p>
+          <div class="grid2">
+            <div class="col bad">
+              <h3>Before (Original)</h3>
+              <p class="badge fail">FAILED (Qualifier/phrasing issues)</p>
+              <p>छुट्टियों का मौसम आया, लेकिन हवाई टिकटों की कीमतें आसमान छू रही हैं। वीगो के अनुसार, घरेलू एक‑तरफ़ा एयरफेयर पिछले साल की तुलना में छप्पन प्रतिशत बढ़ा है। इस तेज़ बढ़ोतरी से सभी एयरलाइनों के टिकट महंगे हो गए, छुट्टियों की यात्रा खर्चीली बन गई। यात्रियों को बेहतर दरों के लिए बुकिंग जल्दी करनी चाहिए और विकल्पों की तुलना करनी चाहिए।</p>
+              <video controls preload="metadata" src="../v2342_production_quality/local_batch_1/DAILY_20261213_03_INDIA_TOP5_2.mp4"></video>
+            </div>
+            <div class="col good">
+              <h3>After (Hardened Natural Hindi)</h3>
+              <p class="badge pass">Boundaries: 5/5 PASSED (idempotent=True) | Acoustic: PASSED (sim=0.965, wer=0.052, crit=[])</p>
+              <p><strong>display_hi / captions_hi:</strong> छुट्टियों के मौसम में भारत में हवाई टिकटों की कीमतें तेजी से बढ़ी हैं। यात्रा मंच वीगो के आंकड़ों के अनुसार देश के भीतर एक तरफ का औसत हवाई किराया पिछले साल से छप्पन प्रतिशत बढ़ा है। साल के अंत में यात्रा करने वाले यात्रियों के लिए घरेलू उड़ानों का खर्च पहले से काफी बढ़ गया है। किफायती टिकट पाने के लिए यात्रियों को समय से पहले बुकिंग करनी चाहिए और अलग विकल्पों की तुलना करनी चाहिए।</p>
+              <p class="tts"><strong>tts_hi:</strong> छुट्टियों के मौसम में भारत में हवाई टिकटों की कीमतें तेजी से बढ़ी हैं। यात्रा मंच वीगो के आंकड़ों के अनुसार देश के भीतर एक तरफ का औसत हवाई किराया पिछले साल से छप्पन प्रतिशत बढ़ा है। साल के अंत में यात्रा करने वाले यात्रियों के लिए घरेलू उड़ानों का खर्च पहले से काफी बढ़ गया है। किफायती टिकट पाने के लिए यात्रियों को समय से पहले बुकिंग करनी चाहिए और अलग विकल्पों की तुलना करनी चाहिए।</p>
+              <p class="asr"><strong>ASR Transcript:</strong> छुट्टियों के मौसम में भारत में हवाई टिकटों की कीमतें तेजी से बड़ी है यात्रा मंच वीगो के आंकड़ों के अनुसार देश के भीतर एक तरफ का औसत हवाई किराया पिछले साल से छपन प्रतिशत बढ़ा है साल के अंत में यात्रा करने वाले यात्रियों के लिए घरेलू उड़ानों का खर्च पहले से काफी बढ़ गया है किफायती टिकट पाने के लिए यात्रियों को समय से पहले बुक करनी चाहिए और अलग विकल्पों की तुलना करनी चाहिए</p>
+              <audio controls preload="metadata" src="private_audio/03_INDIA_TOP5_2_corrected.wav"></audio>
+              <video controls preload="metadata" src="private_videos/03_INDIA_TOP5_2_corrected.mp4"></video>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="ep_03_INDIA_TOP5_2" value="APPROVE"> Approve Episode</label>
+            <label><input type="radio" name="ep_03_INDIA_TOP5_2" value="REJECT"> Reject Episode</label>
+            <input type="text" class="notes" id="note_ep_03_INDIA_TOP5_2" placeholder="Owner listening/visual notes...">
+          </div>
+        </section>
+        
+        <section class="card" data-item-id="04_FREE_AI_TOOL">
+          <h2>04_FREE_AI_TOOL — ग्रॉक क्लाउड मुफ्त एपीआई की जानकारी</h2>
+          <p class="meta"><strong>Source Evidence:</strong> Groq Cloud: Free developer tier (rate-limited tokens/requests per minute). Daily token &amp; RPM caps on free tier; paid tier for production scale. Account: Free developer account.</p>
+          <div class="grid2">
+            <div class="col bad">
+              <h3>Before (Original)</h3>
+              <p class="badge fail">FAILED (PREMATURE_DANDA_BEFORE_POSTPOSITION, PREMATURE_DANDA_BEFORE_AUXILIARY, SEMICOLON_IN_SPOKEN_HINDI, INCOMPLETE_OR_VERBLESS_SENTENCE:sent_4, INCOMPLETE_OR_VERBLESS_SENTENCE:sent_5)</p>
+              <p>क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज और फ्री ए आई एपीआई चाहिए? ग्रोक क्लाउड देखें! पर फ्री एपीआई की बनाएं और लामा व व्हिस्पर मॉडल्स बहुत कम लेटेंसी में टेस्ट करें। फ्री प्लान में फ्री टियर पर डेली टोकन और आरपीएम कैप; प्रोडक्शन स्केल के लिए पेड टियर। शामिल है। इसके लिए मुफ्त डेवलपर खाता। की जरूरत होती है। क्या आप इस ए आई टूल को अपने वर्कफ़्लो में आज़माएंगे?</p>
+              <video controls preload="metadata" src="../v2342_production_quality/local_batch_1/DAILY_20261213_04_FREE_AI_TOOL.mp4"></video>
+            </div>
+            <div class="col good">
+              <h3>After (Hardened Natural Hindi)</h3>
+              <p class="badge pass">Boundaries: 5/5 PASSED (idempotent=True) | Acoustic: PASSED (sim=0.961, wer=0.062, crit=[])</p>
+              <p><strong>display_hi / captions_hi:</strong> क्या आप अपने कोडिंग प्रोजेक्ट में मुफ्त में एआई मॉडल इस्तेमाल करना चाहते हैं तो ग्रॉक क्लाउड आजमाएं। इसके लिए ग्रॉक क्लाउड पर एक मुफ्त खाता बनाएं और एपीआई कुंजी प्राप्त करके लामा व व्हिस्पर मॉडल को कम समय में चलाकर देखें। मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय है, जबकि बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना लेनी होती है। शुरुआत करने के लिए बस एक मुफ्त डेवलपर खाता बनाना होता है। क्या आप इसे अपने काम में आजमाएंगे?</p>
+              <p class="tts"><strong>tts_hi:</strong> क्या आप अपने कोडिंग प्रोजेक्ट में मुफ्त में ए आई मॉडल इस्तेमाल करना चाहते हैं तो ग्रॉक क्लाउड आजमाएं। इसके लिए ग्रॉक क्लाउड पर एक मुफ्त खाता बनाएं और एपीआई कुंजी प्राप्त करके लामा व व्हिस्पर मॉडल को कम समय में चलाकर देखें। मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय है, जबकि बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना लेनी होती है। शुरुआत करने के लिए बस एक मुफ्त डेवलपर, खाता बनाना होता है। क्या आप इसे अपने काम में आजमाएंगे?</p>
+              <p class="asr"><strong>ASR Transcript:</strong> क्या आप अपने कोडिंग प्रोजेक्ट में मुफ्त में ए आई मॉडल इस्तेमाल करना चाहते हैं तो ग्रॉक क्लाउड आजमाए इसके लिए ग्रॉक क्लाउड पर एक मुफ्त खाता बनाए और एपीआई कुंजी प्राप्त करके लामा और विस्पर मॉडल को कम समय में चलाकर देखें मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय है जबकि बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना लेनी होती है शुरुआत करने के लिए बस एक मुफ्त डेवल पर खाता बनाना होता है क्या आप इसे अपने काम में आजमाएंगे</p>
+              <audio controls preload="metadata" src="private_audio/04_FREE_AI_TOOL_corrected.wav"></audio>
+              <video controls preload="metadata" src="private_videos/04_FREE_AI_TOOL_corrected.mp4"></video>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="ep_04_FREE_AI_TOOL" value="APPROVE"> Approve Episode</label>
+            <label><input type="radio" name="ep_04_FREE_AI_TOOL" value="REJECT"> Reject Episode</label>
+            <input type="text" class="notes" id="note_ep_04_FREE_AI_TOOL" placeholder="Owner listening/visual notes...">
+          </div>
+        </section>
+        
+  <section class="card">
+    <h2>17 Pronunciation-Risk Words (All 3 Contexts for Unresolved/Flagged Words)</h2>
+    
+        <div class="word-card">
+          <div class="word-head"><strong>जनप्रतिनिधियों</strong> &rarr; <strong>जन प्रतिनिधियों</strong> (<code>context_aware_word_separation</code>) <span class="badge warn">UNRESOLVED / 3 CONTEXTS</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> गांव के विकास के लिए स्थानीय जनप्रतिनिधियों से अपील की गई।<br><span class="asr">ASR: गांव के विकास के लिए स्थानीय जनप्रतिनिधियों से अपील की गई (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w01_janpratinidhiyon_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> गांव के विकास के लिए स्थानीय जन प्रतिनिधियों से अपील की गई।<br><span class="asr">ASR: गांव के विकास के लिए स्थानीय जनप्रतिनिधियों से अपील की गई (sim=0.92)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w01_janpratinidhiyon_ctx1_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 2 Orig:</strong> बैठक में जिले के सभी जनप्रतिनिधियों ने हिस्सा लिया।<br><span class="asr">ASR: बैठक में जिले के सभी जनप्रतिनिधियों ने हिस्सा लिया (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w01_janpratinidhiyon_ctx2_orig.wav"></audio></div>
+              <div><strong>Ctx 2 Cand:</strong> बैठक में जिले के सभी जन प्रतिनिधियों ने हिस्सा लिया।<br><span class="asr">ASR: बैठक में जिले के सभी जनप्रतिनिधियों ने हिस्सा लिया (sim=0.908)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w01_janpratinidhiyon_ctx2_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 3 Orig:</strong> जनप्रतिनिधियों ने नई सड़क और पानी की योजना पर चर्चा की।<br><span class="asr">ASR: जनप्रतिनिधियों ने नई सड़क और पानी की योजना पर चर्चा की (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w01_janpratinidhiyon_ctx3_orig.wav"></audio></div>
+              <div><strong>Ctx 3 Cand:</strong> जन प्रतिनिधियों ने नई सड़क और पानी की योजना पर चर्चा की।<br><span class="asr">ASR: जनप्रतिनिधियों ने नई सड़क और पानी की योजना पर चर्चा की (sim=0.92)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w01_janpratinidhiyon_ctx3_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w01_janpratinidhiyon" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w01_janpratinidhiyon" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w01_janpratinidhiyon" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>नेल्लोर</strong> &rarr; <strong>नेल्लोर,</strong> (<code>prosodic_pause_or_original_proper_noun</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> आंध्र प्रदेश के नेल्लोर में नई जल निकासी परियोजना शुरू हुई।<br><span class="asr">ASR: आंध्र प्रदेश के नेल्लोर में नई जल निकासी परियोजना शुरू हुई (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w02_nellore_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> आंध्र प्रदेश के, नेल्लोर में, नई जल निकासी परियोजना शुरू हुई।<br><span class="asr">ASR: आंध्र प्रदेश के नेल्लोर में नई जल निकासी परियोजना शुरू हुई (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w02_nellore_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w02_nellore" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w02_nellore" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w02_nellore" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>व्हिस्पर मॉडल्स</strong> &rarr; <strong>व्हिस्पर मॉडल</strong> (<code>natural_singular_hindi_loanword</code>) <span class="badge warn">UNRESOLVED / 3 CONTEXTS</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> आप इस मंच पर व्हिस्पर मॉडल्स को कम समय में जांच सकते हैं।<br><span class="asr">ASR: आप इस मंच पर विस्पर मॉडल्स को कम समय में जान सकते हैं (sim=0.9)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w03_whisper_models_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> आप इस मंच पर व्हिस्पर मॉडल को कम समय में जांच सकते हैं।<br><span class="asr">ASR: आप इस मंच पर विस्पर मॉडल को कम समय में जान सकते (sim=0.849)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w03_whisper_models_ctx1_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 2 Orig:</strong> तेज आवाज पहचानने के लिए व्हिस्पर मॉडल्स का उपयोग बढ़ रहा है।<br><span class="asr">ASR: तेज आवाज पहचानने के लिए विस्पर मॉडल्स का उपयोग बढ़ा है (sim=0.863)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w03_whisper_models_ctx2_orig.wav"></audio></div>
+              <div><strong>Ctx 2 Cand:</strong> तेज आवाज पहचानने के लिए व्हिस्पर मॉडल का उपयोग बढ़ रहा है।<br><span class="asr">ASR: तेज आवाज पहचानने के लिए विस्पर मॉडल का उपयोग बढ़ रहा है (sim=0.949)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w03_whisper_models_ctx2_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 3 Orig:</strong> नए अपडेट में व्हिस्पर मॉडल्स पहले से अधिक सटीक हो गए हैं।<br><span class="asr">ASR: नए अपडेट में विस्पर मॉडल्स पहले से अधिक सटीक हो गए हैं (sim=0.949)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w03_whisper_models_ctx3_orig.wav"></audio></div>
+              <div><strong>Ctx 3 Cand:</strong> नए अपडेट में व्हिस्पर मॉडल पहले से अधिक सटीक हो गए हैं।<br><span class="asr">ASR: नए अपडेट में विस्पर मॉडल पहले से अधिक सटीक हो गए हैं (sim=0.949)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w03_whisper_models_ctx3_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w03_whisper_models" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w03_whisper_models" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w03_whisper_models" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>डेवलपर</strong> &rarr; <strong>डेवलपर,</strong> (<code>prosodic_pause_and_clear_context</code>) <span class="badge warn">UNRESOLVED / 3 CONTEXTS</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> इसके लिए एक मुफ्त डेवलपर खाता बनाना जरूरी होता है।<br><span class="asr">ASR: इसके लिए एक मुफ्त डेबल पर खाता बनाना जरूरी होता है (sim=0.922)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w04_developer_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> इसके लिए एक मुफ्त, डेवलपर खाता, बनाना जरूरी होता है।<br><span class="asr">ASR: इसके लिए एक मुफ्त डेवलपर खाता बनाना जरूरी होता है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w04_developer_ctx1_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 2 Orig:</strong> हर नया डेवलपर अपने लैपटॉप पर इस टूल को आजमा सकता है।<br><span class="asr">ASR: हर नया डेवल पर अपने लैपटॉप पर इस टूल को आजमा सकता है (sim=0.942)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w04_developer_ctx2_orig.wav"></audio></div>
+              <div><strong>Ctx 2 Cand:</strong> हर नया, डेवलपर, अपने लैपटॉप पर इस टूल को आजमा सकता है।<br><span class="asr">ASR: हर नया डेबल पर अपने लैपटॉप पर इस टूल को आजमा सकता है (sim=0.933)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w04_developer_ctx2_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 3 Orig:</strong> सॉफ्टवेयर डेवलपर समुदाय ने इस नई सुविधा का स्वागत किया।<br><span class="asr">ASR: सॉफ्टवेयर डेवलपर समुदाय ने इस नई सुविधा का स्वागत किया (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w04_developer_ctx3_orig.wav"></audio></div>
+              <div><strong>Ctx 3 Cand:</strong> सॉफ्टवेयर, डेवलपर समुदाय, ने इस नई सुविधा का स्वागत किया।<br><span class="asr">ASR: सॉफ्टवेयर डेवलपर समुदाय ने इस नई सुविधा का स्वागत किया (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w04_developer_ctx3_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w04_developer" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w04_developer" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w04_developer" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>कोम्मलापुडी</strong> &rarr; <strong>कोम्मलापुड़ी</strong> (<code>alt_transliteration_with_pause</code>) <span class="badge warn">UNRESOLVED / 3 CONTEXTS</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> यह कार्यक्रम नेल्लोर जिले के कोम्मलापुडी गांव में आयोजित हुआ।<br><span class="asr">ASR: यह कार्यक्रम नेल्लोर जिले के कोमलापुड़ी गांव में आयोजित हुआ (sim=0.937)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w05_kommalapudi_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> यह कार्यक्रम नेल्लोर जिले के, कोम्मलापुड़ी गांव, में आयोजित हुआ।<br><span class="asr">ASR: यह कार्यक्रम नेल्लोर जिले के कोमलापुड़ी गांव में आयोजित हुआ (sim=0.942)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w05_kommalapudi_ctx1_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 2 Orig:</strong> कोम्मलापुडी गांव के लोगों को अब साफ पीने का पानी मिलेगा।<br><span class="asr">ASR: कोमलापुड़ी गांव के लोगों को अब साफ पीने का पानी मिलेगा (sim=0.941)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w05_kommalapudi_ctx2_orig.wav"></audio></div>
+              <div><strong>Ctx 2 Cand:</strong> कोम्मलापुड़ी गांव, के लोगों को अब साफ पीने का पानी मिलेगा।<br><span class="asr">ASR: कोमलापुड़ी गांव के लोगों को अब साफ पीने का पानी मिलेगा (sim=0.945)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w05_kommalapudi_ctx2_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 3 Orig:</strong> अधिकारियों ने कोम्मलापुडी में नई परियोजना की नींव रखी।<br><span class="asr">ASR: अधिकारियों ने कोमलापुड़ी में नई परियोजना की नींव रखी (sim=0.93)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w05_kommalapudi_ctx3_orig.wav"></audio></div>
+              <div><strong>Ctx 3 Cand:</strong> अधिकारियों ने, कोम्मलापुड़ी में, नई परियोजना की नींव रखी।<br><span class="asr">ASR: अधिकारियों ने कौमलापुड़ी में नई परियोजना की नींव रखी (sim=0.926)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w05_kommalapudi_ctx3_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w05_kommalapudi" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w05_kommalapudi" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w05_kommalapudi" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>पुनर्स्थापना</strong> &rarr; <strong>फिर से बसाने</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> जंगलों की पूर्ण पुनर्स्थापना से बाढ़ का खतरा कम हो सकता है।<br><span class="asr">ASR: जंगलों की पूर्ण पुनर्स्थापना से बाढ़ का खतरा कम हो सकता है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w06_punarsthapana_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> जंगलों को फिर से बसाने से बाढ़ का खतरा कम हो सकता है।<br><span class="asr">ASR: जंगलों को फिर से बसाने से बाढ़ का खतरा कम हो सकता है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w06_punarsthapana_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w06_punarsthapana" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w06_punarsthapana" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w06_punarsthapana" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>पुनर्स्थापित</strong> &rarr; <strong>फिर से तैयार</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> सरकार को इन पुराने जंगलों को फिर से पुनर्स्थापित करना चाहिए।<br><span class="asr">ASR: सरकार को इन पुराने जंगलों को फिर से पुनर्स्थापित करना चाहिए (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w07_punarsthapit_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> सरकार को इन पुराने जंगलों को फिर से तैयार करना चाहिए।<br><span class="asr">ASR: सरकार को इन पुराने जंगलों को फिर से तैयार करना चाहिए (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w07_punarsthapit_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w07_punarsthapit" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w07_punarsthapit" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w07_punarsthapit" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>रेनफॉरेस्ट</strong> &rarr; <strong>वर्षावन</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> ब्रिटेन के खोए हुए रेनफॉरेस्ट को फिर से लगाना बाढ़ रोक सकता है।<br><span class="asr">ASR: ब्रिटेन के खोए हुए रेनफॉरेस्ट को फिर से लगाना बाढ़ रोक सकता है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w08_rainforest_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> ब्रिटेन के खोए हुए वर्षावन को फिर से लगाना बाढ़ रोक सकता है।<br><span class="asr">ASR: ब्रिटेन के खोए वर्षावन को फिर से लगाना बाढ़ रोक सकता है (sim=0.955)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w08_rainforest_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w08_rainforest" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w08_rainforest" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w08_rainforest" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>ड्रेनेज</strong> &rarr; <strong>जल निकासी</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> नेल्लोर में बत्तीस लाख रुपये की नई ड्रेनेज परियोजना शुरू हुई।<br><span class="asr">ASR: नेल्लोर में बत्तीस लाख रुपये की नई ड्रेनेज परियोजना शुरू हुई (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w09_drainage_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> नेल्लोर में बत्तीस लाख रुपये की नई जल निकासी परियोजना शुरू हुई।<br><span class="asr">ASR: नेल्लोर में बत्तीस लाख रुपये की नई जल निकासी परियोजना शुरू हुई (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w09_drainage_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w09_drainage" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w09_drainage" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w09_drainage" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>डेवलपमेंट अथॉरिटी</strong> &rarr; <strong>विकास प्राधिकरण</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> नेल्लोर अर्बन डेवलपमेंट अथॉरिटी ने इस कार्यक्रम का आयोजन किया।<br><span class="asr">ASR: नेल्लोर अर्बन डेवलपमेंट अथॉरिटी ने इस कार्यक्रम का आयोजन किया (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w10_dev_authority_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> नेल्लोर शहरी विकास प्राधिकरण ने इस कार्यक्रम का आयोजन किया।<br><span class="asr">ASR: नेल्लोर शहरी विकास प्राधिकरण ने इस कार्यक्रम का आयोजन किया (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w10_dev_authority_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w10_dev_authority" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w10_dev_authority" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w10_dev_authority" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>एयरफेयर</strong> &rarr; <strong>हवाई किराया</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> इस साल घरेलू एकतरफा एयरफेयर पिछले साल से छप्पन प्रतिशत बढ़ा है।<br><span class="asr">ASR: इस साल घरेलू एक तरफा एयरफेयर पिछले साल से छप्पन प्रतिशत बड़ा है (sim=0.892)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w11_airfare_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> इस साल देश के भीतर एक तरफ का हवाई किराया पिछले साल से छप्पन प्रतिशत बढ़ा है।<br><span class="asr">ASR: इस साल देश के भीतर एक तरफ का हवाई किराया पिछले साल से छप्पन प्रतिशत बढ़ा है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w11_airfare_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w11_airfare" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w11_airfare" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w11_airfare" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>लेटेंसी</strong> &rarr; <strong>कम समय में</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> आप बड़े भाषा मॉडल को बहुत कम लेटेंसी में जांच सकते हैं।<br><span class="asr">ASR: आप बड़े भाषा मॉडल को बहुत कम लेटेंसी में जान सकते हैं (sim=0.944)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w12_latency_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> आप बड़े भाषा मॉडल को बहुत कम समय में जांच सकते हैं।<br><span class="asr">ASR: आप बड़े भाषा मॉडल को बहुत कम समय में जान सकते हैं (sim=0.943)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w12_latency_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w12_latency" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w12_latency" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w12_latency" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>प्रोडक्शन स्केल</strong> &rarr; <strong>बड़े पैमाने पर उपयोग</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> प्रोडक्शन स्केल के लिए पेड टियर लेना जरूरी होता है।<br><span class="asr">ASR: प्रोडक्शन स्केल के लिए पेड टीयर लेना जरूरी होता है (sim=0.94)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w13_production_scale_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> बड़े पैमाने पर उपयोग के लिए पेड योजना लेनी होती है।<br><span class="asr">ASR: बड़े पैमाने पर उपयोग के लिए पेड़ योजना लेनी होती है (sim=0.95)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w13_production_scale_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w13_production_scale" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w13_production_scale" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w13_production_scale" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>ग्रोक</strong> &rarr; <strong>ग्रॉक</strong> (<code>alt_transliteration_with_pause</code>) <span class="badge warn">UNRESOLVED / 3 CONTEXTS</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> अगर आपको तेज एआई सेवा चाहिए तो ग्रोक क्लाउड आजमाएं।<br><span class="asr">ASR: अगर आपको तेज आई सेवा चाहिए तो ग्रोप क्लाउड आज माए (sim=0.815)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w14_groq_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> अगर आपको तेज एआई सेवा चाहिए तो, ग्रॉक क्लाउड, आजमाएं।<br><span class="asr">ASR: अगर आपको तेज ए आई सेवा चाहिए तो ग्रॉक क्लॉट आजमाए (sim=0.805)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w14_groq_ctx1_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 2 Orig:</strong> ग्रोक क्लाउड पर डेवलपर को मुफ्त खाता बनाने की सुविधा मिलती है।<br><span class="asr">ASR: ग्रोप क्लाउड पर डेवलपर को मुफ्त खाता बनाने की सुविधा मिलती है (sim=0.95)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w14_groq_ctx2_orig.wav"></audio></div>
+              <div><strong>Ctx 2 Cand:</strong> ग्रॉक क्लाउड, पर डेवलपर को मुफ्त खाता बनाने की सुविधा मिलती है।<br><span class="asr">ASR: ग्रॉक क्लाउड पर डेवलपर को मुफ्त खाता बनाने की सुविधा मिलती है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w14_groq_ctx2_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 3 Orig:</strong> कोडिंग प्रोजेक्ट के लिए ग्रोक का तेज रिस्पॉन्स काफी मददगार है।<br><span class="asr">ASR: कोडिंग प्रोजेक्ट के लिए ग्रोक का तेज रिस्पांस काफी मददगार है (sim=0.934)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w14_groq_ctx3_orig.wav"></audio></div>
+              <div><strong>Ctx 3 Cand:</strong> कोडिंग प्रोजेक्ट के लिए, ग्रॉक, का तेज जवाब काफी मददगार है।<br><span class="asr">ASR: कोडिंग प्रोजेक्ट के लिए ग्रॉक का तेज जवाब काफी मददगार है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w14_groq_ctx3_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w14_groq" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w14_groq" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w14_groq" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>ए आई एपीआई</strong> &rarr; <strong>एआई ए पी आई</strong> (<code>alt_transliteration_spaced_acronym</code>) <span class="badge warn">UNRESOLVED / 3 CONTEXTS</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज ए आई एपीआई चाहिए।<br><span class="asr">ASR: क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज आईएपीआई चाहिए (sim=0.882)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w15_ai_api_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज एआई, ए पी आई, चाहिए।<br><span class="asr">ASR: क्या आपको अपने कोडिंग प्रोजेक्ट के लिए तेज है आई एपीआई चाहिए (sim=0.869)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w15_ai_api_ctx1_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 2 Orig:</strong> इस वेबसाइट पर साइन अप करके आप अपनी ए आई एपीआई कुंजी बना सकते हैं।<br><span class="asr">ASR: इस वेबसाइट पर साइन अप करके आप अपनी ये आईएपीआई कुंजी बना सकते हैं (sim=0.893)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w15_ai_api_ctx2_orig.wav"></audio></div>
+              <div><strong>Ctx 2 Cand:</strong> इस वेबसाइट पर साइन अप करके आप अपनी एआई, ए पी आई, कुंजी बना सकते हैं।<br><span class="asr">ASR: इस वेबसाइट पर साइन अप करके आप अपनी आई एपीआई कुंजी बना सकते हैं (sim=0.911)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w15_ai_api_ctx2_cand.wav"></audio></div>
+            </div>
+            
+            <div class="ctx-row">
+              <div><strong>Ctx 3 Orig:</strong> आधुनिक ऐप बनाने के लिए तेज ए आई एपीआई का इस्तेमाल आम हो गया है।<br><span class="asr">ASR: आधुनिक ऐप बनाने के लिए तेज एआई एपीआई का इस्तेमाल आम हो गया है (sim=0.938)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w15_ai_api_ctx3_orig.wav"></audio></div>
+              <div><strong>Ctx 3 Cand:</strong> आधुनिक ऐप बनाने के लिए तेज एआई, ए पी आई, का इस्तेमाल आम हो गया है।<br><span class="asr">ASR: आधुनिक ऐप बनाने के लिए तेज आई एपीआई का इस्तेमाल आम हो गया है (sim=0.91)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w15_ai_api_ctx3_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w15_ai_api" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w15_ai_api" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w15_ai_api" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>आरपीएम</strong> &rarr; <strong>प्रति मिनट अनुरोध</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> फ्री प्लान में रोजाना टोकन और आरपीएम सीमा तय होती है।<br><span class="asr">ASR: फ्री प्लान में रोजाना टोकन और आरपीएम सीमा तय होती है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w16_rpm_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय होती है।<br><span class="asr">ASR: मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय होती है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w16_rpm_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w16_rpm" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w16_rpm" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w16_rpm" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+        <div class="word-card">
+          <div class="word-head"><strong>फ्री टियर</strong> &rarr; <strong>मुफ्त योजना</strong> (<code>simple_hindi_equivalent</code>) <span class="badge pass">CONTEXT 1 PREVIEW</span></div>
+          
+            <div class="ctx-row">
+              <div><strong>Ctx 1 Orig:</strong> शुरुआती जांच के लिए इस सेवा का फ्री टियर काफी उपयोगी है।<br><span class="asr">ASR: शुरुआती जांच के लिए इस सेवा का फ्रीटियर काफी उपयोगी है (sim=0.923)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w17_free_tier_ctx1_orig.wav"></audio></div>
+              <div><strong>Ctx 1 Cand:</strong> शुरुआती जांच के लिए इस सेवा की मुफ्त योजना काफी उपयोगी है।<br><span class="asr">ASR: शुरुआती जांच के लिए इस सेवा की मुफ्त योजना काफी उपयोगी है (sim=1.0)</span><br><audio controls preload="none" src="../v3_stage02_hindi_quality/private_audio/word_tests/w17_free_tier_ctx1_cand.wav"></audio></div>
+            </div>
+            
+          <div class="decision-row">
+            <label><input type="radio" name="w_w17_free_tier" value="APPROVE"> Approve Spoken Form</label>
+            <label><input type="radio" name="w_w17_free_tier" value="REJECT"> Reject / Needs Adjustment</label>
+            <input type="text" class="notes" id="note_w_w17_free_tier" placeholder="Pronunciation notes...">
+          </div>
+        </div>
+        
+  </section>
+<script>
+function exportReview() {
+  const data = { exported_at_utc: new Date().toISOString(), human_review_status: "OWNER_SUBMITTED", episodes: {}, words: {} };
+  document.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+    if (el.name.startsWith('ep_')) {
+      const k = el.name.slice(3);
+      data.episodes[k] = { decision: el.value, notes: (document.getElementById('note_ep_' + k) || {}).value || '' };
+    } else if (el.name.startsWith('w_')) {
+      const k = el.name.slice(2);
+      data.words[k] = { decision: el.value, notes: (document.getElementById('note_w_' + k) || {}).value || '' };
+    }
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'OWNER_HINDI_REVIEW_RESULT.json';
+  a.click();
+}
+</script>
+</body>
+</html>

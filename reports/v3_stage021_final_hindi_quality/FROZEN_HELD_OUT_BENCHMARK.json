@@ -1,0 +1,512 @@
+{
+  "benchmark": "Stage 0.2.1 Frozen Fresh Held-Out Acceptance Benchmark",
+  "valid_total": 20,
+  "valid_passed": 19,
+  "valid_pct": 95.0,
+  "defective_total": 30,
+  "defective_rejected": 30,
+  "defective_false_accepts": 0,
+  "audio_total": 10,
+  "audio_boundary_passed": 10,
+  "audio_acoustic_passed": 10,
+  "valid_results": [
+    {
+      "id": "fv01",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv02",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv03",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv04",
+      "passed": false,
+      "idempotent": true
+    },
+    {
+      "id": "fv05",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv06",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv07",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv08",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv09",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv10",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv11",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv12",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv13",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv14",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv15",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv16",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv17",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv18",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv19",
+      "passed": true,
+      "idempotent": true
+    },
+    {
+      "id": "fv20",
+      "passed": true,
+      "idempotent": true
+    }
+  ],
+  "defective_results": [
+    {
+      "id": "fd01_mrep",
+      "category": "multi_word_rep",
+      "rejected_correctly": true,
+      "defects": [
+        "REPEATED_2GRAM:इसके लिए"
+      ]
+    },
+    {
+      "id": "fd02_mrep",
+      "category": "multi_word_rep",
+      "rejected_correctly": true,
+      "defects": [
+        "REPEATED_3GRAM:नई योजना में",
+        "REPEATED_2GRAM:नई योजना"
+      ]
+    },
+    {
+      "id": "fd03_echo",
+      "category": "echo_rep",
+      "rejected_correctly": true,
+      "defects": [
+        "ECHO_PHRASE_REPETITION:नदियों की नदियों"
+      ]
+    },
+    {
+      "id": "fd04_sent",
+      "category": "sent_rep",
+      "rejected_correctly": true,
+      "defects": [
+        "DUPLICATED_SENTENCE:sent_1",
+        "REPEATED_7GRAM:स्कूल में नया कमरा बन गया है",
+        "REPEATED_6GRAM:स्कूल में नया कमरा बन गया",
+        "REPEATED_5GRAM:स्कूल में नया कमरा बन",
+        "REPEATED_4GRAM:स्कूल में नया कमरा"
+      ]
+    },
+    {
+      "id": "fd05_agr",
+      "category": "singular_plural_mismatch",
+      "rejected_correctly": true,
+      "defects": [
+        "GRAMMAR_SINGULAR_PLURAL_MISMATCH"
+      ]
+    },
+    {
+      "id": "fd06_agr",
+      "category": "plural_number_mismatch",
+      "rejected_correctly": true,
+      "defects": [
+        "GRAMMAR_PLURAL_NUMBER_MISMATCH"
+      ]
+    },
+    {
+      "id": "fd07_agr",
+      "category": "gender_mismatch",
+      "rejected_correctly": true,
+      "defects": [
+        "GRAMMAR_GENDER_AGREEMENT_MISMATCH"
+      ]
+    },
+    {
+      "id": "fd08_frag",
+      "category": "leading_orphan",
+      "rejected_correctly": true,
+      "defects": [
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION"
+      ]
+    },
+    {
+      "id": "fd09_frag",
+      "category": "premature_danda",
+      "rejected_correctly": true,
+      "defects": [
+        "PREMATURE_DANDA_BEFORE_POSTPOSITION",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "fd10_frag",
+      "category": "verbless_fragment",
+      "rejected_correctly": true,
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "fd11_avg",
+      "category": "avg_vs_all",
+      "rejected_correctly": true,
+      "defects": [
+        "CLAIM_DISTORTION_AVERAGE_AS_ALL"
+      ]
+    },
+    {
+      "id": "fd12_upto",
+      "category": "upto_vs_exact",
+      "rejected_correctly": true,
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0",
+        "CLAIM_DISTORTION_UP_TO_DROPPED_OR_EXACT"
+      ]
+    },
+    {
+      "id": "fd13_will",
+      "category": "could_vs_will",
+      "rejected_correctly": true,
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0",
+        "CLAIM_DISTORTION_UP_TO_DROPPED_OR_EXACT",
+        "CLAIM_DISTORTION_COULD_AS_WILL"
+      ]
+    },
+    {
+      "id": "fd14_cause",
+      "category": "assoc_vs_causation",
+      "rejected_correctly": true,
+      "defects": [
+        "CLAIM_MISSING_VALUE:25",
+        "CLAIM_DISTORTION_UNSUPPORTED_CAUSATION"
+      ]
+    },
+    {
+      "id": "fd15_phase",
+      "category": "proposed_vs_done",
+      "rejected_correctly": true,
+      "defects": [
+        "CLAIM_DISTORTION_PROPOSED_AS_COMPLETED"
+      ]
+    },
+    {
+      "id": "fd16_est",
+      "category": "est_vs_spent",
+      "rejected_correctly": true,
+      "defects": [
+        "CLAIM_DISTORTION_ESTIMATED_AS_ACTUAL_SPENT"
+      ]
+    },
+    {
+      "id": "fd17_unlim",
+      "category": "unlim_free",
+      "rejected_correctly": true,
+      "defects": [
+        "CLAIM_DISTORTION_LIMITED_FREE_AS_UNLIMITED"
+      ]
+    },
+    {
+      "id": "fd18_role",
+      "category": "role_mismatch",
+      "rejected_correctly": true,
+      "defects": [
+        "CLAIM_DISTORTION_INCORRECT_ROLE"
+      ]
+    },
+    {
+      "id": "fd19_num",
+      "category": "swapped_number",
+      "rejected_correctly": true,
+      "defects": [
+        "NUMERICAL_MISMATCH:missing=['50'],extra=['70']"
+      ]
+    },
+    {
+      "id": "fd20_neg",
+      "category": "negation_flip",
+      "rejected_correctly": true,
+      "defects": [
+        "NEGATION_POLARITY_CHANGED"
+      ]
+    },
+    {
+      "id": "fd21_calque",
+      "category": "calque",
+      "rejected_correctly": true,
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    },
+    {
+      "id": "fd22_comma",
+      "category": "comma_metric",
+      "rejected_correctly": true,
+      "defects": [
+        "UNNATURAL_COMMA_BEFORE_METRIC"
+      ]
+    },
+    {
+      "id": "fd23_semi",
+      "category": "semicolon",
+      "rejected_correctly": true,
+      "defects": [
+        "SEMICOLON_IN_SPOKEN_HINDI"
+      ]
+    },
+    {
+      "id": "fd24_url",
+      "category": "raw_url",
+      "rejected_correctly": true,
+      "defects": [
+        "RAW_URL_IN_HINDI_SCRIPT"
+      ]
+    },
+    {
+      "id": "fd25_ellip",
+      "category": "ellipsis",
+      "rejected_correctly": true,
+      "defects": [
+        "ELLIPSIS_IN_NARRATION"
+      ]
+    },
+    {
+      "id": "fd26_ent",
+      "category": "wrong_entity",
+      "rejected_correctly": true,
+      "defects": [
+        "MISSING_ENTITY:उदयपुर"
+      ]
+    },
+    {
+      "id": "fd27_punct",
+      "category": "missing_punct",
+      "rejected_correctly": true,
+      "defects": [
+        "MISSING_TERMINAL_PUNCTUATION:sent_0"
+      ]
+    },
+    {
+      "id": "fd28_dup",
+      "category": "dup_word",
+      "rejected_correctly": true,
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD",
+        "DUPLICATED_WORD:और"
+      ]
+    },
+    {
+      "id": "fd29_eng",
+      "category": "non_hindi",
+      "rejected_correctly": true,
+      "defects": [
+        "HINDI_ONLY_POLICY:narration: devanagari_ratio=0.0 < 0.85",
+        "HINDI_ONLY_POLICY:narration: multi-word English sentence detected",
+        "MISSING_TERMINAL_PUNCTUATION:sent_0",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "fd30_short",
+      "category": "too_short",
+      "rejected_correctly": true,
+      "defects": [
+        "SCRIPT_TOO_SHORT_OR_EMPTY"
+      ]
+    }
+  ],
+  "audio_results": [
+    {
+      "id": "ha01",
+      "input": "केंद्र सरकार ने ग्रामीण सड़कों की मरम्मत के लिए नया बजट तय किया है।",
+      "display_hi": "केंद्र सरकार ने ग्रामीण सड़कों की मरम्मत के लिए नया बजट तय किया है।",
+      "tts_hi": "केंद्र सरकार ने ग्रामीण सड़कों की मरम्मत के लिए नया बजट तय किया है।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "केंद्र सरकार ने ग्रामीण सड़कों की मरम्मत के लिए नया बजट तय किया है",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 80.32
+    },
+    {
+      "id": "ha02",
+      "input": "नेल्लोर जिले के कोम्मलापुडी गांव में साफ पानी की योजना शुरू की गई।",
+      "display_hi": "नेल्लोर जिले के कोम्मलापुडी गांव में साफ पानी की योजना शुरू की गई।",
+      "tts_hi": "नेल्लोर, जिले के कोम्मलापुडी, गांव में साफ पानी की योजना शुरू की गई।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "नेल्लोर जिले के कोमलापुड़ी गांव में साफ पानी की योजना शुरू की गई",
+      "similarity": 0.949,
+      "wer": 0.077,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 66.07
+    },
+    {
+      "id": "ha03",
+      "input": "स्थानीय जन प्रतिनिधियों ने स्कूल में नया पुस्तकालय बनाने का फैसला किया।",
+      "display_hi": "स्थानीय जन प्रतिनिधियों ने स्कूल में नया पुस्तकालय बनाने का फैसला किया।",
+      "tts_hi": "स्थानीय जन प्रतिनिधियों ने स्कूल में नया पुस्तकालय बनाने का फैसला किया।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "स्थानीय जनप्रतिनिधियों ने स्कूल में नया पुस्तकालय बनाने का फैसला किया",
+      "similarity": 0.924,
+      "wer": 0.13,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 66.71
+    },
+    {
+      "id": "ha04",
+      "input": "यात्रा मंच वीगो के अनुसार घरेलू हवाई किराया पिछले साल से बढ़ा है।",
+      "display_hi": "यात्रा मंच वीगो के अनुसार घरेलू हवाई किराया पिछले साल से बढ़ा है।",
+      "tts_hi": "यात्रा मंच वीगो के अनुसार घरेलू हवाई किराया पिछले साल से बढ़ा है।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "यात्रा मंच वीगो के अनुसार घरेलू हवाई किराया पिछले साल से बढ़ा है",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 63.81
+    },
+    {
+      "id": "ha05",
+      "input": "ग्रॉक क्लाउड पर मुफ्त खाता बनाकर डेवलपर मॉडल चलाकर देख सकते हैं।",
+      "display_hi": "ग्रॉक क्लाउड पर मुफ्त खाता बनाकर डेवलपर मॉडल चलाकर देख सकते हैं।",
+      "tts_hi": "ग्रॉक क्लाउड पर मुफ्त खाता बनाकर डेवलपर, मॉडल चलाकर देख सकते हैं।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "ग्रॉक क्लाउड पर मुफ्त खाता बनाकर डेवलपर मॉडल चलाकर देख सकते हैं",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 62.32
+    },
+    {
+      "id": "ha06",
+      "input": "बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना चुननी होती है।",
+      "display_hi": "बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना चुननी होती है।",
+      "tts_hi": "बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना चुननी होती है।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना चुनी होती है",
+      "similarity": 0.954,
+      "wer": 0.083,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 61.92
+    },
+    {
+      "id": "ha07",
+      "input": "वर्षावनों को पूरी तरह बहाल करने से बाढ़ का खतरा कम हो सकता है।",
+      "display_hi": "वर्षावनों को पूरी तरह बहाल करने से बाढ़ का खतरा कम हो सकता है।",
+      "tts_hi": "वर्षावनों को पूरी तरह बहाल करने से बाढ़ का खतरा कम हो सकता है।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "वर्षावनों को पूरी तरह बहाल करने से बाढ़ का खतरा कम हो सकता है",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 61.36
+    },
+    {
+      "id": "ha08",
+      "input": "लामा और व्हिस्पर मॉडल का उपयोग कम समय में किया जा सकता है।",
+      "display_hi": "लामा और व्हिस्पर मॉडल का उपयोग कम समय में किया जा सकता है।",
+      "tts_hi": "लामा और व्हिस्पर मॉडल का उपयोग कम समय में किया जा सकता है।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "लामा और विस्पर मॉडल उपयोग कम समय में किया जा सकता है",
+      "similarity": 0.91,
+      "wer": 0.12,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 59.98
+    },
+    {
+      "id": "ha09",
+      "input": "बारिश के पानी को जमीन में बचाने से गर्मियों में पानी की कमी नहीं होती।",
+      "display_hi": "बारिश के पानी को जमीन में बचाने से गर्मियों में पानी की कमी नहीं होती।",
+      "tts_hi": "बारिश के पानी को जमीन में बचाने से गर्मियों में पानी की कमी नहीं होती।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "बारिश के पानी को जमीन में बचाने से गर्मियों में पानी की कमी नहीं होती",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 62.9
+    },
+    {
+      "id": "ha10",
+      "input": "सौर ऊर्जा से चलने वाले पंप किसानों का बिजली खर्च कम करते हैं।",
+      "display_hi": "सौर ऊर्जा से चलने वाले पंप किसानों का बिजली खर्च कम करते हैं।",
+      "tts_hi": "सौर ऊर्जा से चलने वाले पंप किसानों का बिजली खर्च कम करते हैं।",
+      "boundary_passed": true,
+      "acoustic_passed": true,
+      "asr_transcript": "सौर ऊर्जा से चलने वाले पंप किसानों का बिजली खर्च कम करते हैं",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "critical_term_failures": [],
+      "retries": 0,
+      "elapsed_sec": 61.18
+    }
+  ]
+}
