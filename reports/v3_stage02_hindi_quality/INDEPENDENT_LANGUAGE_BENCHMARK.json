@@ -1,0 +1,536 @@
+{
+  "benchmark": "Stage 0.2 Independent Language & Pronunciation Benchmark",
+  "valid_cases_total": 20,
+  "valid_cases_passed": 20,
+  "valid_acceptance_pct": 100.0,
+  "defective_cases_total": 30,
+  "defective_cases_rejected": 30,
+  "defective_false_acceptance": 0,
+  "pronunciation_audio_cases_total": 10,
+  "pronunciation_language_passed": 10,
+  "pronunciation_acoustic_passed": 10,
+  "valid_results": [
+    {
+      "id": "v01",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v02",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v03",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v04",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v05",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v06",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v07",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v08",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v09",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v10",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v11",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v12",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v13",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v14",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v15",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v16",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v17",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v18",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v19",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    },
+    {
+      "id": "v20",
+      "passed": true,
+      "defects": [],
+      "devanagari_ratio": 1.0
+    }
+  ],
+  "defective_results": [
+    {
+      "id": "d01_broken",
+      "category": "broken_sentence",
+      "rejected_correctly": true,
+      "defects": [
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "d02_broken",
+      "category": "broken_sentence",
+      "rejected_correctly": true,
+      "defects": [
+        "PREMATURE_DANDA_BEFORE_POSTPOSITION",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0",
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION:sent_1"
+      ]
+    },
+    {
+      "id": "d03_broken",
+      "category": "broken_sentence",
+      "rejected_correctly": true,
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "d04_grammar",
+      "category": "wrong_grammar",
+      "rejected_correctly": true,
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "d05_grammar",
+      "category": "wrong_grammar",
+      "rejected_correctly": true,
+      "defects": [
+        "GRAMMAR_PLURAL_NUMBER_MISMATCH"
+      ]
+    },
+    {
+      "id": "d06_grammar",
+      "category": "wrong_grammar",
+      "rejected_correctly": true,
+      "defects": [
+        "GRAMMAR_PLURAL_FEMININE_MISMATCH"
+      ]
+    },
+    {
+      "id": "d07_repeat",
+      "category": "repeated_words",
+      "rejected_correctly": true,
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD",
+        "DUPLICATED_WORD:और"
+      ]
+    },
+    {
+      "id": "d08_repeat",
+      "category": "repeated_clause",
+      "rejected_correctly": true,
+      "defects": [
+        "DUPLICATED_SENTENCE:sent_1"
+      ]
+    },
+    {
+      "id": "d09_repeat",
+      "category": "repeated_words",
+      "rejected_correctly": true,
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD",
+        "DUPLICATED_WORD:में"
+      ]
+    },
+    {
+      "id": "d10_calque",
+      "category": "literal_translation",
+      "rejected_correctly": true,
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    },
+    {
+      "id": "d11_calque",
+      "category": "literal_translation",
+      "rejected_correctly": true,
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    },
+    {
+      "id": "d12_calque",
+      "category": "literal_translation",
+      "rejected_correctly": true,
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    },
+    {
+      "id": "d13_punct",
+      "category": "incorrect_punctuation",
+      "rejected_correctly": true,
+      "defects": [
+        "UNNATURAL_COMMA_BEFORE_METRIC"
+      ]
+    },
+    {
+      "id": "d14_punct",
+      "category": "incorrect_punctuation",
+      "rejected_correctly": true,
+      "defects": [
+        "SEMICOLON_IN_SPOKEN_HINDI",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "d15_punct",
+      "category": "incorrect_punctuation",
+      "rejected_correctly": true,
+      "defects": [
+        "MISSING_TERMINAL_PUNCTUATION:sent_0"
+      ]
+    },
+    {
+      "id": "d16_name",
+      "category": "wrong_name",
+      "rejected_correctly": true,
+      "defects": [
+        "MISSING_ENTITY:नेल्लोर"
+      ]
+    },
+    {
+      "id": "d17_name",
+      "category": "wrong_name",
+      "rejected_correctly": true,
+      "defects": [
+        "MISSING_ENTITY:आरव"
+      ]
+    },
+    {
+      "id": "d18_name",
+      "category": "wrong_name",
+      "rejected_correctly": true,
+      "defects": [
+        "MISSING_ENTITY:लीड्स"
+      ]
+    },
+    {
+      "id": "d19_num",
+      "category": "changed_number",
+      "rejected_correctly": true,
+      "defects": [
+        "NUMERICAL_MISMATCH:missing=['30'],extra=['20']"
+      ]
+    },
+    {
+      "id": "d20_num",
+      "category": "changed_number",
+      "rejected_correctly": true,
+      "defects": [
+        "NUMERICAL_MISMATCH:missing=['56'],extra=['50']"
+      ]
+    },
+    {
+      "id": "d21_num",
+      "category": "changed_number",
+      "rejected_correctly": true,
+      "defects": [
+        "NUMERICAL_MISMATCH:missing=['32'],extra=['36']"
+      ]
+    },
+    {
+      "id": "d22_neg",
+      "category": "changed_negation",
+      "rejected_correctly": true,
+      "defects": [
+        "NEGATION_POLARITY_CHANGED"
+      ]
+    },
+    {
+      "id": "d23_neg",
+      "category": "changed_negation",
+      "rejected_correctly": true,
+      "defects": [
+        "NEGATION_POLARITY_CHANGED"
+      ]
+    },
+    {
+      "id": "d24_neg",
+      "category": "changed_negation",
+      "rejected_correctly": true,
+      "defects": [
+        "NEGATION_POLARITY_CHANGED"
+      ]
+    },
+    {
+      "id": "d25_unsup",
+      "category": "unsupported_claim",
+      "rejected_correctly": true,
+      "defects": [
+        "NUMERICAL_MISMATCH:missing=['32'],extra=['60']"
+      ]
+    },
+    {
+      "id": "d26_unsup",
+      "category": "unsupported_claim",
+      "rejected_correctly": true,
+      "defects": [
+        "MISSING_ENTITY:पुस्तकालय"
+      ]
+    },
+    {
+      "id": "d27_unsup",
+      "category": "unsupported_claim",
+      "rejected_correctly": true,
+      "defects": [
+        "NEGATION_POLARITY_CHANGED",
+        "MISSING_ENTITY:स्काईमेट"
+      ]
+    },
+    {
+      "id": "d28_unnat",
+      "category": "unnatural_fragment",
+      "rejected_correctly": true,
+      "defects": [
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "d29_unnat",
+      "category": "raw_url_in_script",
+      "rejected_correctly": true,
+      "defects": [
+        "RAW_URL_IN_HINDI_SCRIPT"
+      ]
+    },
+    {
+      "id": "d30_unnat",
+      "category": "ellipsis_in_narration",
+      "rejected_correctly": true,
+      "defects": [
+        "ELLIPSIS_IN_NARRATION"
+      ]
+    }
+  ],
+  "pronunciation_audio_results": [
+    {
+      "id": "p01",
+      "original_input": "गांव के विकास के लिए स्थानीय जनप्रतिनिधियों से तेजी से काम करने की अपील की गई।",
+      "display_hi": "गांव के विकास के लिए स्थानीय जन प्रतिनिधियों से तेजी से काम करने की अपील की गई।",
+      "tts_hi": "गांव के विकास के लिए स्थानीय जन प्रतिनिधियों से तेजी से काम करने की अपील की गई।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "गांव के विकास के लिए स्थानीय जनप्रतिनिधियों से तेजी से काम करने की अपील की गई",
+      "similarity": 0.941,
+      "wer": 0.091,
+      "retries": 0,
+      "elapsed_sec": 89.35,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p02",
+      "original_input": "आंध्र प्रदेश के नेल्लोर में बत्तीस लाख रुपये की नई ड्रेनेज परियोजना शुरू हुई।",
+      "display_hi": "आंध्र प्रदेश के नेल्लोर में बत्तीस लाख रुपये की नई जल निकासी परियोजना शुरू हुई।",
+      "tts_hi": "आंध्र प्रदेश के नेल्लोर, में बत्तीस लाख रुपये की नई जल निकासी परियोजना शुरू हुई।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "आंध्र प्रदेश के नेल्लोर में बत्तीस लाख रुपए की नई जल निकासी परियोजना शुरू हुई",
+      "similarity": 0.957,
+      "wer": 0.067,
+      "retries": 0,
+      "elapsed_sec": 77.51,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p03",
+      "original_input": "नेल्लोर अर्बन डेवलपमेंट अथॉरिटी ने कोम्मलापुडी गांव में इस कार्यक्रम का आयोजन किया।",
+      "display_hi": "नेल्लोर अर्बन विकास प्राधिकरण ने कोम्मलापुडी गांव में इस कार्यक्रम का आयोजन किया।",
+      "tts_hi": "नेल्लोर, अर्बन विकास प्राधिकरण ने कोम्मलापुड़ी गांव में इस कार्यक्रम का आयोजन किया।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "नेल्लोर अर्बन विकास प्राधिकरण ने कुमलापुड़ी गांव में इस कार्यक्रम का आयोजन किया",
+      "similarity": 0.949,
+      "wer": 0.077,
+      "retries": 0,
+      "elapsed_sec": 79.28,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p04",
+      "original_input": "ब्रिटेन के खोए हुए रेनफॉरेस्ट को फिर से लगाना बाढ़ के खतरे को कम कर सकता है।",
+      "display_hi": "ब्रिटेन के खोए हुए वर्षावन को फिर से लगाना बाढ़ के खतरे को कम कर सकता है।",
+      "tts_hi": "ब्रिटेन के खोए हुए वर्षावन को फिर से लगाना बाढ़ के खतरे को कम कर सकता है।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "ब्रिटेन के खोए हुए वर्षावन को फिर से लगाना बाढ़ के खतरे को कम कर सकता है",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "retries": 0,
+      "elapsed_sec": 75.53,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p05",
+      "original_input": "जंगलों की पूर्ण पुनर्स्थापना से नदी का तेज बहाव चालीस प्रतिशत घट सकता है।",
+      "display_hi": "जंगलों की जंगलों को फिर से बसाने से नदी का तेज बहाव चालीस प्रतिशत घट सकता है।",
+      "tts_hi": "जंगलों की जंगलों को फिर से बसाने से नदी का तेज बहाव, चालीस प्रतिशत घट सकता है।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "जंगलों की जंगलों को फिर से बसाने से नदी का तेज बहाव चालीस प्रतिशत घट सकता है",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "retries": 0,
+      "elapsed_sec": 74.0,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p06",
+      "original_input": "वैज्ञानिकों ने पुराने जंगलों को फिर से पुनर्स्थापित करने में निवेश की सलाह दी है।",
+      "display_hi": "वैज्ञानिकों ने पुराने जंगलों को फिर से फिर से तैयार करने में निवेश की सलाह दी है।",
+      "tts_hi": "वैज्ञानिकों ने पुराने जंगलों को फिर से फिर से तैयार करने में निवेश की सलाह दी है।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "वैज्ञानिकों ने पुराने जंगलों को फिर से फिर से तैयार करने में निवेश की सलाह दी है",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "retries": 0,
+      "elapsed_sec": 76.29,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p07",
+      "original_input": "इस साल घरेलू एकतरफा एयरफेयर पिछले साल की तुलना में छप्पन प्रतिशत बढ़ गया है।",
+      "display_hi": "इस साल देश के भीतर एक तरफ का हवाई किराया पिछले साल की तुलना में छप्पन प्रतिशत बढ़ गया है।",
+      "tts_hi": "इस साल देश के भीतर एक तरफ का हवाई किराया पिछले साल की तुलना में छप्पन प्रतिशत बढ़ गया है।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "इस साल देश के भीतर एक तरफ का हवाई किराया पिछले साल की तुलना में छप्पन प्रतिशत बढ़ गया है",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "retries": 0,
+      "elapsed_sec": 76.17,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p08",
+      "original_input": "अपने कोडिंग प्रोजेक्ट के लिए ग्रोक क्लाउड पर मुफ्त खाता बनाकर काम शुरू करें।",
+      "display_hi": "अपने कोडिंग प्रोजेक्ट के लिए ग्रोक क्लाउड पर मुफ्त खाता बनाकर काम शुरू करें।",
+      "tts_hi": "अपने कोडिंग प्रोजेक्ट के लिए ग्रॉक क्लाउड पर मुफ्त खाता बनाकर काम शुरू करें।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "अपने कोडिंग प्रोजेक्ट के लिए ग्रॉक क्लाउड पर मुफ्त खाता बनाकर काम शुरू करें",
+      "similarity": 1.0,
+      "wer": 0.0,
+      "retries": 0,
+      "elapsed_sec": 66.46,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p09",
+      "original_input": "आप इस मंच पर व्हिस्पर मॉडल्स को बहुत कम लेटेंसी में जांच सकते हैं।",
+      "display_hi": "आप इस मंच पर व्हिस्पर मॉडल को बहुत कम समय में जांच सकते हैं।",
+      "tts_hi": "आप इस मंच पर व्हिस्पर मॉडल को बहुत कम समय में जांच सकते हैं।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "आप इस मंच पर विस्पर मॉडल को बहुत कम समय में जान सकते हैं",
+      "similarity": 0.907,
+      "wer": 0.143,
+      "retries": 0,
+      "elapsed_sec": 61.96,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    },
+    {
+      "id": "p10",
+      "original_input": "मुफ्त योजना में रोजाना टोकन और आरपीएम कैप तय हैं जबकि प्रोडक्शन स्केल के लिए पेड योजना है।",
+      "display_hi": "मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय हैं जबकि बड़े पैमाने पर उपयोग के लिए पेड योजना है।",
+      "tts_hi": "मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय हैं जबकि बड़े पैमाने पर उपयोग के लिए पेड योजना है।",
+      "language_passed": true,
+      "language_defects": [],
+      "acoustic_passed": true,
+      "asr_transcript": "मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय है जबकि बड़े पैमाने पर उपयोग के लिए पेड़ योजना है",
+      "similarity": 0.951,
+      "wer": 0.087,
+      "retries": 0,
+      "elapsed_sec": 78.81,
+      "note": "ASR similarity measures intelligibility; human listening required for final pronunciation approval."
+    }
+  ]
+}
