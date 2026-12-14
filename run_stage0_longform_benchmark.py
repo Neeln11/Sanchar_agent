@@ -1,13 +1,10 @@
 """
-Stage 0 Task 4: CPU-Only Long-Form Hindi TTS + ASR Benchmark.
-Generates four original Hindi compositions using authorized IndicF5 narrator voice:
-  1. sci_60s   (~60s Hindi science explanation)
-  2. facts_60s (~60s Hindi amazing-facts story)
-  3. moral_180s (~180s original Hindi children's moral story)
-  4. adv_180s   (~180s original Hindi educational adventure)
-Supports --cases sci_60s,facts_60s,moral_180s,adv_180s for local or cloud matrix execution.
-Outputs JSON metrics to reports/v3_stage0_final_acceptance/LONGFORM_BENCHMARK_<tag>.json
-and private WAVs to reports/v3_stage0_final_acceptance/private_audio/ (gitignored).
+Stage 0.1 CPU-Only Long-Form Hindi TTS + ASR Benchmark (Production-Equivalent Recovery Path).
+Supports:
+  - sci_60s, facts_60s, moral_180s, adv_180s
+  - unseen_60s, unseen_180s (fresh independent Hindi scripts frozen before cloud evaluation)
+Uses segment_narration_recovery.synthesize_and_recover_segments() and fails closed (exit 1)
+if any case fails acoustic validation.
 """
 
 import argparse
@@ -23,13 +20,11 @@ os.environ.setdefault("TFE_FORCE_CPU", "1")
 from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
 
-import acoustic_validator as av
-import content_brain as cb
-import indic_audio_models as iam
+import segment_narration_recovery as snr
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = os.path.join(BASE_DIR, "reports", "v3_stage0_final_acceptance")
-PRIV_DIR = os.path.join(OUT_DIR, "private_audio")
+OUT_DIR = os.path.join(BASE_DIR, "reports", "v3_stage0_cloud_reliability")
+PRIV_DIR = os.path.join(BASE_DIR, "reports", "v3_stage0_final_acceptance", "private_audio")
 
 COMPOSITIONS = {
     "sci_60s": {
@@ -119,6 +114,46 @@ COMPOSITIONS = {
             "तारा की यह सौर नाव हमें याद दिलाती है कि जिज्ञासा और वैज्ञानिक सोच से हर चुनौती एक नया अवसर बन सकती है।",
         ],
     },
+    "unseen_60s": {
+        "title": "मधुमक्खियां रास्ता और दिशा कैसे याद रखती हैं?",
+        "target_sec": 60,
+        "segments": [
+            "सुबह की पहली किरण निकलते ही एक नन्ही मधुमक्खी फूलों की तलाश में अपने छत्ते से कई किलोमीटर दूर उड़ जाती है।",
+            "ताज्जुब की बात यह है कि शाम ढलने से पहले वह बिना किसी नक्शे के बिल्कुल सही रास्ते से घर लौट आती है।",
+            "वैज्ञानिकों के अनुसार मधुमक्खियां आसमान में सूरज की स्थिति को अपना प्राकृतिक कंपास बनाकर उड़ान भरती हैं।",
+            "अगर बादल छा जाएं तब भी उनकी खास आंखें पराबैंगनी रोशनी के पैटर्न से दिशा का सही अंदाजा लगा लेती हैं।",
+            "रास्ते में पड़ने वाले बड़े पेड़ों, तालाबों और रंगीन फूलों को वे अपनी छोटी याददाश्त में तस्वीर की तरह सहेज लेती हैं।",
+            "जब किसी मधुमक्खी को मीठे रस से भरा नया बगीचा मिलता है तो वह छत्ते पर लौटकर एक अनोखा गोल नाच करती है।",
+            "इस नाच की दिशा और गति से बाकी सभी मधुमक्खियां तुरंत समझ जाती हैं कि भोजन कितनी दूर और किस तरफ है।",
+            "प्रकृति ने इतने छोटे से जीव के दिमाग में दिशा, समय और संवाद की अद्भुत वैज्ञानिक प्रणाली भरी है।",
+        ],
+    },
+    "unseen_180s": {
+        "title": "सोनापुर का पुराना पुस्तकालय और जादुई घड़ी (मौलिक हिंदी कथा)",
+        "target_sec": 180,
+        "segments": [
+            "पहाड़ियों से घिरे सोनापुर कस्बे के बीचों-बीच एक सौ साल पुराना पत्थर का पुस्तकालय खड़ा था।",
+            "उस पुस्तकालय की ऊपरी दीवार पर पीतल की एक बड़ी घड़ी लगी थी जो पिछले दस वर्षों से बंद पड़ी थी।",
+            "दस साल का कबीर हर शनिवार को वहां नई किताबें पढ़ने जाता था और हमेशा उस शांत घड़ी को निहारता था।",
+            "पुस्तकालय के बूढ़े रखवाले माधव चाचा ने बताया कि समय की कद्र करने वाला बच्चा ही इसे दोबारा चला सकता है।",
+            "कबीर ने अपने मित्र अमन के साथ मिलकर घड़ी की पुरानी सफाई करने और उसके पुर्जों को समझने की ठानी।",
+            "दोनों बच्चों ने पहले पुरानी किताबों से यांत्रिक घड़ियों के पहियों और स्प्रिंग के सिद्धांत पढ़कर सीखे।",
+            "अगले रविवार वे एक छोटा ब्रश, सूती कपड़ा और मशीन का तेल लेकर माधव चाचा की अनुमति से ऊपर पहुंचे।",
+            "जब उन्होंने घड़ी का पिछला ढक्कन खोला तो अंदर धूल की मोटी परत और मकड़ी के जाले जमे हुए थे।",
+            "कबीर ने बड़े धैर्य से हर छोटे पहिये को साफ किया ताकि कोई नाजुक तार या दांता टूटने न पाए।",
+            "सफाई के बाद अमन ने देखा कि एक छोटा सा पेंच अपनी जगह से ढीला होकर नीचे अटका हुआ था।",
+            "दोनों ने मिलकर उस पेंच को सावधानी से वापस कसा और चाबी भरने वाले हैंडल को धीरे से घुमाया।",
+            "अचानक पूरी इमारत में टिक-टिक की मधुर आवाज गूंज उठी और घड़ी की सुइयां फिर से चलने लगीं।",
+            "नीचे बैठे सभी पाठक हैरानी से ऊपर देखने लगे और तालियां बजाकर दोनों बच्चों का स्वागत किया।",
+            "माधव चाचा की आंखें खुशी से चमक उठीं और उन्होंने कबीर को समय के महत्व पर एक पुरानी डायरी भेंट की।",
+            "उस दिन के बाद कस्बे के दूसरे बच्चे भी केवल खेलने के बजाय पुरानी चीजों को सीखने और सुधारने में रुचि लेने लगे।",
+            "कबीर ने पुस्तकालय में हर हफ्ते एक बाल विज्ञान और मरम्मत क्लब शुरू किया जहां सभी मिलकर नए प्रयोग करते थे।",
+            "कुछ महीनों में बच्चों ने स्कूल की टूटी मेजें, पुराने रेडियो और पानी की टंकी का अलार्म भी ठीक कर दिया।",
+            "सोनापुर के लोगों ने समझा कि सच्चा जादू किसी मंत्र में नहीं बल्कि ज्ञान, धैर्य और मेहनत में छिपा होता है।",
+            "आज भी उस पत्थर के पुस्तकालय की पीतल की घड़ी हर घंटे मधुर आवाज देकर पूरे कस्बे को समय की याद दिलाती है।",
+            "यह कहानी हमें सिखाती है कि जिज्ञासा और लगन से हम बंद पड़ी उम्मीदों को भी फिर से जीवित कर सकते हैं।",
+        ],
+    },
 }
 
 
@@ -127,51 +162,7 @@ def _get_peak_rss_mb():
         import psutil
         return round(psutil.Process(os.getpid()).memory_info().rss / (1024 * 1024), 1)
     except Exception:
-        return None
-
-
-def _analyze_wav(wav_path):
-    with wave.open(wav_path, "rb") as w:
-        sr = w.getframerate()
-        raw = w.readframes(w.getnframes())
-        arr = np.frombuffer(raw, dtype=np.int16)
-    dur = len(arr) / float(sr)
-    clipped = int(np.sum(np.abs(arr) >= 32700))
-    # Detect silence runs > 1.5s (RMS < 150 in 100ms windows)
-    win = max(1, int(0.1 * sr))
-    max_sil_run = 0.0
-    cur_run = 0.0
-    for i in range(0, len(arr) - win, win):
-        rms = float(np.sqrt(np.mean(arr[i:i + win].astype(np.float64) ** 2)))
-        if rms < 150.0:
-            cur_run += 0.1
-            max_sil_run = max(max_sil_run, cur_run)
-        else:
-            cur_run = 0.0
-    return {"duration_sec": round(dur, 2), "clipped_samples": clipped, "max_silence_sec": round(max_sil_run, 2)}
-
-
-def _concat_wavs(seg_wavs, out_wav):
-    sr = 24000
-    chunks = []
-    timings = []
-    cur = 0.0
-    for idx, wp in enumerate(seg_wavs):
-        with wave.open(wp, "rb") as w:
-            sr = w.getframerate()
-            arr = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
-        dur = len(arr) / float(sr)
-        chunks.append(arr)
-        timings.append({"sentence_id": idx, "start": round(cur, 3), "end": round(cur + dur, 3)})
-        cur += dur
-        if idx < len(seg_wavs) - 1:
-            chunks.append(np.zeros(int(0.15 * sr), dtype=np.int16))
-            cur += 0.15
-    chunks.append(np.zeros(int(0.35 * sr), dtype=np.int16))
-    full = np.concatenate(chunks)
-    with wave.open(out_wav, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(full.tobytes())
-    return timings
+        return 0.0
 
 
 def main():
@@ -185,102 +176,79 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     if args.save_wavs:
         os.makedirs(PRIV_DIR, exist_ok=True)
-    work_dir = PRIV_DIR if args.save_wavs else os.path.join(BASE_DIR, ".cache", "longform_tmp")
-    os.makedirs(work_dir, exist_ok=True)
+    work_root = PRIV_DIR if args.save_wavs else os.path.join(BASE_DIR, ".cache", "longform_tmp")
+    os.makedirs(work_root, exist_ok=True)
 
     case_ids = [c.strip() for c in args.cases.split(",") if c.strip() in COMPOSITIONS]
     nfe_step = int(os.environ.get("TFE_INDICF5_NFE", "8"))
-
-    t_cold0 = time.time()
-    iam.get_indicf5_tts()
-    tts_load_sec = round(time.time() - t_cold0, 2)
-    peak_ram_mb = _get_peak_rss_mb() or 0.0
-
     results = []
-    synth_artifacts = []
+    peak_ram_mb = _get_peak_rss_mb()
+
     for cid in case_ids:
         cfg = COMPOSITIONS[cid]
-        clean_segs = [cb.sanitize_tts_hindi(s) for s in cfg["segments"]]
-        seg_wavs = []
-        t_syn0 = time.time()
-        for idx, s in enumerate(clean_segs):
-            sw = os.path.join(work_dir, f"{cid}_seg{idx:02d}.wav")
-            iam.synthesize_hindi_wav(s, sw, nfe_step=nfe_step, require_commercial=True)
-            seg_wavs.append(sw)
-            peak_ram_mb = max(peak_ram_mb, _get_peak_rss_mb() or 0.0)
-        synth_sec = round(time.time() - t_syn0, 2)
-        full_wav = os.path.join(work_dir, f"{cid}_full.wav")
-        timings = _concat_wavs(seg_wavs, full_wav)
-        for idx, tt in enumerate(timings):
-            tt["tts_hi"] = clean_segs[idx]
-        with open(os.path.join(work_dir, f"{cid}_full_clean_segments.json"), "w", encoding="utf-8") as f:
-            json.dump(timings, f, ensure_ascii=False, indent=2)
-        import shutil
-        shutil.copy2(full_wav, os.path.join(work_dir, f"{cid}_full_clean_voice.wav"))
-        wstats = _analyze_wav(full_wav)
-        synth_artifacts.append((cid, cfg["title"], clean_segs, full_wav, synth_sec, wstats))
-        print(f"[TTS] {cid}: dur={wstats['duration_sec']}s synth={synth_sec}s rtf={round(synth_sec / max(0.1, wstats['duration_sec']), 2)}", flush=True)
-
-    iam.unload_indicf5_tts()
-
-    t_asr_cold0 = time.time()
-    iam.get_indic_conformer_asr()
-    asr_load_sec = round(time.time() - t_asr_cold0, 2)
-
-    for cid, title, clean_segs, full_wav, synth_sec, wstats in synth_artifacts:
-        t_asr0 = time.time()
-        exp_script = " ".join(clean_segs)
-        res = av.validate_rendered_audio(full_wav, exp_script, numerical_manifest=[])
-        asr_sec = round(time.time() - t_asr0, 2)
-        peak_ram_mb = max(peak_ram_mb, _get_peak_rss_mb() or 0.0)
-        dur = wstats["duration_sec"]
-        seg_results = res.get("segment_results") or []
-        nm = av.compute_narration_metrics(exp_script, res.get("transcript", "")) if not seg_results else None
+        case_dir = os.path.join(work_root, cid)
+        full_wav = os.path.join(work_root, f"{cid}_full.wav")
+        rec = snr.synthesize_and_recover_segments(
+            cfg["segments"],
+            case_dir,
+            full_wav,
+            nfe_step=nfe_step,
+            max_repairs_per_segment=2,
+            max_episode_repairs=8,
+            max_episode_runtime_sec=1800,
+            require_commercial=True,
+            validate_full_after_assembly=True,
+        )
+        peak_ram_mb = max(peak_ram_mb, _get_peak_rss_mb())
+        fv = rec.get("full_validation") or {}
+        dur = fv.get("audio_duration_sec") or (snr.analyze_wav_health(full_wav)["duration_sec"] if os.path.exists(full_wav) else 0.0)
+        verdict = fv.get("verdict") if rec.get("passed") else (fv.get("verdict") or "FAILED")
         row = {
             "case_id": cid,
-            "title": title,
-            "segment_count": len(clean_segs),
+            "title": cfg["title"],
+            "segment_count": len(cfg["segments"]),
             "actual_duration_sec": dur,
-            "tts_load_sec": tts_load_sec,
-            "asr_load_sec": asr_load_sec,
-            "synthesis_sec": synth_sec,
-            "asr_validation_sec": asr_sec,
-            "total_case_sec": round(synth_sec + asr_sec, 2),
-            "synthesis_rtf": round(synth_sec / max(0.1, dur), 2),
+            "first_attempt_passed": rec["first_attempt_passed"],
+            "initial_failed_segments": rec["initial_failed_segments"],
+            "repaired_segments": rec["repaired_segments"],
+            "remaining_failed_segments": rec["remaining_failed_segments"],
+            "retry_count": rec["retry_count"],
+            "synthesis_sec": rec["synthesis_sec"],
+            "validation_sec": rec["validation_sec"],
+            "repair_sec": rec["repair_sec"],
+            "total_sec": rec["total_sec"],
+            "synthesis_rtf": round(rec["synthesis_sec"] / max(0.1, dur), 2),
             "peak_ram_mb": peak_ram_mb,
-            "verdict": res.get("verdict"),
-            "full_script_similarity": res.get("full_script_similarity"),
-            "full_script_wer": res.get("full_script_wer"),
-            "full_script_cer": res.get("full_script_cer"),
-            "similarity": res.get("full_script_similarity"),
-            "wer": res.get("full_script_wer"),
-            "cer": res.get("full_script_cer"),
-            "duplication_detected": res.get("duplication_detected"),
-            "unintelligible_segments": res.get("unintelligible_segments"),
-            "missing_numbers": res.get("missing_numbers"),
-            "unexpected_numbers": res.get("unexpected_numbers"),
-            "negation_mismatches": res.get("negation_mismatches"),
-            "unexpected_trailing_speech": res.get("unexpected_trailing_speech"),
-            "segment_results": seg_results,
-            "clipped_samples": wstats["clipped_samples"],
-            "max_silence_sec": wstats["max_silence_sec"],
+            "verdict": verdict,
+            "passed": bool(rec.get("passed")),
+            "full_script_similarity": fv.get("full_script_similarity"),
+            "full_script_wer": fv.get("full_script_wer"),
+            "full_script_cer": fv.get("full_script_cer"),
+            "duplication_detected": fv.get("duplication_detected"),
+            "unintelligible_segments": fv.get("unintelligible_segments"),
+            "negation_mismatches": fv.get("negation_mismatches"),
+            "missing_numbers": fv.get("missing_numbers"),
+            "unexpected_numbers": fv.get("unexpected_numbers"),
+            "critical_mismatch_details": rec.get("reason"),
+            "segment_results": fv.get("segment_results"),
             "wav_path": full_wav if args.save_wavs else None,
-            "expected_script": exp_script,
-            "raw_transcript": res.get("transcript"),
         }
         results.append(row)
-        print(f"[ASR] {cid}: verdict={row['verdict']} wer={row['wer']} cer={row['cer']} sim={row['similarity']} asr={asr_sec}s", flush=True)
+        print(
+            f"[CASE] {cid}: passed={row['passed']} first_attempt={row['first_attempt_passed']} "
+            f"repaired={row['repaired_segments']}/{row['initial_failed_segments']} "
+            f"wer={row['full_script_wer']} cer={row['full_script_cer']} sim={row['full_script_similarity']} "
+            f"total={row['total_sec']}s",
+            flush=True,
+        )
 
-    iam.unload_indic_conformer_asr()
+    all_passed = all(r["passed"] for r in results)
     out_json = os.path.join(OUT_DIR, f"LONGFORM_BENCHMARK_{args.tag}.json")
-    all_passed = all(r.get("verdict") == "PASSED" for r in results)
     payload = {
         "tag": args.tag,
         "cpu_count": os.cpu_count(),
         "platform": platform.platform(),
         "nfe_step": nfe_step,
-        "tts_load_sec": tts_load_sec,
-        "asr_load_sec": asr_load_sec,
         "peak_ram_mb": peak_ram_mb,
         "all_passed": all_passed,
         "cases": results,

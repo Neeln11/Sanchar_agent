@@ -217,9 +217,13 @@ def synthesize_hindi_wav(
     ref_text=None,
     require_commercial=True,
     target_sr=24000,
+    seed=None,
 ):
     """Synthesize Hindi speech to WAV using IndicF5 with cached reference preprocessing."""
     import torch
+
+    if seed is not None:
+        torch.manual_seed(int(seed))
 
     if not ref_wav_path or not ref_text:
         ref_wav_path, ref_text, _ = resolve_reference_voice(require_commercial=require_commercial)

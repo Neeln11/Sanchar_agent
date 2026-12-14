@@ -282,6 +282,18 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
     tts_provider = os.environ.get("TFE_TTS_PROVIDER", "indicf5").strip().lower()
     indicf5_nfe = int(os.environ.get("TFE_INDICF5_NFE", "8"))
     require_commercial_voice = os.environ.get("TFE_ALLOW_NON_COMMERCIAL_REF", "").strip() != "1"
+    recovered_seg_wavs = None
+    if tts_provider == "indicf5" and os.environ.get("TFE_SEGMENT_RECOVERY", "1").strip() == "1":
+        from segment_narration_recovery import synthesize_and_recover_segments
+        seg_texts = [clean_for_hindi_tts(p.get("tts_hi") or p["hi"]) for p in phrases]
+        rec_dir = os.path.join(OUT_DIR, f"{sid}_seg_recovery")
+        rec_out = os.path.join(OUT_DIR, f"{sid}_seg_recovery_full.wav")
+        rec_res = synthesize_and_recover_segments(
+            seg_texts, rec_dir, rec_out, nfe_step=indicf5_nfe,
+            require_commercial=require_commercial_voice, validate_full_after_assembly=False,
+        )
+        if rec_res.get("passed"):
+            recovered_seg_wavs = [s["wav_path"] for s in rec_res["segments"]]
 
     for idx, p in enumerate(phrases):
         raw_mp3 = f"{OUT_DIR}/{sid}_seg_{idx}.mp3"
@@ -289,13 +301,17 @@ async def generate_hindi_voice_and_english_subs(sid, voice_name, phrases, ass_pa
         trim_wav = f"{OUT_DIR}/{sid}_seg_{idx}.wav"
         speech_txt = clean_for_hindi_tts(p.get("tts_hi") or p["hi"])
         if tts_provider == "indicf5":
-            from indic_audio_models import synthesize_hindi_wav
-            synthesize_hindi_wav(
-                speech_txt,
-                raw_wav,
-                nfe_step=indicf5_nfe,
-                require_commercial=require_commercial_voice,
-            )
+            if recovered_seg_wavs and idx < len(recovered_seg_wavs) and os.path.exists(recovered_seg_wavs[idx]):
+                import shutil as _shutil
+                _shutil.copy2(recovered_seg_wavs[idx], raw_wav)
+            else:
+                from indic_audio_models import synthesize_hindi_wav
+                synthesize_hindi_wav(
+                    speech_txt,
+                    raw_wav,
+                    nfe_step=indicf5_nfe,
+                    require_commercial=require_commercial_voice,
+                )
             src_audio = raw_wav
         elif tts_provider == "edge_tts":
             saved = False

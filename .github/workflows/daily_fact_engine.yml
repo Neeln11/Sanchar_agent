@@ -237,6 +237,7 @@ jobs:
             Viral_Clips/Auto_Daily_Shorts/*.srt
             Viral_Clips/Auto_Daily_Shorts/*.mp4
             reports/v3_stage0_final_acceptance/LONGFORM_BENCHMARK_*.json
+            reports/v3_stage0_cloud_reliability/LONGFORM_BENCHMARK_*.json
 
       - name: Save used_headlines.json & upload_state.json back to repo
         if: ${{ always() && !inputs.dry_run }}
