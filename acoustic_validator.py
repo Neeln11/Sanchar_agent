@@ -167,10 +167,10 @@ def compute_narration_metrics(expected_text, observed_text):
         return {"similarity": 1.0, "wer": 0.0, "cer": 0.0, "word_overlap": 1.0}
     if not obs_n:
         return {"similarity": 0.0, "wer": 1.0, "cer": 1.0, "word_overlap": 0.0}
-    char_sim = SequenceMatcher(None, exp_n, obs_n).ratio()
+    char_sim = SequenceMatcher(None, exp_n, obs_n, autojunk=False).ratio()
     ew = exp_n.split()
     ow = obs_n.split()
-    word_sim = SequenceMatcher(None, ew, ow).ratio()
+    word_sim = SequenceMatcher(None, ew, ow, autojunk=False).ratio()
     overlap = len(set(ew) & set(ow)) / max(1, len(set(ew)))
     blended = round(0.5 * char_sim + 0.3 * word_sim + 0.2 * overlap, 3)
 
@@ -208,6 +208,57 @@ def compute_narration_metrics(expected_text, observed_text):
         "max_corrupted_word_run": max_bad_run,
         "entity_role_mismatches": entity_role_mismatches,
     }
+
+
+_CRITICAL_TERM_LIST = (
+    "एपीआई", "एआई", "डेवलपर", "वीगो", "कीमतें", "ग्रॉक", "ग्रोक",
+    "नेल्लोर", "कोम्मलापुडी", "लीड्स", "ब्रिटेन", "भुगतान", "लामा",
+    "व्हिस्पर", "आरव", "वर्षावन", "बाढ़", "किराया", "खाता",
+)
+
+_CONFUSABLE_SUBSTITUTIONS = [
+    ("जांच", "जान", "CRITICAL_TERM_CORRUPTED:जांच->जान"),
+    ("पेड", "पेड़", "CRITICAL_TERM_CORRUPTED:पेड->पेड़"),
+    ("वीगो", "बीगो", "CRITICAL_TERM_CORRUPTED:वीगो->बीगो"),
+    ("डेवलपर", "डेबल", "CRITICAL_TERM_CORRUPTED:डेवलपर->डेबल"),
+]
+
+
+def _compact_asr_tokens(text):
+    t = _normalize_for_narration_compare(text)
+    t = t.replace("ए आई", "एआई").replace("ए पी आई", "एपीआई").replace("डेवल पर", "डेवलपर")
+    t = t.replace("कोम्मलापुड़ी", "कोम्मलापुडी").replace("कोमलापुड़ी", "कोम्मलापुडी").replace("कोमलापुडी", "कोम्मलापुडी")
+    t = t.replace("विस्पर", "व्हिस्पर").replace("आजमाए", "आजमाएं")
+    return t
+
+
+_PROPER_VILLAGE_FUZZY = {"कोम्मलापुडी"}
+
+
+def check_critical_term_coverage(expected_text, observed_text, extra_terms=None):
+    """
+    Task 5: Verify critical names, brands, technical terms, and action verbs
+    are present and uncorrupted in the ASR transcript.
+    """
+    exp_c = _compact_asr_tokens(expected_text)
+    obs_c = _compact_asr_tokens(observed_text)
+    exp_words = set(exp_c.split())
+    obs_words = set(obs_c.split())
+    failures = []
+
+    for exp_w, bad_w, code in _CONFUSABLE_SUBSTITUTIONS:
+        if exp_w in exp_words and exp_w not in obs_words and bad_w in obs_words:
+            failures.append(code)
+
+    terms = list(_CRITICAL_TERM_LIST) + [str(x) for x in (extra_terms or []) if x]
+    for term in terms:
+        tc = _compact_asr_tokens(term)
+        if tc in exp_words and tc not in obs_words:
+            if tc in _PROPER_VILLAGE_FUZZY and any(SequenceMatcher(None, tc, w, autojunk=False).ratio() >= 0.80 for w in obs_words):
+                continue
+            failures.append(f"CRITICAL_TERM_MISSING:{term}")
+
+    return list(dict.fromkeys(failures))
 
 
 def _units_compatible(expected_unit, recognized_unit):
@@ -558,8 +609,13 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
                 seg_info["verdict"] = "PASSED"
 
         full_metrics = compute_narration_metrics(exp_clean, transcript) if len(exp_clean) >= 25 else {"similarity": 1.0, "wer": 0.0, "cer": 0.0, "word_overlap": 1.0, "max_corrupted_word_run": 0, "entity_role_mismatches": []}
-        low_full_similarity = (len(exp_clean) >= 25) and (full_metrics["similarity"] < 0.42 or full_metrics.get("max_corrupted_word_run", 0) >= 6)
+        low_full_similarity = (len(exp_clean) >= 25) and (
+            full_metrics["similarity"] < 0.78
+            or full_metrics["wer"] > 0.25
+            or full_metrics.get("max_corrupted_word_run", 0) >= 4
+        )
         entity_mismatch_fail = (len(exp_clean) >= 25) and bool(full_metrics.get("entity_role_mismatches"))
+        critical_term_failures = check_critical_term_coverage(exp_clean, transcript) if len(exp_clean) >= 12 else []
         # Also verify negation parity on non-numerical sentences and full script
         if len(exp_clean) >= 25 and has_negation_cue(exp_clean) != has_negation_cue(transcript):
             if "FULL_SCRIPT_NEGATION" not in negation_mismatches:
@@ -601,6 +657,7 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             or bool(unintelligible_segments)
             or low_full_similarity
             or entity_mismatch_fail
+            or bool(critical_term_failures)
             or unexpected_trailing_speech
             or (not mixed_audio_ok)
         )
@@ -639,6 +696,7 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             "full_script_similarity": full_metrics["similarity"],
             "full_script_wer": full_metrics["wer"],
             "full_script_cer": full_metrics["cer"],
+            "critical_term_failures": critical_term_failures,
             "audio_duration_sec": audio_duration_sec,
             "unexpected_trailing_speech": unexpected_trailing_speech,
             "timing_delta_vs_srt_sec": timing_delta,

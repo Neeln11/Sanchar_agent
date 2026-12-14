@@ -82,6 +82,8 @@ _EQUIV_RESTRUCTURE_MAP = [
     (r"(?:^|(?<=\s))अत्यंत(?=\s|[।,.!?]|$)", "बहुत"),
     (r"(?:^|(?<=\s))अद्भुत(?=\s|[।,.!?]|$)", "गजब"),
     (r"(?:^|(?<=\s))विशाल(?=\s|[।,.!?]|$)", "बहुत बड़ा"),
+    (r"(?:^|(?<=\s))पेड योजना(?=\s|[।,.!?]|$)", "भुगतान वाली योजना"),
+    (r"(?:^|(?<=\s))जांच सकते(?=\s|[।,.!?]|$)", "परख सकते"),
 ]
 
 
@@ -140,19 +142,24 @@ def validate_segment_audio(wav_path, expected_text):
         }
 
     transcript = iam.transcribe_hindi_wav(wav_path, decoder="rnnt")
-    if len(transcript.strip()) < 3:
+    crit_failures = av.check_critical_term_coverage(expected_text, transcript)
+    if len(transcript.strip()) < 3 or crit_failures:
         ctc_txt = iam.transcribe_hindi_wav(wav_path, decoder="ctc")
-        if len(ctc_txt.strip()) > len(transcript.strip()):
+        ctc_crit = av.check_critical_term_coverage(expected_text, ctc_txt) if ctc_txt.strip() else crit_failures
+        if len(ctc_txt.strip()) > len(transcript.strip()) or (crit_failures and not ctc_crit):
             transcript = ctc_txt
+            crit_failures = ctc_crit
 
     metrics = av.compute_narration_metrics(expected_text, transcript)
     reasons = []
-    if len(expected_text.strip()) >= 12 and (len(transcript.strip()) < 3 or metrics["similarity"] < 0.50):
+    if len(expected_text.strip()) >= 12 and (len(transcript.strip()) < 3 or metrics["similarity"] < 0.68):
         reasons.append(f"LOW_SIMILARITY:{metrics['similarity']}")
-    if metrics.get("max_corrupted_word_run", 0) >= 6:
+    if metrics.get("max_corrupted_word_run", 0) >= 4:
         reasons.append(f"CORRUPTED_RUN:{metrics['max_corrupted_word_run']}")
     if metrics.get("entity_role_mismatches"):
         reasons.append(f"ENTITY_MISMATCH:{metrics['entity_role_mismatches']}")
+    if crit_failures:
+        reasons.extend(crit_failures)
     if hn.has_negation_cue(expected_text) != hn.has_negation_cue(transcript):
         reasons.append("NEGATION_MISMATCH")
 

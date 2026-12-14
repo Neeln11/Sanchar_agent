@@ -40,13 +40,13 @@
       "id": "lex_003_kommalapudi",
       "category": "indian_place_name",
       "display_text": "कोम्मलापुडी",
-      "spoken_text": "कोम्मलापुड़ी",
+      "spoken_text": "कोम्मलापुडी,",
       "context_restrictions": {
         "whole_word": true,
         "required_context_regex": "(?:गांव|गाँव|जिले|में|नेल्लोर)"
       },
-      "approved_alternatives": ["कोम्मलापुडी", "कोम्मलापुड़ी"],
-      "semantic_preservation_requirements": "Display must keep standard Devanagari कोम्मलापुडी; tts_hi may use retroflex ड़ी for clearer IndicF5 articulation.",
+      "approved_alternatives": ["कोम्मलापुडी"],
+      "semantic_preservation_requirements": "Preserve exact proper noun कोम्मलापुडी; only add prosodic boundary pause in tts_hi.",
       "pronunciation_verification_status": "CANDIDATE_TESTING",
       "human_approval_status": "PENDING"
     },
@@ -81,28 +81,28 @@
     {
       "id": "lex_006_punarsthapana",
       "category": "difficult_consonant_cluster",
-      "display_text": "पुनर्स्थापना",
-      "spoken_text": "फिर से बसाने",
+      "display_text": "जंगलों की पूर्ण पुनर्स्थापना",
+      "spoken_text": "जंगलों को पूरी तरह बहाल करने",
       "context_restrictions": {
         "whole_word": true,
-        "required_context_regex": "(?:जंगल|वन|वर्षावन|इलाके|पूर्ण)"
+        "required_context_regex": null
       },
-      "approved_alternatives": ["फिर से बसाने", "पुनर्स्थापना"],
-      "semantic_preservation_requirements": "Simple Hindi equivalent allowed in narration_hi/tts_hi only when restoring ecosystems/forests.",
+      "approved_alternatives": ["जंगलों को पूरी तरह बहाल करने", "जंगलों को फिर से बसाने"],
+      "semantic_preservation_requirements": "Grammatical phrase rewrite preserving exact object case without duplicating 'जंगलों'.",
       "pronunciation_verification_status": "CANDIDATE_TESTING",
       "human_approval_status": "PENDING"
     },
     {
       "id": "lex_007_punarsthapit",
       "category": "difficult_consonant_cluster",
-      "display_text": "पुनर्स्थापित",
-      "spoken_text": "फिर से तैयार",
+      "display_text": "फिर से पुनर्स्थापित",
+      "spoken_text": "बहाल",
       "context_restrictions": {
         "whole_word": true,
-        "required_context_regex": "(?:जंगल|वन|वर्षावन|जमीन|करने|किया)"
+        "required_context_regex": null
       },
-      "approved_alternatives": ["फिर से तैयार", "फिर से बसाने"],
-      "semantic_preservation_requirements": "Preserve restoration meaning without changing factual scope.",
+      "approved_alternatives": ["बहाल", "फिर से तैयार"],
+      "semantic_preservation_requirements": "Avoid 'फिर से फिर से' duplication when 'फिर से' precedes 'पुनर्स्थापित'.",
       "pronunciation_verification_status": "CANDIDATE_TESTING",
       "human_approval_status": "PENDING"
     },
@@ -243,6 +243,20 @@
       },
       "approved_alternatives": ["मुफ्त योजना", "फ्री प्लान"],
       "semantic_preservation_requirements": "Must preserve free-tier scope and limits accurately.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_021_paid_plan",
+      "category": "english_technical_term",
+      "display_text": "पेड योजना",
+      "spoken_text": "भुगतान वाली योजना",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["भुगतान वाली योजना"],
+      "semantic_preservation_requirements": "Avoids ASR/TTS confusion between 'पेड' (paid) and 'पेड़' (tree).",
       "pronunciation_verification_status": "CANDIDATE_TESTING",
       "human_approval_status": "PENDING"
     },

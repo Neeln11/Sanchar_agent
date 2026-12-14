@@ -37,8 +37,8 @@ class TestStage02HindiQuality(unittest.TestCase):
         txt = "नेल्लोर जिले के कोम्मलापुडी गांव में नई ड्रेनेज परियोजना शुरू हुई।"
         reps = hlg.build_script_representations(txt, factual_script="Nellore Kommalapudi drainage project")
         self.assertIn("कोम्मलापुडी", reps["display_hi"])
-        self.assertNotIn("कोम्मलापुड़ी", reps["display_hi"])
-        self.assertIn("कोम्मलापुड़ी", reps["tts_hi"])
+        self.assertNotIn("कोम्मलापुडी,", reps["display_hi"])
+        self.assertIn("कोम्मलापुडी,", reps["tts_hi"])
         self.assertIn("जल निकासी परियोजना", reps["display_hi"])
         self.assertEqual(reps["captions_hi"], reps["display_hi"])
 

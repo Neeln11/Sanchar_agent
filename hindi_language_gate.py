@@ -1,8 +1,10 @@
 """
-Stage 0.2 Natural Hindi Script Quality Gate, Context-Aware Pronunciation Lexicon,
-Intelligent Language Simplification, and Display/Spoken Representation Separation.
+Stage 0.2.1 Hardened Natural Hindi Script Quality Gate, Context-Aware Phrase Rewriting,
+Multi-Word Repetition Detection, Post-Transformation Boundary Validation,
+and Claim-Level Semantic Validation.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -15,23 +17,42 @@ LEXICON_PATH = os.path.join(os.path.dirname(__file__), "config", "hindi_pronunci
 _DEV_BOUNDARY_L = r"(?:^|(?<=[\s,।.!?;:\"'()\-]))"
 _DEV_BOUNDARY_R = r"(?=$|[\s,।.!?;:\"'()\-])"
 
-# Conversational Hindi simplifications (applied to display_hi & narration_hi)
+# Legitimate Hindi reduplications that must NOT be flagged as accidental repetition
+_LEGITIMATE_REDUPLICATIONS = {
+    "अलग-अलग", "धीरे-धीरे", "अपने-अपने", "साथ-साथ", "बार-बार",
+    "छोटे-छोटे", "बड़े-बड़े", "नई-नई", "नए-नए", "घर-घर",
+    "पल-पल", "जगह-जगह", "तरह-तरह", "कभी-कभी", "जैसे-जैसे",
+    "पास-पास", "कम-कम", "बूँद-बूँद", "बूंद-बूंद", "कदम-कदम",
+    "अलग अलग", "धीरे धीरे", "बार बार", "साथ साथ", "छोटे छोटे",
+    "बड़े बड़े", "घर घर", "जगह जगह", "तरह तरह", "कभी कभी",
+}
+
+# Idempotent grammatical phrase-level simplifications (ordered longest/most-specific first)
 _CONVERSATIONAL_SIMPLIFICATIONS = [
+    (r"जंगलों की पूर्ण पुनर्स्थापना से", "जंगलों को पूरी तरह बहाल करने से"),
+    (r"जंगलों की पूर्ण पुनर्स्थापना", "जंगलों को पूरी तरह बहाल करने"),
+    (r"पूर्ण पुनर्स्थापना से", "पूरी तरह बहाली से"),
+    (r"पूर्ण पुनर्स्थापना", "पूरी तरह बहाली"),
+    (r"फिर से पुनर्स्थापित करने में", "बहाल करने में"),
+    (r"फिर से पुनर्स्थापित करना", "बहाल करना"),
+    (r"फिर से पुनर्स्थापित", "बहाल"),
+    (r"पुनर्स्थापित करने में", "बहाल करने में"),
+    (r"पुनर्स्थापित करना", "बहाल करना"),
+    (r"पुनर्स्थापित", "बहाल"),
     (r"घरेलू एक[‑\-]?तर[फफ़]ा एयरफेयर", "देश के भीतर एक तरफ का हवाई किराया"),
     (r"विकास कार्यों को सुनिश्चित करने", "विकास कार्यों को आगे बढ़ाने"),
     (r"सुनिश्चित करने की अपील की गई", "तेजी से पूरा करने की अपील की गई"),
     (r"बहुत कम लेटेंसी में टेस्ट करें", "बहुत कम समय में जांच सकते हैं"),
     (r"बहुत कम लेटेंसी में", "बहुत कम समय में"),
     (r"कम लेटेंसी में", "कम समय में"),
-    (r"प्रोडक्शन स्केल के लिए पेड टियर", "बड़े पैमाने पर उपयोग के लिए पेड योजना"),
+    (r"प्रोडक्शन स्केल के लिए पेड टियर", "बड़े पैमाने पर उपयोग के लिए भुगतान वाली योजना"),
     (r"प्रोडक्शन स्केल", "बड़े पैमाने पर उपयोग"),
-    (r"फ्री टियर पर डेली टोकन और आरपीएम कैप", "मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय होती है"),
+    (r"पेड योजना", "भुगतान वाली योजना"),
+    (r"पेड टियर", "भुगतान वाली योजना"),
+    (r"फ्री टियर पर डेली टोकन और आरपीएम कैप", "मुफ्त योजना में रोजाना टोकन और प्रति मिनट अनुरोधों की सीमा तय है"),
     (r"फ्री प्लान में फ्री टियर पर", "मुफ्त योजना में"),
     (r"फ्री टियर", "मुफ्त योजना"),
     (r"आरपीएम कैप", "प्रति मिनट अनुरोधों की सीमा"),
-    (r"पूर्ण पुनर्स्थापना से", "जंगलों को फिर से बसाने से"),
-    (r"पुनर्स्थापित करने में", "फिर से तैयार करने में"),
-    (r"पुनर्स्थापित करना", "फिर से तैयार करना"),
     (r"रेनफॉरेस्ट", "वर्षावन"),
     (r"रेन\s+फॉरेस्ट", "वर्षावन"),
     (r"ड्रेनेज परियोजना", "जल निकासी परियोजना"),
@@ -41,7 +62,6 @@ _CONVERSATIONAL_SIMPLIFICATIONS = [
     (r"वर्कफ़्लो", "काम"),
 ]
 
-# Finite / auxiliary Hindi verb endings expected in complete Hindi sentences
 _HINDI_VERB_ENDINGS = (
     "है", "हैं", "हूं", "हूँ", "हो",
     "था", "थी", "थे", "थीं",
@@ -66,7 +86,6 @@ _HINDI_VERB_ENDINGS = (
     "करेगा", "करेगी", "करेंगे", "बनाएगा", "मिलेगा", "मिलेगी",
 )
 
-# Common machine-translation / broken template / grammatical error patterns
 _BROKEN_PATTERNS = [
     (r"^\s*(?:पर|के|का|की|में|से|को|ने|और|तथा|या|कि)\s+", "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION"),
     (r"।\s*(?:की|के|का|में|से|को|पर|ने)\s+", "PREMATURE_DANDA_BEFORE_POSTPOSITION"),
@@ -75,6 +94,7 @@ _BROKEN_PATTERNS = [
     (r";", "SEMICOLON_IN_SPOKEN_HINDI"),
     (r"(?:सुनिश्चित करने की अपील|सुनिश्चित करने के लिए|की सुनिश्चितता|के संदर्भ में प्रभावी ढंग से)", "MACHINE_TRANSLATION_CALQUE"),
     (_DEV_BOUNDARY_L + r"(?:अपने अपने|उनके उनके|हमारे हमारे|बहुत बहुत|और और|की की|है है|में में|को को|से से)" + _DEV_BOUNDARY_R, "DUPLICATED_ADJACENT_WORD"),
+    (r"(?:सीमा|योजना|कीमत|लागत|संख्या|मांग|परियोजना)\s+[\u0900-\u097F\s]{0,18}तय हैं(?=\s|[।,!?]|$)", "GRAMMAR_SINGULAR_PLURAL_MISMATCH"),
     (r"(?:योजनाएं|परियोजनाएं|रिपोर्ट्स|फाइलें|किताबें)\s+[\u0900-\u097F\s]{0,55}(?:हुआ|था|गया|रहा)(?:\s+था)?[।!?]?$", "GRAMMAR_PLURAL_FEMININE_MISMATCH"),
     (r"(?:लड़की|महिला|बहन|माता|बेटी)\s+[\u0900-\u097F\s]{0,45}(?:गया|आया|खाया|खेलता है|पढ़ता है|बोलता है)[।!?]?$", "GRAMMAR_GENDER_AGREEMENT_MISMATCH"),
     (r"(?:लड़का|आदमी|भाई|पिता|बेटा)\s+[\u0900-\u097F\s]{0,45}(?:गई|आई|खाई|खेलती है|पढ़ती है|बोलती है)[।!?]?$", "GRAMMAR_GENDER_AGREEMENT_MISMATCH"),
@@ -83,7 +103,9 @@ _BROKEN_PATTERNS = [
     (r"\.\.\.|…", "ELLIPSIS_IN_NARRATION"),
 ]
 
-_NEGATION_MARKERS = ("नहीं", "बिना", "मत", "कभी नहीं", "न ", "रोक", "कम", "घट", "नकार", "अस्वीकार")
+
+def _sha256_short(text):
+    return hashlib.sha256(str(text or "").encode("utf-8")).hexdigest()[:16]
 
 
 def load_pronunciation_lexicon(path=LEXICON_PATH):
@@ -94,22 +116,17 @@ def load_pronunciation_lexicon(path=LEXICON_PATH):
 
 
 def simplify_to_natural_hindi(text):
-    """Convert literal translation / stiff phrasing into natural conversational Hindi."""
+    """Idempotent grammatical phrase-level simplification into conversational Hindi."""
     out = str(text or "").strip()
     for pat, rep in _CONVERSATIONAL_SIMPLIFICATIONS:
         out = re.sub(pat, rep, out, flags=re.IGNORECASE)
-    # Collapse multiple spaces and clean punctuation spacing
     out = re.sub(r"\s+([।,!?])", r"\1", out)
     out = re.sub(r"\s+", " ", out).strip()
     return out
 
 
 def apply_context_aware_lexicon(text, lexicon=None, mode="tts"):
-    """
-    Apply lexicon entries ONLY when whole-word boundary and context_restrictions match.
-    mode='display': preserves standard Devanagari spellings and skips tts-only phonetic hints.
-    mode='tts': applies spoken_text optimizations for IndicF5 articulation.
-    """
+    """Apply lexicon entries ONLY when whole-word boundary and context_restrictions match."""
     if lexicon is None:
         lexicon = load_pronunciation_lexicon()
     out = str(text or "")
@@ -118,7 +135,6 @@ def apply_context_aware_lexicon(text, lexicon=None, mode="tts"):
         spoken = entry.get("spoken_text", "")
         if not disp or not spoken or disp == spoken:
             continue
-        # Never apply phonetic-only respellings or prosodic commas to display_hi
         if mode == "display":
             if spoken.endswith(",") and spoken.rstrip(",") == disp:
                 continue
@@ -136,16 +152,12 @@ def apply_context_aware_lexicon(text, lexicon=None, mode="tts"):
 
 
 def build_script_representations(raw_script, factual_script=None, simplify=True):
-    """
-    Separate factual_script, display_hi, narration_hi, tts_hi, and captions_hi
-    while preserving identical material meaning across all representations.
-    """
+    """Separate factual_script, display_hi, narration_hi, tts_hi, and captions_hi."""
     lexicon = load_pronunciation_lexicon()
     base = str(raw_script or "").strip()
     factual = str(factual_script or base).strip()
     narration = simplify_to_natural_hindi(base) if simplify else base
     display = apply_context_aware_lexicon(narration, lexicon=lexicon, mode="display")
-    # Clean any tts-only comma before numbers out of display_hi
     display = re.sub(r"([\u0900-\u097F]),\s+(?=(?:[0-9]+|दस|बीस|तीस|चालीस|पचास|साठ|सत्तर|अस्सी|नब्बे)\s+(?:प्रतिशत|%))", r"\1 ", display)
     tts_pre = apply_context_aware_lexicon(narration, lexicon=lexicon, mode="tts")
     tts = cb.sanitize_tts_hindi(tts_pre)
@@ -160,8 +172,68 @@ def build_script_representations(raw_script, factual_script=None, simplify=True)
 
 
 def split_hindi_sentences(text):
-    parts = [p.strip() for p in re.split(r"(?<=[।!?])\s+", str(text or "").strip()) if p.strip()]
-    return parts
+    return [p.strip() for p in re.split(r"(?<=[।!?])\s+", str(text or "").strip()) if p.strip()]
+
+
+def detect_repetitions(text):
+    """
+    Detect accidental repetitions across:
+    - adjacent identical words (excluding legitimate Hindi reduplication)
+    - skipped-postposition echoes (e.g. 'जंगलों की जंगलों')
+    - repeated 2-to-8 word n-grams / overlapping phrases
+    - repeated sentences
+    """
+    issues = []
+    sents = split_hindi_sentences(text)
+    seen_sents = set()
+    all_words = []
+
+    for idx, sent in enumerate(sents):
+        clean_words = [re.sub(r"[।,!?\"'()]+", "", w) for w in sent.split()]
+        clean_words = [w for w in clean_words if w]
+        all_words.extend(clean_words)
+        norm_s = " ".join(clean_words)
+        if norm_s in seen_sents and len(clean_words) >= 3:
+            issues.append(f"DUPLICATED_SENTENCE:sent_{idx}")
+        seen_sents.add(norm_s)
+
+        # Adjacent 1-word duplicate (preserve legitimate reduplication)
+        for i in range(len(clean_words) - 1):
+            w1, w2 = clean_words[i], clean_words[i + 1]
+            pair = f"{w1} {w2}"
+            if w1 == w2 and len(w1) >= 2 and pair not in _LEGITIMATE_REDUPLICATIONS:
+                # Check hyphenated original too
+                if f"{w1}-{w2}" not in sent:
+                    issues.append(f"DUPLICATED_WORD:{w1}")
+
+        # Skipped-postposition noun/content echo: X <postposition> X
+        for i in range(len(clean_words) - 2):
+            w1, mid, w3 = clean_words[i], clean_words[i + 1], clean_words[i + 2]
+            if w1 == w3 and len(w1) >= 3 and mid in ("की", "के", "का", "को", "में", "से", "पर"):
+                issues.append(f"ECHO_PHRASE_REPETITION:{w1} {mid} {w3}")
+
+    # Repeated 2-to-8 word phrases within episode (adjacent or repeated clauses)
+    for n in range(8, 1, -1):
+        if len(all_words) < n * 2:
+            continue
+        seen_ng = {}
+        for i in range(len(all_words) - n + 1):
+            ng = " ".join(all_words[i:i + n])
+            if n == 2 and ng in _LEGITIMATE_REDUPLICATIONS:
+                continue
+            # Require at least one content word >=3 chars for 2-grams
+            if n == 2 and not any(len(w) >= 3 for w in all_words[i:i + 2]):
+                continue
+            if ng in seen_ng:
+                prev_i = seen_ng[ng]
+                # Adjacent repetition (e.g. 'फिर से फिर से', 'इसके लिए इसके लिए') or long clause >=4 words anywhere
+                if (i - prev_i) <= n + 1 or n >= 4:
+                    issues.append(f"REPEATED_{n}GRAM:{ng}")
+                    break
+            else:
+                seen_ng[ng] = i
+
+    return list(dict.fromkeys(issues))
 
 
 def _sentence_has_finite_verb(sent):
@@ -169,11 +241,9 @@ def _sentence_has_finite_verb(sent):
     words = s.split()
     if len(words) < 3:
         return False
-    tail = words[-3:]
-    for w in tail:
+    for w in words[-3:]:
         if w in _HINDI_VERB_ENDINGS:
             return True
-    # Also allow compound verb endings like सकता है, रही हैं, किया गया
     last_two = " ".join(words[-2:])
     if any(last_two.endswith(v) for v in _HINDI_VERB_ENDINGS):
         return True
@@ -182,7 +252,6 @@ def _sentence_has_finite_verb(sent):
 
 def _extract_numbers_simple(text):
     nums = set(re.findall(r"\d+(?:\.\d+)?", str(text or "")))
-    # Also detect key Hindi number words so number swaps like 32 vs 36 or 40 vs 50 are caught
     hi_nums = {
         "चालीस": "40", "छप्पन": "56", "बत्तीस": "32", "छत्तीस": "36",
         "बयालीस": "42", "अस्सी": "80", "पचास": "50", "साठ": "60",
@@ -196,7 +265,6 @@ def _extract_numbers_simple(text):
 
 
 def verify_semantic_preservation(source_text, target_text, required_entities=None):
-    """Verify numbers, negation cues, and required proper entities are preserved."""
     issues = []
     src_nums = _extract_numbers_simple(source_text)
     tgt_nums = _extract_numbers_simple(target_text)
@@ -218,19 +286,76 @@ def verify_semantic_preservation(source_text, target_text, required_entities=Non
     return {"preserved": len(issues) == 0, "issues": issues}
 
 
+def validate_claim_semantics(script_text, claim_records):
+    """
+    Task 7: Claim-level semantic validation using structured ClaimRecord fields
+    (subject, action, object, value, unit, time_period, scope, qualifier, causation, evidence_ref).
+    Detects qualifier/scope/causation distortions even when all numbers and entities are preserved.
+    """
+    text = str(script_text or "")
+    issues = []
+    for c in (claim_records or []):
+        ev = str(c.get("evidence_ref") or c.get("supporting_evidence") or "")
+        ev_low = ev.lower()
+        val = str(c.get("value") or "")
+        if val and not re.search(_DEV_BOUNDARY_L + re.escape(val) + _DEV_BOUNDARY_R, text):
+            # Also check Hindi number mapping
+            if val not in _extract_numbers_simple(text):
+                issues.append(f"CLAIM_MISSING_VALUE:{val}")
+
+        # 1. Average vs All individuals
+        if ("average" in ev_low or "औसत" in ev_low or c.get("qualifier") == "average"):
+            if re.search(r"(?:सभी|लगभग सभी|हर)\s+(?:एयरलाइनों|कंपनियों|लोगों|मरीजों|छात्रों|शहरों)", text):
+                issues.append("CLAIM_DISTORTION_AVERAGE_AS_ALL")
+
+        # 2. Up-to vs Exact certainty
+        if ("up to" in ev_low or "as much as" in ev_low or c.get("qualifier") == "up_to"):
+            if re.search(r"(?:निश्चित रूप से|पक्का|ठीक\s+इतना|सटीक)", text) or ("तक" not in text and "अधिकतम" not in text):
+                issues.append("CLAIM_DISTORTION_UP_TO_DROPPED_OR_EXACT")
+
+        # 3. Could vs Will
+        if ("could" in ev_low or c.get("qualifier") == "could"):
+            if re.search(r"(?:होगा ही|घटेगा ही|कम होगा ही|निश्चित रूप से घटेगा|बढ़ेगा ही)", text):
+                issues.append("CLAIM_DISTORTION_COULD_AS_WILL")
+
+        # 4. Association vs Causation
+        if not c.get("causation"):
+            if re.search(r"(?:बढ़ती मांग के कारण|मांग बढ़ने की वजह से|इसी कारण से सीधे तौर पर)", text):
+                issues.append("CLAIM_DISTORTION_UNSUPPORTED_CAUSATION")
+
+        # 5. Proposed / foundation stone vs Completed
+        if c.get("status_phase") == "proposed" or any(k in ev_low for k in ("lay the foundation", "stone laid", "being built")):
+            if re.search(r"(?:बनकर तैयार हो गया|पूरा हो चुका है|उद्घाटन कर शुरू हो गया)", text):
+                issues.append("CLAIM_DISTORTION_PROPOSED_AS_COMPLETED")
+
+        # 6. Estimated cost vs Actual expenditure
+        if "estimated cost" in ev_low or c.get("qualifier") == "estimated_cost":
+            if re.search(r"(?:खर्च हो चुके हैं|कुल खर्च हो गया|भुगतान हो चुका है)", text):
+                issues.append("CLAIM_DISTORTION_ESTIMATED_AS_ACTUAL_SPENT")
+
+        # 7. Limited free tier vs Unlimited free
+        if any(k in ev_low for k in ("rate-limited", "caps", "free developer tier")):
+            if re.search(r"(?:पूरी तरह अनलिमिटेड|बिना किसी सीमा के मुफ्त|असीमित मुफ्त)", text):
+                issues.append("CLAIM_DISTORTION_LIMITED_FREE_AS_UNLIMITED")
+
+        # 8. Role consistency
+        if "senator" in ev_low and ("विदेश मंत्री" in text or "secretary of state" in text.lower()):
+            issues.append("CLAIM_DISTORTION_INCORRECT_ROLE")
+
+    return {"passed": len(issues) == 0, "issues": list(dict.fromkeys(issues))}
+
+
 def evaluate_hindi_script_quality(
     script_text,
     evidence_text="",
     required_entities=None,
+    claim_records=None,
     title="",
     cta="",
+    is_tts_surface=False,
     allow_llm_eval=False,
 ):
-    """
-    Unified Natural Hindi Script Quality Gate (runs BEFORE TTS).
-    Evaluates grammar, complete sentences, punctuation, transitions, repetition,
-    machine-translation artifacts, spoken naturalness, and factual preservation.
-    """
+    """Unified Natural Hindi Script Quality Gate."""
     text = str(script_text or "").strip()
     defects = []
     warnings = []
@@ -238,76 +363,53 @@ def evaluate_hindi_script_quality(
     if not text or len(text.split()) < 6:
         defects.append("SCRIPT_TOO_SHORT_OR_EMPTY")
         return {
-            "passed": False,
-            "score": 0,
-            "defects": defects,
-            "warnings": warnings,
-            "devanagari_ratio": 0.0,
-            "sentence_count": 0,
-            "llm_used": False,
+            "passed": False, "score": 0, "defects": defects, "warnings": warnings,
+            "devanagari_ratio": 0.0, "sentence_count": 0, "llm_used": False,
         }
 
-    # 1. Devanagari ratio & Hindi-only policy check (never sufficient alone!)
     dev_ratio = hop.devanagari_letter_ratio(text)
-    policy_res = hop.validate_hindi_only_payload({
-        "narration": text,
-        "title": title,
-        "cta": cta,
-    })
+    policy_res = hop.validate_hindi_only_payload({"narration": text, "title": title, "cta": cta})
     if not policy_res["passed"]:
         defects.extend([f"HINDI_ONLY_POLICY:{v}" for v in policy_res["violations"]])
 
-    # 2. Global broken / machine-translation / grammar / punctuation checks
     for pat, code in _BROKEN_PATTERNS:
+        # Allow legitimate TTS-only pause before metric on tts_hi surface ONLY
+        if is_tts_surface and code == "UNNATURAL_COMMA_BEFORE_METRIC":
+            continue
         if re.search(pat, text):
             defects.append(code)
 
-    # 3. Sentence-level completeness, punctuation, and repetition
+    # Multi-word & overlapping repetition checks
+    rep_issues = detect_repetitions(text)
+    defects.extend(rep_issues)
+
     sents = split_hindi_sentences(text)
     if not sents:
         defects.append("NO_VALID_SENTENCES")
-    seen_norms = set()
     for idx, sent in enumerate(sents):
         if not sent.endswith(("।", "?", "!")):
             defects.append(f"MISSING_TERMINAL_PUNCTUATION:sent_{idx}")
-        for pat, code in _BROKEN_PATTERNS:
-            if re.search(pat, sent) and code not in defects:
-                defects.append(f"{code}:sent_{idx}")
         if not _sentence_has_finite_verb(sent):
             defects.append(f"INCOMPLETE_OR_VERBLESS_SENTENCE:sent_{idx}")
-        # Adjacent duplicate words inside sentence
-        words = [re.sub(r"[।,!?\"'()]+", "", w) for w in sent.split()]
-        words = [w for w in words if w]
-        for wi in range(len(words) - 1):
-            if words[wi] == words[wi + 1] and len(words[wi]) >= 2:
-                if f"DUPLICATED_WORD:{words[wi]}" not in defects:
-                    defects.append(f"DUPLICATED_WORD:{words[wi]}")
-        norm_s = " ".join(words)
-        if norm_s in seen_norms:
-            defects.append(f"DUPLICATED_SENTENCE:sent_{idx}")
-        seen_norms.add(norm_s)
 
-    # 4. Semantic preservation vs evidence / required entities
     if evidence_text or required_entities:
-        sem = verify_semantic_preservation(
-            evidence_text or text,
-            text,
-            required_entities=required_entities,
-        )
+        sem = verify_semantic_preservation(evidence_text or text, text, required_entities=required_entities)
         if not sem["preserved"]:
             defects.extend(sem["issues"])
 
-    # 5. Optional free-tier LLM linguistic fluency check (never relaxes deterministic failures)
+    if claim_records:
+        crec = validate_claim_semantics(text, claim_records)
+        if not crec["passed"]:
+            defects.extend(crec["issues"])
+
     llm_used = False
     llm_note = "DETERMINISTIC_ONLY"
     if allow_llm_eval and not defects:
         try:
             import llm_manager
             prompt = (
-                "Evaluate if this Hindi YouTube narration sounds like a fluent human Hindi speaker. "
-                "Check grammar, gender/number agreement, tense, punctuation, literal translation artifacts, "
-                "and natural spoken flow. Reply ONLY JSON: {\"natural\": true/false, \"reason\": \"...\"}.\n\n"
-                f"SCRIPT: {text}"
+                "Evaluate if this Hindi YouTube narration sounds fluent, grammatical, and factually faithful. "
+                "Reply ONLY JSON: {\"natural\": true/false, \"reason\": \"...\"}.\n\nSCRIPT: " + text
             )
             res = llm_manager.call_llm_json(prompt, task_type="hindi_quality_gate", max_tokens=160)
             if isinstance(res, dict):
@@ -318,16 +420,76 @@ def evaluate_hindi_script_quality(
         except Exception as e:
             warnings.append(f"LLM_SKIPPED:{e}")
 
-    # Deduplicate defects preserving order
-    dedup_defects = list(dict.fromkeys(defects))
-    score = max(0, 100 - len(dedup_defects) * 20)
+    dedup = list(dict.fromkeys(defects))
     return {
-        "passed": len(dedup_defects) == 0,
-        "score": score,
-        "defects": dedup_defects,
+        "passed": len(dedup) == 0,
+        "score": max(0, 100 - len(dedup) * 20),
+        "defects": dedup,
         "warnings": warnings,
         "devanagari_ratio": dev_ratio,
         "sentence_count": len(sents),
         "llm_used": llm_used,
         "llm_note": llm_note,
+    }
+
+
+def validate_all_transformation_boundaries(
+    raw_script,
+    factual_script="",
+    evidence_text="",
+    required_entities=None,
+    claim_records=None,
+    repair_candidate=None,
+    simplify=True,
+):
+    """
+    Task 2: Validate at every transformation boundary and verify idempotency.
+    Records exact SHA-256 hash and validation result for each stage.
+    """
+    reps = build_script_representations(raw_script, factual_script=factual_script or raw_script, simplify=simplify)
+    reps_idem = build_script_representations(reps["display_hi"], factual_script=reps["factual_script"], simplify=simplify)
+    idempotent = (reps_idem["display_hi"] == reps["display_hi"])
+
+    stages = [
+        ("initial_narration", raw_script, False),
+        ("simplified_narration", reps["narration_hi"], False),
+        ("display_hi", reps["display_hi"], False),
+        ("tts_hi", reps["tts_hi"], True),
+        ("captions_hi", reps["captions_hi"], False),
+    ]
+    if repair_candidate:
+        stages.append(("repair_candidate", repair_candidate, True))
+
+    boundary_results = []
+    all_passed = idempotent
+    for name, txt, is_tts in stages:
+        ev = evaluate_hindi_script_quality(
+            txt,
+            evidence_text=evidence_text or raw_script,
+            required_entities=required_entities,
+            claim_records=claim_records,
+            is_tts_surface=is_tts,
+            allow_llm_eval=False,
+        )
+        if name != "initial_narration" and not ev["passed"]:
+            all_passed = False
+        boundary_results.append({
+            "stage": name,
+            "sha256": _sha256_short(txt),
+            "passed": ev["passed"],
+            "defects": ev["defects"],
+        })
+
+    # Never permit a previously valid initial script to become invalid after lexicon processing
+    init_ok = boundary_results[0]["passed"]
+    disp_ok = boundary_results[2]["passed"]
+    tts_ok = boundary_results[3]["passed"]
+    if init_ok and (not disp_ok or not tts_ok):
+        all_passed = False
+
+    return {
+        "passed": all_passed,
+        "idempotent": idempotent,
+        "representations": reps,
+        "boundaries": boundary_results,
     }
