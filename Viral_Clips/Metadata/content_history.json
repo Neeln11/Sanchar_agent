@@ -82,6 +82,17 @@
       "video_id": "XIszPR1A29g",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "e32d0a7414dd2382",
+      "canonical_url": "https://www.sciencedaily.com/releases/2026/12/261210215129.htm",
+      "normalized_headline": "Restoring Britain’s lost rainforests could slash flood peaks by 40%",
+      "semantic_fingerprint": "e32d0a7414dd2382",
+      "category": "INTERNATIONAL",
+      "pub_date": "2026-12-14T02:39:56.135345+00:00",
+      "video_id": "6diwa8z1Vyo",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
