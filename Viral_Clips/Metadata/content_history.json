@@ -104,6 +104,17 @@
       "video_id": "orfRulcv69o",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "ffb6e4527e469795",
+      "canonical_url": "https://www.thehindu.com/news/national/sc-proposes-ex-cji-as-sole-arbitrator-to-resolve-1-lakh-crore-kalyani-inheritance-dispute-as-mediation-fails/article71813725.ece",
+      "normalized_headline": "Supreme Court proposes ex-CJI as sole arbitrator to resolve ₹1 lakh crore",
+      "semantic_fingerprint": "ffb6e4527e469795",
+      "category": "BIZ & TECH",
+      "pub_date": "2026-12-14T12:10:34.498140+00:00",
+      "video_id": "Kfmhpx-yjAs",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }

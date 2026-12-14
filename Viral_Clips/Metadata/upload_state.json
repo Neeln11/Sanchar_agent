@@ -286,5 +286,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-14T07:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261214_03_INDIA_TOP5_2": {
+    "status": "UPLOADED",
+    "video_id": "Kfmhpx-yjAs",
+    "url": "https://youtube.com/shorts/Kfmhpx-yjAs",
+    "date": "DEC 14, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-14T12:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
