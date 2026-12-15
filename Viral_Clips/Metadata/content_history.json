@@ -127,6 +127,17 @@
       "video_id": "1rJRVgX9w6I",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "6cba0b53af9fe4d1",
+      "canonical_url": "https://www.thehindu.com/news/national/tamil-nadu/why-has-the-supreme-court-ordered-198-tamil-nadu-tanneries-to-shut-explained/article71816687.ece",
+      "normalized_headline": "Why has the Supreme Court ordered 198 Tamil Nadu tanneries to shut?",
+      "semantic_fingerprint": "6cba0b53af9fe4d1",
+      "category": "INDIA NEWS",
+      "pub_date": "2026-12-15T07:12:11.227128+00:00",
+      "video_id": "4es_YIhaiL4",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
