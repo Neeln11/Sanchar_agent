@@ -116,6 +116,17 @@
       "video_id": "Kfmhpx-yjAs",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "c6c6216cbf55dae3",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/cwe9kepe14mdo",
+      "normalized_headline": "Putin tells G20 Ukraine war is not an invasion as Burnham urges him",
+      "semantic_fingerprint": "c6c6216cbf55dae3",
+      "category": "INTERNATIONAL",
+      "pub_date": "2026-12-15T02:37:07.270436+00:00",
+      "video_id": "1rJRVgX9w6I",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
