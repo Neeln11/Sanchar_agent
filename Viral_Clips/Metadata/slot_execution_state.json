@@ -183,6 +183,14 @@
       "started_at_utc": "2026-12-15T02:33:16.010972+00:00",
       "updated_at_utc": "2026-12-15T02:37:09.686584+00:00",
       "detail": "1rJRVgX9w6I"
+    },
+    "20261215_INDIA_TOP5_1": {
+      "execution_id": "20261215_INDIA_TOP5_1_2ae779d6",
+      "date_compact": "20261215",
+      "slot_id": "INDIA_TOP5_1",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-15T07:04:01.634428+00:00",
+      "updated_at_utc": "2026-12-15T07:04:01.634428+00:00"
     }
   }
 }
