@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>The Fact Engine — Stage 1 Owner Pilot Review</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0b1120; color: #e2e8f0; }
+  .banner { background: #78350f; border: 1px solid #f59e0b; padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .btn { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+  .grid2 { display: grid; grid-template-columns: 360px 1fr; gap: 18px; margin-top: 10px; }
+  .col { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; }
+  .badge.pass { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #14532d; color: #bbf7d0; }
+  video { width: 100%; max-height: 460px; border-radius: 8px; background: #000; }
+  audio { width: 100%; margin-top: 8px; }
+  .decision-row { margin-top: 12px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .notes { flex: 1; min-width: 220px; padding: 6px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+  .meta, .asr { font-size: 13px; color: #cbd5e1; }
+  a { color: #60a5fa; }
+</style>
+</head>
+<body>
+  <h1>Stage 1 — Six-Episode Universal Hindi Shorts Owner Review</h1>
+  <div class="banner">
+    <div><strong>Human Review Status:</strong> PENDING OWNER APPROVAL &nbsp;|&nbsp; <strong>Learning Mode:</strong> SHADOW_MODE (Disabled Live) &nbsp;|&nbsp; <strong>Privacy:</strong> Local-only, gitignored</div>
+    <button class="btn" onclick="exportReview()">Export Stage 1 Review JSON</button>
+  </div>
+  
+        <section class="card">
+          <h2>s1_01_space &mdash; शुक्र ग्रह पर एक दिन उसके एक साल से भी बड़ा क्यों होता है?</h2>
+          <p class="meta"><strong>Pillar:</strong> amazing_facts_science | <strong>Topic Score:</strong> 95/100 | <strong>Duration:</strong> 25.53s | <strong>Policy:</strong> linucb_v1.0.0 (SHADOW_MODE)</p>
+          <div class="grid2">
+            <div class="col">
+              <video controls preload="metadata" src="private_videos/s1_01_space.mp4"></video>
+              <audio controls preload="metadata" src="private_audio/s1_01_space_clean_voice.wav"></audio>
+            </div>
+            <div class="col">
+              <p class="badge pass">Acoustic: PASSED | Sim: 0.949 | WER: 0.072 | Crit: []</p>
+              <p><strong>Selected Hook (surprising_comparison):</strong> हमारे सौरमंडल के शुक्र ग्रह पर एक दिन उसके पूरे एक साल से भी लंबा होता है।</p>
+              <p><strong>Full Hindi Script:</strong> हमारे सौरमंडल के शुक्र ग्रह पर एक दिन उसके पूरे एक साल से भी लंबा होता है। नासा के अनुसार अधिकतर ग्रहों के विपरीत शुक्र ग्रह उल्टी दिशा में घूमता है। अपनी धुरी पर एक चक्कर पूरा करने में इसे दो सौ तैंतालीस दिन लगते हैं, जबकि सूर्य का चक्कर दो सौ पच्चीस दिन में पूरा होता है। इसी धीमी और उल्टी गति के कारण वहां का एक दिन एक साल से बड़ा हो जाता है। अंतरिक्ष का यह अद्भुत नियम आपको कैसा लगा?</p>
+              <p class="asr"><strong>ASR Transcript:</strong> हमारे सौर मंडल के शुक्र ग्रह पर एक दिन उसके पूरे एक साल से भी लंबा होता है नासा के अनुसार अधिकतर ग्रहों के विपरीत दिशा में घूमता है अपनी धूरी पर एक चक्कर पूरा करने में इसे दो सौ तैतालीस दिन लगते हैं जबकि सूर्य का चक्कर दो सौ पच्चीस दिन में पूरा होता है इसी धीमी और उल्टी गति के कारण वहाँ का एक दिन एक साल से बड़ा हो जाता है अंतरिक्ष का यह अद्भुत नियम आपको कैसा लगा</p>
+              <p class="meta"><strong>Source Evidence:</strong> <a href="https://science.nasa.gov/venus/venus-facts/" target="_blank">https://science.nasa.gov/venus/venus-facts/</a><br>According to NASA, Venus rotates backward (retrograde) compared with most planets, and one sidereal day on Venus lasts 243 Earth days while one orbit around the Sun takes 225 Earth days.</p>
+              <p class="meta"><strong>Decision Context:</strong> <code>{&quot;category&quot;: &quot;amazing_facts_science&quot;, &quot;subtopic&quot;: &quot;space_astronomy&quot;, &quot;evergreen_or_trending&quot;: &quot;evergreen&quot;, &quot;evidence_reliability&quot;: 1.0, &quot;historical_category_avg_reward&quot;: 0.5, &quot;pub_window_ist&quot;: &quot;18:00&quot;}</code></p>
+              <p class="meta"><strong>Eligible Alternatives:</strong> amazing_facts_science::surprising_comparison, amazing_facts_science::contrast_lead, amazing_facts_science::mystery_lead, amazing_facts_science::metric_lead</p>
+              <p class="meta"><strong>Pending Reward Status:</strong> PENDING (completeness=0.0, reward=None)</p>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="s1_s1_01_space" value="APPROVE"> Approve Short</label>
+            <label><input type="radio" name="s1_s1_01_space" value="REJECT"> Reject Short</label>
+            <input type="text" class="notes" id="note_s1_01_space" placeholder="Owner notes...">
+          </div>
+        </section>
+        
+        <section class="card">
+          <h2>s1_02_nature &mdash; ऑक्टोपस के पास तीन दिल और नीला खून क्यों होता है?</h2>
+          <p class="meta"><strong>Pillar:</strong> amazing_facts_science | <strong>Topic Score:</strong> 93/100 | <strong>Duration:</strong> 30.99s | <strong>Policy:</strong> linucb_v1.0.0 (SHADOW_MODE)</p>
+          <div class="grid2">
+            <div class="col">
+              <video controls preload="metadata" src="private_videos/s1_02_nature.mp4"></video>
+              <audio controls preload="metadata" src="private_audio/s1_02_nature_clean_voice.wav"></audio>
+            </div>
+            <div class="col">
+              <p class="badge pass">Acoustic: PASSED | Sim: 0.992 | WER: 0.011 | Crit: []</p>
+              <p><strong>Selected Hook (mystery_lead):</strong> समुद्र का यह अनोखा जीव तैरते समय अपने एक दिल को थोड़ी देर के लिए रोक लेता है।</p>
+              <p><strong>Full Hindi Script:</strong> समुद्र का यह अनोखा जीव तैरते समय अपने एक दिल को थोड़ी देर के लिए रोक लेता है। समुद्री जीव विज्ञानियों के अनुसार इसके तीन दिलों में से दो दिल गलफड़ों तक खून पहुंचाते हैं और तीसरा दिल पूरे शरीर में खून भेजता है। इंसानी खून में लोहा होता है, जबकि ऑक्टोपस के खून में तांबे पर आधारित प्रोटीन होता है जिससे इसका रंग नीला दिखता है। नीला खून ठंडे और कम ऑक्सीजन वाले गहरे पानी में भी शरीर को पर्याप्त ऑक्सीजन देता रहता है। प्रकृति की यह अनोखी बनावट आपको कैसी लगी?</p>
+              <p class="asr"><strong>ASR Transcript:</strong> समुद्र का यह अनोखा जीव तैरते समय अपने एक दिल को थोड़ी देर के लिए रोक लेता है समुद्री जीव विज्ञानियों के अनुसार इसके तीन दिलों में से दो दिल गलफ तक खून पहुंचाते हैं और तीसरा दिल पूरे शरीर में खून भेजता है इंसानी खून में लोहा होता है जबकि ऑक्टोपस के खून में तांबे पर आधारित प्रोटीन होता है जिससे इसका रंग नीला दिखता है नीला खून ठंडे और कम ऑक्सीजन वाले गहरे पानी में भी शरीर को पर्याप्त ऑक्सीजन देता रहता है प्रकृति की यह अनोखी बनावट आपको कैसी लगी</p>
+              <p class="meta"><strong>Source Evidence:</strong> <a href="https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html" target="_blank">https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html</a><br>According to marine biologists at the Natural History Museum, an octopus has three hearts (two pump blood to the gills and one pumps to the body) and uses copper-based hemocyanin, making its blood blue.</p>
+              <p class="meta"><strong>Decision Context:</strong> <code>{&quot;category&quot;: &quot;amazing_facts_science&quot;, &quot;subtopic&quot;: &quot;animals_nature&quot;, &quot;evergreen_or_trending&quot;: &quot;evergreen&quot;, &quot;evidence_reliability&quot;: 0.95, &quot;historical_category_avg_reward&quot;: 0.5, &quot;pub_window_ist&quot;: &quot;18:00&quot;}</code></p>
+              <p class="meta"><strong>Eligible Alternatives:</strong> amazing_facts_science::surprising_fact, amazing_facts_science::curiosity_question, amazing_facts_science::contrast_lead, amazing_facts_science::mystery_lead, amazing_facts_science::nature_hook</p>
+              <p class="meta"><strong>Pending Reward Status:</strong> PENDING (completeness=0.0, reward=None)</p>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="s1_s1_02_nature" value="APPROVE"> Approve Short</label>
+            <label><input type="radio" name="s1_s1_02_nature" value="REJECT"> Reject Short</label>
+            <input type="text" class="notes" id="note_s1_02_nature" placeholder="Owner notes...">
+          </div>
+        </section>
+        
+        <section class="card">
+          <h2>s1_03_science &mdash; दिन में आसमान नीला और शाम को लाल क्यों दिखता है?</h2>
+          <p class="meta"><strong>Pillar:</strong> amazing_facts_science | <strong>Topic Score:</strong> 92/100 | <strong>Duration:</strong> 27.8s | <strong>Policy:</strong> linucb_v1.0.0 (SHADOW_MODE)</p>
+          <div class="grid2">
+            <div class="col">
+              <video controls preload="metadata" src="private_videos/s1_03_science.mp4"></video>
+              <audio controls preload="metadata" src="private_audio/s1_03_science_clean_voice.wav"></audio>
+            </div>
+            <div class="col">
+              <p class="badge pass">Acoustic: PASSED | Sim: 0.977 | WER: 0.05 | Crit: []</p>
+              <p><strong>Selected Hook (science_lead):</strong> आसमान का नीला रंग किसी पानी या समुद्र की वजह से नहीं बल्कि रोशनी के बिखरने से दिखता है।</p>
+              <p><strong>Full Hindi Script:</strong> आसमान का नीला रंग किसी पानी या समुद्र की वजह से नहीं बल्कि रोशनी के बिखरने से दिखता है। नासा के अनुसार सूरज की रोशनी में कई रंग छिपे होते हैं जो अलग-अलग तरंगों के रूप में धरती तक आते हैं। नीले रंग की तरंगें काफी छोटी होती हैं, इसलिए हवा के कणों से टकराकर वे चारों तरफ सबसे ज्यादा बिखर जाती हैं। यही बिखरा हुआ नीला प्रकाश ऊपर देखने पर हमें नीले आसमान के रूप में दिखाई देता है। रोजमर्रा के विज्ञान का यह नियम आपको कैसा लगा?</p>
+              <p class="asr"><strong>ASR Transcript:</strong> आसमान का नीला रंग किसी पानी या समुद्र की वजह से नहीं बल्कि रोशनी के बिखरने से दिखता है नासा के अनुसार सूरज की रोशनी में कई रंग छिपे होते हैं जो अलग अलग तरंगों के रूप में धरती तक आते हैं नीले रंग की तरंगे काफी छोटी होती है इसलिए हवा के कणों से टकरा कर वे चारों तरफ सबसे ज्यादा बिखर जाती है यही बिखरा हुआ नीला प्रकाश ऊपर देखने पर हमें नीले आसमान के रूप में दिखाई देता है रोजमर्रा के विज्ञान का यह नियम आपको कैसा लगा</p>
+              <p class="meta"><strong>Source Evidence:</strong> <a href="https://spaceplace.nasa.gov/blue-sky/en/" target="_blank">https://spaceplace.nasa.gov/blue-sky/en/</a><br>According to NASA Space Place, sunlight reaches Earth&#x27;s atmosphere and is scattered in all directions by gases and particles; blue light travels in shorter waves and scatters more than other colors.</p>
+              <p class="meta"><strong>Decision Context:</strong> <code>{&quot;category&quot;: &quot;amazing_facts_science&quot;, &quot;subtopic&quot;: &quot;everyday_science&quot;, &quot;evergreen_or_trending&quot;: &quot;evergreen&quot;, &quot;evidence_reliability&quot;: 1.0, &quot;historical_category_avg_reward&quot;: 0.5, &quot;pub_window_ist&quot;: &quot;18:00&quot;}</code></p>
+              <p class="meta"><strong>Eligible Alternatives:</strong> amazing_facts_science::everyday_mystery, amazing_facts_science::curiosity_question, amazing_facts_science::science_lead, amazing_facts_science::contrast_lead, amazing_facts_science::observation_lead</p>
+              <p class="meta"><strong>Pending Reward Status:</strong> PENDING (completeness=0.0, reward=None)</p>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="s1_s1_03_science" value="APPROVE"> Approve Short</label>
+            <label><input type="radio" name="s1_s1_03_science" value="REJECT"> Reject Short</label>
+            <input type="text" class="notes" id="note_s1_03_science" placeholder="Owner notes...">
+          </div>
+        </section>
+        
+        <section class="card">
+          <h2>s1_04_psychology &mdash; हमारा दिमाग अधूरे कामों को ज्यादा समय तक क्यों याद रखता है?</h2>
+          <p class="meta"><strong>Pillar:</strong> psychology_mysteries | <strong>Topic Score:</strong> 92/100 | <strong>Duration:</strong> 24.99s | <strong>Policy:</strong> linucb_v1.0.0 (SHADOW_MODE)</p>
+          <div class="grid2">
+            <div class="col">
+              <video controls preload="metadata" src="private_videos/s1_04_psychology.mp4"></video>
+              <audio controls preload="metadata" src="private_audio/s1_04_psychology_clean_voice.wav"></audio>
+            </div>
+            <div class="col">
+              <p class="badge pass">Acoustic: PASSED | Sim: 0.989 | WER: 0.018 | Crit: []</p>
+              <p><strong>Selected Hook (curiosity_question):</strong> कोई फिल्म या किताब बीच में छूट जाने पर दिमाग उसे पूरा करने के लिए बेचैन क्यों रहता है?</p>
+              <p><strong>Full Hindi Script:</strong> कोई फिल्म या किताब बीच में छूट जाने पर दिमाग उसे पूरा करने के लिए बेचैन क्यों रहता है? मनोवैज्ञानिक शोध में देखा गया कि अधूरा या बीच में रोका गया काम दिमाग में एक हल्का तनाव बनाए रखता है। जब तक वह काम पूरा नहीं हो जाता, हमारा मस्तिष्क उससे जुड़ी जानकारी को सक्रिय रखता है। काम पूरा होते ही यह मानसिक दबाव कम हो जाता है और दिमाग आगे बढ़ जाता है। क्या आपके साथ भी ऐसा कभी हुआ है?</p>
+              <p class="asr"><strong>ASR Transcript:</strong> कोई फिल्म या किताब बीच में छूट जाने पर दिमाग उसे पूरा करने के लिए बेचैन क्यों रहता है मनोवैज्ञानिक शोध में देखा गया कि अधूरा या बीच में रोका गया काम दिमाग में एक हल्का तनाव बनाए रखता है जब तक वह काम पूरा नहीं हो जाता हमारा मस्तिष्क उससे जुड़ी जानकारी को सक्रिय रखता है काम पूरा होते ही यह मानसिक दबाव कम हो जाता है और दिमागे बढ़ जाता है क्या आपके साथ भी ऐसा कभी हुआ है</p>
+              <p class="meta"><strong>Source Evidence:</strong> <a href="https://dictionary.apa.org/zeigarnik-effect" target="_blank">https://dictionary.apa.org/zeigarnik-effect</a><br>According to the American Psychological Association, the Zeigarnik effect refers to the tendency to remember uncompleted or interrupted tasks better than completed ones.</p>
+              <p class="meta"><strong>Decision Context:</strong> <code>{&quot;category&quot;: &quot;psychology_mysteries&quot;, &quot;subtopic&quot;: &quot;human_behaviour&quot;, &quot;evergreen_or_trending&quot;: &quot;evergreen&quot;, &quot;evidence_reliability&quot;: 0.95, &quot;historical_category_avg_reward&quot;: 0.5, &quot;pub_window_ist&quot;: &quot;18:00&quot;}</code></p>
+              <p class="meta"><strong>Eligible Alternatives:</strong> psychology_mysteries::relatable_hook, psychology_mysteries::curiosity_question, psychology_mysteries::psychology_lead, psychology_mysteries::contrast_lead, psychology_mysteries::insight_hook</p>
+              <p class="meta"><strong>Pending Reward Status:</strong> PENDING (completeness=0.0, reward=None)</p>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="s1_s1_04_psychology" value="APPROVE"> Approve Short</label>
+            <label><input type="radio" name="s1_s1_04_psychology" value="REJECT"> Reject Short</label>
+            <input type="text" class="notes" id="note_s1_04_psychology" placeholder="Owner notes...">
+          </div>
+        </section>
+        
+        <section class="card">
+          <h2>s1_05_perception &mdash; हमारी आंखें एक ही रंग को अलग-अलग क्यों देखती हैं?</h2>
+          <p class="meta"><strong>Pillar:</strong> psychology_mysteries | <strong>Topic Score:</strong> 96/100 | <strong>Duration:</strong> 28.53s | <strong>Policy:</strong> linucb_v1.0.0 (SHADOW_MODE)</p>
+          <div class="grid2">
+            <div class="col">
+              <video controls preload="metadata" src="private_videos/s1_05_perception.mp4"></video>
+              <audio controls preload="metadata" src="private_audio/s1_05_perception_clean_voice.wav"></audio>
+            </div>
+            <div class="col">
+              <p class="badge pass">Acoustic: PASSED | Sim: 0.967 | WER: 0.053 | Crit: []</p>
+              <p><strong>Selected Hook (contrast_lead):</strong> मशहूर चेकर शैडो भ्रम में गहरे और हल्के दिखने वाले दो खानों का रंग वास्तव में एक ही होता है।</p>
+              <p><strong>Full Hindi Script:</strong> मशहूर चेकर शैडो भ्रम में गहरे और हल्के दिखने वाले दो खानों का रंग वास्तव में एक ही होता है। एमआईटी के दृश्य विज्ञान शोध के अनुसार जब किसी हिस्से पर परछाई पड़ती है तो दिमाग उसे अपने आप हल्का मान लेता है। परछाई के असर को घटाने के इस प्रयास में एक ही चमक वाली सतह भी हमें अलग रंग की दिखने लगती है। यह प्रयोग दिखाता है कि हमारी दृष्टि कैमरे की तरह नहीं बल्कि अनुभव के आधार पर काम करती है। दिमाग के इस अनोखे भ्रम पर आपका क्या सोचना है?</p>
+              <p class="asr"><strong>ASR Transcript:</strong> मशहूर चेकर शेडो भ्रम में गहरे और हल्के दिखने वाले दो खानों का रंग वास्तव में एक ही होता है एम आई टी के दृश्य विज्ञान शोध के अनुसार जब किसी हिस्से पर परछाई पड़ती है तो दिमाग उसे अपने आप हल्का मान लेता है परछाई के असर को घटाने के इस प्रयास में एक ही चमक वाली सतह भी हमें अलग रंग की दिखने लगती है यह प्रयोग दिखाता है की हमारी दृष्टि कैमरे की तरह नहीं बल्ले अनुभव के आधार पर काम करती है दिमाग के इस अनोखे भ्रम पर आपका क्या सोचना है</p>
+              <p class="meta"><strong>Source Evidence:</strong> <a href="https://persci.mit.edu/gallery/checkershadow" target="_blank">https://persci.mit.edu/gallery/checkershadow</a><br>According to MIT Perceptual Science Group, Squares A and B in the Checker Shadow Illusion have the exact same physical luminance, but the visual system compensates for the cylinder&#x27;s shadow.</p>
+              <p class="meta"><strong>Decision Context:</strong> <code>{&quot;category&quot;: &quot;psychology_mysteries&quot;, &quot;subtopic&quot;: &quot;optical_illusions&quot;, &quot;evergreen_or_trending&quot;: &quot;evergreen&quot;, &quot;evidence_reliability&quot;: 1.0, &quot;historical_category_avg_reward&quot;: 0.5, &quot;pub_window_ist&quot;: &quot;18:00&quot;}</code></p>
+              <p class="meta"><strong>Eligible Alternatives:</strong> psychology_mysteries::illusion_hook, psychology_mysteries::curiosity_question, psychology_mysteries::perception_lead, psychology_mysteries::contrast_lead, psychology_mysteries::brain_hook</p>
+              <p class="meta"><strong>Pending Reward Status:</strong> PENDING (completeness=0.0, reward=None)</p>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="s1_s1_05_perception" value="APPROVE"> Approve Short</label>
+            <label><input type="radio" name="s1_s1_05_perception" value="REJECT"> Reject Short</label>
+            <input type="text" class="notes" id="note_s1_05_perception" placeholder="Owner notes...">
+          </div>
+        </section>
+        
+        <section class="card">
+          <h2>s1_06_mystery &mdash; रेगिस्तान में भारी पत्थर अपने आप कैसे सरकते हैं?</h2>
+          <p class="meta"><strong>Pillar:</strong> psychology_mysteries | <strong>Topic Score:</strong> 95/100 | <strong>Duration:</strong> 29.23s | <strong>Policy:</strong> linucb_v1.0.0 (SHADOW_MODE)</p>
+          <div class="grid2">
+            <div class="col">
+              <video controls preload="metadata" src="private_videos/s1_06_mystery.mp4"></video>
+              <audio controls preload="metadata" src="private_audio/s1_06_mystery_clean_voice.wav"></audio>
+            </div>
+            <div class="col">
+              <p class="badge pass">Acoustic: PASSED | Sim: 0.966 | WER: 0.04 | Crit: []</p>
+              <p><strong>Selected Hook (curiosity_question):</strong> दशकों तक वैज्ञानिक भी हैरान थे कि सैकड़ों किलो के पत्थर रेत पर लकीरें कैसे बना रहे हैं?</p>
+              <p><strong>Full Hindi Script:</strong> दशकों तक वैज्ञानिक भी हैरान थे कि सैकड़ों किलो के पत्थर रेत पर लकीरें कैसे बना रहे हैं? समुद्री विज्ञान के शोधकर्ताओं ने विशेष कैमरों और उपग्रह संकेत की मदद से इस घटना को पहली बार दर्ज किया। सर्दियों में बारिश के बाद वहां पतली बर्फ की परत जमती है जो सुबह की धूप में टूटकर तैरने लगती है। हल्की हवा जब इन बड़ी बर्फ की चादरों को धकेलती है, तो गीली मिट्टी पर पत्थर धीरे-धीरे आगे सरक जाते हैं। प्रकृति का यह सुलझा हुआ रहस्य आपको कैसा लगा?</p>
+              <p class="asr"><strong>ASR Transcript:</strong> दशकों तक वैज्ञानिक भी हैरान थे सैकड़ों किलो के पत्थर रेत पर लकीरें कैसे बना रहे हैं समुद्री विज्ञान के शोधकर्ताओं ने विशेष कैमरों और मदद से इस घटना को पहली बार दर्ज किया सर्दियों में बारिश के बाद वहां पतली बर्फ की परत जमती है जो सुबह की धूप में टूट कर तैरने लगती है हल्की हवा जब इन बड़ी बर्फ की चादरों को धकेलती है तो गीली मिट्टी पर पत्थर धीरे धीरे आगे सरक जाते हैं प्रकृति का यह सुलझा हुआ रहस्य आपको कैसा लगा</p>
+              <p class="meta"><strong>Source Evidence:</strong> <a href="https://scripps.ucsd.edu/news/mystery-solved-scientists-catch-sailing-stones-act" target="_blank">https://scripps.ucsd.edu/news/mystery-solved-scientists-catch-sailing-stones-act</a><br>According to researchers at Scripps Institution of Oceanography, thin winter ice panels melting in the morning sun and driven by light winds push heavy rocks across wet mud at Racetrack Playa.</p>
+              <p class="meta"><strong>Decision Context:</strong> <code>{&quot;category&quot;: &quot;psychology_mysteries&quot;, &quot;subtopic&quot;: &quot;strange_phenomena&quot;, &quot;evergreen_or_trending&quot;: &quot;evergreen&quot;, &quot;evidence_reliability&quot;: 0.95, &quot;historical_category_avg_reward&quot;: 0.5, &quot;pub_window_ist&quot;: &quot;18:00&quot;}</code></p>
+              <p class="meta"><strong>Eligible Alternatives:</strong> psychology_mysteries::mystery_hook, psychology_mysteries::curiosity_question, psychology_mysteries::discovery_lead, psychology_mysteries::contrast_lead, psychology_mysteries::phenomenon_lead</p>
+              <p class="meta"><strong>Pending Reward Status:</strong> PENDING (completeness=0.0, reward=None)</p>
+            </div>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="s1_s1_06_mystery" value="APPROVE"> Approve Short</label>
+            <label><input type="radio" name="s1_s1_06_mystery" value="REJECT"> Reject Short</label>
+            <input type="text" class="notes" id="note_s1_06_mystery" placeholder="Owner notes...">
+          </div>
+        </section>
+        
+<script>
+function exportReview() {
+  const data = { exported_at_utc: new Date().toISOString(), human_review_status: "OWNER_SUBMITTED", episodes: {} };
+  document.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+    const k = el.name.slice(3);
+    data.episodes[k] = { decision: el.value, notes: (document.getElementById('note_' + k) || {}).value || '' };
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'OWNER_STAGE1_REVIEW_RESULT.json';
+  a.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "mode": "SYNTHETIC_SIMULATION_ONLY",
+  "disclaimer": "Synthetic benchmark validates learning mechanics only; NOT proof of real YouTube channel growth.",
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "steps_per_seed": 300,
+  "retention_vs_duration_pearson_r": 0.9978,
+  "summary": {
+    "avg_fixed_baseline_reward": 180.165,
+    "avg_linucb_reward": 228.57,
+    "reward_lift_over_baseline": 48.405,
+    "avg_fixed_baseline_regret": 60.099,
+    "avg_linucb_regret": 15.048
+  },
+  "per_seed": {
+    "42": {
+      "fixed_baseline": {
+        "cum_reward": 179.917,
+        "cum_regret": 60.608,
+        "actions": {
+          "curiosity_question": 300
+        }
+      },
+      "mab_ucb1": {
+        "cum_reward": 200.537,
+        "cum_regret": 41.067,
+        "actions": {
+          "curiosity_question": 103,
+          "surprising_metric": 127,
+          "mystery_lead": 70
+        }
+      },
+      "linucb_contextual": {
+        "cum_reward": 233.744,
+        "cum_regret": 10.375,
+        "actions": {
+          "mystery_lead": 148,
+          "curiosity_question": 86,
+          "surprising_metric": 66
+        }
+      }
+    },
+    "101": {
+      "fixed_baseline": {
+        "cum_reward": 180.34,
+        "cum_regret": 59.845,
+        "actions": {
+          "curiosity_question": 300
+        }
+      },
+      "mab_ucb1": {
+        "cum_reward": 199.311,
+        "cum_regret": 42.256,
+        "actions": {
+          "curiosity_question": 95,
+          "surprising_metric": 120,
+          "mystery_lead": 85
+        }
+      },
+      "linucb_contextual": {
+        "cum_reward": 222.629,
+        "cum_regret": 20.823,
+        "actions": {
+          "mystery_lead": 149,
+          "curiosity_question": 129,
+          "surprising_metric": 22
+        }
+      }
+    },
+    "202": {
+      "fixed_baseline": {
+        "cum_reward": 180.237,
+        "cum_regret": 59.844,
+        "actions": {
+          "curiosity_question": 300
+        }
+      },
+      "mab_ucb1": {
+        "cum_reward": 202.35,
+        "cum_regret": 39.129,
+        "actions": {
+          "curiosity_question": 88,
+          "surprising_metric": 126,
+          "mystery_lead": 86
+        }
+      },
+      "linucb_contextual": {
+        "cum_reward": 229.336,
+        "cum_regret": 13.947,
+        "actions": {
+          "surprising_metric": 58,
+          "curiosity_question": 96,
+          "mystery_lead": 146
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "exported_at_utc": "2026-12-14T20:10:27.646Z",
+  "human_review_status": "OWNER_SUBMITTED",
+  "episodes": {
+    "01_INTL_TOP5": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "02_INDIA_TOP5_1": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "03_INDIA_TOP5_2": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "04_FREE_AI_TOOL": {
+      "decision": "APPROVE",
+      "notes": ""
+    }
+  },
+  "words": {
+    "w01_janpratinidhiyon": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w02_nellore": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w03_whisper_models": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w04_developer": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w05_kommalapudi": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w06_punarsthapana": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w07_punarsthapit": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w08_rainforest": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w09_drainage": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w10_dev_authority": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w11_airfare": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w12_latency": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w13_production_scale": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w14_groq": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w15_ai_api": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w16_rpm": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "w17_free_tier": {
+      "decision": "APPROVE",
+      "notes": ""
+    }
+  }
+}
