@@ -138,6 +138,17 @@
       "video_id": "4es_YIhaiL4",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "e5b33b29dd38775f",
+      "canonical_url": "https://timesofindia.indiatimes.com/india/may-the-friendship-keep-getting-stronger-pm-modi-hails-india-italy-ties-after-selfie-with-meloni/articleshow/136775678.cms",
+      "normalized_headline": "'May the friendship keep getting stronger'",
+      "semantic_fingerprint": "e5b33b29dd38775f",
+      "category": "INDIA NEWS",
+      "pub_date": "2026-12-16T07:17:08.855910+00:00",
+      "video_id": "eL-LWyTN_pg",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }

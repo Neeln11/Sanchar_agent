@@ -322,5 +322,14 @@
     "publish_mode": "scheduled",
     "publish_at_utc": "2026-12-15T07:30:00Z",
     "late_delay_sec": 0.0
+  },
+  "DAILY_20261216_02_INDIA_TOP5_1": {
+    "status": "UPLOADED",
+    "video_id": "eL-LWyTN_pg",
+    "url": "https://youtube.com/shorts/eL-LWyTN_pg",
+    "date": "DEC 16, 2026",
+    "publish_mode": "scheduled",
+    "publish_at_utc": "2026-12-16T07:30:00Z",
+    "late_delay_sec": 0.0
   }
 }
