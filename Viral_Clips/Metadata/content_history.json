@@ -149,6 +149,17 @@
       "video_id": "eL-LWyTN_pg",
       "gen_status": "PASSED",
       "upload_status": "UPLOADED"
+    },
+    {
+      "story_id": "9cea653323fc6de1",
+      "canonical_url": "https://www.thehindubusinessline.com/economy/rbi-may-hike-interest-rates-again-as-food-inflation-keeps-indias-retail-prices-above-6/article71820855.ece",
+      "normalized_headline": "RBI may hike interest rates again as food inflation keeps India’s retail",
+      "semantic_fingerprint": "9cea653323fc6de1",
+      "category": "BIZ & TECH",
+      "pub_date": "2026-12-16T12:10:25.213834+00:00",
+      "video_id": "wu7xJ3Yl7Hc",
+      "gen_status": "PASSED",
+      "upload_status": "UPLOADED"
     }
   ]
 }
