@@ -225,6 +225,14 @@
       "started_at_utc": "2026-12-16T07:03:46.431884+00:00",
       "updated_at_utc": "2026-12-16T07:17:10.828065+00:00",
       "detail": "eL-LWyTN_pg"
+    },
+    "20261216_INDIA_TOP5_2": {
+      "execution_id": "20261216_INDIA_TOP5_2_b20618c1",
+      "date_compact": "20261216",
+      "slot_id": "INDIA_TOP5_2",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-16T12:03:38.478225+00:00",
+      "updated_at_utc": "2026-12-16T12:03:38.478225+00:00"
     }
   }
 }
