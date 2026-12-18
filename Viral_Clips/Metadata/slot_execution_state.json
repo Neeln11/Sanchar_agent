@@ -274,6 +274,14 @@
       "status": "RUNNING",
       "started_at_utc": "2026-12-17T15:03:41.980315+00:00",
       "updated_at_utc": "2026-12-17T15:03:41.980315+00:00"
+    },
+    "20261218_INTL_TOP5": {
+      "execution_id": "20261218_INTL_TOP5_7458beb1",
+      "date_compact": "20261218",
+      "slot_id": "INTL_TOP5",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-18T02:33:16.207227+00:00",
+      "updated_at_utc": "2026-12-18T02:33:16.207227+00:00"
     }
   }
 }
