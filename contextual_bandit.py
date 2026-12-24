@@ -15,6 +15,50 @@ import numpy as np
 
 POLICY_DIR = os.path.join(os.path.dirname(__file__), "state", "stage1_rl", "policies")
 
+CANONICAL_HOOK_TYPES = (
+    "curiosity_question",
+    "surprising_fact",
+    "contrast_lead",
+    "mystery_lead",
+    "metric_lead",
+)
+
+_HOOK_TAXONOMY_MAP = {
+    "curiosity_question": "curiosity_question",
+    "surprising_fact": "surprising_fact",
+    "surprising_comparison": "surprising_fact",
+    "nature_hook": "surprising_fact",
+    "relatable_hook": "surprising_fact",
+    "insight_hook": "surprising_fact",
+    "illusion_hook": "surprising_fact",
+    "brain_hook": "surprising_fact",
+    "observation_lead": "surprising_fact",
+    "science_lead": "surprising_fact",
+    "psychology_lead": "surprising_fact",
+    "perception_lead": "surprising_fact",
+    "discovery_lead": "surprising_fact",
+    "phenomenon_lead": "surprising_fact",
+    "everyday_mystery": "mystery_lead",
+    "mystery_lead": "mystery_lead",
+    "mystery_hook": "mystery_lead",
+    "contrast_lead": "contrast_lead",
+    "metric_lead": "metric_lead",
+    "surprising_metric": "metric_lead",
+}
+
+
+def canonicalize_hook_type(raw_hook):
+    key = str(raw_hook or "").strip().lower()
+    return _HOOK_TAXONOMY_MAP.get(key, "curiosity_question")
+
+
+def build_cold_start_context_meta(observed_history_count=0, prior_value=0.5):
+    return {
+        "observed_history_count": int(observed_history_count),
+        "cold_start_prior": float(prior_value),
+        "is_cold_start": int(observed_history_count) == 0,
+    }
+
 
 def featurize_context(ctx, dim=6):
     """Deterministic pre-decision numeric context vector in R^dim."""
@@ -137,9 +181,11 @@ class LinUCBContextualBandit:
         tied = [s for s in scores if abs(s[0] - best_score) < 1e-9]
         chosen_tuple = rng.choice(tied)
         is_explore = chosen_tuple[2] > abs(chosen_tuple[1]) * 0.5
+        # Deterministic LinUCB with uniform tie-breaking: exact selection probability = 1 / len(tied)
+        exact_prob = round(1.0 / len(tied), 4)
         return {
             "action": chosen_tuple[3],
-            "action_probability": round(1.0 / len(tied) if len(tied) > 1 else 0.85, 4),
+            "action_probability": exact_prob,
             "exploration_status": "EXPLORE" if is_explore else "EXPLOIT",
             "policy_version": self.version,
             "selection_policy": self.name,

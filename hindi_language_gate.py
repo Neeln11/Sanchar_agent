@@ -85,7 +85,9 @@ _HINDI_VERB_ENDINGS = (
     "देखें", "आज़माएं", "आजमाएं", "बचें", "रोकें", "जानें",
     "पड़ता", "पड़ती", "पड़ते", "पड़ेगा", "पड़ेगी",
     "जाता", "जाती", "जाते", "जाएगा", "जाएगी", "जाएंगे",
-    "आया", "आई", "आए", "लगा", "लगी", "लगे",
+    "आया", "आई", "आए", "लगा", "लगी", "लगे", "लगाया", "लगाई", "लगाए",
+    "पाया", "पाई", "पाए", "पड़ा", "पड़ी", "पड़े", "दिखा", "दिखी", "दिखे",
+    "माना", "मानी", "माने", "बताई", "बताए", "दिए", "लिए", "किए", "गयी", "गयीं",
     "करेगा", "करेगी", "करेंगे", "बनाएगा", "मिलेगा", "मिलेगी",
 )
 
@@ -360,6 +362,87 @@ def validate_claim_semantics(script_text, claim_records):
     return {"passed": len(issues) == 0, "issues": list(dict.fromkeys(issues))}
 
 
+_TITLE_STOP_WORDS = {
+    "क्यों", "कैसे", "क्या", "कब", "कहां", "कहाँ", "कौन", "में", "पर", "के", "की", "का",
+    "को", "से", "और", "या", "एक", "भी", "ही", "होता", "होती", "होते", "है", "हैं",
+    "अपने", "आप", "हमारा", "हमारी", "ज्यादा", "समय", "तक", "लिए", "shorts",
+    "उसका", "उसकी", "उसके", "इसका", "इसकी", "इसके", "इसे", "यह", "वह", "वे",
+    "काम", "करता", "करती", "करते", "दिखता", "दिखती", "दिखते", "रहता", "रहती", "रहते",
+    "पास", "अनुसार", "किया", "जाता", "जाती", "जाते", "किए", "गए", "गई", "दिए", "लिए", "सकता", "सकती", "सकते",
+}
+
+
+def check_title_question_coverage(title_hi, narration_hi):
+    """
+    Section 3: Ensure every key subject/phenomenon asked in a Hindi title
+    is genuinely addressed in the narration (e.g., both blue sky AND red sunset).
+    """
+    t = re.sub(r"[?।!,#A-Za-z0-9]+", " ", str(title_hi or "")).strip()
+    if not t:
+        return {"passed": True, "missing_title_concepts": []}
+    nar = str(narration_hi or "")
+    toks = [w for w in t.split() if len(w) >= 2 and w.lower() not in _TITLE_STOP_WORDS]
+    missing = []
+    # Check distinct content concepts (allowing close morphological stems like नीला/नीले, लाल/लाली)
+    for tok in toks:
+        stem = tok[:3] if len(tok) >= 4 else tok
+        if tok not in nar and stem not in nar:
+            missing.append(tok)
+    if missing:
+        return {"passed": False, "missing_title_concepts": missing}
+    return {"passed": True, "missing_title_concepts": []}
+
+
+def check_scientific_and_editorial_quality(script_text, evidence_text="", claim_records=None):
+    """
+    Section 3: Generalized detection of unsupported intentionality, tendency-vs-rule drift,
+    unsupported causal brain/tension claims, generic endings, and unsupported generalizations.
+    """
+    text = str(script_text or "")
+    ev_low = str(evidence_text or "").lower()
+    issues = []
+
+    # 1. Intentionality incorrectly attributed to animals/natural phenomena
+    if re.search(r"(?:जानबूझकर|सोच[\-\s]?समझकर|इरादे\s+से)\s+[\u0900-\u097F\s]{0,30}(?:रोक|बदल|चल|सरक|चमक|धड़क|फैल)", text):
+        if not any(k in ev_low for k in ("intentional", "deliberately", "consciously")):
+            issues.append("UNSUPPORTED_INTENTIONALITY")
+
+    # 2. Tendency / hypothesis overstated as universal rule
+    if any(k in ev_low for k in ("tendency", "tends to", "reported", "hypothesis", "suggests")):
+        if re.search(r"(?:हमेशा\s+ऐसा\s+ही\s+होता\s+है|अटल\s+नियम\s+है|हर\s+इंसान\s+के\s+साथ\s+होता\s+ही\s+है)", text):
+            issues.append("CLAIM_DISTORTION_TENDENCY_AS_UNIVERSAL_RULE")
+
+    # 3. Unsupported causal mental-tension / brain-activity claims when evidence lacks them
+    if re.search(r"(?:मानसिक\s+दबाव|तनाव\s+बनाए\s+रखता|मस्तिष्क\s+को\s+सक्रिय\s+रखता)", text):
+        if evidence_text and not any(k in ev_low for k in ("tension", "stress", "brain activity", "neural", "तनाव")):
+            issues.append("UNSUPPORTED_CAUSAL_MECHANISM")
+
+    # 4. Generic / repetitive cliché endings
+    if re.search(r"(?:वीडियो\s+कैसा\s+लगा\s+कमेंट|लाइक\s+और\s+सब्सक्राइब\s+करें|चैनल\s+को\s+फॉलो\s+करें)", text):
+        issues.append("GENERIC_REPETITIVE_ENDING")
+
+    # 5. Unsupported sweeping generalizations
+    if re.search(r"(?:हर\s+एक\s+मामले\s+में\s+सदैव|दुनिया\s+का\s+हर\s+व्यक्ति)", text):
+        issues.append("UNSUPPORTED_GENERALIZATION")
+
+    return {"passed": len(issues) == 0, "issues": issues}
+
+
+def estimate_hindi_narration_duration(text, wps=3.186):
+    """Calibrated from actual IndicF5 Stage 1 runs (3.186 words/sec)."""
+    words = len(str(text or "").split())
+    return round(words / max(1.0, float(wps)), 2)
+
+
+def validate_duration_30_60s(duration_sec):
+    d = float(duration_sec or 0.0)
+    if d < 30.0:
+        return False, f"DURATION_TOO_SHORT:{d}s<30.0s"
+    if d > 60.0:
+        return False, f"DURATION_TOO_LONG:{d}s>60.0s"
+    return True, "OK"
+
+
 def evaluate_hindi_script_quality(
     script_text,
     evidence_text="",
@@ -416,6 +499,15 @@ def evaluate_hindi_script_quality(
         crec = validate_claim_semantics(text, claim_records)
         if not crec["passed"]:
             defects.extend(crec["issues"])
+
+    if title and not is_tts_surface:
+        tcov = check_title_question_coverage(title, text)
+        if not tcov["passed"]:
+            defects.append(f"INCOMPLETE_TITLE_COVERAGE:{tcov['missing_title_concepts']}")
+
+    sci_ed = check_scientific_and_editorial_quality(text, evidence_text=evidence_text, claim_records=claim_records)
+    if not sci_ed["passed"]:
+        defects.extend(sci_ed["issues"])
 
     llm_used = False
     llm_note = "DETERMINISTIC_ONLY"

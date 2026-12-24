@@ -146,7 +146,7 @@ def _transcribe_wav(model, wav_path, start_sec=None, end_sec=None, beam_size=2, 
 
 def _normalize_for_narration_compare(text):
     t = re.sub(r"https?://\S+", " ", str(text or ""))
-    t = re.sub(r"[।.,!?\"'()\[\]{}:;/\\\-…]+", " ", t.lower())
+    t = re.sub(r"[।.,!?\"'()\[\]{}:;/\\\-\u2010-\u2015…]+", " ", t.lower())
     # Common Hinglish tech terms -> Devanagari approximations for fair WER/CER comparison
     repl = {
         "ai": "एआई", "ollama": "ओलामा", "llama": "लामा", "deepseek": "डीपसीक",
@@ -221,7 +221,39 @@ _CONFUSABLE_SUBSTITUTIONS = [
     ("पेड", "पेड़", "CRITICAL_TERM_CORRUPTED:पेड->पेड़"),
     ("वीगो", "बीगो", "CRITICAL_TERM_CORRUPTED:वीगो->बीगो"),
     ("डेवलपर", "डेबल", "CRITICAL_TERM_CORRUPTED:डेवलपर->डेबल"),
+    ("बल्कि", "बल्ले", "CRITICAL_TERM_CORRUPTED:बल्कि->बल्ले"),
 ]
+
+
+_EVIDENCE_DERIVED_STOP = {
+    "अनुसार", "इसलिए", "क्योंकि", "जबकि", "लेकिन", "उन्होंने", "उनके", "इसके", "अपने",
+    "सकता", "सकती", "सकते", "जाता", "जाती", "जाते", "होता", "होती", "होते",
+    "दिखता", "दिखती", "करने", "वाला", "वाली", "वाले", "सालों", "ज्यादा", "काफी",
+}
+
+
+def derive_critical_terms_from_evidence(expected_text, evidence_text="", claim_records=None):
+    """
+    Section 3: Dynamically derive material Hindi critical terms (mechanisms, instruments,
+    qualifiers, domain nouns) from structured evidence and expected narration rather than
+    relying exclusively on a static word list.
+    """
+    exp_toks = [t for t in _compact_asr_tokens(expected_text).split() if len(t) >= 4 and t not in _EVIDENCE_DERIVED_STOP]
+    # Include multi-syllable technical/mechanism/instrument nouns and words linked to claims
+    claim_blob = " ".join(
+        f"{c.get('subject','')} {c.get('object','')} {c.get('evidence_ref','')}"
+        for c in (claim_records or [])
+    )
+    derived = []
+    # Any >=5-char Hindi word in expected narration with consonant clusters/matras or instrument/mechanism cues
+    for tok in exp_toks:
+        if any(ch in tok for ch in ("्", "़", "ृ")) or len(tok) >= 6:
+            derived.append(tok)
+    if claim_blob or evidence_text:
+        for tok in exp_toks:
+            if tok in _CRITICAL_TERM_LIST:
+                derived.append(tok)
+    return list(dict.fromkeys(derived))[:18]
 
 
 def _compact_asr_tokens(text):
@@ -250,12 +282,20 @@ def check_critical_term_coverage(expected_text, observed_text, extra_terms=None)
         if exp_w in exp_words and exp_w not in obs_words and bad_w in obs_words:
             failures.append(code)
 
-    terms = list(_CRITICAL_TERM_LIST) + [str(x) for x in (extra_terms or []) if x]
-    for term in terms:
+    terms = list(_CRITICAL_TERM_LIST) + derive_critical_terms_from_evidence(expected_text) + [str(x) for x in (extra_terms or []) if x]
+    obs_nospace = obs_c.replace(" ", "")
+    for term in list(dict.fromkeys(terms)):
         tc = _compact_asr_tokens(term)
         if tc in exp_words and tc not in obs_words:
+            if len(tc) >= 5 and tc in obs_nospace:
+                continue
             if tc in _PROPER_VILLAGE_FUZZY and any(SequenceMatcher(None, tc, w, autojunk=False).ratio() >= 0.80 for w in obs_words):
                 continue
+            # Allow close Devanagari inflection/vowel-length >=0.80 for long derived words (>=6 chars),
+            # but NEVER for static critical terms or short words.
+            if term not in _CRITICAL_TERM_LIST and len(tc) >= 6:
+                if any(SequenceMatcher(None, tc, w, autojunk=False).ratio() >= 0.80 for w in obs_words):
+                    continue
             failures.append(f"CRITICAL_TERM_MISSING:{term}")
 
     return list(dict.fromkeys(failures))

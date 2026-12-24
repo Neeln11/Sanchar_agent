@@ -93,18 +93,20 @@ def build_renderer_independent_scene_plan(episode_id, beats, timings, title_hi, 
     scenes = []
     for idx, beat in enumerate(beats):
         t_info = timings[idx] if idx < len(timings) else {"start": round(idx * 6.0, 2), "end": round((idx + 1) * 6.0, 2)}
+        disp_txt = beat.get("display_hi") or beat.get("hi", "")
+        cap_txt = beat.get("captions_hi") or disp_txt
         scenes.append({
             "scene_id": f"{episode_id}_scene_{idx+1:02d}",
-            "narration_segment": beat["display_hi"],
+            "narration_segment": disp_txt,
             "audio_start_sec": t_info.get("start"),
             "audio_end_sec": t_info.get("end"),
             "visual_purpose": ["curiosity_hook", "surprising_context", "core_mechanism", "payoff_takeaway"][min(idx, 3)],
-            "on_screen_hi": beat["display_hi"][:72],
+            "on_screen_hi": disp_txt[:72],
             "visual_asset_requirements": beat.get("visual_asset", "procedural_vector_card"),
             "animation_intent": beat.get("animation_intent", "smooth_reveal"),
             "transition_intent": "crossfade" if idx > 0 else "fade_in",
             "evidence_ref": evidence_url,
-            "caption_timing": {"start_sec": t_info.get("start"), "end_sec": t_info.get("end"), "text": beat["captions_hi"]},
+            "caption_timing": {"start_sec": t_info.get("start"), "end_sec": t_info.get("end"), "text": cap_txt},
         })
     return scenes
 
@@ -151,8 +153,18 @@ def run_stage1_episode_pipeline(candidate, history_records, shadow_bandit=None, 
 
     best_hook, all_hooks = generate_candidate_hooks(candidate["title_hi"], candidate["candidate_hooks"])
 
-    # Validate full script through Stage 0.2.1 transformation boundaries + claim semantics
+    # Validate full script through Stage 0.2.1/1.1 transformation boundaries + title coverage + claim semantics
     full_script = " ".join([best_hook["hi"]] + candidate["body_beats"])
+    title_check = hlg.evaluate_hindi_script_quality(
+        full_script,
+        evidence_text=candidate["evidence_text"],
+        required_entities=candidate.get("required_entities", []),
+        claim_records=candidate.get("claim_records", []),
+        title=candidate["title_hi"],
+        allow_llm_eval=False,
+    )
+    if not title_check["passed"]:
+        raise RuntimeError(f"{eid}: Stage 1.1 Hindi/title/editorial gate failed: {title_check['defects']}")
     b_res = hlg.validate_all_transformation_boundaries(
         full_script,
         factual_script=candidate["evidence_text"],
@@ -178,18 +190,29 @@ def run_stage1_episode_pipeline(candidate, history_records, shadow_bandit=None, 
         })
 
     # Shadow/Simulation Contextual Bandit decision logging (NO live adaptive override)
+    cold_meta = bandit.build_cold_start_context_meta(observed_history_count=len(history_records), prior_value=0.5)
     ctx_features = {
         "category": candidate["pillar"],
         "subtopic": candidate["subtopic"],
         "evergreen_or_trending": "evergreen",
         "evidence_reliability": round(rank["breakdown"]["evidence_reliability"] / 20.0, 2),
-        "historical_category_avg_reward": 0.5,
+        "historical_category_avg_reward": cold_meta["cold_start_prior"],
+        "cold_start_prior": cold_meta["cold_start_prior"],
+        "observed_history_count": cold_meta["observed_history_count"],
+        "is_cold_start": cold_meta["is_cold_start"],
         "pub_window_ist": candidate.get("pub_window_ist", "18:00"),
     }
-    eligible_actions = [
-        {"action_id": f"{candidate['pillar']}::{h['hook_type']}", "hook_type": h["hook_type"], "gates_passed": h["passed"]}
-        for h in all_hooks if h["passed"]
-    ]
+    canon_hook = bandit.canonicalize_hook_type(best_hook["hook_type"])
+    eligible_actions = []
+    seen_canon = set()
+    for h in all_hooks:
+        if not h["passed"]:
+            continue
+        ch = bandit.canonicalize_hook_type(h["hook_type"])
+        aid = f"{candidate['pillar']}::{ch}"
+        if aid not in seen_canon:
+            seen_canon.add(aid)
+            eligible_actions.append({"action_id": aid, "hook_type": ch, "gates_passed": True})
     policy = shadow_bandit or bandit.LinUCBContextualBandit(mode="SHADOW_MODE")
     sel = policy.select_action(ctx_features, eligible_actions, seed=seed)
 
@@ -204,6 +227,8 @@ def run_stage1_episode_pipeline(candidate, history_records, shadow_bandit=None, 
         "episode_id": eid,
         "policy_version": sel["policy_version"],
         "policy_mode": "SHADOW_MODE",
+        "executed_policy": "fixed_quality_ranked_hook",
+        "shadow_recommendation": sel["action"]["action_id"],
         "selection_policy": sel["selection_policy"],
         "exploration_status": sel["exploration_status"],
         "action_probability": sel["action_probability"],
@@ -211,7 +236,8 @@ def run_stage1_episode_pipeline(candidate, history_records, shadow_bandit=None, 
         "context_features": ctx_features,
         "selected_actions": {
             "topic_id": candidate["subject_key"],
-            "hook_type": best_hook["hook_type"],
+            "hook_type": canon_hook,
+            "raw_hook_type": best_hook["hook_type"],
             "story_structure": "hook_situation_mechanism_payoff",
             "target_duration_sec": candidate.get("target_duration_sec", 40),
             "visual_style": candidate.get("theme", "science"),

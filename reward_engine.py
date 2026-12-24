@@ -8,8 +8,10 @@ Stage 1 Configurable, Versioned Reward Engine:
 
 import math
 
-REWARD_VERSION = "1.0.0"
+REWARD_VERSION_V1 = "1.0.0"
+REWARD_VERSION = "1.1.0"
 
+# V1.0.0 retained for traceability (had r=0.9978 redundancy between retention and avg_watch_duration)
 SHORTS_PROVISIONAL_WEIGHTS = {
     "audience_retention": 0.30,
     "viewed_vs_swiped": 0.20,
@@ -17,6 +19,24 @@ SHORTS_PROVISIONAL_WEIGHTS = {
     "avg_watch_duration_norm": 0.15,
     "engagement_lcs": 0.10,
     "subscriber_growth": 0.10,
+}
+
+# V1.1.0 removes redundant avg_watch_duration_norm for Shorts
+SHORTS_WEIGHTS_V1_1 = {
+    "audience_retention": 0.35,
+    "viewed_vs_swiped": 0.20,
+    "engaged_views_rate": 0.15,
+    "engagement_lcs": 0.15,
+    "subscriber_growth": 0.15,
+}
+
+YOUTUBE_ANALYTICS_API_AVAILABILITY = {
+    "audience_retention": "AVAILABLE (averageViewPercentage)",
+    "avg_watch_duration_sec": "AVAILABLE (averageViewDuration)",
+    "engaged_views": "CONDITIONALLY_AVAILABLE (engagedViews with fallback)",
+    "likes_comments_shares": "AVAILABLE (likes, comments, shares)",
+    "subscribers_gained_lost": "AVAILABLE (subscribersGained, subscribersLost)",
+    "viewed_vs_swiped": "UNAVAILABLE (not exposed in standard YouTube Analytics v2 ya_base query)",
 }
 
 CARTOON_PROVISIONAL_WEIGHTS = {
@@ -68,7 +88,7 @@ def compute_reward(
             "missing_metrics": list(SHORTS_PROVISIONAL_WEIGHTS.keys()),
         }
 
-    weights = CARTOON_PROVISIONAL_WEIGHTS if format_type == "cartoon" else SHORTS_PROVISIONAL_WEIGHTS
+    weights = CARTOON_PROVISIONAL_WEIGHTS if format_type == "cartoon" else SHORTS_WEIGHTS_V1_1
     base = category_baseline or {}
     m = metrics or {}
 
@@ -112,6 +132,8 @@ def compute_reward(
     # Renormalize strictly across observed metrics (missing != zero)
     raw_score = sum(weights[k] * norm_vals[k] for k in available) / avail_weight
     status = "COMPLETE" if not missing else "PARTIAL"
+    views_n = int(m.get("views") or 0)
+    low_sample_uncertainty = round(1.96 * math.sqrt(max(0.01, raw_score * (1.0 - raw_score)) / max(1, views_n)), 4) if views_n > 0 else 1.0
     return {
         "reward_version": REWARD_VERSION,
         "format_type": format_type,
@@ -120,6 +142,7 @@ def compute_reward(
         "snapshot_age_hours": snapshot_age_hours,
         "computed_reward": round(raw_score, 4),
         "reward_completeness": completeness,
+        "low_sample_uncertainty": low_sample_uncertainty,
         "available_metrics": available,
         "missing_metrics": missing,
     }

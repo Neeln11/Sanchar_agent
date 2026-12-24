@@ -1268,6 +1268,37 @@ def draw_scene_frame(t_global, scene_starts, spec):
         b_fit = fit_text_lines(d, btn_txt, 620, b_font, max_lines=1)[0]
         d.text((540, 915), b_fit, font=b_font, fill="#0D0D0D", anchor="mm")
 
+    elif stype == "CHECKER_SHADOW_ILLUSION":
+        p = ease_out_cubic(lt / 1.2)
+        d.rounded_rectangle([100, 440, 980, 1120], radius=24, fill=(18, 22, 34), outline=th["accent"], width=4)
+        bx0, by0, cell = 240, 500, 112
+        same_shade = (120, 120, 120)
+        for rr in range(5):
+            for cc in range(5):
+                cx0, cy0 = bx0 + cc * cell, by0 + rr * cell
+                in_shadow = (rr >= 2 and cc >= 2)
+                is_light = ((rr + cc) % 2 == 1)
+                if (rr == 1 and cc == 1) or (rr == 3 and cc == 3):
+                    fill_col = same_shade
+                elif in_shadow:
+                    fill_col = (120, 120, 120) if is_light else (58, 58, 64)
+                else:
+                    fill_col = (224, 224, 228) if is_light else (120, 120, 120)
+                d.rectangle([cx0, cy0, cx0 + cell, cy0 + cell], fill=fill_col, outline=(30, 34, 46), width=1)
+        # Cylinder casting shadow at top-right
+        d.ellipse([660, 460, 810, 650], fill=(38, 120, 96), outline=(140, 230, 190), width=3)
+        d.text((bx0 + 1 * cell + cell // 2, by0 + 1 * cell + cell // 2), "A", font=F["h2"], fill="#FFFFFF", anchor="mm")
+        d.text((bx0 + 3 * cell + cell // 2, by0 + 3 * cell + cell // 2), "B", font=F["h2"], fill="#FFFFFF", anchor="mm")
+        if p > 0.55 or sc_cfg.get("show_proof_strip", False):
+            # Identical-luminance connecting strip proving A == B physically
+            d.polygon([
+                (bx0 + cell + 42, by0 + cell + 90),
+                (bx0 + cell + 78, by0 + cell + 90),
+                (bx0 + 3 * cell + 78, by0 + 3 * cell + 22),
+                (bx0 + 3 * cell + 42, by0 + 3 * cell + 22),
+            ], fill=same_shade)
+            d.text((540, 1085), "A = B (समान भौतिक चमक: RGB 120,120,120)", font=F["small"], fill="#FDE047", anchor="mm")
+
     elif stype == "UI_APP_WINDOW":
         # Minimalist macOS browser window + floating callout pills (@TGH-tech18 + @deepoffduty inspired)
         p = ease_out_cubic(lt / 0.8)
