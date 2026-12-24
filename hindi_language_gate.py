@@ -10,6 +10,7 @@ import os
 import re
 
 import content_brain as cb
+import hindi_numeric_normalizer as hnn
 import hindi_only_policy as hop
 
 LEXICON_PATH = os.path.join(os.path.dirname(__file__), "config", "hindi_pronunciation_lexicon.json")
@@ -103,7 +104,8 @@ _BROKEN_PATTERNS = [
     (r"(?:योजनाएं|परियोजनाएं|रिपोर्ट्स|फाइलें|किताबें)\s+[\u0900-\u097F\s]{0,55}(?:हुआ|था|गया|रहा)(?:\s+था)?[।!?]?$", "GRAMMAR_PLURAL_FEMININE_MISMATCH"),
     (r"(?:लड़की|महिला|बहन|माता|बेटी)\s+[\u0900-\u097F\s]{0,45}(?:गया|आया|खाया|खेलता है|पढ़ता है|बोलता है)(?:[।!?]|$|\s+(?:और|तथा|लेकिन))", "GRAMMAR_GENDER_AGREEMENT_MISMATCH"),
     (r"(?:लड़का|आदमी|भाई|पिता|बेटा)\s+[\u0900-\u097F\s]{0,45}(?:गई|आई|खाई|खेलती है|पढ़ती है|बोलती है)(?:[।!?]|$|\s+(?:और|तथा|लेकिन))", "GRAMMAR_GENDER_AGREEMENT_MISMATCH"),
-    (r"(?:लोग|बच्चे|किसान|छात्र|यात्री)\s+[\u0900-\u097F\s]{0,55}(?:कहता है|जाता है|करता है|बोलता है|खेलता है|मचाता है)[।!?]?$", "GRAMMAR_PLURAL_NUMBER_MISMATCH"),
+    (r"(?:लोग|बच्चे|किसान|छात्र|छात्रों|यात्री|वैज्ञानिक|लोगों)\s+[\u0900-\u097F\s]{0,55}(?:कहता है|जाता है|करता है|बोलता है|खेलता है|मचाता है|पूछता है|देखता है|सोचता है|खाता है|पीता है|लिखता है|पढ़ता है)[।!?]?$", "GRAMMAR_PLURAL_NUMBER_MISMATCH"),
+    (r",\s*(?:है|हैं|था|थी|थे|हुआ|हुई|हुए)[।!?]?(?:\s|$)", "BROKEN_COMMA_BEFORE_AUXILIARY"),
     (r"https?://\S+|\S+\.(?:com|org|in|io|ai|net)(?:/\S*)?", "RAW_URL_IN_HINDI_SCRIPT"),
     (r"\.\.\.|…", "ELLIPSIS_IN_NARRATION"),
 ]
@@ -159,12 +161,13 @@ def apply_context_aware_lexicon(text, lexicon=None, mode="tts"):
 def build_script_representations(raw_script, factual_script=None, simplify=True):
     """Separate factual_script, display_hi, narration_hi, tts_hi, and captions_hi."""
     lexicon = load_pronunciation_lexicon()
-    base = str(raw_script or "").strip()
+    base = hnn.normalize_unicode_text(str(raw_script or "").strip(), preserve_zwnj_for_display=True)
     factual = str(factual_script or base).strip()
     narration = simplify_to_natural_hindi(base) if simplify else base
     display = apply_context_aware_lexicon(narration, lexicon=lexicon, mode="display")
     display = re.sub(r"([\u0900-\u097F]),\s+(?=(?:[0-9]+|दस|बीस|तीस|चालीस|पचास|साठ|सत्तर|अस्सी|नब्बे)\s+(?:प्रतिशत|%))", r"\1 ", display)
     tts_pre = apply_context_aware_lexicon(narration, lexicon=lexicon, mode="tts")
+    tts_pre = hnn.normalize_hindi_numbers_for_tts(tts_pre, preserve_display_shaping=False)
     tts = cb.sanitize_tts_hindi(tts_pre)
     captions = display
     return {
@@ -226,9 +229,12 @@ def detect_repetitions(text):
             ng = " ".join(all_words[i:i + n])
             if n == 2 and ng in _LEGITIMATE_REDUPLICATIONS:
                 continue
-            # Require at least one content word >=3 chars for 2-grams
-            if n == 2 and not any(len(w) >= 3 for w in all_words[i:i + 2]):
-                continue
+            # Require at least one content word >=3 chars for 2-grams (postpositions की/के/का/से/में/पर don't count as content)
+            if n == 2:
+                _post = {"की", "के", "का", "को", "से", "में", "पर", "ने", "और", "या", "तो", "भी", "ही"}
+                content_w = [w for w in all_words[i:i + 2] if len(w) >= 3 and w not in _post]
+                if not content_w or all_words[i] in ("की", "के", "का", "को"):
+                    continue
             if ng in seen_ng:
                 prev_i = seen_ng[ng]
                 # Adjacent repetition (e.g. 'फिर से फिर से', 'इसके लिए इसके लिए') or long clause >=4 words anywhere
@@ -369,6 +375,7 @@ _TITLE_STOP_WORDS = {
     "उसका", "उसकी", "उसके", "इसका", "इसकी", "इसके", "इसे", "यह", "वह", "वे",
     "काम", "करता", "करती", "करते", "दिखता", "दिखती", "दिखते", "रहता", "रहती", "रहते",
     "पास", "अनुसार", "किया", "जाता", "जाती", "जाते", "किए", "गए", "गई", "दिए", "लिए", "सकता", "सकती", "सकते",
+    "आते", "आता", "आती", "जाता", "जाती", "जाते", "मिलते", "मिलता", "मिलती", "बनते", "बनता", "बनती",
 }
 
 

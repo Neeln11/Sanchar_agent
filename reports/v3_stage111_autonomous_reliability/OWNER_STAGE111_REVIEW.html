@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>The Fact Engine — Stage 1.1.1 Owner Review Dashboard</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 24px; line-height: 1.5; }
+  h1, h2 { color: #f8fafc; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+  .badge-pass { background: #065f46; color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+  .badge-warn { background: #78350f; color: #fcd34d; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+  video { width: 320px; max-width: 100%; border-radius: 8px; border: 1px solid #475569; margin-top: 8px; }
+  code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  button { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  label { margin-right: 16px; }
+</style>
+</head>
+<body>
+<h1>The Fact Engine — Stage 1.1.1 Owner Review Dashboard</h1>
+<p>Branch: <code>v2.3-editorial-intelligence</code> | Verdict: <span class="badge-warn">STAGE_1_1_1_INCOMPLETE</span> | Budget: ₹0 | Mode: <code>SHADOW_MODE</code></p>
+<p>Note: Human listening has NOT been claimed. Review both autonomous episodes locally before approving.</p>
+
+<div class="card">
+  <h2>s111_auto_a1 (Pillar A — Space &amp; Science) <span class="badge-pass">ACOUSTIC PASSED | 43.38s</span></h2>
+  <p><strong>Title:</strong> जेम्स वेब द्वारा खोजे गए रहस्यमय लाल बिंदु वास्तव में क्या हो सकते हैं?</p>
+  <p><strong>SHA-256:</strong> <code>70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec</code> | <strong>Digits in TTS:</strong> False | <strong>Transcript:</strong> 616 / 639 chars</p>
+  <video controls src="private_videos/s111_auto_a1.mp4"></video><br><br>
+  <label><input type="radio" name="s111_auto_a1" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="s111_auto_a1" value="REJECT"> Reject</label>
+</div>
+
+<div class="card">
+  <h2>s111_auto_b1 (Pillar B — History &amp; Mysteries) <span class="badge-warn">ACOUSTIC PASSED | 62.52s (&gt;60s)</span></h2>
+  <p><strong>Title:</strong> क्या ज्वालामुखी में दबे प्राचीन रोमन स्क्रॉल अब अपने रहस्य खोल सकते हैं?</p>
+  <p><strong>SHA-256:</strong> <code>dbfb66479045815a815110ab32a3ee5d079c112224c1400ccb3cf249db05f3cd</code> | <strong>Digits in TTS:</strong> False | <strong>Transcript:</strong> 860 / 877 chars</p>
+  <video controls src="private_videos/s111_auto_b1.mp4"></video><br><br>
+  <label><input type="radio" name="s111_auto_b1" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="s111_auto_b1" value="REJECT"> Reject</label>
+</div>
+
+<button onclick="exportReview()">Export OWNER_STAGE111_REVIEW_RESULT.json</button>
+<script>
+function exportReview() {
+  const getChoice = (id) => {
+    const el = document.querySelector(`input[name="${id}"]:checked`);
+    return el ? el.value : "PENDING";
+  };
+  const payload = {
+    stage: "1.1.1",
+    branch: "v2.3-editorial-intelligence",
+    exported_at: new Date().toISOString(),
+    decisions: {
+      s111_auto_a1: { decision: getChoice("s111_auto_a1"), mp4_sha256: "70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec" },
+      s111_auto_b1: { decision: getChoice("s111_auto_b1"), mp4_sha256: "dbfb66479045815a815110ab32a3ee5d079c112224c1400ccb3cf249db05f3cd" }
+    }
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "OWNER_STAGE111_REVIEW_RESULT.json";
+  a.click();
+}
+</script>
+</body>
+</html>

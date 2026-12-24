@@ -41,5 +41,7 @@ reports/v3_stage1_universal_hindi_shorts/private_audio/
 reports/v3_stage1_universal_hindi_shorts/private_videos/
 reports/v3_stage11_final_validation/private_audio/
 reports/v3_stage11_final_validation/private_videos/
+reports/v3_stage111_autonomous_reliability/private_audio/
+reports/v3_stage111_autonomous_reliability/private_videos/
 
 .env

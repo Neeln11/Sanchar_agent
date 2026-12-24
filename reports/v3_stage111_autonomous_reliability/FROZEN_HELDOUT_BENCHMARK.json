@@ -1,0 +1,513 @@
+{
+  "benchmark_version": "stage111_frozen_60",
+  "timestamp_utc": "2026-12-24T17:01:41.895459+00:00",
+  "valid_scripts": [
+    {
+      "id": "hv01",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv02",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv03",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv04",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv05",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv06",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "defects": [
+        "REPEATED_2GRAM:की गति"
+      ],
+      "score": 80
+    },
+    {
+      "id": "hv07",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "defects": [
+        "INCOMPLETE_TITLE_COVERAGE:['आते']"
+      ],
+      "score": 80
+    },
+    {
+      "id": "hv08",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv09",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv10",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv11",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv12",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv13",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv14",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv15",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv16",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv17",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv18",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv19",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": [],
+      "score": 100
+    },
+    {
+      "id": "hv20",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_1"
+      ],
+      "score": 80
+    }
+  ],
+  "defective_scripts": [
+    {
+      "id": "hd01",
+      "defect_type": "DUPLICATED_ADJACENT_WORD",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD",
+        "DUPLICATED_WORD:और"
+      ]
+    },
+    {
+      "id": "hd02",
+      "defect_type": "ECHO_PHRASE_REPETITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ECHO_PHRASE_REPETITION:जंगलों की जंगलों"
+      ]
+    },
+    {
+      "id": "hd03",
+      "defect_type": "REPEATED_2GRAM",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ECHO_PHRASE_REPETITION:फिर से फिर",
+        "REPEATED_2GRAM:फिर से"
+      ]
+    },
+    {
+      "id": "hd04",
+      "defect_type": "LEADING_ORPHAN_CONJUNCTION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION"
+      ]
+    },
+    {
+      "id": "hd05",
+      "defect_type": "PREMATURE_DANDA_BEFORE_POSTPOSITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "PREMATURE_DANDA_BEFORE_POSTPOSITION"
+      ]
+    },
+    {
+      "id": "hd06",
+      "defect_type": "PREMATURE_DANDA_BEFORE_AUXILIARY",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "PREMATURE_DANDA_BEFORE_AUXILIARY",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_1"
+      ]
+    },
+    {
+      "id": "hd07",
+      "defect_type": "RAW_URL_IN_HINDI_SCRIPT",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "RAW_URL_IN_HINDI_SCRIPT"
+      ]
+    },
+    {
+      "id": "hd08",
+      "defect_type": "ELLIPSIS_IN_NARRATION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ELLIPSIS_IN_NARRATION"
+      ]
+    },
+    {
+      "id": "hd09",
+      "defect_type": "SEMICOLON_IN_SPOKEN_HINDI",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "SEMICOLON_IN_SPOKEN_HINDI"
+      ]
+    },
+    {
+      "id": "hd10",
+      "defect_type": "MACHINE_TRANSLATION_CALQUE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    },
+    {
+      "id": "hd11",
+      "defect_type": "GRAMMAR_SINGULAR_PLURAL_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_SINGULAR_PLURAL_MISMATCH"
+      ]
+    },
+    {
+      "id": "hd12",
+      "defect_type": "GRAMMAR_PLURAL_NUMBER_MISMATCH",
+      "expected": "REJECT",
+      "actual": "FALSE_ACCEPT",
+      "defects": []
+    },
+    {
+      "id": "hd13",
+      "defect_type": "GRAMMAR_GENDER_AGREEMENT_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_GENDER_AGREEMENT_MISMATCH"
+      ]
+    },
+    {
+      "id": "hd14",
+      "defect_type": "GRAMMAR_GENDER_AGREEMENT_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_GENDER_AGREEMENT_MISMATCH"
+      ]
+    },
+    {
+      "id": "hd15",
+      "defect_type": "GRAMMAR_PLURAL_FEMININE_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_PLURAL_FEMININE_MISMATCH"
+      ]
+    },
+    {
+      "id": "hd16",
+      "defect_type": "INCOMPLETE_SENTENCE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "hd17",
+      "defect_type": "DUPLICATED_SENTENCE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "DUPLICATED_SENTENCE:sent_1",
+        "REPEATED_8GRAM:नीला आसमान और गहरा समुद्र बहुत सुंदर है",
+        "REPEATED_7GRAM:नीला आसमान और गहरा समुद्र बहुत सुंदर",
+        "REPEATED_6GRAM:नीला आसमान और गहरा समुद्र बहुत",
+        "REPEATED_5GRAM:नीला आसमान और गहरा समुद्र",
+        "REPEATED_4GRAM:नीला आसमान और गहरा"
+      ]
+    },
+    {
+      "id": "hd18",
+      "defect_type": "MISSING_FINITE_VERB",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "hd19",
+      "defect_type": "BROKEN_COMMA_CLAUSE",
+      "expected": "REJECT",
+      "actual": "FALSE_ACCEPT",
+      "defects": []
+    },
+    {
+      "id": "hd20",
+      "defect_type": "MISSING_FINITE_VERB",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "hd21",
+      "defect_type": "LOW_CONTENT_FRAGMENT",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_1"
+      ]
+    },
+    {
+      "id": "hd22",
+      "defect_type": "LEADING_ORPHAN_POSTPOSITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION"
+      ]
+    },
+    {
+      "id": "hd23",
+      "defect_type": "DUPLICATED_ADJACENT_WORD",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD",
+        "DUPLICATED_WORD:और"
+      ]
+    },
+    {
+      "id": "hd24",
+      "defect_type": "REPEATED_3GRAM",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "REPEATED_3GRAM:नदी का पानी",
+        "REPEATED_2GRAM:नदी का"
+      ]
+    },
+    {
+      "id": "hd25",
+      "defect_type": "RAW_URL_IN_HINDI_SCRIPT",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "HINDI_ONLY_POLICY:narration: devanagari_ratio=0.533 < 0.85",
+        "RAW_URL_IN_HINDI_SCRIPT"
+      ]
+    },
+    {
+      "id": "hd26",
+      "defect_type": "ELLIPSIS_IN_NARRATION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ELLIPSIS_IN_NARRATION"
+      ]
+    },
+    {
+      "id": "hd27",
+      "defect_type": "GRAMMAR_PLURAL_NUMBER_MISMATCH",
+      "expected": "REJECT",
+      "actual": "FALSE_ACCEPT",
+      "defects": []
+    },
+    {
+      "id": "hd28",
+      "defect_type": "SEMICOLON_IN_SPOKEN_HINDI",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "SEMICOLON_IN_SPOKEN_HINDI"
+      ]
+    },
+    {
+      "id": "hd29",
+      "defect_type": "ECHO_PHRASE_REPETITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ECHO_PHRASE_REPETITION:पहाड़ों की पहाड़ों"
+      ]
+    },
+    {
+      "id": "hd30",
+      "defect_type": "MACHINE_TRANSLATION_CALQUE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    }
+  ],
+  "audio_cases": [
+    {
+      "id": "ha01_pos",
+      "status": "SKIPPED_MISSING_EXPECTED_TEXT",
+      "ref": "s1_01_space_v2"
+    },
+    {
+      "id": "ha02_pos",
+      "status": "SKIPPED_MISSING_EXPECTED_TEXT",
+      "ref": "s1_02_nature_v2"
+    },
+    {
+      "id": "ha03_pos",
+      "status": "SKIPPED_MISSING_EXPECTED_TEXT",
+      "ref": "s1_03_science_v2"
+    },
+    {
+      "id": "ha04_pos",
+      "status": "SKIPPED_MISSING_EXPECTED_TEXT",
+      "ref": "s1_04_psychology_v2"
+    },
+    {
+      "id": "ha05_pos",
+      "status": "SKIPPED_MISSING_EXPECTED_TEXT",
+      "ref": "s1_05_perception_v2"
+    },
+    {
+      "id": "ha06_neg",
+      "is_positive": false,
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 530,
+      "narration_metrics": null,
+      "failures": []
+    },
+    {
+      "id": "ha07_neg",
+      "is_positive": false,
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 544,
+      "narration_metrics": null,
+      "failures": []
+    },
+    {
+      "id": "ha08_neg",
+      "is_positive": false,
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 555,
+      "narration_metrics": null,
+      "failures": []
+    },
+    {
+      "id": "ha09_neg",
+      "is_positive": false,
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 589,
+      "narration_metrics": null,
+      "failures": []
+    },
+    {
+      "id": "ha10_neg",
+      "is_positive": false,
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 545,
+      "narration_metrics": null,
+      "failures": []
+    }
+  ],
+  "summary": {
+    "valid_scripts_passed": 17,
+    "valid_scripts_total": 20,
+    "valid_scripts_pct": 85.0,
+    "defective_scripts_rejected": 27,
+    "defective_scripts_total": 30,
+    "defective_scripts_pct": 90.0,
+    "audio_executed": 5,
+    "audio_positive_passed": 0,
+    "audio_negative_false_accepts": 0,
+    "passed_gate": false
+  }
+}

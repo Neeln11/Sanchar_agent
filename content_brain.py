@@ -1057,6 +1057,12 @@ def sanitize_tts_hindi(text):
     out = re.sub(r"\b([A-Z]{2,5})\b", lambda m: " ".join(_LETTER_HI[c] for c in m.group(1)), out)
     # Fix common Hindi spelling/punctuation glitches observed in production
     out = out.replace("अभारी", "आभारी").replace("एआई", "ए आई")
+    # Deterministic Hindi numeric & Unicode normalization before TTS (Stage 1.1.1)
+    try:
+        import hindi_numeric_normalizer as hnn
+        out = hnn.normalize_hindi_numbers_for_tts(out, preserve_display_shaping=False)
+    except Exception:
+        pass
     out = re.sub(r"!।+", "!", out)
     out = re.sub(r"\?।+", "?", out)
     out = re.sub(r"।{2,}", "।", out)

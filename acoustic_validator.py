@@ -222,6 +222,12 @@ _CONFUSABLE_SUBSTITUTIONS = [
     ("वीगो", "बीगो", "CRITICAL_TERM_CORRUPTED:वीगो->बीगो"),
     ("डेवलपर", "डेबल", "CRITICAL_TERM_CORRUPTED:डेवलपर->डेबल"),
     ("बल्कि", "बल्ले", "CRITICAL_TERM_CORRUPTED:बल्कि->बल्ले"),
+    ("प्रवाह", "प्रभाव", "CRITICAL_TERM_CORRUPTED:प्रवाह->प्रभाव"),
+    ("क्षितिज", "क्षति", "CRITICAL_TERM_CORRUPTED:क्षितिज->क्षति"),
+    ("आप", "पाप", "CRITICAL_TERM_CORRUPTED:अपने_आप->अपने_पाप"),
+    ("सरकते", "सड़कते", "CRITICAL_TERM_CORRUPTED:सरकते->सड़कते"),
+    ("टार्डिग्रेड्स", "टार्डिगेट", "CRITICAL_TERM_CORRUPTED:टार्डिग्रेड्स->टार्डिगेट"),
+    ("पराबैंगनी", "परिरण", "CRITICAL_TERM_CORRUPTED:पराबैंगनी->परिरण"),
 ]
 
 
@@ -592,7 +598,7 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             seg_info = seg_by_sid.get(sid)
             m["backend"] = seg_info["model"] if seg_info else (fallback_model if fallback_used else backend_label)
             m["decoding_config"] = seg_info["decoding_config"] if seg_info else default_dec_cfg
-            m["raw_asr_transcript"] = seg_info["transcript"] if seg_info else transcript[:600]
+            m["raw_asr_transcript"] = seg_info["transcript"] if seg_info else transcript
             pair, status = _find_matching_pair(m)
             if status == "VERIFIED":
                 m["recognized_value"] = sv
@@ -721,7 +727,7 @@ def validate_rendered_audio(mp4_path, expected_hi_script, srt_cues=None, model_s
             "fallback_runtime_sec": fallback_runtime_sec,
             "detected_language": getattr(info, "language", "hi") if info else "hi",
             "language_probability": round(float(getattr(info, "language_probability", 1.0)), 2) if info else 1.0,
-            "transcript": transcript[:600],
+            "transcript": transcript,
             "segment_count": len(seg_list) if seg_list else len(segment_results),
             "segment_results": segment_results,
             "numerical_manifest": manifest,

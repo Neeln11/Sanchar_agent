@@ -28,8 +28,8 @@ ERROR_CATEGORIES = {
     "CONTENT_BLOCKED",
 }
 
-DEFAULT_GEMINI_FALLBACKS = ("gemini-flash-lite-latest", "gemini-2.5-flash-lite")
-DEFAULT_GROQ_FALLBACKS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile")
+DEFAULT_GEMINI_FALLBACKS = ("gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.5-flash-lite")
+DEFAULT_GROQ_FALLBACKS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")
 
 GEMINI_EXCLUDED_MARKERS = (
     "tts", "image", "vision", "embedding", "aqa", "robotics",

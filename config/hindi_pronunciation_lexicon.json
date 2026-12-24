@@ -301,6 +301,76 @@
       "semantic_preservation_requirements": "Convert '%' symbol to 'प्रतिशत' in narration_hi/tts_hi; keep exact numerical value.",
       "pronunciation_verification_status": "VERIFIED_TTS_ASR",
       "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_022_pravah",
+      "category": "scientific_term",
+      "display_text": "प्रवाह",
+      "spoken_text": "बहाव",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:जल|नदी|धूल|हवा|वायु|समुद्र|धारा|प्रकाश)"
+      },
+      "approved_alternatives": ["बहाव", "प्रवाह"],
+      "semantic_preservation_requirements": "Retain exact physical flow meaning; avoid IndicConformer confusion with 'प्रभाव'.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_023_tardigrades",
+      "category": "scientific_term",
+      "display_text": "टार्डिग्रेड्स",
+      "spoken_text": "वॉटर बियर",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:सूक्ष्म|जीव|अंतरिक्ष|विकिरण|बर्फ|पानी)"
+      },
+      "approved_alternatives": ["वॉटर बियर", "टार्डीग्रेड जीव"],
+      "semantic_preservation_requirements": "Common accurate name for tardigrades; keep टार्डिग्रेड्स in display_hi if needed.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_024_ultraviolet",
+      "category": "scientific_term",
+      "display_text": "पराबैंगनी विकिरण",
+      "spoken_text": "पराबैंगनी, विकिरण",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": null
+      },
+      "approved_alternatives": ["पराबैंगनी, विकिरण", "सूर्य की तेज पराबैंगनी किरणें"],
+      "semantic_preservation_requirements": "Preserve exact ultraviolet radiation meaning; prosodic pause prevents cluster collapsing.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_025_kshitij",
+      "category": "scientific_term",
+      "display_text": "क्षितिज",
+      "spoken_text": "क्षितिज,",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:सूर्य|आकाश|आसमान|शाम|सुबह|दूर)"
+      },
+      "approved_alternatives": ["क्षितिज"],
+      "semantic_preservation_requirements": "Preserve horizon meaning; avoid ASR confusion with 'क्षति'.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "lex_026_sushupt_avastha",
+      "category": "scientific_term",
+      "display_text": "सुषुप्त अवस्था",
+      "spoken_text": "गहरी नींद जैसी अवस्था",
+      "context_restrictions": {
+        "whole_word": true,
+        "required_context_regex": "(?:जीव|टार्डिग्रेड|वॉटर बियर|अंतरिक्ष|प्रतिकूल|सूक्ष्म)"
+      },
+      "approved_alternatives": ["गहरी नींद जैसी अवस्था", "निष्क्रिय अवस्था"],
+      "semantic_preservation_requirements": "Preserve dormancy meaning without implying permanent death.",
+      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "human_approval_status": "PENDING"
     }
   ]
 }

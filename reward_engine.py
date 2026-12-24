@@ -133,7 +133,22 @@ def compute_reward(
     raw_score = sum(weights[k] * norm_vals[k] for k in available) / avail_weight
     status = "COMPLETE" if not missing else "PARTIAL"
     views_n = int(m.get("views") or 0)
-    low_sample_uncertainty = round(1.96 * math.sqrt(max(0.01, raw_score * (1.0 - raw_score)) / max(1, views_n)), 4) if views_n > 0 else 1.0
+    # Binomial Wald CI is ONLY valid for bounded Bernoulli proportions in [0, 1]
+    # (e.g., engaged_views_rate). Do NOT apply it blindly to continuous composite rewards,
+    # avg_watch_percentage (>100% possible on looped Shorts), or subscriber counts.
+    rate_uncertainty = None
+    if views_n > 0 and "engaged_views_rate" in norm_vals:
+        p_hat = min(1.0, max(0.0, float(norm_vals["engaged_views_rate"])))
+        rate_uncertainty = round(1.96 * math.sqrt(max(0.0, p_hat * (1.0 - p_hat)) / float(views_n)), 4)
+    # For composite reward, use conservative sample-size-based uncertainty flag (not binomial CI)
+    if views_n <= 0:
+        sample_confidence_tier = "NO_VIEWS"
+    elif views_n < 100:
+        sample_confidence_tier = "LOW_SAMPLE"
+    elif views_n < 1000:
+        sample_confidence_tier = "MODERATE_SAMPLE"
+    else:
+        sample_confidence_tier = "ADEQUATE_SAMPLE"
     return {
         "reward_version": REWARD_VERSION,
         "format_type": format_type,
@@ -142,7 +157,10 @@ def compute_reward(
         "snapshot_age_hours": snapshot_age_hours,
         "computed_reward": round(raw_score, 4),
         "reward_completeness": completeness,
-        "low_sample_uncertainty": low_sample_uncertainty,
+        "uncertainty_method": "rate_binomial_only_plus_sample_tier",
+        "engaged_rate_binomial_ci_halfwidth": rate_uncertainty,
+        "low_sample_uncertainty": rate_uncertainty if rate_uncertainty is not None else (1.0 if views_n == 0 else None),
+        "sample_confidence_tier": sample_confidence_tier,
         "available_metrics": available,
         "missing_metrics": missing,
     }

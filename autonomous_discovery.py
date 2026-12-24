@@ -3,6 +3,7 @@ Stage 1.1 Section 5: Genuine Autonomous Topic Discovery, Ranking, Originality Ch
 and Free-Tier LLM Hindi Script Generation (NO hardcoded episode fixtures).
 """
 
+import datetime
 import json
 import os
 import re
@@ -22,6 +23,7 @@ if os.path.exists(_ENV_PATH):
                     os.environ[_k] = _v
 
 import hindi_language_gate as hlg
+import hindi_numeric_normalizer as hnn
 import llm_client as lc
 import stage1_agents as s1
 
@@ -70,6 +72,9 @@ def fetch_rss_candidates(pillar, max_per_feed=5):
                     "topic_summary": desc[:400],
                     "evidence_text": f"{title}. {desc}"[:650],
                     "source_url": link,
+                    "discovery_source": url,
+                    "institutional_source": "ScienceDaily (secondary research aggregator)",
+                    "retrieval_timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                     "pub_date": pub,
                     "subject_key": re.sub(r"[^a-z0-9]+", "_", title.lower())[:48].strip("_"),
                     "angle_key": "rss_research_finding",
@@ -125,19 +130,22 @@ def generate_autonomous_hindi_episode(cand, episode_id, max_attempts=3):
             raw = json.loads(m.group(0))
         except Exception:
             return False, None, "INVALID_JSON"
-        title_hi = str(raw.get("title_hi") or "").strip()
+        title_hi = hnn.normalize_unicode_text(str(raw.get("title_hi") or "").strip(), preserve_zwnj_for_display=True)
         hooks = raw.get("candidate_hooks") or []
-        beats = [str(b).strip() for b in (raw.get("body_beats") or []) if str(b).strip()]
+        beats = [hnn.normalize_hindi_numbers_for_tts(str(b).strip(), preserve_display_shaping=True) for b in (raw.get("body_beats") or []) if str(b).strip()]
         if not title_hi or len(hooks) < 5 or len(beats) < 4:
             return False, None, "SCHEMA_INCOMPLETE"
         try:
+            for hk in hooks:
+                if isinstance(hk, dict) and hk.get("hi"):
+                    hk["hi"] = hnn.normalize_hindi_numbers_for_tts(str(hk["hi"]).strip(), preserve_display_shaping=True)
             best_hook, _ = s1.generate_candidate_hooks(title_hi, hooks)
         except Exception as e:
             return False, None, f"HOOK_REJECTED:{e}"
         all_beats = [best_hook["hi"]] + beats
         full_raw = " ".join(all_beats)
         est_dur = hlg.estimate_hindi_narration_duration(full_raw)
-        if est_dur < 32.0 or est_dur > 55.0:
+        if est_dur < 32.0 or est_dur > 49.0:
             return False, None, f"DURATION_OUT_OF_WINDOW:{est_dur}s_words={len(full_raw.split())}"
         lg = hlg.evaluate_hindi_script_quality(full_raw, evidence_text="", title=title_hi, allow_llm_eval=False)
         if not lg["passed"]:
