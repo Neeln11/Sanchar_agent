@@ -1,0 +1,401 @@
+{
+  "mode": "SYNTHETIC_SIMULATION_ONLY",
+  "disclaimer": "Synthetic multi-seed benchmark validates bandit mechanics only; NOT proof of real YouTube channel growth.",
+  "seeds": [
+    11,
+    22,
+    33,
+    42,
+    55,
+    77,
+    88,
+    101,
+    202,
+    303
+  ],
+  "steps_per_seed": 300,
+  "summary": {
+    "fixed_baseline": {
+      "reward_mean": 181.501,
+      "reward_std": 1.204,
+      "reward_ci95": [
+        180.755,
+        182.247
+      ],
+      "regret_mean": 59.077,
+      "regret_std": 1.038,
+      "regret_ci95": [
+        58.434,
+        59.72
+      ],
+      "policy_failures": 0
+    },
+    "mab_ucb1": {
+      "reward_mean": 199.873,
+      "reward_std": 2.397,
+      "reward_ci95": [
+        198.388,
+        201.359
+      ],
+      "regret_mean": 41.814,
+      "regret_std": 2.003,
+      "regret_ci95": [
+        40.572,
+        43.056
+      ],
+      "policy_failures": 0
+    },
+    "linucb_contextual": {
+      "reward_mean": 222.532,
+      "reward_std": 6.135,
+      "reward_ci95": [
+        218.729,
+        226.335
+      ],
+      "regret_mean": 21.207,
+      "regret_std": 5.259,
+      "regret_ci95": [
+        17.947,
+        24.466
+      ],
+      "policy_failures": 0
+    }
+  },
+  "per_seed": {
+    "11": {
+      "fixed_baseline": {
+        "cum_reward": 181.36,
+        "cum_regret": 59.658,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 200.527,
+        "cum_regret": 41.52,
+        "actions": {
+          "curiosity_question": 70,
+          "surprising_fact": 161,
+          "contrast_lead": 20,
+          "mystery_lead": 30,
+          "metric_lead": 19
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 221.756,
+        "cum_regret": 21.791,
+        "actions": {
+          "surprising_fact": 76,
+          "mystery_lead": 121,
+          "contrast_lead": 5,
+          "curiosity_question": 98
+        },
+        "policy_failures": 0
+      }
+    },
+    "22": {
+      "fixed_baseline": {
+        "cum_reward": 181.635,
+        "cum_regret": 59.09,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 201.477,
+        "cum_regret": 40.6,
+        "actions": {
+          "curiosity_question": 57,
+          "surprising_fact": 170,
+          "contrast_lead": 26,
+          "mystery_lead": 31,
+          "metric_lead": 16
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 223.721,
+        "cum_regret": 19.894,
+        "actions": {
+          "curiosity_question": 86,
+          "contrast_lead": 9,
+          "mystery_lead": 121,
+          "surprising_fact": 84
+        },
+        "policy_failures": 0
+      }
+    },
+    "33": {
+      "fixed_baseline": {
+        "cum_reward": 179.568,
+        "cum_regret": 60.528,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 194.406,
+        "cum_regret": 46.617,
+        "actions": {
+          "curiosity_question": 61,
+          "surprising_fact": 156,
+          "contrast_lead": 26,
+          "mystery_lead": 32,
+          "metric_lead": 25
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 218.371,
+        "cum_regret": 25.316,
+        "actions": {
+          "contrast_lead": 13,
+          "metric_lead": 7,
+          "surprising_fact": 94,
+          "curiosity_question": 82,
+          "mystery_lead": 104
+        },
+        "policy_failures": 0
+      }
+    },
+    "42": {
+      "fixed_baseline": {
+        "cum_reward": 180.251,
+        "cum_regret": 60.531,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 198.686,
+        "cum_regret": 42.787,
+        "actions": {
+          "curiosity_question": 78,
+          "surprising_fact": 149,
+          "contrast_lead": 20,
+          "mystery_lead": 21,
+          "metric_lead": 32
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 227.068,
+        "cum_regret": 17.149,
+        "actions": {
+          "contrast_lead": 7,
+          "curiosity_question": 82,
+          "mystery_lead": 118,
+          "surprising_fact": 93
+        },
+        "policy_failures": 0
+      }
+    },
+    "55": {
+      "fixed_baseline": {
+        "cum_reward": 182.489,
+        "cum_regret": 58.096,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 202.8,
+        "cum_regret": 39.487,
+        "actions": {
+          "curiosity_question": 66,
+          "surprising_fact": 177,
+          "contrast_lead": 17,
+          "mystery_lead": 20,
+          "metric_lead": 20
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 215.111,
+        "cum_regret": 27.907,
+        "actions": {
+          "curiosity_question": 95,
+          "metric_lead": 9,
+          "surprising_fact": 86,
+          "contrast_lead": 9,
+          "mystery_lead": 101
+        },
+        "policy_failures": 0
+      }
+    },
+    "77": {
+      "fixed_baseline": {
+        "cum_reward": 182.286,
+        "cum_regret": 58.417,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 199.232,
+        "cum_regret": 41.802,
+        "actions": {
+          "curiosity_question": 62,
+          "surprising_fact": 168,
+          "contrast_lead": 19,
+          "mystery_lead": 29,
+          "metric_lead": 22
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 210.696,
+        "cum_regret": 30.941,
+        "actions": {
+          "surprising_fact": 103,
+          "contrast_lead": 11,
+          "metric_lead": 12,
+          "curiosity_question": 74,
+          "mystery_lead": 100
+        },
+        "policy_failures": 0
+      }
+    },
+    "88": {
+      "fixed_baseline": {
+        "cum_reward": 183.683,
+        "cum_regret": 57.387,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 200.312,
+        "cum_regret": 41.255,
+        "actions": {
+          "curiosity_question": 59,
+          "surprising_fact": 171,
+          "contrast_lead": 17,
+          "mystery_lead": 35,
+          "metric_lead": 18
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 225.646,
+        "cum_regret": 18.241,
+        "actions": {
+          "surprising_fact": 102,
+          "curiosity_question": 76,
+          "mystery_lead": 115,
+          "contrast_lead": 7
+        },
+        "policy_failures": 0
+      }
+    },
+    "101": {
+      "fixed_baseline": {
+        "cum_reward": 180.885,
+        "cum_regret": 59.451,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 198.376,
+        "cum_regret": 42.828,
+        "actions": {
+          "curiosity_question": 61,
+          "surprising_fact": 172,
+          "contrast_lead": 22,
+          "mystery_lead": 25,
+          "metric_lead": 20
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 226.276,
+        "cum_regret": 18.638,
+        "actions": {
+          "contrast_lead": 8,
+          "surprising_fact": 98,
+          "mystery_lead": 109,
+          "curiosity_question": 81,
+          "metric_lead": 4
+        },
+        "policy_failures": 0
+      }
+    },
+    "202": {
+      "fixed_baseline": {
+        "cum_reward": 180.731,
+        "cum_regret": 59.349,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 200.762,
+        "cum_regret": 41.312,
+        "actions": {
+          "curiosity_question": 61,
+          "surprising_fact": 182,
+          "contrast_lead": 21,
+          "mystery_lead": 19,
+          "metric_lead": 17
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 225.826,
+        "cum_regret": 17.855,
+        "actions": {
+          "surprising_fact": 89,
+          "curiosity_question": 83,
+          "mystery_lead": 120,
+          "contrast_lead": 8
+        },
+        "policy_failures": 0
+      }
+    },
+    "303": {
+      "fixed_baseline": {
+        "cum_reward": 182.12,
+        "cum_regret": 58.262,
+        "actions": {
+          "curiosity_question": 300
+        },
+        "policy_failures": 0
+      },
+      "mab_ucb1": {
+        "cum_reward": 202.155,
+        "cum_regret": 39.933,
+        "actions": {
+          "curiosity_question": 60,
+          "surprising_fact": 167,
+          "contrast_lead": 21,
+          "mystery_lead": 35,
+          "metric_lead": 17
+        },
+        "policy_failures": 0
+      },
+      "linucb_contextual": {
+        "cum_reward": 230.848,
+        "cum_regret": 14.335,
+        "actions": {
+          "curiosity_question": 86,
+          "surprising_fact": 89,
+          "mystery_lead": 78,
+          "metric_lead": 46,
+          "contrast_lead": 1
+        },
+        "policy_failures": 0
+      }
+    }
+  }
+}

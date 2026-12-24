@@ -1,0 +1,30 @@
+{
+  "exported_at_utc": "2026-12-15T18:28:01.703Z",
+  "human_review_status": "OWNER_SUBMITTED",
+  "episodes": {
+    "s1_01_space": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "s1_02_nature": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "s1_03_science": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "s1_04_psychology": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "s1_05_perception": {
+      "decision": "APPROVE",
+      "notes": ""
+    },
+    "s1_06_mystery": {
+      "decision": "APPROVE",
+      "notes": ""
+    }
+  }
+}

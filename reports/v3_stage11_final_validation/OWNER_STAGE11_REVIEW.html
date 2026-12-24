@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>The Fact Engine — Stage 1.1 Final Owner Review</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0b1120; color: #e2e8f0; }
+  .banner { background: #78350f; border: 1px solid #f59e0b; padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .btn { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid1 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .col { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; }
+  .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .badge.pass { background: #14532d; color: #bbf7d0; }
+  .badge.fail { background: #7f1d1d; color: #fecaca; }
+  video { width: 100%; max-height: 420px; border-radius: 8px; background: #000; }
+  audio { width: 100%; margin-top: 8px; }
+  .decision-row { margin-top: 12px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .notes { flex: 1; min-width: 220px; padding: 6px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+  .meta, .asr { font-size: 13px; color: #cbd5e1; }
+  a { color: #60a5fa; }
+</style>
+</head>
+<body>
+  <h1>Stage 1.1 — Final Owner Review Dashboard</h1>
+  <div class="banner">
+    <div><strong>Human Review Status:</strong> PENDING OWNER APPROVAL &nbsp;|&nbsp; <strong>Frozen Executable Commit:</strong> 4cbe027 &nbsp;|&nbsp; <strong>Learning Mode:</strong> SHADOW_MODE</div>
+    <button class="btn" onclick="exportReview()">Export OWNER_STAGE11_REVIEW_RESULT.json</button>
+  </div>
+  <h2>Six Corrected Stage 1 Episodes (38.54s–43.53s, 6/6 PASSED)</h2>
+  
+    <section class="card" data-eid="s1_01_space_v2" data-sha="a925b4d72780dd0bfd5acc5c489977036966d6c50491f74c48077389523d2635">
+      <h2>[CORRECTED_V2] s1_01_space_v2 &mdash; शुक्र ग्रह की उल्टी घूमने की गति और उसका सौर दिन कैसे काम करता है?</h2>
+      <p class="meta"><strong>Duration:</strong> 43.53s (OK) | <strong>MP4 SHA-256:</strong> <code>a925b4d72780dd0bfd5a...</code></p>
+      <div class="grid2">
+        <div class="col"><h4>Original Approved Stage 1</h4><video controls preload="metadata" src="../v3_stage1_universal_hindi_shorts/private_videos/s1_01_space.mp4"></video></div>
+        <div class="col">
+          <p class="badge pass">Acoustic: PASSED | Sim: 0.953 | WER: 0.071 | Crit: []</p>
+          <video controls preload="metadata" src="private_videos/s1_01_space_v2.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/s1_01_space_v2_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> हमारे सौरमंडल के शुक्र ग्रह पर समय का हिसाब धरती से बिल्कुल अलग तरीके से चलता है। नासा के अनुसार अधिकतर ग्रहों के विपरीत शुक्र ग्रह अपनी धुरी पर उल्टी दिशा में घूमता है। तारों के सापेक्ष अपनी धुरी पर एक पूरा चक्कर लगाने में इसे लगभग दो सौ तैंतालीस पृथ्वी दिन लगते हैं। वहीं सूर्य की एक परिक्रमा लगभग दो सौ पच्चीस पृथ्वी दिनों में पूरी होती है। उल्टी घूर्णन गति और कक्षीय चाल के मेल से शुक्र पर एक सूर्योदय से अगले सूर्योदय तक का सौर दिन लगभग एक सौ सत्रह पृथ्वी दिनों का होता है। वैज्ञानिक मानते हैं कि इसी धीमी और विपरीत गति के कारण वहां दिन-रात का चक्र बाकी ग्रहों से बिल्कुल अलग दिखता है। अंतरिक्ष का यह अद्भुत गणित आपको कैसा लगा?</p>
+          <p class="asr"><strong>ASR Transcript:</strong> हमारे सौर मंडल के शुक्र ग्रह पर समय का हिसाब धरती से बिल्कुल अलग तरीके से चलता है नासा के अनुसार अधिकतर ग्रहों के विपरीत शुक्र ग्रह अपनी धुरी पर उल्टी दिशा में घूमता है तारों के सापेक्ष अपनी धूरी पर एक पूरा चक्कर लगाने में इसे लगभग दो सौ तैंतालीस पृथ्वी दिन लगते हैं वही सूर्य की एक परिक्रमा लगभग दो सौ पच्चीस पृथ्वी दिनों में पूरी होती है उल्टी घुर्णन गति और कक्षीय चाल के मेल से अगले सूर्योदय तक का सौर दिन लगभग एक सौ सत्रह पृथ्वी के दिनों का होता है वैज्ञानिक मानते हैं कि इसी धीमी और विपरीत गति के कारण वहां धीरात का चक्र बाकी ग्रहों से बिल्कुल अलग दिखता है अंतरिक्ष का यह अद्भुत गणित आपको कैसा ल</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://science.nasa.gov/venus/venus-facts/" target="_blank">https://science.nasa.gov/venus/venus-facts/</a><br>According to NASA, Venus rotates backward (retrograde) compared with most planets. One sidereal rotation (star-to-star) takes approximately 243 Earth days, one orbit around the Sun takes approximately 225 Earth days, and because of its retrograde spin combined with orbital motion, one solar day (sunrise to sunrise) lasts approximately 117 Earth days.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_s1_01_space_v2" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_s1_01_space_v2" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_s1_01_space_v2" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+    <section class="card" data-eid="s1_03_science_v2" data-sha="b60e9f6b1b1d465bf2e118d193fe08ddbc81568ad1cc02064a69699bf0ef2189">
+      <h2>[CORRECTED_V2] s1_03_science_v2 &mdash; दिन में आसमान नीला और सूर्यास्त के समय लाल क्यों दिखता है?</h2>
+      <p class="meta"><strong>Duration:</strong> 39.47s (OK) | <strong>MP4 SHA-256:</strong> <code>b60e9f6b1b1d465bf2e1...</code></p>
+      <div class="grid2">
+        <div class="col"><h4>Original Approved Stage 1</h4><video controls preload="metadata" src="../v3_stage1_universal_hindi_shorts/private_videos/s1_03_science.mp4"></video></div>
+        <div class="col">
+          <p class="badge pass">Acoustic: PASSED | Sim: 0.961 | WER: 0.08 | Crit: []</p>
+          <video controls preload="metadata" src="private_videos/s1_03_science_v2.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/s1_03_science_v2_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> सूरज की रोशनी सफेद दिखती है, लेकिन दिन में आसमान नीला और शाम को लाल क्यों नजर आता है? नासा के अनुसार सूरज के प्रकाश में कई रंगों की तरंगें होती हैं जो धरती के वायुमंडल से टकराती हैं। दिन के समय नीले रंग की छोटी तरंगें हवा के कणों से टकराकर चारों दिशाओं में सबसे अधिक बिखर जाती हैं, जिससे ऊपर नीला रंग दिखता है। लेकिन सूर्यास्त के समय सूरज क्षितिज के पास होता है और प्रकाश को आंखों तक पहुंचने के लिए वायुमंडल में कहीं अधिक लंबा रास्ता तय करना पड़ता है। इस लंबे रास्ते में नीला प्रकाश रास्ते में ही बिखर जाता है, जबकि लाल और नारंगी जैसी लंबी तरंगें हमारी आंखों तक पहुंचती हैं।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> सूरज की रोशनी सफेद दिखती है लेकिन दिन में आसमान नीला और शाम को लाल क्यों नजर आता है नासा के अनुसार सूरज के प्रकाश में कई रंगों की तरंगे होती है जो धरती के वायुमंडल से टकराती है दिन के समय नीले रंग की छोटी तरंगे हवा के कणों से टकरा कर चारों दिशाओं में सबसे अधिक बिखर जाती है जिससे ऊपर नीला रंग दिखता है लेकिन सूर्यास्त के समय सूरज क्षति के पास होता है और प्रकाश को आंखों तक पहुंचने के लिए वायुमंडल में कहीं अधिक लंबा रास्ता तय करना पड़ता है इस लंबे रास्ते में नीला प्रकाश रास्ते में ही बिखर जाता है जबकि लाल और नारंगी जैसी लंबी तरंगे हमारी आंखों तक पहुंचती है</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://spaceplace.nasa.gov/blue-sky/en/" target="_blank">https://spaceplace.nasa.gov/blue-sky/en/</a><br>According to NASA Space Place, Earth&#x27;s atmosphere scatters shorter blue wavelengths of sunlight in all directions during the day; at sunset, sunlight travels through a much longer path in the atmosphere, scattering away most blue light so longer red and orange wavelengths reach our eyes.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_s1_03_science_v2" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_s1_03_science_v2" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_s1_03_science_v2" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+    <section class="card" data-eid="s1_04_psychology_v2" data-sha="bb9b56ae6aa06288fc60b49f9f54589122ca14d46717f7f349af8dccee2bc1d2">
+      <h2>[CORRECTED_V2] s1_04_psychology_v2 &mdash; ज़िगार्निक प्रभाव के अनुसार अधूरे काम याद क्यों रहते हैं?</h2>
+      <p class="meta"><strong>Duration:</strong> 41.09s (OK) | <strong>MP4 SHA-256:</strong> <code>bb9b56ae6aa06288fc60...</code></p>
+      <div class="grid2">
+        <div class="col"><h4>Original Approved Stage 1</h4><video controls preload="metadata" src="../v3_stage1_universal_hindi_shorts/private_videos/s1_04_psychology.mp4"></video></div>
+        <div class="col">
+          <p class="badge pass">Acoustic: PASSED | Sim: 0.992 | WER: 0.017 | Crit: []</p>
+          <video controls preload="metadata" src="private_videos/s1_04_psychology_v2.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/s1_04_psychology_v2_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> क्या आपने देखा है कि पूरे हो चुके काम की तुलना में बीच में रुका हुआ काम हमें ज्यादा आसानी से याद रहता है? अमेरिकन साइकोलॉजिकल एसोसिएशन के अनुसार मनोविज्ञान में इस देखी गई प्रवृत्ति को ज़िगार्निक प्रभाव कहा जाता है। शोधकर्ता ब्लूमा ज़िगार्निक के शुरुआती अध्ययन में पाया गया कि लोग पूरे किए गए कामों के मुकाबले अधूरे या रोके गए कामों को बेहतर याद रखते हैं। हालांकि यह कोई अटल नियम नहीं है, बल्कि एक संज्ञानात्मक प्रवृत्ति है जिसका असर व्यक्ति और परिस्थिति के अनुसार बदल सकता है। उदाहरण के लिए कोई किताब या धारावाहिक बीच में छूटने पर कहानी याद रहती है और काम पूरा होने के बाद यह प्रभाव कम हो जाता है।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> क्या आपने देखा है कि पूरे हो चुके काम की तुलना में बीच में रुका हुआ काम हमें ज्यादा आसानी से याद रहता है अमेरिकन साइकोलॉजिकल एसोसिएशन के अनुसार मनोविज्ञान में इस देखी गई प्रवृत्ति को जिगार्निक प्रभाव कहा जाता है शोधकर्ता ब्लूमा जिगार्निक के शुरुआती अध्ययन में पाया गया कि लोग पूरे किए गए कामों के मुकाबले अधूरे या रोके गए कामों को बेहतर याद रखते हैं हालांकि यह कोई अटल नियम नहीं है बल्कि एक संज्ञानात्मक प्रवृत्ति है जिसका असर व्यक्ति और परिस्थिति के अनुसार बदल सकता है उदाहरण के लिए कोई किताब या धारावाहिक बीच में छूटने पर कहानी याद रहती है और काम पूरा होने के बाद यह प्रभाव कम हो जाता है</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://dictionary.apa.org/zeigarnik-effect" target="_blank">https://dictionary.apa.org/zeigarnik-effect</a><br>According to the American Psychological Association, the Zeigarnik effect refers to the reported tendency to remember uncompleted or interrupted tasks better than completed ones; researchers study it as a cognitive tendency rather than a universal law.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_s1_04_psychology_v2" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_s1_04_psychology_v2" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_s1_04_psychology_v2" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+    <section class="card" data-eid="s1_05_perception_v2" data-sha="39612a5f1b079831618450378f73b54480be3dcc3141f5f23f8e05523a50d8f8">
+      <h2>[CORRECTED_V2] s1_05_perception_v2 &mdash; चेकर शैडो भ्रम में एक ही रंग के दो खाने अलग क्यों दिखते हैं?</h2>
+      <p class="meta"><strong>Duration:</strong> 40.8s (OK) | <strong>MP4 SHA-256:</strong> <code>39612a5f1b0798316184...</code></p>
+      <div class="grid2">
+        <div class="col"><h4>Original Approved Stage 1</h4><video controls preload="metadata" src="../v3_stage1_universal_hindi_shorts/private_videos/s1_05_perception.mp4"></video></div>
+        <div class="col">
+          <p class="badge pass">Acoustic: PASSED | Sim: 0.948 | WER: 0.097 | Crit: []</p>
+          <video controls preload="metadata" src="private_videos/s1_05_perception_v2.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/s1_05_perception_v2_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> मशहूर चेकर शैडो दृष्टिभ्रम में दिखने वाले दो खानों का रंग वास्तव में अलग नहीं होता है। एमआईटी के दृश्य विज्ञान शोध के अनुसार वर्ग ए और वर्ग बी की भौतिक चमक बिल्कुल एक समान होती है। जब हम दोनों खानों को एक ही रंग की पट्टी से जोड़कर देखते हैं, तो साफ दिखता है कि वे एक जैसे ही हैं। परछाई के अंदर मौजूद खाने को हमारी दृष्टि प्रणाली अपने आप अधिक हल्का मान लेती है ताकि आसपास की रोशनी का संतुलन बना रहे। यही प्रयोग साबित करता है कि हमारी आंखें कैमरे की तरह नहीं बल्कि मस्तिष्क के अनुभव और संदर्भ के आधार पर रंग पहचानती हैं। इसी कारण हमारी आंखें और मस्तिष्क एक ही सतह को भी अलग-अलग रंग के रूप में दिखाते हैं।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> मशहूर चेकर शैडो दृष्टि भ्रम में दिखने वाले दो खानों का रंग वास्तव में अलग नहीं होता है एम आई टी के दृश्य विज्ञान शोध के अनुसार वर्ग और वर्ग बी की भौतिक चमक बिल्कुल एक समान होती है जब हम दोनों खानों को एक ही रंग की पट्टी से जोड़कर दिखते हैं तो साफ दिखता है की वे एक जैसे ही है परछाई के अंदर मौजूद खाने को हमारी दृष्टि प्रणाली अपने पाप अधिक हल्का मान लेती है ताकि आस पास की रोशनी का संतुलन बना रहे यही प्रयोग साबित करता है की हमारी आंखे कैमरे की तरह नहीं बल्कि मस्तिष्क के अनुभव और संदर्भ के आधार पर रंग पहचानती है इसी कारण हमारी आंखें और मस्तिष्क एक ही सतह को भी अलग अलग रंग के रूप में दिखाते हैं</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://persci.mit.edu/gallery/checkershadow" target="_blank">https://persci.mit.edu/gallery/checkershadow</a><br>According to MIT Perceptual Science Group, in Edward Adelson&#x27;s Checker Shadow Illusion, Squares A and B have identical physical luminance, yet the human visual system compensates for the cylinder&#x27;s shadow so they appear very different.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_s1_05_perception_v2" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_s1_05_perception_v2" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_s1_05_perception_v2" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+    <section class="card" data-eid="s1_06_mystery_v2" data-sha="c76b815d369da262a10bfe33d9bcc5c0449b003adbb03d1afe80523e77bf9122">
+      <h2>[CORRECTED_V2] s1_06_mystery_v2 &mdash; रेगिस्तान के पत्थर अपने आप कैसे सरकते हैं और वैज्ञानिकों ने इसे कैसे मापा?</h2>
+      <p class="meta"><strong>Duration:</strong> 38.54s (OK) | <strong>MP4 SHA-256:</strong> <code>c76b815d369da262a10b...</code></p>
+      <div class="grid2">
+        <div class="col"><h4>Original Approved Stage 1</h4><video controls preload="metadata" src="../v3_stage1_universal_hindi_shorts/private_videos/s1_06_mystery.mp4"></video></div>
+        <div class="col">
+          <p class="badge pass">Acoustic: PASSED | Sim: 0.966 | WER: 0.053 | Crit: []</p>
+          <video controls preload="metadata" src="private_videos/s1_06_mystery_v2.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/s1_06_mystery_v2_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> अमेरिका की डेथ वैली के सपाट रेगिस्तान में भारी पत्थर बिना किसी के छुए लकीरें बनाते हुए सरकते मिले थे। समुद्री विज्ञान शोधकर्ताओं ने इस रहस्य को सुलझाने के लिए पत्थरों पर विशेष जी पी एस उपकरण, मौसम केंद्र और समय अंतराल कैमरे लगाए। जांच में सामने आया कि सर्दियों की बारिश के बाद वहां उथले पानी पर पतली बर्फ की परत जम जाती है। सुबह की धूप में जब यह बर्फ टूटकर बड़े तैरते टुकड़ों में बदलती है, तो हल्की हवा इन बर्फ की चादरों को आगे धकेलती है। गीली चिकनी मिट्टी पर बर्फ के इसी दबाव से भारी पत्थर धीरे-धीरे आगे सरकते हुए वैज्ञानिक उपकरणों से मापा और दर्ज किया गया।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> अमेरिका की डेथ वैली के सपाट रेगिस्तान में भारी पत्थर बिना किसी के छुए लकीरे बनाते हुए सड़कते मिले थे समुद्री विज्ञान शोधकर्ताओं ने इस रहस्य को सुलझाने के लिए पत्थरों पर विशेष जीपीएस उपकरण मौसम केंद्र और समय अंतराल कैमरे लगाए जांच में सामने आया की सर्दियों की बारिश के बाद वहां उथले पानी पर पतली बर्फ की परत जम जाती है सुबह की धूप में जब यह बर्फ टूटूकर बड़े तैरते टुकड़ों में बदलती है तो हल्की हवा इन बर्फ की चादरों को आगे धकेलती है गीली चिकनी मिट्टी पर बर्फ के इसी दबाव से भारी पत्थर धीरे धीरे आगे सरकते हुए वैज्ञानिक उपकरणों से मापा और दर्ज किया गया</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://scripps.ucsd.edu/news/mystery-solved-scientists-catch-sailing-stones-act" target="_blank">https://scripps.ucsd.edu/news/mystery-solved-scientists-catch-sailing-stones-act</a><br>According to Scripps Institution of Oceanography, researchers attached custom GPS units to rocks and used time-lapse cameras plus a weather station at Racetrack Playa, showing thin winter ice panels melting in morning sun and pushed by light winds slide heavy rocks across wet mud.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_s1_06_mystery_v2" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_s1_06_mystery_v2" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_s1_06_mystery_v2" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+    <section class="card" data-eid="s1_02_nature_v2" data-sha="b98e8871e74836e21cb3c52041776e9a66ee2d95c72f4097dc5a4bf587f06171">
+      <h2>[CORRECTED_V2] s1_02_nature_v2 &mdash; ऑक्टोपस के पास तीन दिल और नीला खून कैसे काम करता है?</h2>
+      <p class="meta"><strong>Duration:</strong> 39.36s (OK) | <strong>MP4 SHA-256:</strong> <code>b98e8871e74836e21cb3...</code></p>
+      <div class="grid2">
+        <div class="col"><h4>Original Approved Stage 1</h4><video controls preload="metadata" src="../v3_stage1_universal_hindi_shorts/private_videos/s1_02_nature.mp4"></video></div>
+        <div class="col">
+          <p class="badge pass">Acoustic: PASSED | Sim: 0.993 | WER: 0.009 | Crit: []</p>
+          <video controls preload="metadata" src="private_videos/s1_02_nature_v2.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/s1_02_nature_v2_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> गहरे समुद्र में रहने वाले ऑक्टोपस का शरीर प्रकृति की एक अनोखी जैविक संरचना है। नेचुरल हिस्ट्री म्यूजियम के अनुसार इस जीव के शरीर में पूरे तीन अलग-अलग दिल होते हैं। इनमें से दो दिल सांस लेने वाले अंगों तक खून पहुंचाते हैं और तीसरा मुख्य दिल पूरे शरीर में रक्त का संचार करता है। तेजी से तैरते समय दबाव बढ़ने के कारण इसका मुख्य दिल कुछ समय के लिए स्वाभाविक रूप से रुक जाता है, इसलिए ऑक्टोपस रेंगना पसंद करता है। इंसानी खून में लोहा होता है, जबकि ऑक्टोपस के खून में तांबे पर आधारित हीमोसायनिन प्रोटीन होता है जिससे इसका रंग नीला दिखता है और ठंडे पानी में ऑक्सीजन पहुंचती है।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> गहरे समुद्र में रहने वाले ऑक्टोपस का शरीर प्रकृति की एक अनोखी जैविक संरचना है नेचुरल हिस्ट्री म्यूजियम के अनुसार इस जीव के शरीर में पूरे तीन अलग अलग दिल होते हैं इनमें से दो दिल सांस लेने वाले अंगों तक खून पहुंचाते हैं और तीसरा मुख्य दिल पूरे शरीर में रक्त का संचार करता है तेजी से तैरते समय दबाव बढ़ने के कारण इसका मुख्य दिल कुछ समय के लिए स्वाभाविक रूप से रुक जाता है इसलिए ऑक्टोपस रेंगना पसंद करता है इंसानी खून में लोहा होता है जबकि ऑक्टोपस के खून में तांबे पर आधारित हिमोसाइनिन प्रोटीन होता है जिससे इसका रंग नीला दिखता है और ठंडे पानी में ऑक्सीजन पहुंचती है</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html" target="_blank">https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html</a><br>According to the Natural History Museum, an octopus has three hearts: two branchial hearts pump blood to the gills and one systemic heart pumps blood around the body; when swimming, the systemic heart temporarily pauses due to pressure/metabolic demands, and its copper-based hemocyanin protein makes its blood blue for cold low-oxygen ocean water.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_s1_02_nature_v2" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_s1_02_nature_v2" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_s1_02_nature_v2" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+  <h2>Fresh Live Autonomous Episodes (3/4 Rendered — Gated Honestly)</h2>
+  
+    <section class="card" data-eid="auto_a1_science" data-sha="2a4913ac7ceec9536205b4595b5aa51bd43804d571c8b4edc2331adca7fca145">
+      <h2>[AUTONOMOUS_LIVE] auto_a1_science &mdash; क्या छोटे इलेक्ट्रिक स्पार्क ने पृथ्वी पर जीवन की शुरुआत की?</h2>
+      <p class="meta"><strong>Duration:</strong> 52.44s (OK) | <strong>MP4 SHA-256:</strong> <code>2a4913ac7ceec9536205...</code></p>
+      <div class="grid1">
+        
+        <div class="col">
+          <p class="badge fail">Acoustic: FAILED | Sim: 0.962 | WER: 0.069 | Crit: [&#x27;CRITICAL_TERM_MISSING:कार्बन‑आधारित&#x27;, &#x27;CRITICAL_TERM_MISSING:प्रवाह&#x27;, &#x27;CRITICAL_TERM_MISSING:छोटे‑छोटे&#x27;]</p>
+          <video controls preload="metadata" src="private_videos/auto_a1_science.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/auto_a1_science_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> जब कण टकराते हैं, तो अक्सर कोई स्पार्क नहीं बनता, लेकिन यह परत अलग करती है। वैज्ञानिकों ने पाया कि पर्यावरणीय कार्बन‑आधारित अणुओं की अत्यंत सटीक पतली परत टकराते कणों के बीच विद्युत आवेश के प्रवाह को नियंत्रित करती है। यह खोज लंबे समय से चल रहे रहस्य को सुलझाती है, क्योंकि यह बताती है कि कैसे छोटे‑छोटे इलेक्ट्रिक स्पार्क उत्पन्न होते हैं। अध्ययन सुझाव देता है कि ये सूक्ष्म स्पार्क संभवतः प्राचीन पृथ्वी की वायुमंडलीय प्रतिक्रियाओं को सक्रिय कर जीवन की शुरुआती जटिलता को बढ़ा सकते हैं। इसके अलावा, इस प्रक्रिया ने ग्रहों के निर्माण में भी योगदान दिया होगा, क्योंकि इलेक्ट्रिक चार्ज का स्थानांतरण धूल कणों को चिपकाकर बड़े पिंड बनाता है। भविष्य में इस समझ से वैज्ञानिक नई ऊर्जा तकनीकों और अंतरिक्ष में जीवन की उत्पत्ति की खोज में नई दिशा पा सकते हैं।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> जब कण टकराते हैं तो अक्सर कोई स्पार्क नहीं बनता लेकिन यह परत अलग करती है वैज्ञानिकों ने पाया कि पर्यावरण कार्बन आधारित अणुओं के अत्यंत सटीक पतली पर टकराते कणों के बीच विद्युत आवेश के प्रभाव को नियंत्रित करती है यह खोज लंबे समय से चल रहे रहस्य को सुलझाती है क्योंकि यह बताती है कि कैसे छोटे छोटे इलेक्ट्रिक स्पार्क उत्पन्न होते हैं अध्ययन सुझाव देता है कि ये सूक्ष्म स्पार्क संभवता प्राचीन पृथ्वी की वायुमंडलीय प्रतिक्रियाओं को सक्रिय कर जीवन की शुरुआती जटिलता को बढ़ा सकते हैं इसके अलावा इस प्रक्रिया ने ग्रहों के निर्माण में भी योगदान दिया होगा क्योंकि इलेक्ट्रिक चार्ज का स्थानांतरण धूल कणों को चिप</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://www.sciencedaily.com/releases/2026/12/261217005712.htm" target="_blank">https://www.sciencedaily.com/releases/2026/12/261217005712.htm</a><br>Scientists discover the secret behind the tiny sparks that may have started life on Earth. Physicists have discovered that an extraordinarily thin coating of environmental carbon-based molecules can control how electrical charge flows between colliding particles, solving a longstanding scientific mystery. The breakthrough could help explain the tiny electrical sparks that may have kick-started life on Earth and contributed to the formation of planets.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_auto_a1_science" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_auto_a1_science" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_auto_a1_science" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+    <section class="card" data-eid="auto_a2_science" data-sha="c74cabe77e34f923ff5c793ed96ef1e49dfb5035027d2a8cb2ca3aaf34f6e960">
+      <h2>[AUTONOMOUS_LIVE] auto_a2_science &mdash; क्या पृथ्वी के सबसे मजबूत जीव मंगल ग्रह पर एक हजार साल से ज्यादा जीवित रह सकते हैं?</h2>
+      <p class="meta"><strong>Duration:</strong> 56.04s (OK) | <strong>MP4 SHA-256:</strong> <code>c74cabe77e34f923ff5c...</code></p>
+      <div class="grid1">
+        
+        <div class="col">
+          <p class="badge fail">Acoustic: FAILED | Sim: 0.973 | WER: 0.038 | Crit: [&#x27;CRITICAL_TERM_MISSING:टार्डिग्रेड्स&#x27;, &#x27;CRITICAL_TERM_MISSING:पराबैंगनी&#x27;, &#x27;CRITICAL_TERM_MISSING:विकिरण&#x27;]</p>
+          <video controls preload="metadata" src="private_videos/auto_a2_science.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/auto_a2_science_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> एक हजार से अधिक वर्षों तक मंगल ग्रह पर जीवित रहने की क्षमता इस अनोखे जीव में पाई गई है। हाल ही में वैज्ञानिक अध्ययन से पता चलता है कि पृथ्वी के सबसे मजबूत सूक्ष्म जीव टार्डिग्रेड्स मंगल ग्रह पर एक हजार साल से अधिक समय तक जीवित रह सकते हैं। यदि इन अद्भुत जीवों को सुषुप्त अवस्था में रखा जाए और पराबैंगनी विकिरण से उचित सुरक्षा प्रदान की जाए तो यह चमत्कार संभव हो सकता है। उनकी यह उल्लेखनीय सहनशीलता और मंगल ग्रह की मिट्टी के प्रति उनकी आश्चर्यजनक संवेदनशीलता अन्य ग्रहों पर जीवन की संभावनाओं के महत्वपूर्ण संकेत दे सकती है। यह शोध वैज्ञानिकों को यह समझने में मदद करता है कि कैसे पृथ्वी पर आधारित जीवन ब्रह्मांड के दूसरे कठिन वातावरणों में भी अपना अस्तित्व बनाए रख सकता है। इन सूक्ष्म जीवों के अध्ययन से अंतरिक्ष विज्ञान में यह सुराग मिल सकता है कि भविष्य में जीव अन्य ग्रहों पर किस प्रकार जीवित रह पाएंगे।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> एक हजार से अधिक वर्षो तक तक मंगल ग्रह पर जीवित रहने की क्षमता इस अनोखे जीव में पाई गई है हाल ही में वैज्ञानिक अध्ययन से पता चलता है की पृथ्वी के सबसे मजबूत सूक्ष्म जीव टार्डिगेट मंगल ग्रह पर एक हजार साल से अधिक समय तक जीवित रह सकते हैं यदि इन अद्भुत जीवों को सुषुप्त अवस्था में रखा जाए और परिरण से उचित सुरक्षा प्रदान की जाए तो यह चमत्कार संभव हो सकता है उनकी ये उल्लेखनीय सहनशीलता और मंगल ग्रह की मिट्टी के प्रति उनकी आश्चर्यजनक संवेदनशीलता अन्य ग्रहों पर जीवन की संभावनाओं के महत्वपूर्ण संकेत दे सकती है यह शोध वैज्ञानिकों को यह समझने में मदद करता है कि कैसे पृथ्वी पर आधारित जीवन ब्रह्मांड के दूसर</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://www.sciencedaily.com/releases/2026/12/261215010450.htm" target="_blank">https://www.sciencedaily.com/releases/2026/12/261215010450.htm</a><br>One of earth’s toughest creatures could survive on Mars for over 1,000 years. Microscopic creatures known as tardigrades could survive on Mars for more than 1,000 years if properly shielded from ultraviolet radiation while in a dormant state. Their remarkable resilience, along with their surprising vulnerability to Martian soil, could reveal important clues about the survival of Earth-based life on other planets.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_auto_a2_science" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_auto_a2_science" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_auto_a2_science" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+    <section class="card" data-eid="auto_b1_psych" data-sha="06a21bdd33f04247e0974b46b2d32324de9114aa27df4ef9f94ff519e203f6ec">
+      <h2>[AUTONOMOUS_LIVE] auto_b1_psych &mdash; क्या प्राचीन मनुष्यों ने 146,000 वर्ष पहले ही उन्नत पत्थर के औजार बनाए थे?</h2>
+      <p class="meta"><strong>Duration:</strong> 58.5s (OK) | <strong>MP4 SHA-256:</strong> <code>06a21bdd33f04247e097...</code></p>
+      <div class="grid1">
+        
+        <div class="col">
+          <p class="badge fail">Acoustic: FAILED | Sim: 0.918 | WER: 0.101 | Crit: [&#x27;CRITICAL_TERM_MISSING:वर्ष&#x27;]</p>
+          <video controls preload="metadata" src="private_videos/auto_b1_psych.mp4"></video>
+          <audio controls preload="metadata" src="private_audio/auto_b1_psych_clean_voice.wav"></audio>
+          <p><strong>Hindi Script:</strong> जब हम प्राचीन मनुष्यों को साधारण मानते थे, तो ये खोज हमें पूरी तरह से उलट देती है। हाल ही में केंद्रीय चीन में 146,000 वर्ष पुरानी पत्थर की औजारों की खोज ने प्राचीन मनुष्यों की तकनीकी क्षमताओं पर नई रोशनी डाली। इन औजारों की जटिलता से पता चलता है कि हिमयुग के कठोर समय में भी प्राचीन मनुष्यों ने उन्नत तकनीक विकसित की। वैज्ञानिकों का मानना है कि कठिन परिस्थितियों ने रचनात्मकता के अप्रत्याशित उछाल को प्रेरित किया हो सकता है। यह खोज पुरानी धारणाओं को चुनौती देती है कि प्राचीन मनुष्य केवल साधारण उपकरण बनाते थे। लगभग 146,000 वर्ष पहले के ये औजार दिखाते हैं कि प्राचीन मनुष्यों की बुद्धिमत्ता आज भी हमें चौंकाती है। इन खोजों से यह स्पष्ट होता है कि प्राचीन मनुष्यों ने जटिल उपकरण बनाने के लिए उन्नत योजना और कौशल का प्रयोग किया। इसलिए, हमें यह समझना चाहिए कि प्राचीन मानव इतिहास में नवाचार के क्षण अक्सर कठिन परिस्थितियों के बीच उत्पन्न होते हैं।</p>
+          <p class="asr"><strong>ASR Transcript:</strong> जब हम प्राचीन मनुष्यों को साधारण मानते थे तो ये खोज हमें पूरी तरह से उलट देती है हाल ही में केंद्रीय चीन में हर्ष सर्ष पत्थर पक्की औजारों की खोज ने प्राचीन मनुष्यों की तकनीकी क्षमताओं पर नई रोशनी डाली इन औजारों की जटिलता से पता चलता है की हिमयुग के कठोर समय में भी प्राचीन मनुष्यों ने उन्नत तकनीक विकसित की वैज्ञानिकों का मानना है की कठिन परिस्थितियों ने रचनात्मकता के अप्रत्याशित उछाल को प्रेरित किया हो सकता है यह खोज पुरानी धारणाओं को चुनौती देती है की प्राचीन मनुष्य केवल साधारण उपकरण बनाते थे औजार दिखाते हैं इन खोजों से यह स्पष्ट होता है कि प्राचीन मनुष्यों ने जटिल उपकरण बनाने के लिए उन्नत योज</p>
+          <p class="meta"><strong>Source Evidence:</strong> <a href="https://www.sciencedaily.com/releases/2026/12/261216061748.htm" target="_blank">https://www.sciencedaily.com/releases/2026/12/261216061748.htm</a><br>146,000-year-old discovery reveals the hidden genius of ancient humans. Scientists have discovered that sophisticated stone tools in central China date back 146,000 years, revealing unexpectedly advanced technological abilities among ancient humans during a brutal ice age. The findings challenge long-held assumptions about early human innovation and suggest that difficult conditions may have sparked remarkable bursts of creativity.</p>
+        </div>
+      </div>
+      <div class="decision-row">
+        <label><input type="radio" name="d_auto_b1_psych" value="APPROVE"> Approve</label>
+        <label><input type="radio" name="d_auto_b1_psych" value="REJECT"> Reject</label>
+        <input type="text" class="notes" id="n_auto_b1_psych" placeholder="Owner notes...">
+      </div>
+    </section>
+    
+<script>
+function exportReview() {
+  const out = { exported_at_utc: new Date().toISOString(), executable_commit: "4cbe027", human_review_status: "OWNER_SUBMITTED", decisions: {} };
+  document.querySelectorAll('.card').forEach(c => {
+    const eid = c.dataset.eid;
+    const sha = c.dataset.sha;
+    const sel = c.querySelector('input[type="radio"]:checked');
+    if (sel) {
+      out.decisions[eid] = { decision: sel.value, mp4_sha256: sha, notes: (document.getElementById('n_' + eid) || {}).value || '' };
+    }
+  });
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'OWNER_STAGE11_REVIEW_RESULT.json';
+  a.click();
+}
+</script>
+</body>
+</html>

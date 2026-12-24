@@ -1,0 +1,6 @@
+# Stage 1.1 — Reinforcement Learning Architecture Audit
+
+- **Formulation (`contextual_bandit.py`, `rl_data_store.py`, `reward_engine.py`):** Single-step contextual bandit (`LinUCBContextualBandit`, `dim=6`, `alpha=0.35`, CPU NumPy ridge regression) compared against `FixedBaselinePolicy` and `MultiArmedBanditBaseline` (UCB1). Explicitly documented as **single-step contextual bandit learning**, not full sequential RL.
+- **State/Context Features:** Pre-decision only (`category`, `subtopic`, `evergreen_or_trending`, `evidence_reliability`, `cold_start_prior`, `observed_history_count`, `is_cold_start`, `pub_window_ist`). Future metrics rejected by `validate_decision_record()`.
+- **Cold-Start Handling:** `build_cold_start_context_meta()` explicitly marks `observed_history_count=0`, `cold_start_prior=0.5`, `is_cold_start=True` rather than misrepresenting `0.5` as observed historical performance.
+- **Hard Constraints & Safety:** Actions failing quality gates (`gates_passed=False`) are excluded prior to selection; live learning remains **DISABLED (`SHADOW_MODE`)** until >=60 mature (`>=72h`) observations, >=10 per arm, confident lift, and explicit owner approval. Versioned `.save()`/`.load()` supports instant rollback.
