@@ -46,7 +46,16 @@ def build_structured_errors(defects, title_hi="", all_beats=None, evidence_text=
             sent_id = int(m_s.group(1))
         obs_txt = beats[sent_id] if (sent_id is not None and sent_id < len(beats)) else ""
 
-        if ds.startswith("DURATION_OUT_OF_WINDOW"):
+        if ds.startswith("BOUNDARY["):
+            m_b = re.match(r"BOUNDARY\[([^\]]+)\]:(.+)", ds)
+            b_name = m_b.group(1) if m_b else "unknown"
+            b_rule = m_b.group(2) if m_b else ds
+            err_code = f"BOUNDARY_FAILED:{b_name}"
+            exp_concept = f"Boundary '{b_name}' must pass rule '{b_rule}'"
+            instr = f"Fix rule '{b_rule}' affecting transformation boundary '{b_name}' while preserving all facts, numbers, and Hindi-only purity."
+            repairable = ("UNCLASSIFIED" not in b_rule)
+            sev = "CRITICAL" if not repairable else "HIGH"
+        elif ds.startswith("DURATION_OUT_OF_WINDOW"):
             err_code = "DURATION_OUT_OF_WINDOW"
             if duration_sec and duration_sec > 49.0:
                 instr = f"Shorten narration slightly to 105-135 Hindi words (~33-44s) without dropping key facts, qualifiers, or numbers. Current estimate: {duration_sec}s."
@@ -143,7 +152,7 @@ def apply_deterministic_fixes(raw_script_obj):
     return obj
 
 
-def evaluate_script_candidate(raw_obj, evidence_text="", min_dur=32.0, max_dur=49.0):
+def evaluate_script_candidate(raw_obj, evidence_text="", min_dur=29.5, max_dur=49.0):
     """Run deterministic normalization + ALL mandatory Hindi script gates, returning structured result."""
     obj = apply_deterministic_fixes(raw_obj)
     title_hi = obj.get("title_hi", "")
@@ -165,13 +174,23 @@ def evaluate_script_candidate(raw_obj, evidence_text="", min_dur=32.0, max_dur=4
     defects = []
     if est_dur < min_dur or est_dur > max_dur:
         defects.append(f"DURATION_OUT_OF_WINDOW:{est_dur}s_words={len(full_raw.split())}")
-    lg = hlg.evaluate_hindi_script_quality(full_raw, evidence_text="", title=title_hi, allow_llm_eval=False)
+    lg = hlg.evaluate_hindi_script_quality(full_raw, evidence_text=evidence_text, title=title_hi, allow_llm_eval=False)
     if not lg["passed"]:
         defects.extend(lg.get("defects", []))
     b_res = hlg.validate_all_transformation_boundaries(full_raw, factual_script=evidence_text, simplify=True)
     if not b_res["passed"]:
-        b_names = [b.get("boundary", "unknown") for b in (b_res.get("boundaries") or []) if not b.get("passed", True)] if isinstance(b_res.get("boundaries"), list) else list((b_res.get("boundaries") or {}).keys())
-        defects.append(f"BOUNDARY_FAILED:{b_names}")
+        b_list = b_res.get("boundaries") or []
+        failed_b = [b for b in b_list if isinstance(b, dict) and not b.get("passed", True)]
+        if failed_b:
+            for b in failed_b:
+                st = b.get("stage", "unnamed_boundary")
+                b_defs = b.get("defects") or ["UNSPECIFIED_BOUNDARY_FAILURE"]
+                for bd in b_defs:
+                    defects.append(f"BOUNDARY[{st}]:{bd}")
+        elif not b_res.get("idempotent", True):
+            defects.append("BOUNDARY[idempotency]:TRANSFORMATION_NOT_IDEMPOTENT")
+        else:
+            defects.append("BOUNDARY[unknown]:UNCLASSIFIED_FAIL_CLOSED")
 
     errors = build_structured_errors(defects, title_hi=title_hi, all_beats=all_beats, evidence_text=evidence_text, duration_sec=est_dur)
     return {

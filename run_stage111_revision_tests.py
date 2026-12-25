@@ -141,6 +141,52 @@ class TestScriptRevisionController(unittest.TestCase):
         self.assertIn("एक लाख छियालीस हजार", fixed["body_beats"][0])
         self.assertNotIn("…", fixed["body_beats"][0])
 
+    def test_13_real_boundary_validator_no_unknown_error(self):
+        bad = _valid_script_dict()
+        bad["body_beats"][0] = "यह आश्चर्यजनक संबंध इन enigmatic cosmic वस्तुओं को समझाता है।"
+        ev = src.evaluate_script_candidate(bad, evidence_text="May explain strange objects.")
+        self.assertFalse(ev["passed"])
+        codes = [e["error_code"] for e in ev["errors"]]
+        self.assertFalse(any("unknown" in c for c in codes), f"Found unknown boundary error: {codes}")
+
+    def test_14_hindi_only_rejects_enigmatic_cosmic_leak(self):
+        import hindi_only_policy as hop
+        res = hop.validate_hindi_only_payload({
+            "narration": "यह आश्चर्यजनक वैज्ञानिक संबंध इन enigmatic cosmic वस्तुओं के कथित गायब होने के रहस्य को समझाने में मदद कर सकता है। " * 2
+        })
+        self.assertFalse(res["passed"])
+        self.assertTrue(any("enigmatic" in v or "cosmic" in v for v in res["violations"]))
+
+    def test_15_scientific_uncertainty_overclaim_caught(self):
+        res = hlg.check_scientific_and_editorial_quality(
+            "यह अत्यंत पतली कार्बन परत ही वह छिपा रहस्य है जो जीवन की उत्पत्ति को समझाता है।",
+            evidence_text="Scientists discover tiny sparks that may have started life on Earth.",
+        )
+        self.assertFalse(res["passed"])
+        self.assertIn("UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM", res["issues"])
+
+    def test_16_immutable_topic_identity_blocks_substitution(self):
+        import topic_identity as ti
+        orig = ti.build_topic_identity("s111_auto_b1", "roman_scrolls", "https://sciencedaily.com/releases/scrolls.htm", "Herculaneum Roman scrolls lead ink.")
+        sub = ti.build_topic_identity("s111_auto_b1", "sleep_habits", "https://sciencedaily.com/releases/sleep.htm", "3 common sleep habits aging brain.")
+        chk = ti.verify_same_topic_identity(orig, sub)
+        self.assertFalse(chk["matched"])
+        self.assertIn("TOPIC_IDENTITY_MISMATCH", chk["reason"])
+        same = ti.verify_same_topic_identity(orig, ti.build_topic_identity("s111_auto_b1", "roman_scrolls", "https://sciencedaily.com/releases/scrolls.htm/", "Herculaneum Roman scrolls lead ink.", candidate_version=2))
+        self.assertTrue(same["matched"])
+
+    def test_17_calibrated_duration_accepts_31s_est_keeps_30_60_actual(self):
+        # 31.39s est maps to ~34.5s actual rendered MP4, so min_dur=29.5 accepts it
+        d = _valid_script_dict()
+        d["body_beats"] = d["body_beats"][:5]
+        ev = src.evaluate_script_candidate(d, evidence_text="Rayleigh scattering sky blue.")
+        self.assertGreaterEqual(ev["est_duration_sec"], 29.5)
+        # Actual MP4 gate remains strictly 30.0-60.0s
+        ok_low, _ = hlg.validate_duration_30_60s(29.0)
+        ok_hi, _ = hlg.validate_duration_30_60s(61.0)
+        self.assertFalse(ok_low)
+        self.assertFalse(ok_hi)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

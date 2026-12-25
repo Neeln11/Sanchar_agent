@@ -69,6 +69,12 @@ def validate_hindi_only_payload(payload):
         cleaned = _strip_allowed_tokens(text)
         if re.search(r"(?:\b[A-Za-z]{2,}\b\s+){3,}\b[A-Za-z]{2,}\b", cleaned):
             violations.append(f"{field}: multi-word English sentence detected")
+        # Reject ordinary lowercase English words leaking into strict Hindi narration/captions/title
+        # while allowing capitalized proper nouns (e.g., Aditya) and ALLOWED_EXCEPTIONS acronyms.
+        if field in ("narration", "captions", "dialogue", "title"):
+            leaked_en = [w for w in re.findall(r"\b[a-z]{3,}\b", cleaned) if w.upper() not in ALLOWED_EXCEPTIONS]
+            if leaked_en:
+                violations.append(f"{field}: unallowed English words leaked: {sorted(set(leaked_en))[:6]}")
     return {"passed": len(violations) == 0, "violations": violations, "ratios": ratios}
 
 

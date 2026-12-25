@@ -1,0 +1,209 @@
+{
+  "stage": "1.1.1",
+  "branch": "v2.3-editorial-intelligence",
+  "executable_sha": "237058869586b465cbbc99ffd3a3214cb6b14eb0",
+  "generated_at_utc": "2026-12-25T03:26:54.294833+00:00",
+  "verdict": "STAGE_1_1_1_BLOCKED_AUTONOMOUS_PIPELINE",
+  "regression_tests": {
+    "passed": 66,
+    "total": 66,
+    "suites": 9
+  },
+  "final_independent_benchmark": {
+    "valid_scripts_passed": 19,
+    "valid_scripts_total": 20,
+    "defective_scripts_rejected": 30,
+    "defective_scripts_total": 30,
+    "audio_positive_passed": 5,
+    "audio_positive_total": 5,
+    "audio_negative_rejected": 5,
+    "audio_negative_false_accepts": 0,
+    "passed_all_targets": true
+  },
+  "episodes": [
+    {
+      "episode_id": "s111_auto_a1",
+      "group": "autonomous_checkpoint",
+      "title_hi": "जेम्स वेब द्वारा खोजे गए रहस्यमय लाल बिंदु वास्तव में क्या हो सकते हैं?",
+      "status": "NEEDS_REGENERATION",
+      "approval_eligible": false,
+      "actual_duration_sec": 43.38,
+      "mp4_path": "reports/v3_stage111_autonomous_reliability/private_videos/s111_auto_a1.mp4",
+      "mp4_sha256": "70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec",
+      "tts_hi": "जो लाल बिंदु अंतरिक्ष से गायब प्रतीत होते थे वे असल में कुछ और ही बना रहे हैं। जेम्स वेब अंतरिक्ष दूरबीन द्वारा खोजे गए रहस्यमय लाल बिंदुओं के बारे में एक नया वैज्ञानिक अध्ययन सामने आया है। खगोलविदों का यह सुझाव है कि यह रहस्यमय लाल बिंदु वास्तव में प्राचीन गोलाकार तारा समूहों के निर्माण का चरण हो सकते हैं। इस प्रक्रिया को असाधारण रूप से भारी और विशाल तारों की ऊर्जा द्वारा संचालित होने का अनुमान लगाया गया है। यह आश्चर्यजनक वैज्ञानिक संबंध इन enigmatic cosmic वस्तुओं के कथित गायब होने के रहस्य को समझाने में मदद कर सकता है। यह खोज ब्रह्मांड के कुछ सबसे पुराने तारों की अजीब और विचित्र रासायनिक संरचना के कारणों को भी स्पष्ट कर सकती है।",
+      "transcript": "जो लाल बिंदु अंतरिक्ष से गायब प्रतीत होते थे वे असल में कुछ ओहि बना रहे हैं जेम्स वेब अंतरिक्ष दूरबीन द्वारा खोजे गए रहस्यमय लाल बिंदुओं के बारे में एक नया वैज्ञानिक अध्ययन सामने आया है भगोलविदो का यह सुझाव है कि यह रहस्यमय लाल बिंदु वास्तव में प्राचीन गोलाकार तारा समूहों के निर्माण का चरण हो सकते हैं इस प्रक्रिया को असाधारण रूप से भारी और विशाल तारों की ऊर्जा द्वारा संचालित होने का अनुमान लगाया गया है यह आश्चर्यजनक वैज्ञानिक संबंध इन एडम वस्तुओ के कथित गायब होने के रहस्य को समझाने में मदद कर सकता है यह खोज ब्रह्मांड के कुछ सबसे पुराने तारों की अजीब और विचित्र रासायनिक संरचना के कारणों को भी स्पष्ट कर सकती है"
+    },
+    {
+      "episode_id": "s111_auto_b1",
+      "group": "autonomous_checkpoint",
+      "title_hi": "क्या आपकी नींद की आदतें आपके दिमाग को तेजी से बूढ़ा बना रही हैं?",
+      "status": "RECLASSIFIED_HEALTH_ADJACENT",
+      "approval_eligible": false,
+      "actual_duration_sec": 40.7,
+      "mp4_path": "reports/v3_stage111_autonomous_reliability/private_videos/s111_auto_b1.mp4",
+      "mp4_sha256": "cfbea549fa1526dfa65eee901f3d53dbab4d8dbbb810692cdcffad5ebfe6ba02",
+      "tts_hi": "क्या आपकी नींद से जुड़ी तीन आदतें आपके दिमाग को तेजी से बूढ़ा कर रही हैं। वैज्ञानिक अध्ययन बताते हैं कि नींद की तीन सामान्य आदतें आपके मस्तिष्क को समय से पहले बूढ़ा बना सकती हैं। शोधकर्ताओं ने इन खास आदतों को उम्र बढ़ने से जुड़े संभावित मस्तिष्क नुकसान और डिमेंशिया के बढ़ते खतरे से जोड़ा है। अक्सर बहुत कम सोना या रात को ठीक से सोने में संघर्ष करना लंबे समय के लिए गंभीर चेतावनी संकेत हो सकता है। इसके अलावा दिन के समय बार-बार झपकी लेना भी आपके मस्तिष्क के स्वास्थ्य पर बुरा प्रभाव डाल सकता है। ये सभी लक्षण भविष्य में न्यूरोलॉजिकल समस्याओं की आशंका को बढ़ाने में महत्वपूर्ण भूमिका निभा सकते हैं।",
+      "transcript": "क्या आपकी नींद से जुड़ी तीन आते आपके दिमाग को तेजी से बूढ़ा कर रही है वैज्ञानिक अध्ययन बताते हैं की नींद की तीन सामान्य आते आपके मस्तिष्क को समय से पहले बूढ़ा बना सकती है शोधकर्ताओं ने इन खास आतो को उम्र बढ़ने से जुड़े संभावित मस्तिष्क नुकसान और डिमेशिया के बढ़ते खतरे से जोड़ा है अक्सर बहुत कम सोना या रात को ठीक से सोने में संघर्ष करना लंबे समय के लिए गंभीर चेतावनी संकेत हो सकता है इसके अलावा दिन के समय बार बार झपकी लेना भी आपके मस्तिष्क के स्वास्थ्य पर बुरा प्रभाव डाल सकता है ये सभी लक्षण भविष्य में न्यूरोलॉजिकल समस्याओं की आशंका को बढ़ाने में महत्वपूर्ण भूमिका निभा सकते हैं"
+    },
+    {
+      "episode_id": "orig_replay_sparks",
+      "group": "original_replay",
+      "title_hi": "पृथ्वी पर जीवन की शुरुआत के पीछे छिपा रहस्य क्या है?",
+      "status": "NEEDS_REVISION_UNCERTAINTY_AND_GRAMMAR",
+      "approval_eligible": false,
+      "actual_duration_sec": 44.22,
+      "mp4_path": "reports/v3_stage111_autonomous_reliability/private_videos/orig_replay_sparks.mp4",
+      "mp4_sha256": "987cce7262d249c19444da787422ce77c13577dcb95d5e424c087723d555fb28",
+      "tts_hi": "बहुत पतली परतें कणों के टकराने पर चार्ज के प्रवाह को दिशा देती हैं। भौतिक विज्ञानी ने खोजा है कि वातावरण में मौजूद कार्बन आधारित अणुओं की अत्यंत पतली परत विद्युत आवेश के प्रवाह को नियंत्रित करती है। यह खोज टकराते कणों के बीच होने वाले विद्युत प्रवाह के पीछे के लंबे समय से चली आ रही वैज्ञानिक पहेली को हल करती है। वैज्ञानिकों का मानना है कि ये छोटे विद्युत चिंगारे पृथ्वी पर जीवन की शुरुआत के लिए ज़रूरी थे। इस प्रक्रिया ने ग्रहों के निर्माण में भी अपना योगदान दिया हो सकता है। इस नई खोज से हमें पृथ्वी के प्रारंभिक इतिहास और जीवन की उत्पत्ति के बारे में गहरी समझ मिलती है। यह अत्यंत पतली कार्बन परत ही वह छिपा रहस्य है जो जीवन की उत्पत्ति को समझाता है।",
+      "transcript": "बहुत पतली पड़ते कणों के टकराने पर चार्ज के प्रवाह को दिशा देती है भौतिक विज्ञानी ने खोजा है कि वातावरण में मौजूद कार्बन आधारित कणुओं की अत्यंत पतली परत विद्युत आवेश के प्रवाह को नियंत्रित करती है यह खोज टकराते कणों के बीच होने वाले विद्युत प्रवाह के पीछे के लंबे समय से चली आ रही वैज्ञानिक पहली को हल करती है वैज्ञानिकों का मानना है कि यह छोटे विद्युत चिंगारे पृथ्वी पर जीवन की शुरुआत के लिए जरूरी थे इस प्रक्रिया ने ग्रहों के निर्माण में भी अप योगदान दिया हो सकता है इस नई खोज से हमें पृथ्वी के प्रारंभिक इतिहास और जीवन की उत्पत्ति के बारे में गहरी समझ मिलती है यह अत्यंत पतली कार्बन परत ही वह छिपा रहस्य है जो जीवन की उत्पत्ति को समझाता है",
+      "source_url": "https://www.sciencedaily.com/releases/2026/12/261217005712.htm"
+    },
+    {
+      "episode_id": "orig_replay_tardigrades",
+      "group": "original_replay",
+      "title_hi": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
+      "status": "SCRIPT_GENERATION_FAILED",
+      "approval_eligible": false,
+      "actual_duration_sec": null,
+      "mp4_path": null,
+      "mp4_sha256": null,
+      "tts_hi": "",
+      "transcript": "",
+      "source_url": "https://www.sciencedaily.com/releases/2026/12/261215010450.htm"
+    },
+    {
+      "episode_id": "orig_replay_146k_tools",
+      "group": "original_replay",
+      "title_hi": "146,000-year-old discovery reveals the hidden genius of ancient humans",
+      "status": "SCRIPT_GENERATION_FAILED",
+      "approval_eligible": false,
+      "actual_duration_sec": null,
+      "mp4_path": null,
+      "mp4_sha256": null,
+      "tts_hi": "",
+      "transcript": "",
+      "source_url": "https://www.sciencedaily.com/releases/2026/12/261216061748.htm"
+    }
+  ],
+  "pronunciation_samples": [
+    {
+      "id": "lex_022_pravah_water",
+      "note": "water_flow_context_ok",
+      "human_approval_status": "PENDING",
+      "original_text": "नदी का तेज प्रवाह चट्टानों को धीरे-धीरे काटता है।",
+      "original_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_022_pravah_water_orig.wav",
+      "original_sha256": "777a79af20fe5176b47c0e4e0b4c6a6c5224cf1a4becf8435c5c61f38e973c02",
+      "original_transcript": "नदी का तेज प्रवाह चट्टानों को धीरे धीरे काटता है",
+      "original_similarity": 1.0,
+      "corrected_text": "नदी का तेज बहाव चट्टानों को धीरे-धीरे काटता है।",
+      "corrected_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_022_pravah_water_corr.wav",
+      "corrected_sha256": "1281a1952db68c487f6941364291bcd26414f6bfdcde17dd65c443e96d49ebb5",
+      "corrected_transcript": "नदी का तेज बहाव चट्टानों को धीरे धीरे काटता है",
+      "corrected_similarity": 1.0
+    },
+    {
+      "id": "lex_022_pravah_electric_guard",
+      "note": "electric_charge_MUST_NOT_become_bahaav",
+      "human_approval_status": "PENDING",
+      "original_text": "तार में विद्युत आवेश का प्रवाह बहुत तेजी से होता है।",
+      "original_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_022_pravah_electric_guard_orig.wav",
+      "original_sha256": "08ff17b7261adef532f42cf0261d14fbacf2ab32cfe540d31583cddf3954b810",
+      "original_transcript": "ताज में विद्युत आवेश का प्रवाह बहुत तेजी से होता है",
+      "original_similarity": 0.945,
+      "corrected_text": "तार में विद्युत आवेश का प्रवाह बहुत तेजी से होता है।",
+      "corrected_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_022_pravah_electric_guard_orig.wav",
+      "corrected_sha256": "08ff17b7261adef532f42cf0261d14fbacf2ab32cfe540d31583cddf3954b810",
+      "corrected_transcript": "ताज में विद्युत आवेश का प्रवाह बहुत तेजी से होता है",
+      "corrected_similarity": 0.945
+    },
+    {
+      "id": "lex_023_tardigrades",
+      "note": "tardigrade_common_name_check",
+      "human_approval_status": "PENDING",
+      "original_text": "टार्डिग्रेड्स सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं।",
+      "original_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_023_tardigrades_orig.wav",
+      "original_sha256": "79c81431c5b5fe13b3ebeea82844eb1e6da60006fa46b543bfe5babf8e2bd736",
+      "original_transcript": "टर्डगेट सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं",
+      "original_similarity": 0.923,
+      "corrected_text": "वॉटर बियर सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं।",
+      "corrected_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_023_tardigrades_corr.wav",
+      "corrected_sha256": "eaa99f8a9cf770c961ee8a0a546c32ecf3cbb5db57bd827587be558ce42f0998",
+      "corrected_transcript": "वॉटरबियर सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं",
+      "corrected_similarity": 0.926
+    },
+    {
+      "id": "lex_024_ultraviolet",
+      "note": "ultraviolet_prosodic_pause_check",
+      "human_approval_status": "PENDING",
+      "original_text": "तेज पराबैंगनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है।",
+      "original_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_024_ultraviolet_orig.wav",
+      "original_sha256": "dc276ad57ffd48387cad1258466927a144367d597281346e451e5d659b441423",
+      "original_transcript": "तेज परा बैंगनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता",
+      "original_similarity": 0.883,
+      "corrected_text": "तेज पराबैंगनी, विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है।",
+      "corrected_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_024_ultraviolet_corr.wav",
+      "corrected_sha256": "706538db1a0c07376a21767a2ed26582d21e04ff4f38d3dedc9f8e016a5f98cb",
+      "corrected_transcript": "तेज पराविनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है",
+      "corrected_similarity": 0.925
+    },
+    {
+      "id": "lex_025_kshitij",
+      "note": "horizon_pause_check",
+      "human_approval_status": "PENDING",
+      "original_text": "सूर्यास्त के समय सूर्य क्षितिज के पास बहुत लाल दिखाई देता है।",
+      "original_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_025_kshitij_orig.wav",
+      "original_sha256": "44c8a0f90760f51e82b0709071f216ed842e65873e7efb618599d803f98e0e98",
+      "original_transcript": "सूर्यास्त के समय सूर्य क्षतिज के पास बहुत लाल दिखाई देता है",
+      "original_similarity": 0.953,
+      "corrected_text": "सूर्यास्त के समय सूर्य क्षितिज, के पास बहुत लाल दिखाई देता है।",
+      "corrected_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_025_kshitij_corr.wav",
+      "corrected_sha256": "0e64b2e34dedf799f650298a6905d919f1c3b557d524771775aab1f31592acc5",
+      "corrected_transcript": "सूर्यास्त के समय सूर्य क्षितिज के पास बहुत लाल दिखाई देता है",
+      "corrected_similarity": 1.0
+    },
+    {
+      "id": "lex_026_sushupt",
+      "note": "dormancy_not_ordinary_sleep",
+      "human_approval_status": "PENDING",
+      "original_text": "प्रतिकूल हालात में यह जीव सुषुप्त अवस्था में चला जाता है।",
+      "original_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_026_sushupt_orig.wav",
+      "original_sha256": "19841beee6e4c77de74d161ea61d57eaf8911bf72d53d8e88dee79865a77dc16",
+      "original_transcript": "प्रतिकूल हालात में यह जीव सुषुप्त अवस्था में चला जाता है",
+      "original_similarity": 1.0,
+      "corrected_text": "प्रतिकूल हालात में यह जीव निष्क्रिय सुषुप्त अवस्था में चला जाता है।",
+      "corrected_wav": "reports/v3_stage111_autonomous_reliability/private_audio/lexicon_samples/lex_026_sushupt_corr.wav",
+      "corrected_sha256": "04aa5a651b7237f075d40fadb424ed77f0dd0e4dae8971c9e0e540ec1864cdb5",
+      "corrected_transcript": "प्रतिकूल हालात में यह जीव निष्क्रिय सुषुप्त अवस्था में चला जाता है",
+      "corrected_similarity": 1.0
+    }
+  ],
+  "uv_variants": [
+    {
+      "id": "uv_v1_split_para",
+      "expected_text": "तेज परा बैंगनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है।",
+      "wav_path": "reports/v3_stage111_autonomous_reliability/private_audio/uv_variants/uv_v1_split_para.wav",
+      "sha256": "86a23e2fd7ebad5a8cbb87625055bef1e631b0cc6cb280e488c61a5cb3acc6bd",
+      "transcript": "तेज पर आ बैंगनी विकरण जीवित कोशिकाओं को नुकसान पहुंच सकता है",
+      "similarity": 0.833,
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "uv_v2_kirane",
+      "expected_text": "सूर्य की तेज पराबैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं।",
+      "wav_path": "reports/v3_stage111_autonomous_reliability/private_audio/uv_variants/uv_v2_kirane.wav",
+      "sha256": "f00a0b75fbee1f8da8b8fe7fdc40f228d772248629566e73438ff363d7acc292",
+      "transcript": "सूर्य की तेज पराबैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं",
+      "similarity": 1.0,
+      "human_approval_status": "PENDING"
+    },
+    {
+      "id": "uv_v3_split_kirane",
+      "expected_text": "सूर्य की तेज परा बैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं।",
+      "wav_path": "reports/v3_stage111_autonomous_reliability/private_audio/uv_variants/uv_v3_split_kirane.wav",
+      "sha256": "d224c6e994808a8caf4b6a8c16cb5253e308f4b2f4080a35c9f83ff49383c967",
+      "transcript": "सूर्य की तेज पराबैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं",
+      "similarity": 0.93,
+      "human_approval_status": "PENDING"
+    }
+  ]
+}

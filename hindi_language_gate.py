@@ -443,7 +443,12 @@ def check_scientific_and_editorial_quality(script_text, evidence_text="", claim_
     if re.search(r"(?:हर\s+एक\s+मामले\s+में\s+सदैव|दुनिया\s+का\s+हर\s+व्यक्ति)", text):
         issues.append("UNSUPPORTED_GENERALIZATION")
 
-    return {"passed": len(issues) == 0, "issues": issues}
+    # 6. Scientific uncertainty & overclaim guard (when evidence uses hedging language)
+    if any(k in ev_low for k in ("may have", "might", "could", "suggests", "possible", "hypothesis", "may contribute", "possibly")):
+        if re.search(r"(?:उत्पत्ति को समझाता है|पहेली को हल करती है|शुरुआत के लिए ज़रूरी थे|शुरुआत के लिए जरूरी थे|पूरी तरह साबित|निश्चित रूप से सिद्ध|अचूक कारण है)", text):
+            issues.append("UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM")
+
+    return {"passed": len(issues) == 0, "issues": list(dict.fromkeys(issues))}
 
 
 def estimate_hindi_narration_duration(text, wps=3.186):

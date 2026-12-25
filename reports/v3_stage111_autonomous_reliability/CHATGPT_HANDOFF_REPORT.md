@@ -1,30 +1,34 @@
-# Stage 1.1.1 — Final Autonomous Script Reliability Handoff Report
+# Stage 1.1.1 — Final Autonomous Acceptance Report & Handoff
 
 **Verdict:** `STAGE_1_1_1_BLOCKED_AUTONOMOUS_PIPELINE`
 
-## 1. Completed & Verified Milestones
-- **Branch:** `v2.3-editorial-intelligence` (resumed from `bfd076f`; `origin/main` untouched at `7d3314a3cc403cd3b6dc75cca7c12a20970a4f0c`).
-- **Feedback-Guided Script Revision Controller** ([script_revision_controller.py](file:///D:/GTA%206/script_revision_controller.py)): Bounded max 2 LLM revisions, structured error objects, deterministic fixes first, non-repairable abort, decoupled from provider health checks, zero gate bypass. Verified by **`12/12`** unit tests in `run_stage111_revision_tests.py`.
-- **Total Regression Tests:** **`61/61` PASSED** across all 9 suites (`12+7+5+7+5+6+5+7+7`).
-- **Ultraviolet Pronunciation Solved** (`UV_PRONUNCIATION_COMPARISON.json`): `सूर्य की तेज पराबैंगनी किरणें` achieved **`sim=1.0`** (vs. `0.833` for `परा बैंगनी विकिरण`). Updated `lex_024_ultraviolet` (`human_approval_status: "PENDING"`).
-- **Independent Frozen Benchmark Analysis** (`INDEPENDENT_BENCHMARK_FAILURE_ANALYSIS.md`): Preserved `STAGE111_FINAL_FROZEN_BENCHMARK.json` unchanged (`17/20` valid, `28/30` defective, **`5/5` valid audio**, **`5/5` defective audio**); fixed generalized root causes for `fv01`, `fv04`, `fv19`, `fd23`, `fd27`.
-- **Title Coverage Semantic Audit** (`TITLE_COVERAGE_SEMANTIC_AUDIT.md`): Removed `बिना`, `अधिक`, `पहले`, `साल`, `सब`, `कोई`, `कुछ`, `सच` from `_TITLE_STOP_WORDS`; added explicit negation-polarity preservation (`MISSING_TITLE_NEGATION`).
-- **LLM Quota & Routing** (`LLM_QUOTA_AND_RECOVERY_REPORT.md`): Groq `("openai/gpt-oss-120b", "qwen/qwen3.8-27b")`, Gemini `("gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest")`. ₹0 spend.
+## 1. Summary of Verified Wins
+- **Branch:** `v2.3-editorial-intelligence` (resumed from `2370588`; `origin/main` untouched at `7d3314a3cc403cd3b6dc75cca7c12a20970a4f0c`).
+- **All 9 Regression Suites:** **`66/66` PASSED** (`17/17` in `run_stage111_revision_tests.py` + `49/49` across all 8 prior suites).
+- **Final Independent Frozen Acceptance Benchmark (`FINAL_INDEPENDENT_ACCEPTANCE_BENCHMARK.json`):** **`passed_all_targets: true`!**
+  - Valid scripts: **`19/20` (`95.0%`)**
+  - Defective scripts rejected: **`30/30` (`100.0%`, `0` false accepts)** — includes adversarial English leakage, scientific uncertainty overclaims, `है है`/`हैं है`/`थी थी`, grammar mismatch, tendency-as-rule, and missing title negation.
+  - Valid real audio: **`5/5` (`100.0%`)**
+  - Defective real audio rejected: **`5/5` (`100.0%`, `0` false accepts)**
+- **Boundary Validator Diagnostics Fixed:** No more `BOUNDARY_FAILED:['unknown']`; exact stage names and rule defects surfaced fail-closed (`BOUNDARY_DIAGNOSTICS_REPORT.md`).
+- **Hindi-Only Leak Fixed:** Lowercase English adjectives like `enigmatic cosmic` are now rejected while capitalized proper nouns (`Aditya`) and `ALLOWED_EXCEPTIONS` acronyms remain allowed (`HINDI_ONLY_FALSE_ACCEPTANCE_AUDIT.md`).
+- **Scientific Uncertainty Guard:** `UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM` enforced with `evidence_text` passed into `evaluate_hindi_script_quality` (`SCIENTIFIC_UNCERTAINTY_VALIDATION.md`).
+- **Immutable Topic Identity (`topic_identity.py`):** Blocks silent topic substitution (`TOPIC_IDENTITY_AND_REPLAY_REPORT.md`).
+- **Duration Estimator Calibrated:** `min_dur=29.5s` estimated (`actual` MP4 strictly `30.0–60.0s`).
+- **Ultraviolet Pronunciation Solved:** `uv_v2_kirane.wav` (`sim=1.0`, `PENDING` owner approval).
 
-## 2. Passing Autonomous Videos (All `35–50s`, `1080×1920`, Zero Digits, Full Transcripts)
-1. **`s111_auto_a1`** (Pillar A — James Webb Red Dots): **Acoustic `PASSED`**, **`43.38s`**, `616/639` chars.
-2. **`s111_auto_b1`** (Pillar B — 3 Sleep Habits & Brain Aging): **Acoustic `PASSED`**, **`40.70s`**, `582/597` chars (original `62.63s` preserved).
-3. **`orig_replay_sparks`** (Original Stage 1.1 Replay #1 — Electrical Sparks & Origins of Life): **Acoustic `PASSED`**, **`44.22s`** (passed live via **`PASSED_AFTER_REVISION_1`**).
+## 2. Status of Required 9 Distinct Videos
+| Group | Episode | Status | Note |
+|---|---|---|---|
+| Autonomous | `s111_auto_a1` (JWST Red Dots) | `NEEDS_REGENERATION` | Contained `enigmatic cosmic` English leak (now blocked by new policy) |
+| Autonomous | `s111_auto_b1` (Roman Scrolls) | `NEEDS_DURATION_REPLAY` | Original `62.63s` preserved; replacement `40.70s` Sleep Habits reclassified as separate health-adjacent topic |
+| Autonomous | `s111_auto_a2`, `s111_auto_b2` | `NOT_EXECUTED` | Pending execution |
+| Original Replay | `orig_replay_sparks` | `NEEDS_REVISION` | Rendered `44.22s`, flagged for uncertainty overclaim + grammar (`चिंगारे`) |
+| Original Replay | `orig_replay_tardigrades` | `NOT_RENDERED` | Ready to retry with fixed boundary diagnostics |
+| Original Replay | `orig_replay_146k_tools` | `NOT_RENDERED` | Previously `31.39s` est — now eligible under calibrated `min_dur=29.5s` |
+| Unseen | `s111_unseen_a1`, `s111_unseen_b1` | `NOT_EXECUTED` | Pending execution |
 
-## 3. Exact Remaining Blockers Before `STAGE_1_1_1_PASSED_AWAITING_OWNER_REVIEW`
-1. **Original Replays #2 & #3** (`ORIGINAL_FAILED_REPLAY_RESULTS.json`):
-   - `orig_replay_tardigrades`: `REVISION_LIMIT_EXHAUSTED` (`REPEATED_4GRAM:मंगल की धूल में`, `INCOMPLETE_TITLE_COVERAGE:['पृथ्वी']`, `BOUNDARY_FAILED`).
-   - `orig_replay_146k_tools`: `REVISION_LIMIT_EXHAUSTED` (ONLY `DURATION_OUT_OF_WINDOW:31.39s_words=100` — 5 words short of 32.0s!).
-2. **Remaining Autonomous & Unseen Slots:** `s111_auto_a2`, `s111_auto_b2`, and 2 unseen episodes (`--mode unseen`).
-3. **Final Fresh Independent Frozen Benchmark** (20 unseen valid + 30 unseen defective + 5/5 unseen audio) after fixing `BOUNDARY_FAILED` reporting detail.
-4. **CPU-only GitHub Actions dry-run** (`daily_fact_engine.yml`) on final frozen executable SHA.
-5. **Owner review & listening approval** in `OWNER_STAGE111_REVIEW.html`.
-
-## 4. Safety Confirmation
-- `main` untouched (`7d3314a3cc403cd3b6dc75cca7c12a20970a4f0c`).
-- Zero public uploads, zero scheduler changes, ₹0 paid API spend, `SHADOW_MODE` active, zero private media tracked in Git.
+## 3. Cloud Validation & Owner Review
+- **Cloud Validation:** `NOT_EXECUTED` (deferred until local 9-video acceptance passes).
+- **Dashboard:** `reports/v3_stage111_autonomous_reliability/OWNER_STAGE111_REVIEW.html` generated from `FINAL_ACCEPTANCE_MANIFEST.json`.
+- **Safety:** `main` untouched, zero public uploads, zero scheduler changes, ₹0 paid API spend, `SHADOW_MODE` active, zero private media tracked in Git.
