@@ -151,6 +151,9 @@ def apply_context_aware_lexicon(text, lexicon=None, mode="tts"):
         req_ctx = ctx_cfg.get("required_context_regex")
         if req_ctx and not re.search(req_ctx, out):
             continue
+        forb_ctx = ctx_cfg.get("forbidden_context_regex")
+        if forb_ctx and re.search(forb_ctx, out):
+            continue
         pat = _DEV_BOUNDARY_L + re.escape(disp) + _DEV_BOUNDARY_R
         out = re.sub(pat, spoken, out)
     out = re.sub(r",{2,}", ",", out)
@@ -376,6 +379,8 @@ _TITLE_STOP_WORDS = {
     "काम", "करता", "करती", "करते", "दिखता", "दिखती", "दिखते", "रहता", "रहती", "रहते",
     "पास", "अनुसार", "किया", "जाता", "जाती", "जाते", "किए", "गए", "गई", "दिए", "लिए", "सकता", "सकती", "सकते",
     "आते", "आता", "आती", "जाता", "जाती", "जाते", "मिलते", "मिलता", "मिलती", "बनते", "बनता", "बनती",
+    "द्वारा", "साथ", "बहुत", "अधिक", "थे", "था", "थी", "थीं", "हो", "हुई", "हुए", "हुआ",
+    "अब", "जब", "तब", "इस", "उस", "इन", "उन", "सब", "कुछ", "कोई", "सच", "बिना", "साल", "पहले",
 }
 
 

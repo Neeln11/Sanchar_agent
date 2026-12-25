@@ -183,7 +183,9 @@ def generate_autonomous_hindi_episode(cand, episode_id, max_attempts=3):
         "and body_beats (list of 5-6 complete Hindi sentences ending with । or ?).\n"
         "3. Every key concept asked in title_hi MUST be answered in body_beats.\n"
         "4. Use pure conversational Devanagari Hindi (translate technical terms naturally; write numbers in Hindi words, NOT digits like 146,000; NO English words, NO URLs, NO semicolons, NO ellipsis, NO non-breaking hyphens).\n"
-        "5. Preserve qualifiers (e.g. 'study suggests', 'may', 'approximately'). NEVER invent numbers, causal claims, or intentionality.\n\n"
+        "5. Preserve qualifiers (e.g. 'study suggests', 'may', 'approximately'). NEVER invent numbers, causal claims, or intentionality.\n"
+        "6. NEVER repeat the exact same 4-word phrase across sentences (including between hook and body_beats). Mention a long Hindi number (like 'एक लाख छियालीस हजार') only once, and refer back using pronouns like 'उस समय', 'यह खोज', or 'ये जीव'.\n"
+        "7. Keep total narration strictly between 105 and 138 Hindi words (~33-44 seconds spoken). Every sentence must end with । or ?.\n\n"
         f"EVIDENCE:\n{cand['evidence_text']}\nSOURCE: {cand['source_url']}"
     )
     lc.call_llm_structured(

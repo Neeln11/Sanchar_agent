@@ -75,9 +75,15 @@ def test_scientific_lexicon_and_confusables():
     ids = {e["id"] for e in lex.get("entries", [])}
     for req_id in ("lex_022_pravah", "lex_023_tardigrades", "lex_024_ultraviolet", "lex_025_kshitij", "lex_026_sushupt_avastha"):
         assert req_id in ids, f"Missing lexicon entry {req_id}"
-    # Context restriction: प्रवाह in water context -> बहाव; in non-matching context unchanged
+    # Context restriction: प्रवाह in water context -> बहाव; in electrical/non-matching context unchanged
     assert "बहाव" in hlg.apply_context_aware_lexicon("नदी का तेज प्रवाह", lexicon=lex, mode="tts")
     assert "प्रवाह" in hlg.apply_context_aware_lexicon("विचारों का प्रवाह", lexicon=lex, mode="tts")
+    assert "बहाव" not in hlg.apply_context_aware_lexicon("तार में विद्युत आवेश का प्रवाह तेज होता है।", lexicon=lex, mode="tts")
+    # Dormancy must NOT become ordinary sleep; tardigrade identity must remain preserved
+    dorm = hlg.apply_context_aware_lexicon("प्रतिकूल हालात में यह जीव सुषुप्त अवस्था में जाता है।", lexicon=lex, mode="tts")
+    assert "नींद" not in dorm and "निष्क्रिय" in dorm
+    tard = hlg.apply_context_aware_lexicon("टार्डिग्रेड्स सूक्ष्म जीव हैं।", lexicon=lex, mode="tts")
+    assert "टार्डीग्रेड" in tard and "वॉटर बियर" in tard
     # Zero unnormalized digits in tts_hi
     reps = hlg.build_script_representations("यह खोज लगभग 146,000 वर्ष पुरानी है और 12.5% सटीक है।")
     assert not hnn.has_unnormalized_digits(reps["tts_hi"]), f"Digits remained in tts_hi: {reps['tts_hi']}"

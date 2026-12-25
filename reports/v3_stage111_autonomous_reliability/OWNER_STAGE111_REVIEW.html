@@ -5,54 +5,178 @@
 <title>The Fact Engine — Stage 1.1.1 Owner Review Dashboard</title>
 <style>
   body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 24px; line-height: 1.5; }
-  h1, h2 { color: #f8fafc; }
-  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
-  .badge-pass { background: #065f46; color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
-  .badge-warn { background: #78350f; color: #fcd34d; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+  h1, h2, h3 { color: #f8fafc; }
+  a { color: #93c5fd; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+  .badge-pass { background: #065f46; color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge-warn { background: #78350f; color: #fcd34d; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge-fail { background: #7f1d1d; color: #fca5a5; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
   video { width: 320px; max-width: 100%; border-radius: 8px; border: 1px solid #475569; margin-top: 8px; }
   code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
-  button { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-  label { margin-right: 16px; }
+  button { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
 </style>
 </head>
 <body>
 <h1>The Fact Engine — Stage 1.1.1 Owner Review Dashboard</h1>
-<p>Branch: <code>v2.3-editorial-intelligence</code> | Verdict: <span class="badge-warn">STAGE_1_1_1_INCOMPLETE</span> | Budget: ₹0 | Mode: <code>SHADOW_MODE</code></p>
-<p>Note: Human listening has NOT been claimed. Review both autonomous episodes locally before approving.</p>
+<p>Branch: <code>v2.3-editorial-intelligence</code> | Executable SHA: <code>501ce4dab567ee8f265dd50d6e25df443c0ca651</code> | Budget: ₹0 | Mode: <code>SHADOW_MODE</code></p>
+<p>Verdict: <span class="badge-fail">STAGE_1_1_1_BLOCKED_AUTONOMOUS_PIPELINE</span> | Human listening approval has NOT been recorded.</p>
 
 <div class="card">
-  <h2>s111_auto_a1 (Pillar A — Space &amp; Science) <span class="badge-pass">ACOUSTIC PASSED | 43.38s</span></h2>
-  <p><strong>Title:</strong> जेम्स वेब द्वारा खोजे गए रहस्यमय लाल बिंदु वास्तव में क्या हो सकते हैं?</p>
-  <p><strong>SHA-256:</strong> <code>70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec</code> | <strong>Digits in TTS:</strong> False | <strong>Transcript:</strong> 616 / 639 chars</p>
-  <video controls src="private_videos/s111_auto_a1.mp4"></video><br><br>
-  <label><input type="radio" name="s111_auto_a1" value="APPROVE"> Approve</label>
-  <label><input type="radio" name="s111_auto_a1" value="REJECT"> Reject</label>
+  <h2>Fresh Frozen Acceptance Benchmark Summary</h2>
+  <p>Valid scripts: <strong>17/20</strong> |
+     Defective scripts rejected: <strong>28/30</strong> |
+     Valid audio: <strong>5/5</strong> |
+     Defective audio rejected: <strong>5/5</strong> (0 false accepts)</p>
 </div>
 
 <div class="card">
-  <h2>s111_auto_b1 (Pillar B — History &amp; Mysteries) <span class="badge-warn">ACOUSTIC PASSED | 62.52s (&gt;60s)</span></h2>
-  <p><strong>Title:</strong> क्या ज्वालामुखी में दबे प्राचीन रोमन स्क्रॉल अब अपने रहस्य खोल सकते हैं?</p>
-  <p><strong>SHA-256:</strong> <code>dbfb66479045815a815110ab32a3ee5d079c112224c1400ccb3cf249db05f3cd</code> | <strong>Digits in TTS:</strong> False | <strong>Transcript:</strong> 860 / 877 chars</p>
+  <h2>Positive Audio Rejection Diagnosis (Real Dropped Clauses Confirmed)</h2>
+  <ul><li><strong>ha01_pos (s1_01_space_v2)</strong>: [&#x27;CRITICAL_TERM_MISSING:घूर्णन&#x27;, &#x27;CRITICAL_TERM_MISSING:कक्षीय&#x27;, &#x27;CRITICAL_TERM_MISSING:सूर्योदय&#x27;] | max_corrupted_run=18 | SIM=0.887</li><li><strong>ha03_pos (s1_03_science_v2)</strong>: [&#x27;CRITICAL_TERM_MISSING:क्षितिज&#x27;] | max_corrupted_run=0 | SIM=0.971</li><li><strong>ha05_pos (s1_05_perception_v2)</strong>: [&#x27;CRITICAL_TERM_MISSING:हल्का&#x27;] | max_corrupted_run=7 | SIM=0.917</li></ul>
+</div>
+
+<div class="card">
+  <h2>Original Stage 1.1 Failed Topic Replays (Blocked — Approval Disabled)</h2>
+  <ul><li><strong>orig_replay_sparks</strong> (SCRIPT_GENERATION_FAILED) — <a href='https://www.sciencedaily.com/releases/2026/12/261217005712.htm' target='_blank'>Scientists discover the secret behind the tiny sparks that may have started life on Earth</a></li><li><strong>orig_replay_tardigrades</strong> (SCRIPT_GENERATION_FAILED) — <a href='https://www.sciencedaily.com/releases/2026/12/261215010450.htm' target='_blank'>One of earth’s toughest creatures could survive on Mars for over 1,000 years</a></li><li><strong>orig_replay_146k_tools</strong> (SCRIPT_GENERATION_FAILED) — <a href='https://www.sciencedaily.com/releases/2026/12/261216061748.htm' target='_blank'>146,000-year-old discovery reveals the hidden genius of ancient humans</a></li></ul>
+</div>
+
+<h2>Autonomous Episodes Rendered</h2>
+
+<div class="card">
+  <h2>s111_auto_a1 — amazing_facts_science <span class="badge-pass">ACOUSTIC PASSED | DURATION OK</span></h2>
+  <p><strong>Title:</strong> जेम्स वेब द्वारा खोजे गए रहस्यमय लाल बिंदु वास्तव में क्या हो सकते हैं?</p>
+  <p><strong>Duration:</strong> 43.38s | <strong>Resolution:</strong> 1080×1920 | <strong>Digits in TTS:</strong> False</p>
+  <p><strong>MP4 SHA-256:</strong> <code>70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec</code></p>
+  <p><strong>TTS Script (639 chars):</strong><br>जो लाल बिंदु अंतरिक्ष से गायब प्रतीत होते थे वे असल में कुछ और ही बना रहे हैं। जेम्स वेब अंतरिक्ष दूरबीन द्वारा खोजे गए रहस्यमय लाल बिंदुओं के बारे में एक नया वैज्ञानिक अध्ययन सामने आया है। खगोलविदों का यह सुझाव है कि यह रहस्यमय लाल बिंदु वास्तव में प्राचीन गोलाकार तारा समूहों के निर्माण का चरण हो सकते हैं। इस प्रक्रिया को असाधारण रूप से भारी और विशाल तारों की ऊर्जा द्वारा संचालित होने का अनुमान लगाया गया है। यह आश्चर्यजनक वैज्ञानिक संबंध इन enigmatic cosmic वस्तुओं के कथित गायब होने के रहस्य को समझाने में मदद कर सकता है। यह खोज ब्रह्मांड के कुछ सबसे पुराने तारों की अजीब और विचित्र रासायनिक संरचना के कारणों को भी स्पष्ट कर सकती है।</p>
+  <p><strong>ASR Transcript (616 chars):</strong><br>जो लाल बिंदु अंतरिक्ष से गायब प्रतीत होते थे वे असल में कुछ ओहि बना रहे हैं जेम्स वेब अंतरिक्ष दूरबीन द्वारा खोजे गए रहस्यमय लाल बिंदुओं के बारे में एक नया वैज्ञानिक अध्ययन सामने आया है भगोलविदो का यह सुझाव है कि यह रहस्यमय लाल बिंदु वास्तव में प्राचीन गोलाकार तारा समूहों के निर्माण का चरण हो सकते हैं इस प्रक्रिया को असाधारण रूप से भारी और विशाल तारों की ऊर्जा द्वारा संचालित होने का अनुमान लगाया गया है यह आश्चर्यजनक वैज्ञानिक संबंध इन एडम वस्तुओ के कथित गायब होने के रहस्य को समझाने में मदद कर सकता है यह खोज ब्रह्मांड के कुछ सबसे पुराने तारों की अजीब और विचित्र रासायनिक संरचना के कारणों को भी स्पष्ट कर सकती है</p>
+  <video controls src="private_videos/s111_auto_a1.mp4"></video><br><br>
+  <label><input type="radio" name="ep_s111_auto_a1" value="APPROVE" > Approve</label>
+  <label><input type="radio" name="ep_s111_auto_a1" value="REJECT"> Reject</label><br>
+  <textarea id="note_s111_auto_a1" placeholder="Owner notes..." rows="2" style="width:98%;margin-top:8px;"></textarea>
+</div>
+<div class="card">
+  <h2>s111_auto_b1 — psychology_mysteries <span class="badge-pass">ACOUSTIC PASSED | DURATION OK</span></h2>
+  <p><strong>Title:</strong> क्या आपकी नींद की आदतें आपके दिमाग को तेजी से बूढ़ा बना रही हैं?</p>
+  <p><strong>Duration:</strong> 40.7s | <strong>Resolution:</strong> 1080×1920 | <strong>Digits in TTS:</strong> False</p>
+  <p><strong>MP4 SHA-256:</strong> <code>cfbea549fa1526dfa65eee901f3d53dbab4d8dbbb810692cdcffad5ebfe6ba02</code></p>
+  <p><strong>TTS Script (597 chars):</strong><br>क्या आपकी नींद से जुड़ी तीन आदतें आपके दिमाग को तेजी से बूढ़ा कर रही हैं। वैज्ञानिक अध्ययन बताते हैं कि नींद की तीन सामान्य आदतें आपके मस्तिष्क को समय से पहले बूढ़ा बना सकती हैं। शोधकर्ताओं ने इन खास आदतों को उम्र बढ़ने से जुड़े संभावित मस्तिष्क नुकसान और डिमेंशिया के बढ़ते खतरे से जोड़ा है। अक्सर बहुत कम सोना या रात को ठीक से सोने में संघर्ष करना लंबे समय के लिए गंभीर चेतावनी संकेत हो सकता है। इसके अलावा दिन के समय बार-बार झपकी लेना भी आपके मस्तिष्क के स्वास्थ्य पर बुरा प्रभाव डाल सकता है। ये सभी लक्षण भविष्य में न्यूरोलॉजिकल समस्याओं की आशंका को बढ़ाने में महत्वपूर्ण भूमिका निभा सकते हैं।</p>
+  <p><strong>ASR Transcript (582 chars):</strong><br>क्या आपकी नींद से जुड़ी तीन आते आपके दिमाग को तेजी से बूढ़ा कर रही है वैज्ञानिक अध्ययन बताते हैं की नींद की तीन सामान्य आते आपके मस्तिष्क को समय से पहले बूढ़ा बना सकती है शोधकर्ताओं ने इन खास आतो को उम्र बढ़ने से जुड़े संभावित मस्तिष्क नुकसान और डिमेशिया के बढ़ते खतरे से जोड़ा है अक्सर बहुत कम सोना या रात को ठीक से सोने में संघर्ष करना लंबे समय के लिए गंभीर चेतावनी संकेत हो सकता है इसके अलावा दिन के समय बार बार झपकी लेना भी आपके मस्तिष्क के स्वास्थ्य पर बुरा प्रभाव डाल सकता है ये सभी लक्षण भविष्य में न्यूरोलॉजिकल समस्याओं की आशंका को बढ़ाने में महत्वपूर्ण भूमिका निभा सकते हैं</p>
   <video controls src="private_videos/s111_auto_b1.mp4"></video><br><br>
-  <label><input type="radio" name="s111_auto_b1" value="APPROVE"> Approve</label>
-  <label><input type="radio" name="s111_auto_b1" value="REJECT"> Reject</label>
+  <label><input type="radio" name="ep_s111_auto_b1" value="APPROVE" > Approve</label>
+  <label><input type="radio" name="ep_s111_auto_b1" value="REJECT"> Reject</label><br>
+  <textarea id="note_s111_auto_b1" placeholder="Owner notes..." rows="2" style="width:98%;margin-top:8px;"></textarea>
+</div>
+
+<h2>Pronunciation Lexicon Audio Validation (lex_022 – lex_026)</h2>
+
+<div class="card">
+  <h3>lex_022_pravah_water <span class="badge-warn">PENDING</span></h3>
+  <p><em>water_flow_context_ok</em></p>
+  <p><strong>Original (1.0):</strong> नदी का तेज प्रवाह चट्टानों को धीरे-धीरे काटता है।<br>
+     Transcript: <code>नदी का तेज प्रवाह चट्टानों को धीरे धीरे काटता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_022_pravah_water_orig.wav"></audio></p>
+  <p><strong>Corrected (1.0):</strong> नदी का तेज बहाव चट्टानों को धीरे-धीरे काटता है।<br>
+     Transcript: <code>नदी का तेज बहाव चट्टानों को धीरे धीरे काटता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_022_pravah_water_corr.wav"></audio></p>
+  <label><input type="radio" name="lex_lex_022_pravah_water" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="lex_lex_022_pravah_water" value="REJECT"> Reject</label>
+</div>
+<div class="card">
+  <h3>lex_022_pravah_electric_guard <span class="badge-warn">PENDING</span></h3>
+  <p><em>electric_charge_MUST_NOT_become_bahaav</em></p>
+  <p><strong>Original (0.945):</strong> तार में विद्युत आवेश का प्रवाह बहुत तेजी से होता है।<br>
+     Transcript: <code>ताज में विद्युत आवेश का प्रवाह बहुत तेजी से होता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_022_pravah_electric_guard_orig.wav"></audio></p>
+  <p><strong>Corrected (0.945):</strong> तार में विद्युत आवेश का प्रवाह बहुत तेजी से होता है।<br>
+     Transcript: <code>ताज में विद्युत आवेश का प्रवाह बहुत तेजी से होता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_022_pravah_electric_guard_orig.wav"></audio></p>
+  <label><input type="radio" name="lex_lex_022_pravah_electric_guard" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="lex_lex_022_pravah_electric_guard" value="REJECT"> Reject</label>
+</div>
+<div class="card">
+  <h3>lex_023_tardigrades <span class="badge-warn">PENDING</span></h3>
+  <p><em>tardigrade_common_name_check</em></p>
+  <p><strong>Original (0.923):</strong> टार्डिग्रेड्स सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं।<br>
+     Transcript: <code>टर्डगेट सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_023_tardigrades_orig.wav"></audio></p>
+  <p><strong>Corrected (0.926):</strong> वॉटर बियर सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं।<br>
+     Transcript: <code>वॉटरबियर सूक्ष्म जीव हैं जो अत्यधिक ठंड में भी बच सकते हैं</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_023_tardigrades_corr.wav"></audio></p>
+  <label><input type="radio" name="lex_lex_023_tardigrades" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="lex_lex_023_tardigrades" value="REJECT"> Reject</label>
+</div>
+<div class="card">
+  <h3>lex_024_ultraviolet <span class="badge-warn">PENDING</span></h3>
+  <p><em>ultraviolet_prosodic_pause_check</em></p>
+  <p><strong>Original (0.883):</strong> तेज पराबैंगनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है।<br>
+     Transcript: <code>तेज परा बैंगनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_024_ultraviolet_orig.wav"></audio></p>
+  <p><strong>Corrected (0.925):</strong> तेज पराबैंगनी, विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है।<br>
+     Transcript: <code>तेज पराविनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_024_ultraviolet_corr.wav"></audio></p>
+  <label><input type="radio" name="lex_lex_024_ultraviolet" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="lex_lex_024_ultraviolet" value="REJECT"> Reject</label>
+</div>
+<div class="card">
+  <h3>lex_025_kshitij <span class="badge-warn">PENDING</span></h3>
+  <p><em>horizon_pause_check</em></p>
+  <p><strong>Original (0.953):</strong> सूर्यास्त के समय सूर्य क्षितिज के पास बहुत लाल दिखाई देता है।<br>
+     Transcript: <code>सूर्यास्त के समय सूर्य क्षतिज के पास बहुत लाल दिखाई देता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_025_kshitij_orig.wav"></audio></p>
+  <p><strong>Corrected (1.0):</strong> सूर्यास्त के समय सूर्य क्षितिज, के पास बहुत लाल दिखाई देता है।<br>
+     Transcript: <code>सूर्यास्त के समय सूर्य क्षितिज के पास बहुत लाल दिखाई देता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_025_kshitij_corr.wav"></audio></p>
+  <label><input type="radio" name="lex_lex_025_kshitij" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="lex_lex_025_kshitij" value="REJECT"> Reject</label>
+</div>
+<div class="card">
+  <h3>lex_026_sushupt <span class="badge-warn">PENDING</span></h3>
+  <p><em>dormancy_not_ordinary_sleep</em></p>
+  <p><strong>Original (1.0):</strong> प्रतिकूल हालात में यह जीव सुषुप्त अवस्था में चला जाता है।<br>
+     Transcript: <code>प्रतिकूल हालात में यह जीव सुषुप्त अवस्था में चला जाता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_026_sushupt_orig.wav"></audio></p>
+  <p><strong>Corrected (1.0):</strong> प्रतिकूल हालात में यह जीव निष्क्रिय सुषुप्त अवस्था में चला जाता है।<br>
+     Transcript: <code>प्रतिकूल हालात में यह जीव निष्क्रिय सुषुप्त अवस्था में चला जाता है</code><br>
+     <audio controls src="private_audio/lexicon_samples/lex_026_sushupt_corr.wav"></audio></p>
+  <label><input type="radio" name="lex_lex_026_sushupt" value="APPROVE"> Approve</label>
+  <label><input type="radio" name="lex_lex_026_sushupt" value="REJECT"> Reject</label>
 </div>
 
 <button onclick="exportReview()">Export OWNER_STAGE111_REVIEW_RESULT.json</button>
 <script>
+const EP_META = [{"id": "s111_auto_a1", "mp4_sha256": "70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec", "passed": true}, {"id": "s111_auto_b1", "mp4_sha256": "cfbea549fa1526dfa65eee901f3d53dbab4d8dbbb810692cdcffad5ebfe6ba02", "passed": true}];
+const LEX_META = [{"id": "lex_022_pravah_water", "orig_sha256": "777a79af20fe5176b47c0e4e0b4c6a6c5224cf1a4becf8435c5c61f38e973c02", "corr_sha256": "1281a1952db68c487f6941364291bcd26414f6bfdcde17dd65c443e96d49ebb5"}, {"id": "lex_022_pravah_electric_guard", "orig_sha256": "08ff17b7261adef532f42cf0261d14fbacf2ab32cfe540d31583cddf3954b810", "corr_sha256": "08ff17b7261adef532f42cf0261d14fbacf2ab32cfe540d31583cddf3954b810"}, {"id": "lex_023_tardigrades", "orig_sha256": "79c81431c5b5fe13b3ebeea82844eb1e6da60006fa46b543bfe5babf8e2bd736", "corr_sha256": "eaa99f8a9cf770c961ee8a0a546c32ecf3cbb5db57bd827587be558ce42f0998"}, {"id": "lex_024_ultraviolet", "orig_sha256": "dc276ad57ffd48387cad1258466927a144367d597281346e451e5d659b441423", "corr_sha256": "706538db1a0c07376a21767a2ed26582d21e04ff4f38d3dedc9f8e016a5f98cb"}, {"id": "lex_025_kshitij", "orig_sha256": "44c8a0f90760f51e82b0709071f216ed842e65873e7efb618599d803f98e0e98", "corr_sha256": "0e64b2e34dedf799f650298a6905d919f1c3b557d524771775aab1f31592acc5"}, {"id": "lex_026_sushupt", "orig_sha256": "19841beee6e4c77de74d161ea61d57eaf8911bf72d53d8e88dee79865a77dc16", "corr_sha256": "04aa5a651b7237f075d40fadb424ed77f0dd0e4dae8971c9e0e540ec1864cdb5"}];
 function exportReview() {
-  const getChoice = (id) => {
-    const el = document.querySelector(`input[name="${id}"]:checked`);
-    return el ? el.value : "PENDING";
-  };
+  const episodes = {};
+  let complete = true;
+  for (const e of EP_META) {
+    const sel = document.querySelector(`input[name="ep_${e.id}"]:checked`);
+    const dec = sel ? sel.value : "PENDING";
+    if (dec === "PENDING") complete = false;
+    episodes[e.id] = {
+      decision: dec,
+      mp4_sha256: e.mp4_sha256,
+      owner_notes: (document.getElementById(`note_${e.id}`) || {}).value || ""
+    };
+  }
+  const pronunciation = {};
+  for (const l of LEX_META) {
+    const sel = document.querySelector(`input[name="lex_${l.id}"]:checked`);
+    const dec = sel ? sel.value : "PENDING";
+    if (dec === "PENDING") complete = false;
+    pronunciation[l.id] = {
+      decision: dec,
+      original_sha256: l.orig_sha256,
+      corrected_sha256: l.corr_sha256
+    };
+  }
   const payload = {
     stage: "1.1.1",
     branch: "v2.3-editorial-intelligence",
+    executable_sha: "501ce4dab567ee8f265dd50d6e25df443c0ca651",
     exported_at: new Date().toISOString(),
-    decisions: {
-      s111_auto_a1: { decision: getChoice("s111_auto_a1"), mp4_sha256: "70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec" },
-      s111_auto_b1: { decision: getChoice("s111_auto_b1"), mp4_sha256: "dbfb66479045815a815110ab32a3ee5d079c112224c1400ccb3cf249db05f3cd" }
-    }
+    review_completeness: complete ? "COMPLETE" : "INCOMPLETE",
+    episodes,
+    pronunciation
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");

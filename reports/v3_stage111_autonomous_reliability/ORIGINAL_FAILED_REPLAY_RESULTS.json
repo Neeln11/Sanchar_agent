@@ -1,0 +1,38 @@
+[
+  {
+    "episode_id": "orig_replay_sparks",
+    "pillar": "amazing_facts_science",
+    "title_en": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
+    "source_url": "https://www.sciencedaily.com/releases/2026/12/261217005712.htm",
+    "status": "SCRIPT_GENERATION_FAILED",
+    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_sparks)",
+    "acoustic_verdict": "NOT_RENDERED",
+    "duration_valid": false,
+    "elapsed_sec": 21.36,
+    "timestamp_utc": "2026-12-25T01:00:12.682956+00:00"
+  },
+  {
+    "episode_id": "orig_replay_tardigrades",
+    "pillar": "amazing_facts_science",
+    "title_en": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
+    "source_url": "https://www.sciencedaily.com/releases/2026/12/261215010450.htm",
+    "status": "SCRIPT_GENERATION_FAILED",
+    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_tardigrades)",
+    "acoustic_verdict": "NOT_RENDERED",
+    "duration_valid": false,
+    "elapsed_sec": 18.91,
+    "timestamp_utc": "2026-12-25T01:00:31.589995+00:00"
+  },
+  {
+    "episode_id": "orig_replay_146k_tools",
+    "pillar": "psychology_mysteries",
+    "title_en": "146,000-year-old discovery reveals the hidden genius of ancient humans",
+    "source_url": "https://www.sciencedaily.com/releases/2026/12/261216061748.htm",
+    "status": "SCRIPT_GENERATION_FAILED",
+    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_146k_tools)",
+    "acoustic_verdict": "NOT_RENDERED",
+    "duration_valid": false,
+    "elapsed_sec": 13.13,
+    "timestamp_utc": "2026-12-25T01:00:44.716563+00:00"
+  }
+]

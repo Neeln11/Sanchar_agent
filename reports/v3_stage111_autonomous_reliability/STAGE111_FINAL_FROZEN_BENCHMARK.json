@@ -1,0 +1,503 @@
+{
+  "benchmark_version": "stage111_final_frozen_60",
+  "timestamp_utc": "2026-12-25T01:01:22.375592+00:00",
+  "valid_scripts": [
+    {
+      "id": "fv01",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_1"
+      ]
+    },
+    {
+      "id": "fv02",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv03",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv04",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "defects": [
+        "INCOMPLETE_TITLE_COVERAGE:['लगता']"
+      ]
+    },
+    {
+      "id": "fv05",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv06",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv07",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv08",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv09",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv10",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv11",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv12",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv13",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv14",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv15",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv16",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv17",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv18",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "fv19",
+      "expected": "PASS",
+      "actual": "FAIL",
+      "defects": [
+        "INCOMPLETE_TITLE_COVERAGE:['देखते']"
+      ]
+    },
+    {
+      "id": "fv20",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    }
+  ],
+  "defective_scripts": [
+    {
+      "id": "fd01",
+      "defect_type": "DUPLICATED_ADJACENT_WORD",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD",
+        "DUPLICATED_WORD:और"
+      ]
+    },
+    {
+      "id": "fd02",
+      "defect_type": "ECHO_PHRASE_REPETITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ECHO_PHRASE_REPETITION:समंदर की समंदर"
+      ]
+    },
+    {
+      "id": "fd03",
+      "defect_type": "DUPLICATED_ADJACENT_WORD",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD",
+        "DUPLICATED_WORD:बहुत"
+      ]
+    },
+    {
+      "id": "fd04",
+      "defect_type": "LEADING_ORPHAN_POSTPOSITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION"
+      ]
+    },
+    {
+      "id": "fd05",
+      "defect_type": "PREMATURE_DANDA_BEFORE_POSTPOSITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "PREMATURE_DANDA_BEFORE_POSTPOSITION"
+      ]
+    },
+    {
+      "id": "fd06",
+      "defect_type": "PREMATURE_DANDA_BEFORE_AUXILIARY",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "PREMATURE_DANDA_BEFORE_AUXILIARY",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_1"
+      ]
+    },
+    {
+      "id": "fd07",
+      "defect_type": "RAW_URL_IN_HINDI_SCRIPT",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "RAW_URL_IN_HINDI_SCRIPT"
+      ]
+    },
+    {
+      "id": "fd08",
+      "defect_type": "ELLIPSIS_IN_NARRATION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ELLIPSIS_IN_NARRATION",
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "fd09",
+      "defect_type": "SEMICOLON_IN_SPOKEN_HINDI",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "SEMICOLON_IN_SPOKEN_HINDI"
+      ]
+    },
+    {
+      "id": "fd10",
+      "defect_type": "MACHINE_TRANSLATION_CALQUE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    },
+    {
+      "id": "fd11",
+      "defect_type": "GRAMMAR_SINGULAR_PLURAL_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_SINGULAR_PLURAL_MISMATCH"
+      ]
+    },
+    {
+      "id": "fd12",
+      "defect_type": "GRAMMAR_PLURAL_NUMBER_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_PLURAL_NUMBER_MISMATCH"
+      ]
+    },
+    {
+      "id": "fd13",
+      "defect_type": "GRAMMAR_GENDER_AGREEMENT_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_GENDER_AGREEMENT_MISMATCH"
+      ]
+    },
+    {
+      "id": "fd14",
+      "defect_type": "GRAMMAR_GENDER_AGREEMENT_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_GENDER_AGREEMENT_MISMATCH"
+      ]
+    },
+    {
+      "id": "fd15",
+      "defect_type": "GRAMMAR_PLURAL_FEMININE_MISMATCH",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "SCRIPT_TOO_SHORT_OR_EMPTY"
+      ]
+    },
+    {
+      "id": "fd16",
+      "defect_type": "INCOMPLETE_SENTENCE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "fd17",
+      "defect_type": "DUPLICATED_SENTENCE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "DUPLICATED_SENTENCE:sent_1",
+        "REPEATED_7GRAM:पहाड़ पर हवा बहुत साफ होती है",
+        "REPEATED_6GRAM:पहाड़ पर हवा बहुत साफ होती",
+        "REPEATED_5GRAM:पहाड़ पर हवा बहुत साफ",
+        "REPEATED_4GRAM:पहाड़ पर हवा बहुत"
+      ]
+    },
+    {
+      "id": "fd18",
+      "defect_type": "MISSING_FINITE_VERB",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "fd19",
+      "defect_type": "BROKEN_COMMA_BEFORE_AUXILIARY",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "BROKEN_COMMA_BEFORE_AUXILIARY"
+      ]
+    },
+    {
+      "id": "fd20",
+      "defect_type": "MISSING_FINITE_VERB",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "fd21",
+      "defect_type": "LOW_CONTENT_FRAGMENT",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_1"
+      ]
+    },
+    {
+      "id": "fd22",
+      "defect_type": "LEADING_ORPHAN_POSTPOSITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "LEADING_ORPHAN_CONJUNCTION_OR_POSTPOSITION"
+      ]
+    },
+    {
+      "id": "fd23",
+      "defect_type": "DUPLICATED_ADJACENT_WORD",
+      "expected": "REJECT",
+      "actual": "FALSE_ACCEPT",
+      "defects": []
+    },
+    {
+      "id": "fd24",
+      "defect_type": "REPEATED_3GRAM",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "REPEATED_3GRAM:सूरज की रोशनी",
+        "REPEATED_2GRAM:सूरज की"
+      ]
+    },
+    {
+      "id": "fd25",
+      "defect_type": "RAW_URL_IN_HINDI_SCRIPT",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "HINDI_ONLY_POLICY:narration: devanagari_ratio=0.56 < 0.85",
+        "RAW_URL_IN_HINDI_SCRIPT"
+      ]
+    },
+    {
+      "id": "fd26",
+      "defect_type": "ELLIPSIS_IN_NARRATION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ELLIPSIS_IN_NARRATION"
+      ]
+    },
+    {
+      "id": "fd27",
+      "defect_type": "GRAMMAR_PLURAL_NUMBER_MISMATCH",
+      "expected": "REJECT",
+      "actual": "FALSE_ACCEPT",
+      "defects": []
+    },
+    {
+      "id": "fd28",
+      "defect_type": "SEMICOLON_IN_SPOKEN_HINDI",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "SEMICOLON_IN_SPOKEN_HINDI"
+      ]
+    },
+    {
+      "id": "fd29",
+      "defect_type": "ECHO_PHRASE_REPETITION",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ECHO_PHRASE_REPETITION:जंगलों के जंगलों"
+      ]
+    },
+    {
+      "id": "fd30",
+      "defect_type": "MACHINE_TRANSLATION_CALQUE",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "MACHINE_TRANSLATION_CALQUE"
+      ]
+    }
+  ],
+  "audio_cases": [
+    {
+      "id": "fa01_pos",
+      "is_positive": true,
+      "media_sha256": "70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec",
+      "expected": "PASSED",
+      "actual": "PASSED",
+      "transcript_len": 616
+    },
+    {
+      "id": "fa02_pos",
+      "is_positive": true,
+      "media_sha256": "cfbea549fa1526dfa65eee901f3d53dbab4d8dbbb810692cdcffad5ebfe6ba02",
+      "expected": "PASSED",
+      "actual": "PASSED",
+      "transcript_len": 582
+    },
+    {
+      "id": "fa03_pos",
+      "is_positive": true,
+      "media_sha256": "9c6f68f72ce1b1a455669b9a9e1244291e06e1d78cfc864d5b01eb9edb9c0146",
+      "expected": "PASSED",
+      "actual": "PASSED",
+      "transcript_len": 544
+    },
+    {
+      "id": "fa04_pos",
+      "is_positive": true,
+      "media_sha256": "aa08ced972d637a1f8c8825ff1f74ec87972e20d4dac3e1285beee272159d726",
+      "expected": "PASSED",
+      "actual": "PASSED",
+      "transcript_len": 589
+    },
+    {
+      "id": "fa05_pos",
+      "is_positive": true,
+      "media_sha256": "0e64b2e34dedf799f650298a6905d919f1c3b557d524771775aab1f31592acc5",
+      "expected": "PASSED",
+      "actual": "PASSED",
+      "transcript_len": 60
+    },
+    {
+      "id": "fa06_neg",
+      "is_positive": false,
+      "media_sha256": "70191c701d7757d66def95d9af260ad72e7d1bc7cce0d471033675280b0d0fec",
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 616
+    },
+    {
+      "id": "fa07_neg",
+      "is_positive": false,
+      "media_sha256": "cfbea549fa1526dfa65eee901f3d53dbab4d8dbbb810692cdcffad5ebfe6ba02",
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 582
+    },
+    {
+      "id": "fa08_neg",
+      "is_positive": false,
+      "media_sha256": "9c6f68f72ce1b1a455669b9a9e1244291e06e1d78cfc864d5b01eb9edb9c0146",
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 544
+    },
+    {
+      "id": "fa09_neg",
+      "is_positive": false,
+      "media_sha256": "aa08ced972d637a1f8c8825ff1f74ec87972e20d4dac3e1285beee272159d726",
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 589
+    },
+    {
+      "id": "fa10_neg",
+      "is_positive": false,
+      "media_sha256": "0e64b2e34dedf799f650298a6905d919f1c3b557d524771775aab1f31592acc5",
+      "expected": "REJECT",
+      "actual": "FAILED",
+      "transcript_len": 60
+    }
+  ],
+  "summary": {
+    "valid_scripts_passed": 17,
+    "valid_scripts_total": 20,
+    "defective_scripts_rejected": 28,
+    "defective_scripts_total": 30,
+    "audio_positive_passed": 5,
+    "audio_positive_total": 5,
+    "audio_negative_rejected": 5,
+    "audio_negative_false_accepts": 0,
+    "passed_all_targets": false
+  }
+}

@@ -309,7 +309,8 @@
       "spoken_text": "बहाव",
       "context_restrictions": {
         "whole_word": true,
-        "required_context_regex": "(?:जल|नदी|धूल|हवा|वायु|समुद्र|धारा|प्रकाश)"
+        "required_context_regex": "(?:जल|नदी|धूल|हवा|वायु|समुद्र|प्रकाश)",
+        "forbidden_context_regex": "(?:विद्युत|बिजली|आवेश|इलेक्ट्रॉन|करंट|चार्ज)"
       },
       "approved_alternatives": ["बहाव", "प्रवाह"],
       "semantic_preservation_requirements": "Retain exact physical flow meaning; avoid IndicConformer confusion with 'प्रभाव'.",
@@ -320,13 +321,13 @@
       "id": "lex_023_tardigrades",
       "category": "scientific_term",
       "display_text": "टार्डिग्रेड्स",
-      "spoken_text": "वॉटर बियर",
+      "spoken_text": "टार्डीग्रेड, यानी वॉटर बियर",
       "context_restrictions": {
         "whole_word": true,
         "required_context_regex": "(?:सूक्ष्म|जीव|अंतरिक्ष|विकिरण|बर्फ|पानी)"
       },
-      "approved_alternatives": ["वॉटर बियर", "टार्डीग्रेड जीव"],
-      "semantic_preservation_requirements": "Common accurate name for tardigrades; keep टार्डिग्रेड्स in display_hi if needed.",
+      "approved_alternatives": ["टार्डीग्रेड, यानी वॉटर बियर", "वॉटर बियर", "टार्डीग्रेड जीव"],
+      "semantic_preservation_requirements": "Preserve scientific identity टार्डिग्रेड alongside common name वॉटर बियर.",
       "pronunciation_verification_status": "CANDIDATE_TESTING",
       "human_approval_status": "PENDING"
     },
@@ -362,13 +363,13 @@
       "id": "lex_026_sushupt_avastha",
       "category": "scientific_term",
       "display_text": "सुषुप्त अवस्था",
-      "spoken_text": "गहरी नींद जैसी अवस्था",
+      "spoken_text": "निष्क्रिय सुषुप्त अवस्था",
       "context_restrictions": {
         "whole_word": true,
         "required_context_regex": "(?:जीव|टार्डिग्रेड|वॉटर बियर|अंतरिक्ष|प्रतिकूल|सूक्ष्म)"
       },
-      "approved_alternatives": ["गहरी नींद जैसी अवस्था", "निष्क्रिय अवस्था"],
-      "semantic_preservation_requirements": "Preserve dormancy meaning without implying permanent death.",
+      "approved_alternatives": ["निष्क्रिय सुषुप्त अवस्था", "निष्क्रिय अवस्था"],
+      "semantic_preservation_requirements": "Do NOT describe dormancy as ordinary sleep; preserve biological dormancy meaning.",
       "pronunciation_verification_status": "CANDIDATE_TESTING",
       "human_approval_status": "PENDING"
     }

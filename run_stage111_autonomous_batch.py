@@ -234,14 +234,23 @@ def main():
             for hk in ("curiosity_question", "surprising_fact", "contrast_lead", "mystery_lead", "metric_lead")
         ]
         decision = shadow_bandit.select_action(ctx, action_objs)
-        rlds.append_decision_record({
-            "episode_id": ep_id,
-            "mode": "SHADOW_MODE",
-            "context": ctx,
-            "cold_start_meta": cold_meta,
-            "action": decision,
-            "reward_pending": re_mod.compute_reward({}, format_type="shorts", published=False),
-        })
+        try:
+            rlds.log_decision({
+                "episode_id": ep_id,
+                "mode": "SHADOW_MODE",
+                "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                "category": pillar,
+                "subtopic": ep_data["subtopic"],
+                "format_type": "shorts",
+                "duration_sec": actual_dur,
+                "action_id": decision.get("action_id") if isinstance(decision, dict) else str(decision),
+                "selection_probability": decision.get("selection_probability", 1.0) if isinstance(decision, dict) else 1.0,
+                "policy_name": decision.get("policy_name", "shadow_linucb") if isinstance(decision, dict) else "shadow_linucb",
+                "context": ctx,
+                "cold_start_meta": cold_meta,
+            })
+        except Exception as _rl_err:
+            print(f"[RL LOG WARN] {ep_id}: {_rl_err}", flush=True)
 
         rec = {
             "episode_id": ep_id,
