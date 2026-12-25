@@ -1,13 +1,13 @@
 {
   "stage": "1.1.1",
   "branch": "v2.3-editorial-intelligence",
-  "executable_sha": "84cd975f440090355716388827135b6e3336e4f6",
-  "generated_at_utc": "2026-12-25T05:36:11.579744+00:00",
-  "verdict": "STAGE_1_1_1_BLOCKED_AUTONOMOUS_PIPELINE",
+  "executable_sha": "f1ebcafb030a694139d1744c0003bac937fa6c2e",
+  "generated_at_utc": "2026-12-25T06:43:01.067965+00:00",
+  "verdict": "STAGE_1_1_1_BLOCKED_FACTUAL_VALIDATION",
   "regression_tests": {
-    "passed": 67,
-    "total": 67,
-    "suites": 9
+    "passed": 79,
+    "total": 79,
+    "suites": 10
   },
   "final_independent_benchmark": {
     "valid_scripts_passed": 19,
@@ -22,7 +22,7 @@
   },
   "scripts_passed": 9,
   "videos_rendered": 9,
-  "videos_full_pass": 3,
+  "videos_full_pass": 0,
   "cloud_validation": "NOT_EXECUTED_AWAITING_9_OF_9_PASS",
   "episodes": [
     {
@@ -37,9 +37,10 @@
         "source_evidence_sha256": "8007f19af3762611a22851d1b4bd7c9a2e2fb0b029b501469418dae9fc1ea889",
         "candidate_version": 1,
         "script_sha256": "166d5361486510351bb4095fc16591e584c5d9bef0e9682aa1996e2eb8ec130b",
-        "media_sha256": null
+        "media_sha256": "bece1f629f07a69d66551ecaacce19ae6578cf671a17ec91a6a03750bd63905e"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "FAILED",
       "approval_eligible": false,
       "container_duration_sec": 35.4,
@@ -68,9 +69,10 @@
         "source_evidence_sha256": "164f93a709ad3a819e2938a264739c6e837bc040be1a4a02c5dd4654cdc7545d",
         "candidate_version": 1,
         "script_sha256": "41bc5ca9edfee3f471d09612ac0bcb442c03a15981d2720c5d357df315508f4c",
-        "media_sha256": null
+        "media_sha256": "e3aa03c32fd420e3716737ad9901bba76c0557911e11d683ceef90cedf33a39f"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "FAILED",
       "approval_eligible": false,
       "container_duration_sec": 44.5,
@@ -98,18 +100,18 @@
         "source_evidence_sha256": "d2078ca4f195572afab46fbf707e705df0a03eaa0a2ec4da096486e95d96dd75",
         "candidate_version": 1,
         "script_sha256": "34a029c51359fadb3edcee7c91143a3b86adcd265f2b50ac783db942642d95d5",
-        "media_sha256": null
+        "media_sha256": "c9bf5177ae29344bd7657ad551d13b09d4fbc54b1ed61d20cfbdf374277e1a49"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "FAILED",
       "approval_eligible": false,
       "container_duration_sec": 42.0,
       "resolution": "1080x1920",
-      "similarity": 0.946,
-      "wer": 0.079,
+      "similarity": 0.954,
+      "wer": 0.063,
       "critical_term_missing": [
-        "CRITICAL_TERM_MISSING:विस्फोट",
-        "CRITICAL_TERM_MISSING:तेज़"
+        "CRITICAL_TERM_MISSING:विस्फोट"
       ],
       "mp4_path": "reports/v3_stage111_autonomous_reliability/private_videos/orig_replay_sparks_final.mp4",
       "mp4_exists": true,
@@ -129,9 +131,10 @@
         "source_evidence_sha256": "7115e21e1c1fcafc4b14e034a048445f6a9db35e3d8b90807cd3b6c92777ba58",
         "candidate_version": 1,
         "script_sha256": "fe7b173bf845f10e912fdf4a1985da9316eaa223dbc7028fd1a22fac76868a7b",
-        "media_sha256": null
+        "media_sha256": "b3596ab8648caa70bf7104d03d4fdf55ba48b3d61523d4504d32bae5f8d33831"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "FAILED",
       "approval_eligible": false,
       "container_duration_sec": 36.17,
@@ -159,11 +162,12 @@
         "source_evidence_sha256": "00cd71ba165c88f90dbed00fd7c3510bf3cbf91b2d0bdd0c0baefd48b82c6cda",
         "candidate_version": 1,
         "script_sha256": "aaab60fd934b5b4204877ff40c007f8fbb3c0e3753952036fbcc0f54bbcdeb26",
-        "media_sha256": null
+        "media_sha256": "9969bd5613aa9048e95148d6cd547e392969f8b8aff5a8525205f7c2e22a4784"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "PASSED",
-      "approval_eligible": true,
+      "approval_eligible": false,
       "container_duration_sec": 38.67,
       "resolution": "1080x1920",
       "similarity": 0.984,
@@ -187,11 +191,12 @@
         "source_evidence_sha256": "8827af2920ad1c6172eadd007aa155e2a105882e50ca198661a310e4ef965881",
         "candidate_version": 1,
         "script_sha256": "4b14f09660ed1c417642f526eedb9624cc01dd6ef4d7eff533dc75980791e778",
-        "media_sha256": null
+        "media_sha256": "81c9346fd141396e061db45fb354a52e6b8e76afece2cc3434e9a57f28d025c9"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "PASSED",
-      "approval_eligible": true,
+      "approval_eligible": false,
       "container_duration_sec": 33.03,
       "resolution": "1080x1920",
       "similarity": 0.966,
@@ -215,9 +220,10 @@
         "source_evidence_sha256": "74a2951fa4355fa4d5b17452b29480e4b1da7c0885de394ba718620154715fd4",
         "candidate_version": 1,
         "script_sha256": "175c6b4718a8d149a0ff18075d09f6c3ed20b714546cda5826143e5f7492c19a",
-        "media_sha256": null
+        "media_sha256": "a6ef75e4aa7ac3c0f1d6e3106b310d28a7b4c2cc86051e8f748d4107ed3ce1a0"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "FAILED",
       "approval_eligible": false,
       "container_duration_sec": 49.67,
@@ -246,11 +252,12 @@
         "source_evidence_sha256": "0626ddd27cbc1eb35992eae5e4c31ca7536865e2fc4a0b1a395a3d6a65b248dc",
         "candidate_version": 1,
         "script_sha256": "7135383ec41313217d7bcf8e9018ed1bce1faa3b2222415242f0675039f3064e",
-        "media_sha256": null
+        "media_sha256": "aa3e6b12cdddd6474c403b379bd40318c1a82a52cf69870273d48b1cd25c89da"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "PASSED",
-      "approval_eligible": true,
+      "approval_eligible": false,
       "container_duration_sec": 42.0,
       "resolution": "1080x1920",
       "similarity": 0.971,
@@ -274,9 +281,10 @@
         "source_evidence_sha256": "fbb900caedfccf8e1dc4d2ce72a97eec8c386874027d428477880ba184d8e5c9",
         "candidate_version": 1,
         "script_sha256": "675c98fc74ffe27962d74af93218f326801a23dc28d4a2e13d1f24851c1ca9e1",
-        "media_sha256": null
+        "media_sha256": "ccf57fd081626e6cd0f8c97551a65e6171ae34ae2788aa580a72ea79668aac5c"
       },
       "script_status": "PASSED",
+      "factual_audit_status": "NEEDS_REVALIDATION",
       "render_status": "FAILED",
       "approval_eligible": false,
       "container_duration_sec": 39.23,

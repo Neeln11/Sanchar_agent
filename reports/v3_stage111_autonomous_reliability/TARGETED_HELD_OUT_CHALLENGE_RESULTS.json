@@ -1,0 +1,163 @@
+{
+  "benchmark_version": "stage111_targeted_factual_challenge_v1",
+  "timestamp_utc": "2026-12-25T06:41:59.692389+00:00",
+  "cases": [
+    {
+      "id": "ch01_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch02_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch03_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch04_pos",
+      "expected": "PASS",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
+      ]
+    },
+    {
+      "id": "ch05_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch06_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch07_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch08_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch09_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch10_pos",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "ch11_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "IMPOSSIBLE_CHRONOLOGY_OVER_UNIVERSE_AGE"
+      ]
+    },
+    {
+      "id": "ch12_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "CHEMICAL_SIGNATURE_AS_SMELL_HALLUCINATION"
+      ]
+    },
+    {
+      "id": "ch13_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "CONDITIONAL_SURVIVAL_OVERSTATED"
+      ]
+    },
+    {
+      "id": "ch14_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "STUDY_POPULATION_OVERGENERALIZED"
+      ]
+    },
+    {
+      "id": "ch15_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "ch16_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "ch17_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "IMPOSSIBLE_CHRONOLOGY_OVER_UNIVERSE_AGE"
+      ]
+    },
+    {
+      "id": "ch18_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "ch19_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "CHEMICAL_SIGNATURE_AS_SMELL_HALLUCINATION"
+      ]
+    },
+    {
+      "id": "ch20_neg",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "CONDITIONAL_SURVIVAL_OVERSTATED"
+      ]
+    }
+  ],
+  "acoustic_checks": {
+    "nukta_tez_similarity": 1.0,
+    "genuine_missing_word_flags": [
+      "CRITICAL_TERM_MISSING:स्याही"
+    ]
+  },
+  "summary": {
+    "valid_passed": 9,
+    "valid_total": 10,
+    "valid_pct": 90.0,
+    "defective_rejected": 10,
+    "defective_total": 10,
+    "defective_false_accepts": 0,
+    "passed_targets": false
+  }
+}

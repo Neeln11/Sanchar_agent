@@ -453,9 +453,27 @@ def check_scientific_and_editorial_quality(script_text, evidence_text="", claim_
         issues.append("UNSUPPORTED_GENERALIZATION")
 
     # 6. Scientific uncertainty & overclaim guard (when evidence uses hedging language)
-    if any(k in ev_low for k in ("may have", "might", "could", "suggests", "possible", "hypothesis", "may contribute", "possibly")):
-        if re.search(r"(?:उत्पत्ति को समझाता है|पहेली को हल करती है|शुरुआत के लिए ज़रूरी थे|शुरुआत के लिए जरूरी थे|पूरी तरह साबित|निश्चित रूप से सिद्ध|अचूक कारण है)", text):
+    if any(k in ev_low for k in ("may ", "may have", "might", "could", "suggests", "possible", "hypothesis", "may contribute", "possibly")):
+        if re.search(r"(?:उत्पत्ति को समझाता है|पहेली को हल करती है|शुरुआत के लिए ज़रूरी थे|शुरुआत के लिए जरूरी थे|पूरी तरह साबित|निश्चित रूप से सिद्ध|अचूक कारण है|पक्के सबूत|पूरी तरह सक्षम)", text):
             issues.append("UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM")
+
+    # 7. Impossible Earth/universe chronology guard (age of universe ~13.8B yrs; reject >14 अरब वर्ष)
+    if re.search(r"(?:सौ\s*पच्चीस|पच्चीस|पचास|सौ|दो\s*सौ|बीस|तीस|चालीस)\s+अरब\s+(?:वर्ष|साल)", text):
+        issues.append("IMPOSSIBLE_CHRONOLOGY_OVER_UNIVERSE_AGE")
+
+    # 8. Chemical signature vs physical smell hallucination guard
+    if any(k in ev_low for k in ("signature", "chemical", "isotope", "sulfur")) and not any(k in ev_low for k in ("smell", "odor", "odour", "scent", "aroma")):
+        if re.search(r"(?:अजीब\s+गंध|तेज\s+गंध|तेज़\s+गंध|महक\s+मिली|दुर्गंध\s+मिली|गंध\s+मिली)", text):
+            issues.append("CHEMICAL_SIGNATURE_AS_SMELL_HALLUCINATION")
+
+    # 9. Conditional survival -> unconditional ease / guaranteed survival guard
+    if any(k in ev_low for k in ("if ", "conditional", "shielded", "dormant", "could survive")):
+        if re.search(r"(?:आसानी से जीवित|बिना किसी सुरक्षा के जीवित|हमेशा जीवित रह सकते हैं)", text):
+            issues.append("CONDITIONAL_SURVIVAL_OVERSTATED")
+
+    # 10. Study-population generalization guard
+    if any(k in ev_low for k in ("participants", "sample", "respondents")) and re.search(r"(?:दुनिया भर के सभी लोगों|हर इंसान को आसानी से|पूरी मानवता)", text):
+        issues.append("STUDY_POPULATION_OVERGENERALIZED")
 
     return {"passed": len(issues) == 0, "issues": list(dict.fromkeys(issues))}
 

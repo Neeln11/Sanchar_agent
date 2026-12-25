@@ -144,8 +144,15 @@ def _transcribe_wav(model, wav_path, start_sec=None, end_sec=None, beam_size=2, 
         raise
 
 
+def _strip_nukta(text):
+    """Context-safe loanword nukta normalization (तेज़ <-> तेज, फ़ <-> फ, क़ <-> क) ONLY.
+    NEVER collapses retroflex flaps ड़/ढ़ into ड/ढ (preserves पेड vs पेड़ distinction)."""
+    return str(text or "").replace("ज़", "ज").replace("फ़", "फ").replace("क़", "क").replace("ख़", "ख").replace("ग़", "ग").replace("ज\u093c", "ज").replace("फ\u093c", "फ").replace("क\u093c", "क").replace("ख\u093c", "ख").replace("ग\u093c", "ग")
+
+
 def _normalize_for_narration_compare(text):
     t = re.sub(r"https?://\S+", " ", str(text or ""))
+    t = _strip_nukta(t)
     t = re.sub(r"[।.,!?\"'()\[\]{}:;/\\\-\u2010-\u2015…]+", " ", t.lower())
     # Common Hinglish tech terms -> Devanagari approximations for fair WER/CER comparison
     repl = {
