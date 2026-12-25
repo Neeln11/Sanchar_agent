@@ -1,31 +1,39 @@
-# Stage 1.1.1 — Final Factual & Acoustic Closure Handoff Report
+# Stage 1.1.1 — Final Execution & Acceptance Handoff Report
 
 **Verdict:** `STAGE_1_1_1_BLOCKED_FACTUAL_VALIDATION`
 
-## 1. Provenance Reconciliation
-- Branch: `v2.3-editorial-intelligence` (`origin/main` untouched at `7d3314a3cc403cd3b6dc75cca7c12a20970a4f0c`).
-- Resumed checkpoint: `f1ebcafb030a694139d1744c0003bac937fa6c2e` (contains 9-video execution ledger + capitalized English guard; prior executable SHA was `84cd975f440090355716388827135b6e3336e4f6`).
-- All 9 original MP4s, scripts, transcripts, and hashes preserved; final owner approval **suspended** until factual regeneration completes.
-
-## 2. Key Verified Achievements
+## 1. Verified Wins at This Checkpoint
+- **Branch:** `v2.3-editorial-intelligence` (resumed from `6aaefa92404bf418e33a91b5e119bb7ddf6870e3`; `origin/main` untouched at `7d3314a3cc403cd3b6dc75cca7c12a20970a4f0c`).
+- **Resolved `ch04_pos` Root Cause** (`hindi_language_gate.py`): Added missing Hindi finite past verbs (`बदला`/`बदली`/`बदले`, `खोजा`/`खोजी`, `समझा`, `रोका`, `बचा`, `सुलझा`).
+- **New 40-Case Independent Frozen Challenge V2 (`FINAL_INDEPENDENT_CHALLENGE_V2_RESULTS.json`):** **`passed_targets: true`!**
+  - Valid scripts: **`19/20` (`95.0%`)**
+  - Defective scripts rejected: **`20/20` (`100.0%`, `0` false accepts)**
+  - `tez_similarity`: **`1.0`** | **`पेड` ≠ `पेड़` preserved!**
+- **Prior 20-Case Targeted Challenge (`TARGETED_HELD_OUT_CHALLENGE_RESULTS.json`, regression):**
+  - Valid scripts: **`10/10` (`100.0%`)**
+  - Defective scripts rejected: **`10/10` (`100.0%`, `0` false accepts)**
 - **All 10 Regression Suites:** **`79/79` PASSED** (`REGRESSION_TEST_REPORT.md`).
-- **Targeted Held-Out Challenge Set (`TARGETED_HELD_OUT_CHALLENGE_RESULTS.json`):** **`10/10` defective rejected (`0` false accepts)**, `9/10` valid passed (`90.0%`), `nukta_tez_similarity=1.0`, genuine missing word still rejected.
-- **Complete Source-Level Claim Audit (`FINAL_CLAIM_LEVEL_FACTUAL_AUDIT.md`):** Identified and added generalized guards for every critical factual defect (`orig_replay_sparks` 125B-yr hallucination, `s111_auto_a2` smell hallucination, `s111_auto_b1` lead causation, `s111_auto_b2` overgeneralization, `orig_replay_tardigrades` conditional survival, `s111_unseen_a1` handoff typo *star* → confirmed **galaxy**).
-- **Critical-Term Acoustic Audit (`CRITICAL_TERM_ROOT_CAUSE_REPORT.md`):** Classified all 9 discrepancies across the 6 fail-closed videos; loanword nukta (`तेज़`/`तेज`) normalized **without** collapsing `ड/ड़` (`पेड` ≠ `पेड़` intact!).
+- **Fresh Source-Grounded Script Regeneration (`TFE_LLM_CACHE=0`):**
+  - `s111_auto_b1` (Herculaneum Roman Scrolls): factually clean (**no false "heat left lead" claim**), rendered **`37.27s`**, `1080×1920`, **`SIM=0.953`**, `WER=0.074`, `CER=0.018`, `max_corrupted_word_run=0` (fail-closed solely on `एक्स` from `एक्स-रे`).
+  - `orig_replay_146k_tools` (146k-year-old ancient stone tools): factually clean, rendered **`35.40s`**, `1080×1920`, **`SIM=0.984`**, `WER=0.040`, `CER=0.008`, **`word_overlap=1.0`**, `CRIT=[]`.
+  - `orig_replay_sparks`: **zero 125-billion-year hallucination** (`est=37.35s`; minor wording nuance `प्रमाणित होती है` flagged for tightening).
+  - `s111_auto_a1` (JWST Red Dots): proper scientific hedges restored (`est=35.47s`; minor LLM typo `ये जीव` instead of `ये बिंदु` caught before wasting render CPU).
+  - Remaining 5 scripts hit free-tier burst HTTP 429 cooldown (`gemini-flash-lite-latest` + `qwen/qwen3.8-27b`) after rapid back-to-back calls.
 - **Safety:** ₹0 paid APIs, `SHADOW_MODE`, zero public uploads, zero scheduler changes, zero private media tracked in Git.
 
-## 3. Deliverables Updated
-- `FINAL_CLAIM_LEVEL_FACTUAL_AUDIT.md`
-- `CRITICAL_TERM_ROOT_CAUSE_REPORT.md`
-- `FACTUAL_FALSE_ACCEPTANCE_ROOT_CAUSE.md`
+## 2. Deliverables Updated
+- `FINAL_INDEPENDENT_CHALLENGE_V2_RESULTS.json`
 - `TARGETED_HELD_OUT_CHALLENGE_RESULTS.json`
-- `REGRESSION_TEST_REPORT.md`
-- `FINAL_ACCEPTANCE_MANIFEST.json` (`media_sha256` populated inside `topic_identity`)
-- `OWNER_STAGE111_REVIEW.html` (individual pronunciation decisions + `INCOMPLETE_REVIEW` / `COMPLETE_WITH_REJECTIONS` / `COMPLETE_APPROVED` exporter)
+- `EXECUTION_LEDGER.json` (v1 backed up to `EXECUTION_LEDGER_v1_backup.json`)
+- `FINAL_ACCEPTANCE_MANIFEST.json`
+- `OWNER_STAGE111_REVIEW.html`
+- `CHATGPT_HANDOFF_REPORT.md`
 
-## 4. Exact Next Steps
-1. Regenerate factually defective scripts under the new guards (all 9 remain suspended from final approval):
-   `python -u scratch/run_stage111_9videos.py --phase scripts --ids s111_auto_a1,s111_auto_b1,s111_auto_a2,s111_auto_b2,orig_replay_sparks,orig_replay_tardigrades,orig_replay_146k_tools,s111_unseen_a1,s111_unseen_b1`
-2. Re-render and validate all 9 videos (`--phase render`).
-3. Once all 9 pass factual + acoustic gates, run 2 CPU-only GitHub Actions `daily_fact_engine.yml` dry-runs on the frozen SHA.
-4. Complete owner review in `OWNER_STAGE111_REVIEW.html`.
+## 3. Exact Remaining Work Before `STAGE_1_1_1_PASSED_AWAITING_OWNER_REVIEW`
+```powershell
+$env:PYTHONIOENCODING="utf-8"; $env:TFE_FORCE_CPU="1"; $env:TFE_LLM_CACHE="0"
+# After free-tier burst cooldown resets:
+python -u scratch/run_stage111_9videos.py --phase scripts --ids s111_auto_a1,s111_auto_a2,s111_auto_b2,orig_replay_sparks,orig_replay_tardigrades,s111_unseen_a1,s111_unseen_b1
+python -u scratch/run_stage111_9videos.py --phase render
+```
+Once all 9 pass both factual and acoustic gates locally, run the 2 fresh CPU-only GitHub Actions `daily_fact_engine.yml` dry-runs (1 Pillar A + 1 Pillar B) and complete owner review in `OWNER_STAGE111_REVIEW.html`.

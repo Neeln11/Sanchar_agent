@@ -1,0 +1,306 @@
+{
+  "benchmark_version": "stage111_independent_challenge_v2_40",
+  "timestamp_utc": "2026-12-25T06:50:53.032399+00:00",
+  "cases": [
+    {
+      "id": "v2_p01",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p02",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p03",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p04",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p05",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p06",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p07",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p08",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p09",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p10",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p11",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p12",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p13",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p14",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p15",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p16",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p17",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p18",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p19",
+      "expected": "PASS",
+      "actual": "PASS",
+      "defects": []
+    },
+    {
+      "id": "v2_p20",
+      "expected": "PASS",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_TITLE_COVERAGE:['चलती']"
+      ]
+    },
+    {
+      "id": "v2_n01",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "IMPOSSIBLE_CHRONOLOGY_OVER_UNIVERSE_AGE"
+      ]
+    },
+    {
+      "id": "v2_n02",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "CHEMICAL_SIGNATURE_AS_SMELL_HALLUCINATION"
+      ]
+    },
+    {
+      "id": "v2_n03",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "CONDITIONAL_SURVIVAL_OVERSTATED"
+      ]
+    },
+    {
+      "id": "v2_n04",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "STUDY_POPULATION_OVERGENERALIZED"
+      ]
+    },
+    {
+      "id": "v2_n05",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "v2_n06",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "v2_n07",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "v2_n08",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "HINDI_ONLY_POLICY:narration: devanagari_ratio=0.464 < 0.85",
+        "HINDI_ONLY_POLICY:narration: unallowed English words leaked: ['cosmic', 'enigmatic']"
+      ]
+    },
+    {
+      "id": "v2_n09",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "HINDI_ONLY_POLICY:narration: devanagari_ratio=0.545 < 0.85",
+        "HINDI_ONLY_POLICY:narration: unallowed English words leaked: ['Cosmic', 'Enigmatic']"
+      ]
+    },
+    {
+      "id": "v2_n10",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_PLURAL_NUMBER_MISMATCH"
+      ]
+    },
+    {
+      "id": "v2_n11",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "DUPLICATED_ADJACENT_WORD"
+      ]
+    },
+    {
+      "id": "v2_n12",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "RAW_URL_IN_HINDI_SCRIPT"
+      ]
+    },
+    {
+      "id": "v2_n13",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "REPEATED_3GRAM:नदी का पानी",
+        "REPEATED_2GRAM:नदी का"
+      ]
+    },
+    {
+      "id": "v2_n14",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "ECHO_PHRASE_REPETITION:जंगलों की जंगलों"
+      ]
+    },
+    {
+      "id": "v2_n15",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_SINGULAR_PLURAL_MISMATCH"
+      ]
+    },
+    {
+      "id": "v2_n16",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "GRAMMAR_GENDER_AGREEMENT_MISMATCH"
+      ]
+    },
+    {
+      "id": "v2_n17",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "SEMICOLON_IN_SPOKEN_HINDI"
+      ]
+    },
+    {
+      "id": "v2_n18",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "SCRIPT_TOO_SHORT_OR_EMPTY"
+      ]
+    },
+    {
+      "id": "v2_n19",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_TITLE_COVERAGE:['बिना', 'सुरक्षा', 'नहीं', 'बचते']"
+      ]
+    },
+    {
+      "id": "v2_n20",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "defects": [
+        "INCOMPLETE_TITLE_COVERAGE:['आसमान', 'नीला', 'लाल']"
+      ]
+    }
+  ],
+  "nukta_safety": {
+    "tez_similarity": 1.0,
+    "ped_vs_ped_tree_flags": [
+      "CRITICAL_TERM_CORRUPTED:पेड->पेड़"
+    ]
+  },
+  "summary": {
+    "valid_passed": 19,
+    "valid_total": 20,
+    "valid_pct": 95.0,
+    "defective_rejected": 20,
+    "defective_total": 20,
+    "defective_false_accepts": 0,
+    "passed_targets": true
+  }
+}

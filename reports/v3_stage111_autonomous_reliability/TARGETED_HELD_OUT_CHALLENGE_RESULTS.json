@@ -1,6 +1,6 @@
 {
   "benchmark_version": "stage111_targeted_factual_challenge_v1",
-  "timestamp_utc": "2026-12-25T06:41:59.692389+00:00",
+  "timestamp_utc": "2026-12-25T06:50:53.908036+00:00",
   "cases": [
     {
       "id": "ch01_pos",
@@ -23,10 +23,8 @@
     {
       "id": "ch04_pos",
       "expected": "PASS",
-      "actual": "REJECT",
-      "defects": [
-        "INCOMPLETE_OR_VERBLESS_SENTENCE:sent_0"
-      ]
+      "actual": "PASS",
+      "defects": []
     },
     {
       "id": "ch05_pos",
@@ -152,12 +150,12 @@
     ]
   },
   "summary": {
-    "valid_passed": 9,
+    "valid_passed": 10,
     "valid_total": 10,
-    "valid_pct": 90.0,
+    "valid_pct": 100.0,
     "defective_rejected": 10,
     "defective_total": 10,
     "defective_false_accepts": 0,
-    "passed_targets": false
+    "passed_targets": true
   }
 }
