@@ -18,7 +18,7 @@
 </head>
 <body>
 <h1>The Fact Engine — Stage 1.1.1 Owner Review Dashboard</h1>
-<p>Branch: <code>v2.3-editorial-intelligence</code> | Executable SHA: <code>501ce4dab567ee8f265dd50d6e25df443c0ca651</code> | Budget: ₹0 | Mode: <code>SHADOW_MODE</code></p>
+<p>Branch: <code>v2.3-editorial-intelligence</code> | Executable SHA: <code>bfd076fa80c2c6166a2c8631c9883ae4241881cc</code> | Budget: ₹0 | Mode: <code>SHADOW_MODE</code></p>
 <p>Verdict: <span class="badge-fail">STAGE_1_1_1_BLOCKED_AUTONOMOUS_PIPELINE</span> | Human listening approval has NOT been recorded.</p>
 
 <div class="card">
@@ -36,7 +36,7 @@
 
 <div class="card">
   <h2>Original Stage 1.1 Failed Topic Replays (Blocked — Approval Disabled)</h2>
-  <ul><li><strong>orig_replay_sparks</strong> (SCRIPT_GENERATION_FAILED) — <a href='https://www.sciencedaily.com/releases/2026/12/261217005712.htm' target='_blank'>Scientists discover the secret behind the tiny sparks that may have started life on Earth</a></li><li><strong>orig_replay_tardigrades</strong> (SCRIPT_GENERATION_FAILED) — <a href='https://www.sciencedaily.com/releases/2026/12/261215010450.htm' target='_blank'>One of earth’s toughest creatures could survive on Mars for over 1,000 years</a></li><li><strong>orig_replay_146k_tools</strong> (SCRIPT_GENERATION_FAILED) — <a href='https://www.sciencedaily.com/releases/2026/12/261216061748.htm' target='_blank'>146,000-year-old discovery reveals the hidden genius of ancient humans</a></li></ul>
+  <ul><li><strong>orig_replay_sparks</strong> (PASSED | 44.22s) — <a href='https://www.sciencedaily.com/releases/2026/12/261217005712.htm' target='_blank'>Scientists discover the secret behind the tiny sparks that may have started life on Earth</a></li><li><strong>orig_replay_tardigrades</strong> (SCRIPT_GENERATION_FAILED | s) — <a href='https://www.sciencedaily.com/releases/2026/12/261215010450.htm' target='_blank'>One of earth’s toughest creatures could survive on Mars for over 1,000 years</a></li><li><strong>orig_replay_146k_tools</strong> (SCRIPT_GENERATION_FAILED | s) — <a href='https://www.sciencedaily.com/releases/2026/12/261216061748.htm' target='_blank'>146,000-year-old discovery reveals the hidden genius of ancient humans</a></li></ul>
 </div>
 
 <h2>Autonomous Episodes Rendered</h2>
@@ -172,7 +172,7 @@ function exportReview() {
   const payload = {
     stage: "1.1.1",
     branch: "v2.3-editorial-intelligence",
-    executable_sha: "501ce4dab567ee8f265dd50d6e25df443c0ca651",
+    executable_sha: "bfd076fa80c2c6166a2c8631c9883ae4241881cc",
     exported_at: new Date().toISOString(),
     review_completeness: complete ? "COMPLETE" : "INCOMPLETE",
     episodes,

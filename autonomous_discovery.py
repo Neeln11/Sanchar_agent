@@ -25,6 +25,7 @@ if os.path.exists(_ENV_PATH):
 import hindi_language_gate as hlg
 import hindi_numeric_normalizer as hnn
 import llm_client as lc
+import script_revision_controller as src
 import stage1_agents as s1
 
 PERMITTED_FEEDS = {
@@ -114,88 +115,82 @@ def discover_and_rank_candidates(history_records=None, min_per_pillar=3):
     return eligible_by_pillar
 
 
-def generate_autonomous_hindi_episode(cand, episode_id, max_attempts=3):
+def generate_autonomous_hindi_episode(cand, episode_id, max_attempts=2):
     """
-    Generate title_hi, >=5 candidate hooks, and 5-6 Hindi beats (115-145 words = 35-48s)
-    strictly from cand['evidence_text'] via free-tier LLM (Groq/Gemini via llm_client).
-    Fails closed if no LLM passes mandatory Hindi, title, and semantic gates.
+    Generate title_hi, >=5 candidate hooks, and 5-6 Hindi beats (105-135 words = 33-44s)
+    strictly from cand['evidence_text'] via free-tier LLM + bounded feedback-guided
+    script revision controller (max 2 revisions).
+    Never marks a provider unhealthy merely because a script failed a content gate.
+    Fails closed if mandatory gates are not satisfied.
     """
-    validated_holder = {}
-
-    def _validator(raw_text):
+    def _json_only_validator(raw_text):
         m = re.search(r"\{.*\}", str(raw_text or ""), flags=re.DOTALL)
         if not m:
             return False, None, "INVALID_JSON"
         try:
-            raw = json.loads(m.group(0))
+            parsed = json.loads(m.group(0))
+            return True, parsed, None
         except Exception:
             return False, None, "INVALID_JSON"
-        title_hi = hnn.normalize_unicode_text(str(raw.get("title_hi") or "").strip(), preserve_zwnj_for_display=True)
-        hooks = raw.get("candidate_hooks") or []
-        beats = [hnn.normalize_hindi_numbers_for_tts(str(b).strip(), preserve_display_shaping=True) for b in (raw.get("body_beats") or []) if str(b).strip()]
-        if not title_hi or len(hooks) < 5 or len(beats) < 4:
-            return False, None, "SCHEMA_INCOMPLETE"
-        try:
-            for hk in hooks:
-                if isinstance(hk, dict) and hk.get("hi"):
-                    hk["hi"] = hnn.normalize_hindi_numbers_for_tts(str(hk["hi"]).strip(), preserve_display_shaping=True)
-            best_hook, _ = s1.generate_candidate_hooks(title_hi, hooks)
-        except Exception as e:
-            return False, None, f"HOOK_REJECTED:{e}"
-        all_beats = [best_hook["hi"]] + beats
-        full_raw = " ".join(all_beats)
-        est_dur = hlg.estimate_hindi_narration_duration(full_raw)
-        if est_dur < 32.0 or est_dur > 49.0:
-            return False, None, f"DURATION_OUT_OF_WINDOW:{est_dur}s_words={len(full_raw.split())}"
-        lg = hlg.evaluate_hindi_script_quality(full_raw, evidence_text="", title=title_hi, allow_llm_eval=False)
-        if not lg["passed"]:
-            return False, None, f"HINDI_GATE_REJECTED:{lg['defects']}"
-        b_res = hlg.validate_all_transformation_boundaries(full_raw, factual_script=cand["evidence_text"], simplify=True)
-        if not b_res["passed"]:
-            return False, None, f"BOUNDARY_FAILED:{b_res['boundaries']}"
-        validated_holder["res"] = {
-            "episode_id": episode_id,
-            "pillar": cand["pillar"],
-            "subtopic": cand["subtopic"],
-            "subject_key": cand["subject_key"],
-            "angle_key": cand["angle_key"],
-            "title_hi": title_hi,
-            "title_en": cand["title_en"],
-            "source_url": cand["source_url"],
-            "evidence_text": cand["evidence_text"],
-            "rank": cand["rank"],
-            "candidate_hooks": hooks,
-            "best_hook": best_hook,
-            "body_beats": beats,
-            "all_beats": all_beats,
-            "estimated_duration_sec": est_dur,
-            "boundary_validation": b_res["boundaries"],
-        }
-        return True, validated_holder["res"], None
 
-    prompt = (
+    def _call_llm_raw(prompt_text):
+        parsed_res = lc.call_llm_structured(
+            prompt_text,
+            validator_fn=_json_only_validator,
+            timeout_sec=18.0,
+            max_budget_sec=55.0,
+            max_retries_per_model=max_attempts,
+            cache_scope=None,
+        )
+        if not isinstance(parsed_res, dict) or not parsed_res.get("ok") or parsed_res.get("parsed") is None:
+            raise RuntimeError("NO_VALID_JSON_FROM_PROVIDERS")
+        return parsed_res["parsed"]
+
+    initial_prompt = (
         "You are a senior Hindi science & psychology YouTube Shorts editor.\n"
         "Write a completely factual, fluent, conversational Hindi script based ONLY on the verified English evidence below.\n"
         "Strict rules:\n"
-        "1. Total narration (chosen hook + body_beats) MUST be 120 to 150 Hindi words (~37-47 seconds spoken). Write 5 or 6 rich body_beats sentences of 20-26 words each so the word count easily exceeds 120 words!\n"
+        "1. Total narration (chosen hook + body_beats) MUST be 105 to 135 Hindi words (~33-44 seconds spoken).\n"
         "2. Return ONLY valid JSON with keys: title_hi (a clear Hindi question ending with ?), "
         "candidate_hooks (list of 5 objects with keys hook_type in [curiosity_question, surprising_fact, contrast_lead, mystery_lead, metric_lead] and hi ending with । or ?), "
         "and body_beats (list of 5-6 complete Hindi sentences ending with । or ?).\n"
         "3. Every key concept asked in title_hi MUST be answered in body_beats.\n"
-        "4. Use pure conversational Devanagari Hindi (translate technical terms naturally; write numbers in Hindi words, NOT digits like 146,000; NO English words, NO URLs, NO semicolons, NO ellipsis, NO non-breaking hyphens).\n"
+        "4. Use pure conversational Devanagari Hindi (translate technical terms naturally; write numbers in Hindi words, NOT digits; NO English words, NO URLs, NO semicolons, NO ellipsis, NO non-breaking hyphens).\n"
         "5. Preserve qualifiers (e.g. 'study suggests', 'may', 'approximately'). NEVER invent numbers, causal claims, or intentionality.\n"
-        "6. NEVER repeat the exact same 4-word phrase across sentences (including between hook and body_beats). Mention a long Hindi number (like 'एक लाख छियालीस हजार') only once, and refer back using pronouns like 'उस समय', 'यह खोज', or 'ये जीव'.\n"
-        "7. Keep total narration strictly between 105 and 138 Hindi words (~33-44 seconds spoken). Every sentence must end with । or ?.\n\n"
+        "6. NEVER repeat the exact same 4-word phrase across sentences (including between hook and body_beats). Mention a long Hindi number only once, and refer back using pronouns like 'उस समय', 'यह खोज', or 'ये जीव'.\n\n"
         f"EVIDENCE:\n{cand['evidence_text']}\nSOURCE: {cand['source_url']}"
     )
-    lc.call_llm_structured(
-        prompt,
-        validator_fn=_validator,
-        timeout_sec=15.0,
-        max_budget_sec=45.0,
-        max_retries_per_model=max_attempts,
-        cache_scope=f"stage11_{episode_id}",
+
+    rev_out = src.run_feedback_guided_generation(
+        initial_prompt=initial_prompt,
+        evidence_text=cand["evidence_text"],
+        call_fn=_call_llm_raw,
+        max_revisions=src.MAX_REVISIONS,
+        episode_id=episode_id,
     )
-    if "res" not in validated_holder:
-        raise RuntimeError(f"AUTONOMOUS_GENERATION_FAILED({episode_id})")
-    return validated_holder["res"]
+    if not rev_out["passed"]:
+        last_defs = rev_out["execution_log"]["attempts"][-1].get("defects", []) if rev_out["execution_log"]["attempts"] else []
+        raise RuntimeError(f"AUTONOMOUS_GENERATION_FAILED({episode_id}):{rev_out['terminal_reason']}:{last_defs[:4]}")
+
+    ev = rev_out["result"]
+    obj = ev["obj"]
+    return {
+        "episode_id": episode_id,
+        "pillar": cand["pillar"],
+        "subtopic": cand["subtopic"],
+        "subject_key": cand["subject_key"],
+        "angle_key": cand["angle_key"],
+        "title_hi": obj["title_hi"],
+        "title_en": cand["title_en"],
+        "source_url": cand["source_url"],
+        "evidence_text": cand["evidence_text"],
+        "rank": cand["rank"],
+        "candidate_hooks": obj["candidate_hooks"],
+        "best_hook": ev["best_hook"],
+        "body_beats": obj["body_beats"],
+        "all_beats": ev["all_beats"],
+        "estimated_duration_sec": ev["est_duration_sec"],
+        "boundary_validation": ev["boundary_validation"],
+        "revision_log": rev_out["execution_log"],
+        "revision_terminal_reason": rev_out["terminal_reason"],
+    }

@@ -1,0 +1,98 @@
+[
+  {
+    "episode_id": "orig_replay_sparks",
+    "passed": true,
+    "terminal_reason": "PASSED_AFTER_REVISION_1",
+    "title_hi": "पृथ्वी पर जीवन की शुरुआत के पीछे छिपा रहस्य क्या है?",
+    "estimated_duration_sec": 41.43,
+    "word_count": 132,
+    "source_url": "https://www.sciencedaily.com/releases/2026/12/261217005712.htm",
+    "revision_log": {
+      "episode_id": "orig_replay_sparks",
+      "started_at": "2026-12-25T02:27:25.684284+00:00",
+      "attempts": [
+        {
+          "step": 0,
+          "kind": "initial",
+          "passed": false,
+          "est_duration_sec": 35.78,
+          "defects": [
+            "REPEATED_4GRAM:प्रवाह को नियंत्रित करती",
+            "INCOMPLETE_TITLE_COVERAGE:['छिपा', 'रहस्य']",
+            "BOUNDARY_FAILED:['unknown', 'unknown', 'unknown', 'unknown', 'unknown']"
+          ],
+          "errors": [
+            {
+              "error_code": "REPETITIVE_WORDING",
+              "affected_sentence_id": null,
+              "affected_claim_id": null,
+              "expected_concept": "No repeated 4-word phrases or duplicated adjacent words",
+              "observed_text": "",
+              "evidence_reference": "Scientists discover the secret behind the tiny sparks that may have started life on Earth. Physicists have discovered that an extraordinarily thin coating of environmental carbon-b",
+              "repair_instruction": "Rephrase the repeated phrase (REPEATED_4GRAM:प्रवाह को नियंत्रित करती) using natural Hindi pronouns (यह, वे, इस खोज, ये जीव) or concise wording without removing facts or numbers.",
+              "repairable": true,
+              "severity": "MEDIUM"
+            },
+            {
+              "error_code": "TITLE_CONCEPT_MISSING",
+              "affected_sentence_id": null,
+              "affected_claim_id": null,
+              "expected_concept": "INCOMPLETE_TITLE_COVERAGE:['छिपा', 'रहस्य']",
+              "observed_text": "",
+              "evidence_reference": "Scientists discover the secret behind the tiny sparks that may have started life on Earth. Physicists have discovered that an extraordinarily thin coating of environmental carbon-b",
+              "repair_instruction": "Ensure every key concept/condition asked in title 'पृथ्वी पर जीवन की शुरुआत के पीछे छिपा रहस्य क्या है?' is explicitly answered in body_beats using evidence-supported Hindi words.",
+              "repairable": true,
+              "severity": "HIGH"
+            },
+            {
+              "error_code": "BOUNDARY_FAILED",
+              "affected_sentence_id": null,
+              "affected_claim_id": null,
+              "expected_concept": "Pass mandatory Hindi script quality gate",
+              "observed_text": "",
+              "evidence_reference": "Scientists discover the secret behind the tiny sparks that may have started life on Earth. Physicists have discovered that an extraordinarily thin coating of environmental carbon-b",
+              "repair_instruction": "Fix script defect: BOUNDARY_FAILED:['unknown', 'unknown', 'unknown', 'unknown', 'unknown'] while preserving all evidence, numbers, and qualifiers.",
+              "repairable": true,
+              "severity": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "step": 1,
+          "kind": "revision",
+          "passed": true,
+          "est_duration_sec": 41.43,
+          "defects": [],
+          "errors": []
+        }
+      ],
+      "max_revisions": 2,
+      "passed": true,
+      "terminal_reason": "PASSED_AFTER_REVISION_1"
+    },
+    "elapsed_sec": 2.58,
+    "all_beats": [
+      "बहुत पतली परतें कणों के टकराने पर चार्ज के प्रवाह को दिशा देती हैं।",
+      "भौतिक विज्ञानी ने खोजा है कि वातावरण में मौजूद कार्बन आधारित अणुओं की अत्यंत पतली परत विद्युत आवेश के प्रवाह को नियंत्रित करती है।",
+      "यह खोज टकराते कणों के बीच होने वाले विद्युत प्रवाह के पीछे के लंबे समय से चली आ रही वैज्ञानिक पहेली को हल करती है।",
+      "वैज्ञानिकों का मानना है कि ये छोटे विद्युत चिंगारे पृथ्वी पर जीवन की शुरुआत के लिए ज़रूरी थे।",
+      "इस प्रक्रिया ने ग्रहों के निर्माण में भी अपना योगदान दिया हो सकता है।",
+      "इस नई खोज से हमें पृथ्वी के प्रारंभिक इतिहास और जीवन की उत्पत्ति के बारे में गहरी समझ मिलती है।",
+      "यह अत्यंत पतली कार्बन परत ही वह छिपा रहस्य है जो जीवन की उत्पत्ति को समझाता है।"
+    ]
+  },
+  {
+    "episode_id": "orig_replay_tardigrades",
+    "passed": false,
+    "terminal_reason": "AUTONOMOUS_GENERATION_FAILED(orig_replay_tardigrades):REVISION_LIMIT_EXHAUSTED:['REPEATED_4GRAM:मंगल की धूल में', \"INCOMPLETE_TITLE_COVERAGE:['पृथ्वी']\", \"BOUNDARY_FAILED:['unknown', 'unknown', 'unknown', 'unknown', 'unknown']\"]",
+    "source_url": "https://www.sciencedaily.com/releases/2026/12/261215010450.htm",
+    "elapsed_sec": 5.7
+  },
+  {
+    "episode_id": "orig_replay_146k_tools",
+    "passed": false,
+    "terminal_reason": "AUTONOMOUS_GENERATION_FAILED(orig_replay_146k_tools):REVISION_LIMIT_EXHAUSTED:['DURATION_OUT_OF_WINDOW:31.39s_words=100']",
+    "source_url": "https://www.sciencedaily.com/releases/2026/12/261216061748.htm",
+    "elapsed_sec": 3.31
+  }
+]

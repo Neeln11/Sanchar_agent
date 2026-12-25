@@ -1,0 +1,29 @@
+[
+  {
+    "id": "uv_v1_split_para",
+    "expected_text": "तेज परा बैंगनी विकिरण जीवित कोशिकाओं को नुकसान पहुंचा सकता है।",
+    "wav_path": "reports/v3_stage111_autonomous_reliability/private_audio/uv_variants/uv_v1_split_para.wav",
+    "sha256": "86a23e2fd7ebad5a8cbb87625055bef1e631b0cc6cb280e488c61a5cb3acc6bd",
+    "transcript": "तेज पर आ बैंगनी विकरण जीवित कोशिकाओं को नुकसान पहुंच सकता है",
+    "similarity": 0.833,
+    "human_approval_status": "PENDING"
+  },
+  {
+    "id": "uv_v2_kirane",
+    "expected_text": "सूर्य की तेज पराबैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं।",
+    "wav_path": "reports/v3_stage111_autonomous_reliability/private_audio/uv_variants/uv_v2_kirane.wav",
+    "sha256": "f00a0b75fbee1f8da8b8fe7fdc40f228d772248629566e73438ff363d7acc292",
+    "transcript": "सूर्य की तेज पराबैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं",
+    "similarity": 1.0,
+    "human_approval_status": "PENDING"
+  },
+  {
+    "id": "uv_v3_split_kirane",
+    "expected_text": "सूर्य की तेज परा बैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं।",
+    "wav_path": "reports/v3_stage111_autonomous_reliability/private_audio/uv_variants/uv_v3_split_kirane.wav",
+    "sha256": "d224c6e994808a8caf4b6a8c16cb5253e308f4b2f4080a35c9f83ff49383c967",
+    "transcript": "सूर्य की तेज पराबैंगनी किरणें जीवित कोशिकाओं को नुकसान पहुंचा सकती हैं",
+    "similarity": 0.93,
+    "human_approval_status": "PENDING"
+  }
+]

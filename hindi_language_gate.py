@@ -90,6 +90,7 @@ _HINDI_VERB_ENDINGS = (
     "पाया", "पाई", "पाए", "पड़ा", "पड़ी", "पड़े", "दिखा", "दिखी", "दिखे",
     "माना", "मानी", "माने", "बताई", "बताए", "दिए", "लिए", "किए", "गयी", "गयीं",
     "करेगा", "करेगी", "करेंगे", "बनाएगा", "मिलेगा", "मिलेगी",
+    "सकें", "रहें", "चलें", "मिलें", "बनें", "पाएं", "आएं", "जाएं", "करें", "बचें", "समझें", "सीखें",
 )
 
 _BROKEN_PATTERNS = [
@@ -99,12 +100,12 @@ _BROKEN_PATTERNS = [
     (r"[\u0900-\u097F]+,\s+(?:[0-9]+|दस|बीस|तीस|चालीस|पचास|साठ|सत्तर|अस्सी|नब्बे|सौ|हजार|लाख|करोड़)\s+(?:प्रतिशत|%)", "UNNATURAL_COMMA_BEFORE_METRIC"),
     (r";", "SEMICOLON_IN_SPOKEN_HINDI"),
     (r"(?:सुनिश्चित करने की अपील|सुनिश्चित करने के लिए|की सुनिश्चितता|के संदर्भ में प्रभावी ढंग से)", "MACHINE_TRANSLATION_CALQUE"),
-    (_DEV_BOUNDARY_L + r"(?:अपने अपने|उनके उनके|हमारे हमारे|बहुत बहुत|और और|की की|है है|में में|को को|से से)" + _DEV_BOUNDARY_R, "DUPLICATED_ADJACENT_WORD"),
+    (_DEV_BOUNDARY_L + r"(?:अपने अपने|उनके उनके|हमारे हमारे|बहुत बहुत|और और|की की|है है|हैं है|है हैं|हैं हैं|था था|थी थी|थे थे|में में|को को|से से)" + _DEV_BOUNDARY_R, "DUPLICATED_ADJACENT_WORD"),
     (r"(?:सीमा|योजना|कीमत|लागत|संख्या|मांग|परियोजना)\s+[\u0900-\u097F\s]{0,18}तय हैं(?=\s|[।,!?]|$)", "GRAMMAR_SINGULAR_PLURAL_MISMATCH"),
     (r"(?:योजनाएं|परियोजनाएं|रिपोर्ट्स|फाइलें|किताबें)\s+[\u0900-\u097F\s]{0,55}(?:हुआ|था|गया|रहा)(?:\s+था)?[।!?]?$", "GRAMMAR_PLURAL_FEMININE_MISMATCH"),
     (r"(?:लड़की|महिला|बहन|माता|बेटी)\s+[\u0900-\u097F\s]{0,45}(?:गया|आया|खाया|खेलता है|पढ़ता है|बोलता है)(?:[।!?]|$|\s+(?:और|तथा|लेकिन))", "GRAMMAR_GENDER_AGREEMENT_MISMATCH"),
     (r"(?:लड़का|आदमी|भाई|पिता|बेटा)\s+[\u0900-\u097F\s]{0,45}(?:गई|आई|खाई|खेलती है|पढ़ती है|बोलती है)(?:[।!?]|$|\s+(?:और|तथा|लेकिन))", "GRAMMAR_GENDER_AGREEMENT_MISMATCH"),
-    (r"(?:लोग|बच्चे|किसान|छात्र|छात्रों|यात्री|वैज्ञानिक|लोगों)\s+[\u0900-\u097F\s]{0,55}(?:कहता है|जाता है|करता है|बोलता है|खेलता है|मचाता है|पूछता है|देखता है|सोचता है|खाता है|पीता है|लिखता है|पढ़ता है)[।!?]?$", "GRAMMAR_PLURAL_NUMBER_MISMATCH"),
+    (r"(?:लोग|बच्चे|किसान|छात्र|छात्रों|यात्री|वैज्ञानिक|लोगों)\s+[\u0900-\u097F\s]{0,55}(?:कहता है|जाता है|करता है|बोलता है|खेलता है|मचाता है|पूछता है|देखता है|सोचता है|खाता है|पीता है|लिखता है|पढ़ता है|बनाता है|चलाता है|पढ़ाता है|लाता है|पाता है)[।!?]?(?=\s|$)", "GRAMMAR_PLURAL_NUMBER_MISMATCH"),
     (r",\s*(?:है|हैं|था|थी|थे|हुआ|हुई|हुए)[।!?]?(?:\s|$)", "BROKEN_COMMA_BEFORE_AUXILIARY"),
     (r"https?://\S+|\S+\.(?:com|org|in|io|ai|net)(?:/\S*)?", "RAW_URL_IN_HINDI_SCRIPT"),
     (r"\.\.\.|…", "ELLIPSIS_IN_NARRATION"),
@@ -379,30 +380,35 @@ _TITLE_STOP_WORDS = {
     "काम", "करता", "करती", "करते", "दिखता", "दिखती", "दिखते", "रहता", "रहती", "रहते",
     "पास", "अनुसार", "किया", "जाता", "जाती", "जाते", "किए", "गए", "गई", "दिए", "लिए", "सकता", "सकती", "सकते",
     "आते", "आता", "आती", "जाता", "जाती", "जाते", "मिलते", "मिलता", "मिलती", "बनते", "बनता", "बनती",
-    "द्वारा", "साथ", "बहुत", "अधिक", "थे", "था", "थी", "थीं", "हो", "हुई", "हुए", "हुआ",
-    "अब", "जब", "तब", "इस", "उस", "इन", "उन", "सब", "कुछ", "कोई", "सच", "बिना", "साल", "पहले",
+    "लगता", "लगती", "लगते", "देखता", "देखती", "देखते",
+    "द्वारा", "साथ", "बहुत", "थे", "था", "थी", "थीं", "हो", "हुई", "हुए", "हुआ",
+    "अब", "जब", "तब", "इस", "उस", "इन", "उन",
 }
 
 
 def check_title_question_coverage(title_hi, narration_hi):
     """
-    Section 3: Ensure every key subject/phenomenon asked in a Hindi title
-    is genuinely addressed in the narration (e.g., both blue sky AND red sunset).
+    Context-sensitive Hindi title coverage check.
+    Distinguishes grammatical function words from material concepts, negation,
+    temporal qualifiers (पहले/साल), comparison qualifiers (अधिक), and scope (सब/कोई/कुछ).
     """
     t = re.sub(r"[?।!,#A-Za-z0-9]+", " ", str(title_hi or "")).strip()
     if not t:
-        return {"passed": True, "missing_title_concepts": []}
+        return {"passed": True, "missing_title_concepts": [], "material_flags": []}
     nar = str(narration_hi or "")
     toks = [w for w in t.split() if len(w) >= 2 and w.lower() not in _TITLE_STOP_WORDS]
+    material_flags = []
+    # Explicit negation preservation
+    if any(neg in t.split() for neg in ("बिना", "नहीं", "मत")) and not any(neg in nar for neg in ("बिना", "नहीं", "मत")):
+        material_flags.append("MISSING_TITLE_NEGATION")
     missing = []
-    # Check distinct content concepts (allowing close morphological stems like नीला/नीले, लाल/लाली)
     for tok in toks:
         stem = tok[:3] if len(tok) >= 4 else tok
         if tok not in nar and stem not in nar:
             missing.append(tok)
-    if missing:
-        return {"passed": False, "missing_title_concepts": missing}
-    return {"passed": True, "missing_title_concepts": []}
+    if missing or material_flags:
+        return {"passed": False, "missing_title_concepts": missing, "material_flags": material_flags}
+    return {"passed": True, "missing_title_concepts": [], "material_flags": []}
 
 
 def check_scientific_and_editorial_quality(script_text, evidence_text="", claim_records=None):

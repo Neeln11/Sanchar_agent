@@ -3,13 +3,23 @@
     "episode_id": "orig_replay_sparks",
     "pillar": "amazing_facts_science",
     "title_en": "Scientists discover the secret behind the tiny sparks that may have started life on Earth",
+    "title_hi": "पृथ्वी पर जीवन की शुरुआत के पीछे छिपा रहस्य क्या है?",
     "source_url": "https://www.sciencedaily.com/releases/2026/12/261217005712.htm",
-    "status": "SCRIPT_GENERATION_FAILED",
-    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_sparks)",
-    "acoustic_verdict": "NOT_RENDERED",
-    "duration_valid": false,
-    "elapsed_sec": 21.36,
-    "timestamp_utc": "2026-12-25T01:00:12.682956+00:00"
+    "tts_hi": "बहुत पतली परतें कणों के टकराने पर चार्ज के प्रवाह को दिशा देती हैं। भौतिक विज्ञानी ने खोजा है कि वातावरण में मौजूद कार्बन आधारित अणुओं की अत्यंत पतली परत विद्युत आवेश के प्रवाह को नियंत्रित करती है। यह खोज टकराते कणों के बीच होने वाले विद्युत प्रवाह के पीछे के लंबे समय से चली आ रही वैज्ञानिक पहेली को हल करती है। वैज्ञानिकों का मानना है कि ये छोटे विद्युत चिंगारे पृथ्वी पर जीवन की शुरुआत के लिए ज़रूरी थे। इस प्रक्रिया ने ग्रहों के निर्माण में भी अपना योगदान दिया हो सकता है। इस नई खोज से हमें पृथ्वी के प्रारंभिक इतिहास और जीवन की उत्पत्ति के बारे में गहरी समझ मिलती है। यह अत्यंत पतली कार्बन परत ही वह छिपा रहस्य है जो जीवन की उत्पत्ति को समझाता है।",
+    "digits_in_tts": false,
+    "transcript": "बहुत पतली पड़ते कणों के टकराने पर चार्ज के प्रवाह को दिशा देती है भौतिक विज्ञानी ने खोजा है कि वातावरण में मौजूद कार्बन आधारित कणुओं की अत्यंत पतली परत विद्युत आवेश के प्रवाह को नियंत्रित करती है यह खोज टकराते कणों के बीच होने वाले विद्युत प्रवाह के पीछे के लंबे समय से चली आ रही वैज्ञानिक पहली को हल करती है वैज्ञानिकों का मानना है कि यह छोटे विद्युत चिंगारे पृथ्वी पर जीवन की शुरुआत के लिए जरूरी थे इस प्रक्रिया ने ग्रहों के निर्माण में भी अप योगदान दिया हो सकता है इस नई खोज से हमें पृथ्वी के प्रारंभिक इतिहास और जीवन की उत्पत्ति के बारे में गहरी समझ मिलती है यह अत्यंत पतली कार्बन परत ही वह छिपा रहस्य है जो जीवन की उत्पत्ति को समझाता है",
+    "transcript_len": 641,
+    "tts_len": 653,
+    "acoustic_verdict": "PASSED",
+    "acoustic_failures": null,
+    "actual_duration_sec": 44.22,
+    "duration_valid": true,
+    "duration_msg": "OK",
+    "mp4_path": "reports/v3_stage111_autonomous_reliability/private_videos/orig_replay_sparks.mp4",
+    "mp4_sha256": "987cce7262d249c19444da787422ce77c13577dcb95d5e424c087723d555fb28",
+    "build_error": null,
+    "elapsed_sec": 417.46,
+    "timestamp_utc": "2026-12-25T02:36:45.475563+00:00"
   },
   {
     "episode_id": "orig_replay_tardigrades",
@@ -17,11 +27,11 @@
     "title_en": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
     "source_url": "https://www.sciencedaily.com/releases/2026/12/261215010450.htm",
     "status": "SCRIPT_GENERATION_FAILED",
-    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_tardigrades)",
+    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_tardigrades):REVISION_LIMIT_EXHAUSTED:['REPEATED_4GRAM:मंगल की धूल में', \"INCOMPLETE_TITLE_COVERAGE:['पृथ्वी']\", \"BOUNDARY_FAILED:['unknown', 'unknown', 'unknown', 'unknown', 'unknown']\"]",
     "acoustic_verdict": "NOT_RENDERED",
     "duration_valid": false,
-    "elapsed_sec": 18.91,
-    "timestamp_utc": "2026-12-25T01:00:31.589995+00:00"
+    "elapsed_sec": 0.3,
+    "timestamp_utc": "2026-12-25T02:36:45.776830+00:00"
   },
   {
     "episode_id": "orig_replay_146k_tools",
@@ -29,10 +39,10 @@
     "title_en": "146,000-year-old discovery reveals the hidden genius of ancient humans",
     "source_url": "https://www.sciencedaily.com/releases/2026/12/261216061748.htm",
     "status": "SCRIPT_GENERATION_FAILED",
-    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_146k_tools)",
+    "error": "AUTONOMOUS_GENERATION_FAILED(orig_replay_146k_tools):REVISION_LIMIT_EXHAUSTED:['DURATION_OUT_OF_WINDOW:31.39s_words=100']",
     "acoustic_verdict": "NOT_RENDERED",
     "duration_valid": false,
-    "elapsed_sec": 13.13,
-    "timestamp_utc": "2026-12-25T01:00:44.716563+00:00"
+    "elapsed_sec": 0.15,
+    "timestamp_utc": "2026-12-25T02:36:45.924512+00:00"
   }
 ]

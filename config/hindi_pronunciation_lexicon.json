@@ -335,14 +335,14 @@
       "id": "lex_024_ultraviolet",
       "category": "scientific_term",
       "display_text": "पराबैंगनी विकिरण",
-      "spoken_text": "पराबैंगनी, विकिरण",
+      "spoken_text": "पराबैंगनी किरणें",
       "context_restrictions": {
         "whole_word": true,
         "required_context_regex": null
       },
-      "approved_alternatives": ["पराबैंगनी, विकिरण", "सूर्य की तेज पराबैंगनी किरणें"],
-      "semantic_preservation_requirements": "Preserve exact ultraviolet radiation meaning; prosodic pause prevents cluster collapsing.",
-      "pronunciation_verification_status": "CANDIDATE_TESTING",
+      "approved_alternatives": ["पराबैंगनी किरणें", "सूर्य की तेज पराबैंगनी किरणें"],
+      "semantic_preservation_requirements": "Preserve exact ultraviolet radiation meaning; avoids IndicF5 comma-slur 'पराविनी' (measured sim=1.0).",
+      "pronunciation_verification_status": "VERIFIED_TTS_ASR",
       "human_approval_status": "PENDING"
     },
     {
