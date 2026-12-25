@@ -235,6 +235,8 @@ _CONFUSABLE_SUBSTITUTIONS = [
     ("सरकते", "सड़कते", "CRITICAL_TERM_CORRUPTED:सरकते->सड़कते"),
     ("टार्डिग्रेड्स", "टार्डिगेट", "CRITICAL_TERM_CORRUPTED:टार्डिग्रेड्स->टार्डिगेट"),
     ("पराबैंगनी", "परिरण", "CRITICAL_TERM_CORRUPTED:पराबैंगनी->परिरण"),
+    ("सीसे", "शीशे", "CRITICAL_TERM_CORRUPTED:सीसे(lead)->शीशे(glass)"),
+    ("सीसा", "शीशा", "CRITICAL_TERM_CORRUPTED:सीसा(lead)->शीशा(glass)"),
 ]
 
 
