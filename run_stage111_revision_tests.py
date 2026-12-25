@@ -187,6 +187,14 @@ class TestScriptRevisionController(unittest.TestCase):
         self.assertFalse(ok_low)
         self.assertFalse(ok_hi)
 
+    def test_18_capitalized_english_phrase_blocked(self):
+        import hindi_only_policy as hop
+        res = hop.validate_hindi_only_payload({
+            "narration": "यह आश्चर्यजनक संबंध इन Enigmatic Cosmic वस्तुओं के रहस्य को समझाने में मदद कर सकता है। " * 2
+        })
+        self.assertFalse(res["passed"])
+        self.assertTrue(any("Enigmatic" in v or "Cosmic" in v for v in res["violations"]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

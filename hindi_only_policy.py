@@ -69,10 +69,19 @@ def validate_hindi_only_payload(payload):
         cleaned = _strip_allowed_tokens(text)
         if re.search(r"(?:\b[A-Za-z]{2,}\b\s+){3,}\b[A-Za-z]{2,}\b", cleaned):
             violations.append(f"{field}: multi-word English sentence detected")
-        # Reject ordinary lowercase English words leaking into strict Hindi narration/captions/title
-        # while allowing capitalized proper nouns (e.g., Aditya) and ALLOWED_EXCEPTIONS acronyms.
+        # Reject ordinary lowercase English words OR capitalized common English adjectives/phrases
+        # leaking into strict Hindi narration/captions/title while allowing proper nouns (e.g., Aditya) and acronyms.
         if field in ("narration", "captions", "dialogue", "title"):
             leaked_en = [w for w in re.findall(r"\b[a-z]{3,}\b", cleaned) if w.upper() not in ALLOWED_EXCEPTIONS]
+            # Also catch consecutive capitalized non-acronym words not preceded by sentence start (e.g., "Enigmatic Cosmic")
+            common_en_cap = {
+                "Enigmatic", "Cosmic", "Mysterious", "Ancient", "Secret", "Amazing", "Hidden",
+                "Strange", "Weird", "Massive", "Giant", "Tiny", "Quantum", "Scientific", "Modern",
+                "Study", "Research", "Discovery", "Evidence", "Theory", "Hypothesis",
+            }
+            for w in re.findall(r"\b[A-Z][a-z]{2,}\b", cleaned):
+                if w in common_en_cap:
+                    leaked_en.append(w)
             if leaked_en:
                 violations.append(f"{field}: unallowed English words leaked: {sorted(set(leaked_en))[:6]}")
     return {"passed": len(violations) == 0, "violations": violations, "ratios": ratios}

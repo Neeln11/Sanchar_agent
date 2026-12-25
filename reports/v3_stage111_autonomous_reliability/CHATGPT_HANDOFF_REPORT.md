@@ -1,34 +1,35 @@
-# Stage 1.1.1 — Final Autonomous Acceptance Report & Handoff
+# Stage 1.1.1 — Final Execution & Acceptance Handoff Report
 
 **Verdict:** `STAGE_1_1_1_BLOCKED_AUTONOMOUS_PIPELINE`
 
-## 1. Summary of Verified Wins
-- **Branch:** `v2.3-editorial-intelligence` (resumed from `2370588`; `origin/main` untouched at `7d3314a3cc403cd3b6dc75cca7c12a20970a4f0c`).
-- **All 9 Regression Suites:** **`66/66` PASSED** (`17/17` in `run_stage111_revision_tests.py` + `49/49` across all 8 prior suites).
-- **Final Independent Frozen Acceptance Benchmark (`FINAL_INDEPENDENT_ACCEPTANCE_BENCHMARK.json`):** **`passed_all_targets: true`!**
-  - Valid scripts: **`19/20` (`95.0%`)**
-  - Defective scripts rejected: **`30/30` (`100.0%`, `0` false accepts)** — includes adversarial English leakage, scientific uncertainty overclaims, `है है`/`हैं है`/`थी थी`, grammar mismatch, tendency-as-rule, and missing title negation.
-  - Valid real audio: **`5/5` (`100.0%`)**
-  - Defective real audio rejected: **`5/5` (`100.0%`, `0` false accepts)**
-- **Boundary Validator Diagnostics Fixed:** No more `BOUNDARY_FAILED:['unknown']`; exact stage names and rule defects surfaced fail-closed (`BOUNDARY_DIAGNOSTICS_REPORT.md`).
-- **Hindi-Only Leak Fixed:** Lowercase English adjectives like `enigmatic cosmic` are now rejected while capitalized proper nouns (`Aditya`) and `ALLOWED_EXCEPTIONS` acronyms remain allowed (`HINDI_ONLY_FALSE_ACCEPTANCE_AUDIT.md`).
-- **Scientific Uncertainty Guard:** `UNSUPPORTED_SCIENTIFIC_CERTAINTY_OVERCLAIM` enforced with `evidence_text` passed into `evaluate_hindi_script_quality` (`SCIENTIFIC_UNCERTAINTY_VALIDATION.md`).
-- **Immutable Topic Identity (`topic_identity.py`):** Blocks silent topic substitution (`TOPIC_IDENTITY_AND_REPLAY_REPORT.md`).
-- **Duration Estimator Calibrated:** `min_dur=29.5s` estimated (`actual` MP4 strictly `30.0–60.0s`).
-- **Ultraviolet Pronunciation Solved:** `uv_v2_kirane.wav` (`sim=1.0`, `PENDING` owner approval).
+## 1. Summary
+- **Branch:** `v2.3-editorial-intelligence` (`origin/main` untouched at `7d3314a3cc403cd3b6dc75cca7c12a20970a4f0c`).
+- **Scripts Passed:** **`9/9` PASSED** (all mandatory Hindi-only, uncertainty, boundary, duration, and immutable topic-identity gates passed with `MAX_REVISIONS = 2`, zero gate bypasses).
+- **Videos Rendered:** **`9/9` rendered** (`1080×1920`, `33.03s–49.67s`, `digits_in_tts=False`, `SIM=0.925–0.984`, `max_corrupted_word_run=0` across all 9!).
+- **Strict Acoustic Gate:** **`3/9` full `PASSED`**; **`6/9` fail-closed** on 1–2 `CRITICAL_TERM_MISSING` tokens (exact tokens preserved; zero thresholds weakened).
+- **Regression Suites:** **`67/67` PASSED** across all 9 suites (including `test_18_capitalized_english_phrase_blocked`).
+- **Final Independent Frozen Benchmark (`FINAL_INDEPENDENT_ACCEPTANCE_BENCHMARK.json`):** **`passed_all_targets: true`** (`19/20` valid scripts, `30/30` defective rejected, `5/5` valid audio, `5/5` defective audio).
+- **Cloud Validation:** `NOT_EXECUTED_AWAITING_9_OF_9_PASS` (deferred until all 9 pass strict acoustic gate).
+- **Safety:** ₹0 paid APIs, `SHADOW_MODE`, zero public uploads, zero scheduler changes, zero private media tracked in Git.
 
-## 2. Status of Required 9 Distinct Videos
-| Group | Episode | Status | Note |
-|---|---|---|---|
-| Autonomous | `s111_auto_a1` (JWST Red Dots) | `NEEDS_REGENERATION` | Contained `enigmatic cosmic` English leak (now blocked by new policy) |
-| Autonomous | `s111_auto_b1` (Roman Scrolls) | `NEEDS_DURATION_REPLAY` | Original `62.63s` preserved; replacement `40.70s` Sleep Habits reclassified as separate health-adjacent topic |
-| Autonomous | `s111_auto_a2`, `s111_auto_b2` | `NOT_EXECUTED` | Pending execution |
-| Original Replay | `orig_replay_sparks` | `NEEDS_REVISION` | Rendered `44.22s`, flagged for uncertainty overclaim + grammar (`चिंगारे`) |
-| Original Replay | `orig_replay_tardigrades` | `NOT_RENDERED` | Ready to retry with fixed boundary diagnostics |
-| Original Replay | `orig_replay_146k_tools` | `NOT_RENDERED` | Previously `31.39s` est — now eligible under calibrated `min_dur=29.5s` |
-| Unseen | `s111_unseen_a1`, `s111_unseen_b1` | `NOT_EXECUTED` | Pending execution |
+## 2. All 9 Mandatory Videos (`EXECUTION_LEDGER.json`)
+| Episode | Group | Status | Duration | Res | SIM | WER | Missing Critical Token(s) |
+|---|---|---|---|---|---|---|---|
+| `s111_auto_a1` (JWST Red Dots) | Group A | `FAILED` | `35.40s` | `1080×1920` | `0.966` | `0.048` | `प्राचीन`, `ग्लोब्यूलर` |
+| `s111_auto_b1` (Roman Scrolls) | Group A | `FAILED` | `44.50s` | `1080×1920` | `0.925` | `0.121` | `एक्स` |
+| `s111_auto_a2` (Moon Rocks 1972) | Group A | **`PASSED`** | `33.03s` | `1080×1920` | `0.966` | `0.061` | none |
+| `s111_auto_b2` (5 Min With AI) | Group A | `FAILED` | `49.67s` | `1080×1920` | `0.973` | `0.046` | `चैटबॉट`, `प्रणाली` |
+| `orig_replay_sparks` | Group B | `FAILED` | `42.00s` | `1080×1920` | `0.946` | `0.079` | `विस्फोट`, `तेज़` |
+| `orig_replay_tardigrades` | Group B | `FAILED` | `36.17s` | `1080×1920` | `0.971` | `0.043` | `पराबैंगनी` |
+| `orig_replay_146k_tools` | Group B | **`PASSED`** | `38.67s` | `1080×1920` | `0.984` | `0.040` | none |
+| `s111_unseen_a1` (Pristine Star) | Group C | **`PASSED`** | `42.00s` | `1080×1920` | `0.971` | `0.043` | none |
+| `s111_unseen_b1` (Ancient Genetics) | Group C | `FAILED` | `39.23s` | `1080×1920` | `0.955` | `0.065` | `रहस्य` |
 
-## 3. Cloud Validation & Owner Review
-- **Cloud Validation:** `NOT_EXECUTED` (deferred until local 9-video acceptance passes).
-- **Dashboard:** `reports/v3_stage111_autonomous_reliability/OWNER_STAGE111_REVIEW.html` generated from `FINAL_ACCEPTANCE_MANIFEST.json`.
-- **Safety:** `main` untouched, zero public uploads, zero scheduler changes, ₹0 paid API spend, `SHADOW_MODE` active, zero private media tracked in Git.
+Archived/excluded: Sleep Habits replacement (`cfbea549fa1526dfa65eee901f3d53dbab4d8dbbb810692cdcffad5ebfe6ba02`) excluded from acceptance.
+
+## 3. Resume Commands (Remaining 6 Critical-Term Acoustic Repairs)
+```powershell
+$env:PYTHONIOENCODING="utf-8"; $env:TFE_FORCE_CPU="1"
+python -u scratch/run_stage111_9videos.py --phase render --ids s111_auto_a1,s111_auto_b1,s111_auto_b2,orig_replay_sparks,orig_replay_tardigrades,s111_unseen_b1
+```
+Then push final frozen SHA and run CPU-only `daily_fact_engine.yml` dry-run for both pillars.

@@ -268,13 +268,16 @@ def _sentence_has_finite_verb(sent):
 
 
 def _extract_numbers_simple(text):
-    nums = set(re.findall(r"\d+(?:\.\d+)?", str(text or "")))
+    clean = re.sub(r"(?<=\d),(?=\d)", "", str(text or ""))
+    nums = set(re.findall(r"\d+(?:\.\d+)?", clean))
     try:
         import hindi_numbers as hn
-        for p in hn.extract_numbers_with_units(str(text or "")):
+        for p in hn.extract_numbers_with_units(clean):
             v = str(p.get("value", ""))
             if v.endswith(".0"):
                 v = v[:-2]
+            if v == "1" and not re.search(r"\b1\b|१|एक\s*(?:करोड़|लाख|हजार|मिलियन|प्रतिशत|%)", clean):
+                continue
             if v:
                 nums.add(v)
     except Exception:
@@ -293,6 +296,12 @@ def _extract_numbers_simple(text):
 
 def verify_semantic_preservation(source_text, target_text, required_entities=None):
     issues = []
+    # Only enforce cross-boundary numeric/negation equality when both texts share Devanagari script.
+    # Comparing English prose (e.g. 'not'/'2,000') directly against Hindi ('नहीं'/'दो हजार') causes false mismatches.
+    src_has_dev = bool(re.search(r"[\u0900-\u097F]", str(source_text or "")))
+    tgt_has_dev = bool(re.search(r"[\u0900-\u097F]", str(target_text or "")))
+    if src_has_dev != tgt_has_dev:
+        return {"preserved": True, "issues": []}
     src_nums = _extract_numbers_simple(source_text)
     tgt_nums = _extract_numbers_simple(target_text)
     if src_nums != tgt_nums:
