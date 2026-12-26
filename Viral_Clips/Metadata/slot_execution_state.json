@@ -530,6 +530,14 @@
       "status": "RUNNING",
       "started_at_utc": "2026-12-25T15:03:53.119328+00:00",
       "updated_at_utc": "2026-12-25T15:03:53.119328+00:00"
+    },
+    "20261226_INTL_TOP5": {
+      "execution_id": "20261226_INTL_TOP5_451eb9c2",
+      "date_compact": "20261226",
+      "slot_id": "INTL_TOP5",
+      "status": "RUNNING",
+      "started_at_utc": "2026-12-26T02:33:29.766150+00:00",
+      "updated_at_utc": "2026-12-26T02:33:29.766150+00:00"
     }
   }
 }
