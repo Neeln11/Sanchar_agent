@@ -730,6 +730,14 @@
       "status": "RUNNING",
       "started_at_utc": "2027-01-01T02:33:32.614677+00:00",
       "updated_at_utc": "2027-01-01T02:33:32.614677+00:00"
+    },
+    "20270101_INDIA_TOP5_1": {
+      "execution_id": "20270101_INDIA_TOP5_1_1060941e",
+      "date_compact": "20270101",
+      "slot_id": "INDIA_TOP5_1",
+      "status": "RUNNING",
+      "started_at_utc": "2027-01-01T07:03:34.011366+00:00",
+      "updated_at_utc": "2027-01-01T07:03:34.011366+00:00"
     }
   }
 }
