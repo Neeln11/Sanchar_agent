@@ -778,6 +778,14 @@
       "status": "RUNNING",
       "started_at_utc": "2027-01-02T12:03:36.142302+00:00",
       "updated_at_utc": "2027-01-02T12:03:36.142302+00:00"
+    },
+    "20270102_FREE_AI_TOOL": {
+      "execution_id": "20270102_FREE_AI_TOOL_526e64a9",
+      "date_compact": "20270102",
+      "slot_id": "FREE_AI_TOOL",
+      "status": "RUNNING",
+      "started_at_utc": "2027-01-02T15:03:56.826741+00:00",
+      "updated_at_utc": "2027-01-02T15:03:56.826741+00:00"
     }
   }
 }
